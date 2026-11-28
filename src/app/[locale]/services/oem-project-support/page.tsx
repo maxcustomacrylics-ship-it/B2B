@@ -12,20 +12,67 @@ import {
   FileText, Ruler, ScanEye, Puzzle, XCircle, Check, FlaskConical,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Acrylic Quality Control & Project Support",
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateServiceSchema,
+} from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
+
+
+const SERVICE_INFO = {
+  slug: "oem-project-support",
+  name: "Acrylic Quality Control & Project Support",
   description:
     "Multi-stage inspection throughout production with documented reports — incoming materials, in-process checks and final QC. Engineering support for custom acrylic projects.",
+  breadcrumbLabel: "Acrylic Quality Control",
+};
+
+export const metadata: Metadata = {
+  title: SERVICE_INFO.name,
+  description: SERVICE_INFO.description,
 };
 
 export default async function QualityControlPage() {
   const s = await getSettings();
+  // Single source of truth: the visible FAQ list and the FAQPage schema
+  // must never drift apart, so both read this array.
+  const faqs = [
+    { q: "What QC processes do you follow?", a: "We follow a multi-stage QC process — incoming material inspection, in-process checks at key production stages, and final dimensional and visual inspection before shipment." },
+    { q: "Do you provide inspection reports?", a: "Yes. We provide documented inspection reports including dimensional measurements and photo documentation. You know exactly what you are receiving." },
+    { q: "Can I approve samples before production?", a: "Yes. We strongly recommend pre-production samples for approval. This allows you to verify dimensions, finish quality and workmanship before full production." },
+    { q: "How do you handle quality issues?", a: "Issues identified during inspection are documented and corrected before shipment. Our multi-stage QC process is designed to catch and resolve issues early." },
+    { q: "What if products don't meet specifications?", a: "We work with you to resolve any quality concerns promptly. Clear acceptance criteria defined upfront help prevent misunderstandings and ensure alignment." },
+    { q: "Can you match existing products?", a: "Yes. Send us a sample or detailed specifications of your current product, and we will provide a quotation with equivalent or improved quality." },
+    { q: "Do you offer NDA protection?", a: "Yes. We regularly sign non-disclosure agreements with clients. Your designs, specifications and project details remain confidential throughout our engagement." },
+    { q: "How do I start my project?", a: "Contact our engineering team to discuss your quality requirements and project goals. We will recommend an appropriate QC plan and provide a quotation within 24 hours." },
+  ];
+
   return (
     <>
+      <SchemaOrg
+        data={[
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Services", url: `${SITE_URL}/services` },
+            {
+              name: SERVICE_INFO.breadcrumbLabel,
+              url: `${SITE_URL}/services/${SERVICE_INFO.slug}`,
+            },
+          ]),
+          generateServiceSchema({
+            name: SERVICE_INFO.name,
+            description: SERVICE_INFO.description,
+            path: `/en/services/${SERVICE_INFO.slug}`,
+          }),
+          generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
+        ]}
+      />
             {/* ========== HERO SECTION ========== */}
       <section className="relative bg-white" aria-labelledby="oem-project-support-hero-heading">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Acrylic Quality Control" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Acrylic Quality Control" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="oem-project-support-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Acrylic Quality Control & Project Support</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Multi-stage inspection throughout production with documented reports — from incoming materials to pre-shipment approval.</p>
@@ -100,7 +147,7 @@ export default async function QualityControlPage() {
         </Container>
       </section>
 
-      {/* ========== 
+      {/* ==========
 
       {/* ========== DESIGN GUIDELINES SECTION ========== */}
       <section className="bg-white" aria-labelledby="qc-design-heading">
@@ -199,16 +246,7 @@ export default async function QualityControlPage() {
         <Container>
           <div className="text-center mb-12"><h2 id="qc-faq-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Frequently Asked Questions</h2><p className="mt-3 text-gray-500 max-w-2xl mx-auto leading-relaxed">Find answers to common questions about quality control, project support and engineering review.</p></div>
           <div className="max-w-4xl mx-auto grid gap-4 sm:grid-cols-2">
-            {[
-              { q: "What QC processes do you follow?", a: "We follow a multi-stage QC process — incoming material inspection, in-process checks at key production stages, and final dimensional and visual inspection before shipment." },
-              { q: "Do you provide inspection reports?", a: "Yes. We provide documented inspection reports including dimensional measurements and photo documentation. You know exactly what you are receiving." },
-              { q: "Can I approve samples before production?", a: "Yes. We strongly recommend pre-production samples for approval. This allows you to verify dimensions, finish quality and workmanship before full production." },
-              { q: "How do you handle quality issues?", a: "Issues identified during inspection are documented and corrected before shipment. Our multi-stage QC process is designed to catch and resolve issues early." },
-              { q: "What if products don't meet specifications?", a: "We work with you to resolve any quality concerns promptly. Clear acceptance criteria defined upfront help prevent misunderstandings and ensure alignment." },
-              { q: "Can you match existing products?", a: "Yes. Send us a sample or detailed specifications of your current product, and we will provide a quotation with equivalent or improved quality." },
-              { q: "Do you offer NDA protection?", a: "Yes. We regularly sign non-disclosure agreements with clients. Your designs, specifications and project details remain confidential throughout our engagement." },
-              { q: "How do I start my project?", a: "Contact our engineering team to discuss your quality requirements and project goals. We will recommend an appropriate QC plan and provide a quotation within 24 hours." },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group rounded-xl border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden">
                 <summary className="cursor-pointer px-5 py-4 text-sm font-semibold text-[#0F2744] list-none flex items-start justify-between gap-3"><span>{faq.q}</span><span className="shrink-0 text-gray-400 group-open:hidden text-lg leading-none mt-0.5">+</span><span className="shrink-0 text-gray-400 hidden group-open:block text-lg leading-none mt-0.5">−</span></summary>
                 <p className="px-5 pb-4 text-sm text-gray-500 leading-relaxed">{faq.a}</p>

@@ -15,7 +15,7 @@ export default function CTASection() {
           <p className="mt-4 text-lg text-blue-200">{s.ctaSubtitle}</p>
           <div className="mt-8">
             <Link
-              href="/contact"
+              href="/en/contact"
               className="inline-flex items-center justify-center rounded-lg bg-white px-8 py-4 text-base font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm"
             >
               {s.ctaButton}

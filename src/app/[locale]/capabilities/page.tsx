@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function CapabilitiesPage() {
   return (
     <Container className="py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" },{ label: "Capabilities" }]} />
+      <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Capabilities" }]} />
       <div className="mt-6">
         <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Our Capabilities</h1>
         <p className="mt-4 max-w-2xl text-gray-500 leading-relaxed">

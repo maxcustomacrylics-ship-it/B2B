@@ -12,20 +12,67 @@ import {
   FileText, Ruler, ScanEye, Puzzle, MessageSquare, XCircle, ClipboardList, Check, FlaskConical,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Premium Diamond Edge Polishing for Acrylic",
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateServiceSchema,
+} from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
+
+
+const SERVICE_INFO = {
+  slug: "diamond-polishing",
+  name: "Premium Diamond Edge Polishing for Acrylic",
   description:
     "Optical-grade diamond polishing for acrylic edges — crystal-clear, glass-like finish. Premium finishing for luxury displays, awards, and high-end retail products.",
+  breadcrumbLabel: "Premium Diamond Edge",
+};
+
+export const metadata: Metadata = {
+  title: SERVICE_INFO.name,
+  description: SERVICE_INFO.description,
 };
 
 export default async function DiamondPolishingPage() {
   const s = await getSettings();
+  // Single source of truth: the visible FAQ list and the FAQPage schema
+  // must never drift apart, so both read this array.
+  const faqs = [
+    { q: "How does diamond polishing compare to flame polishing?", a: "Diamond polishing produces optical-grade clarity — the highest quality edge finish available. Flame polishing provides a glossy finish that is faster and more economical for production volumes." },
+    { q: "Can all edges be diamond polished?", a: "Straight external edges polish best. Internal corners, sharp angles and complex profiles may have limitations. Our engineers can advise on achievable results for your specific design." },
+    { q: "Which acrylic grade polishes best?", a: "Cast acrylic produces superior diamond polishing results due to its material hardness and optical properties. Extruded acrylic can be polished but may not achieve the same clarity." },
+    { q: "Does polishing affect part dimensions?", a: "Diamond polishing removes an extremely thin surface layer with negligible impact on dimensions. For tight-tolerance parts, our process accounts for material removal in the cutting stage." },
+    { q: "How long does polishing add to lead time?", a: "Typically 3–5 additional business days depending on the number of edges and quantity. For large orders, we allocate dedicated polishing stations to maintain schedule." },
+    { q: "Can you polish complex shapes?", a: "Straight edges and gentle external curves are ideal. Sharp internal corners and intricate profiles are better suited to flame polishing or alternative finishing methods." },
+    { q: "Is diamond polishing worth the cost?", a: "For luxury displays, awards, architectural features and premium retail products where edge appearance directly impacts perceived value — absolutely. It is the gold standard for edge finishing." },
+    { q: "How do I start my project?", a: "Send your design with edge finish requirements clearly marked. Our engineering team will recommend the optimal polishing approach and provide a quotation within 24 hours." },
+  ];
+
   return (
     <>
+      <SchemaOrg
+        data={[
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Services", url: `${SITE_URL}/services` },
+            {
+              name: SERVICE_INFO.breadcrumbLabel,
+              url: `${SITE_URL}/services/${SERVICE_INFO.slug}`,
+            },
+          ]),
+          generateServiceSchema({
+            name: SERVICE_INFO.name,
+            description: SERVICE_INFO.description,
+            path: `/en/services/${SERVICE_INFO.slug}`,
+          }),
+          generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
+        ]}
+      />
             {/* ========== HERO SECTION ========== */}
       <section className="relative bg-white" aria-labelledby="diamond-polishing-hero-heading">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Premium Diamond Edge" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Premium Diamond Edge" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="diamond-polishing-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Premium Diamond Edge Polishing for Acrylic</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Optical-grade edge finishing using progressive diamond abrasives — the premium choice for luxury displays, awards and high-end retail products.</p>
@@ -100,7 +147,7 @@ export default async function DiamondPolishingPage() {
         </Container>
       </section>
 
-      {/* ========== 
+      {/* ==========
 
       {/* ========== DESIGN GUIDELINES SECTION ========== */}
       <section className="bg-white" aria-labelledby="dp-design-heading">
@@ -199,16 +246,7 @@ export default async function DiamondPolishingPage() {
         <Container>
           <div className="text-center mb-12"><h2 id="dp-faq-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Frequently Asked Questions</h2><p className="mt-3 text-gray-500 max-w-2xl mx-auto leading-relaxed">Find answers to common questions about diamond edge polishing, finish quality and project delivery.</p></div>
           <div className="max-w-4xl mx-auto grid gap-4 sm:grid-cols-2">
-            {[
-              { q: "How does diamond polishing compare to flame polishing?", a: "Diamond polishing produces optical-grade clarity — the highest quality edge finish available. Flame polishing provides a glossy finish that is faster and more economical for production volumes." },
-              { q: "Can all edges be diamond polished?", a: "Straight external edges polish best. Internal corners, sharp angles and complex profiles may have limitations. Our engineers can advise on achievable results for your specific design." },
-              { q: "Which acrylic grade polishes best?", a: "Cast acrylic produces superior diamond polishing results due to its material hardness and optical properties. Extruded acrylic can be polished but may not achieve the same clarity." },
-              { q: "Does polishing affect part dimensions?", a: "Diamond polishing removes an extremely thin surface layer with negligible impact on dimensions. For tight-tolerance parts, our process accounts for material removal in the cutting stage." },
-              { q: "How long does polishing add to lead time?", a: "Typically 3–5 additional business days depending on the number of edges and quantity. For large orders, we allocate dedicated polishing stations to maintain schedule." },
-              { q: "Can you polish complex shapes?", a: "Straight edges and gentle external curves are ideal. Sharp internal corners and intricate profiles are better suited to flame polishing or alternative finishing methods." },
-              { q: "Is diamond polishing worth the cost?", a: "For luxury displays, awards, architectural features and premium retail products where edge appearance directly impacts perceived value — absolutely. It is the gold standard for edge finishing." },
-              { q: "How do I start my project?", a: "Send your design with edge finish requirements clearly marked. Our engineering team will recommend the optimal polishing approach and provide a quotation within 24 hours." },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group rounded-xl border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden">
                 <summary className="cursor-pointer px-5 py-4 text-sm font-semibold text-[#0F2744] list-none flex items-start justify-between gap-3"><span>{faq.q}</span><span className="shrink-0 text-gray-400 group-open:hidden text-lg leading-none mt-0.5">+</span><span className="shrink-0 text-gray-400 hidden group-open:block text-lg leading-none mt-0.5">−</span></summary>
                 <p className="px-5 pb-4 text-sm text-gray-500 leading-relaxed">{faq.a}</p>

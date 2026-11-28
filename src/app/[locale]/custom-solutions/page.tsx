@@ -27,7 +27,7 @@ export default function CustomSolutionsPage() {
     <>
       <SchemaOrg data={[bcSchema]} />
       <Container className="py-12">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Custom Solutions" }]} />
+        <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Solutions" }]} />
         <SectionHeading as="h1" title="Custom Solutions" subtitle="We don't just sell acrylic products — we manufacture them. From concept to delivery, every project is built to your exact specifications." />
 
         <div className="mt-12 grid gap-8 sm:grid-cols-3">

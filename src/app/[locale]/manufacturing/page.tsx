@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ManufacturingPage() {
   return (
     <Container className="py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Manufacturing" }]} />
+      <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Manufacturing" }]} />
       <SectionHeading as="h1" title="Manufacturing Capabilities" subtitle="ISO-certified factory with complete in-house manufacturing. Every process controlled under one roof for quality, speed, and cost efficiency." />
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

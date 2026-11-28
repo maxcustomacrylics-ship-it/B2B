@@ -40,7 +40,7 @@ export default async function IndustryPage({ params }: Props) {
         <Container className="py-12 lg:py-20">
           <Breadcrumb
             items={[
-              { label: "Home", href: "/" },
+              { label: "Home", href: "/en" },
               { label: "Industries", href: "/en/industries" },
               { label: d.name },
             ]}

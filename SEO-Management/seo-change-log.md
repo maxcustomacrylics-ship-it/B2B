@@ -185,3 +185,99 @@
 - 无浏览器工具 → Bing / Brave / DuckDuckGo 索引状态标记为 `unknown`
 - 无本地 Chrome → 未做 headless 渲染比对；以原始 HTML 含完整正文作为替代证据
 - PageSpeed Insights keyless 配额耗尽 → 无字段速度数据，仅有本机 curl 实测 TTFB
+
+
+---
+
+## 2026-11-28 · 第二批 SEO 修复（Batch 2）
+
+> 执行依据：`SEO-Management/batch2-plan.md`（已获用户批准）
+> ⚠️ **代码已改并构建通过，但未推送 Git、未部署 Vercel、未改 Supabase 生产数据。**
+
+### 1. 任务一：3 个坏链接（**数据在 Supabase，本次只出 SQL**）
+
+全库 17 篇文章 67 条内部链接逐条实测（本地生产构建 + 线上核对），确认坏链**恰好 3 条**，全部集中在你点名的 2 篇文章里，**没有第 4 条**：
+
+| # | 文章 | 原链接 | 坏因 | 新链接 |
+|---|---|---|---|---|
+| 1 | 抛光工艺指南 | `/en/products/suggestion-box` | 库中真实 slug 是 `acrylic-suggestion-box` → 404 | `/en/products/acrylic-suggestion-box` |
+| 2 | UV 板材选购指南 | `en/products/custom-acrylic-products` | 缺前导斜杠 → 渲染成相对路径 → 404 | `/en/products/acrylic-displays-2` |
+| 3 | UV 板材选购指南 | `https://www.maxcustomacrylics.comc/` | 域名多一个字母 c → DNS 失败 | `/en/services/laser-cutting` |
+
+- **交付物**：`SEO-Management/batch2-db-migration.sql`（阶段 0 备份 → 阶段 1 修链接 → 阶段 5 验证 → 回滚）
+- **每条 `replace()` 的源串都已对生产库 dry-run 校验**：9 处内容替换全部命中且替换后无残留
+- **未执行**，按约定不直接改生产数据
+
+### 2. 任务二：6 个工艺页结构化数据
+
+| 项 | 改动 |
+|---|---|
+| 新增 | `src/lib/schema.ts` → `generateServiceSchema()`（无 `offers`、无 `price:"0"`、无伪造评分） |
+| 新增 | `Service` + `FAQPage` + `BreadcrumbList` 三段 JSON-LD（6 页，每页各 1 段，无重复） |
+| 关键做法 | FAQ 数组从 JSX 内联字面量**提升为组件内 `const faqs`**，可见 `<details>` 与 FAQPage schema 读同一个数组 —— 结构上杜绝两者漂移 |
+| 面包屑 | `Home` 由 `"/"` 改为 `"/en"`；新增 `Services` 层级 |
+| 验证 | 6 页实测：schema 8 题 = 可见 `<details>` 8 个，逐题文本一致（仅差 `<details>` 的 `+−` 折叠标记） |
+
+> 未编造任何 FAQ —— 8 条全部是页面原有可见内容，一字未改。
+
+### 3. 任务三：9 个分类页 ItemList
+
+- 接入 `generateItemListSchema()`（该函数早已实现但 0 处调用）
+- **过滤含裸 `&` 的 slug**：这类 URL 路由解不出来，放进列表是噪声
+- 实测各页条目数：21 / 31 / 9 / 13 / 7 / 6 / 3 / 3 / 11 = **104**（全站 105 减去被过滤的 1 个）
+
+### 4. 任务四：slug 改名与产品合并
+
+**博客**：7 篇 slug 与标题错配（计划标题写「6 篇」，表格实列 7 篇 —— 全部处理）
+
+| 旧 slug | 新 slug |
+|---|---|
+| `he-complete-guide-to-custom-acrylic-products` | `acrylic-vs-polycarbonate-for-custom-displays` |
+| `a-complete-guide-to-acrylic-cutting-methods-...-meta-description` | `a-complete-guide-to-acrylic-cutting-methods` |
+| `acrylic-sustainability-recycling` | `uv-resistant-acrylic-board-buying-guide` |
+| `cast-vs-extruded-acrylic` | `uv-resistant-vs-standard-acrylic-difference` |
+| `choosing-the-right-acrylic-thickness` | `acrylic-vs-pvc-sheet-differences` |
+| `maximizing-roi-custom-acrylic-displays` | `acrylic-vs-glass-for-custom-displays` |
+| `why-acrylic-is-the-future-of-retail-displays` | `acrylic-vs-petg-differences` |
+
+- 7 条 301 已在 `src/lib/legacy-redirects.mjs`（Batch 2 新增）
+- **顺带收益**：前 2 篇被 `isUsableSlug()` 排除（`he-` 前缀 / slug 里带 `meta-description`），改名后**首次进入 sitemap**
+
+**产品**：
+
+- `acrylic-&-wood-trophy` → `acrylic-and-wood-trophy`（裸 `&` 会把 URL 拆成 path+query，分类页网格里是活的 404 死链）
+- 删除 `lockable-box`（id=172），合并进 `acrylic-storage-box`（id=271）
+  - 依据：两条 `name` 都是 "Acrylic Storage Box"、同类目；id=172 正文**完全没有提到锁**，与 slug 语义不符；其 `long_description` 是通用模板文案（ISO 认证 / FOB-CIF / 30 国配送），与存储盒产品无关，而保留行是产品专属内容且有 3 张图
+  - 301：`/products/lockable-box` → `/products/acrylic-storage-box`；`/products/lock-box` 直接指向同一目标（避免两跳）
+- 种子文件 `src/data/products.ts` / `blogs.ts` / `blogs.json` 已同步
+
+### 5. 顺手修掉的问题
+
+| 问题 | 改动 | 依据 |
+|---|---|---|
+| **Batch 1 的 301 指错产品** | `acrylic-&-wood-trophy` 原指向 `custom-shaped-acrylic-trophy`，改为 `acrylic-and-wood-trophy` | 两者是不同产品（亚克力+木质底板 vs 纯亚克力） |
+| **39 处裸路径内链漏改** | 对象属性形式（`href: "..."`）的 href 全部补 `/en`，涉及 22 个文件 | Batch 1 只处理了 JSX 属性形式；`localePrefix:"always"` 下裸路径必 307 |
+| **301 → 308** | `legacy-redirects.mjs` + `next.config.mjs` 共 130+ 条重定向由 `permanent:true`（308）改为 `statusCode:301` | `SEO-RULES` §5 与计划均写明 301；Next.js 14.2.35 支持 `statusCode` |
+| **`/quote` 指错页** | `/quote` 由 301 → `/contact`（两跳）改为 301 → `/en/quote`（一跳） | `/en/quote` 是带 QuoteCalculator 的完整报价页；线上实测原链路 `/quote`→308→`/contact`→307→`/en/contact` |
+| **`/en/services` description 提到不存在的服务** | 删掉 `thermoforming`（该页 301 到 `bonding-assembly`） | 描述应与实际页面一致 |
+| **`lock-box` 301 链** | 目标由 `lockable-box` 直接改为 `acrylic-storage-box` | 避免 `lock-box → lockable-box → acrylic-storage-box` 两跳 |
+
+### 6. 验证
+
+```
+npx tsc --noEmit          → 通过（0 error）
+npm run build             → 通过
+6 个工艺页               → BreadcrumbList + Service + FAQPage(8)，无重复 schema
+9 个分类页               → BreadcrumbList + ItemList，URL 全部为 /en/products/... 
+全站裸路径 href          → 0（只剩 mailto: 与 # 锚点）
+旧 slug 301              → 301（非 308），目标正确
+全库 67 条内部链接        → 模拟执行 SQL 后剩 0 条失效
+产品重名                 → 0（原来 1 组）
+```
+
+### 7. 未做 / 待办
+
+- ⏳ **待用户在 Supabase SQL Editor 执行** `SEO-Management/batch2-db-migration.sql`
+- ⏳ 待推送 Git + 部署 Vercel（需用户明确授权，推 master 会触发生产部署）
+- ⏳ 坏链 #1 的锚文本是「jewelry displays」，但句子讲的是珠宝展示；批准方案指向 `Acrylic Suggestion Box`。若你希望锚文本与目标语义一致，可改为 `/en/products/acrylic-jewelry-box`（同一篇已链过该产品）
+- ⏳ 审计发现 #6（39 个 title 超 60 字符）、#7（博客内链一律 `target="_blank"`）未处理 —— 见下批

@@ -105,7 +105,7 @@ export default function HowToOrder({ productName }: { productName: string }) {
             Start your enquiry
           </a>
           <Link
-            href="/contact"
+            href="/en/contact"
             className="text-sm font-medium text-[#0F2744] hover:text-blue-700 transition-colors"
           >
             Or talk to an engineer →

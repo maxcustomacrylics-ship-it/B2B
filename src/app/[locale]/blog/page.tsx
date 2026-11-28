@@ -44,7 +44,7 @@ export default async function BlogPage() {
       {/* ========== HERO ========== */}
       <section className="relative bg-white" aria-labelledby="knowledge-hero">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Knowledge Center" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Knowledge Center" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="knowledge-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Knowledge Center</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Explore practical guides, design ideas, material knowledge and manufacturing insights for custom acrylic projects.</p>

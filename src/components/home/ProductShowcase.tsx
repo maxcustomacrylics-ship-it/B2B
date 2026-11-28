@@ -24,7 +24,7 @@ export default function ProductShowcase({ products: propProducts }: Props) {
         </div>
 
         <div className="mt-12 text-center">
-          <Button href="/products" variant="outline">
+          <Button href="/en/products" variant="outline">
             {t("viewAll")}
           </Button>
         </div>

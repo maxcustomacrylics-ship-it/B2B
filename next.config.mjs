@@ -35,11 +35,14 @@ const nextConfig = {
       // Specific legacy mappings first — Next.js applies the first matching
       // rule, so these must precede the catch-all /manufacturing/:path* rule.
       ...getLegacyRedirects(),
-      { source: "/manufacturing", destination: "/services", permanent: true },
-      { source: "/manufacturing/:path*", destination: "/services/:path*", permanent: true },
-      { source: "/quote", destination: "/contact", permanent: true },
-      { source: "/products/precision-instruments", destination: "/products", permanent: true },
-      { source: "/en/products/precision-instruments", destination: "/en/products", permanent: true },
+      { source: "/manufacturing", destination: "/services", statusCode: 301 },
+      { source: "/manufacturing/:path*", destination: "/services/:path*", statusCode: 301 },
+      // "/quote" used to be an alias of the contact form. "/en/quote" is now a
+      // full quote-calculator page in its own right, so the bare path points
+      // there directly instead of bouncing through /contact.
+      { source: "/quote", destination: "/en/quote", statusCode: 301 },
+      { source: "/products/precision-instruments", destination: "/products", statusCode: 301 },
+      { source: "/en/products/precision-instruments", destination: "/en/products", statusCode: 301 },
     ];
   },
 };

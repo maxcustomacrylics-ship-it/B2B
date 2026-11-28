@@ -48,7 +48,7 @@ export default function BlogPreview({ posts }: { posts: BlogPost[] }) {
 
         <div className="mt-10 text-center">
           <Link
-            href="/blog"
+            href="/en/blog"
             className="inline-flex items-center gap-2 rounded-lg border-2 border-[#0F2744] px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors"
           >
             View All Resources

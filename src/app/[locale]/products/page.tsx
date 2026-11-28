@@ -34,7 +34,7 @@ export default async function ProductsPage() {
       {/* ========== HERO ========== */}
       <section className="relative bg-white" aria-labelledby="products-hero">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Products" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Products" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="products-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Custom Acrylic Products</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Explore our range of custom acrylic products. Every product can be customized to your specifications, dimensions and branding requirements.</p>

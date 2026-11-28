@@ -2,7 +2,7 @@ import type { BlogPost } from "@/lib/types";
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "why-acrylic-is-the-future-of-retail-displays",
+    slug: "acrylic-vs-petg-differences",
     title: "Why Acrylic Is the Future of Retail Displays in 2026",
     excerpt:
       "Discover why leading retailers are switching to acrylic display solutions and how this trend is reshaping the retail experience.",
@@ -44,7 +44,7 @@ As retail continues to evolve toward experience-driven shopping, the materials u
     faq: [],
   },
   {
-    slug: "choosing-the-right-acrylic-thickness",
+    slug: "acrylic-vs-pvc-sheet-differences",
     title: "How to Choose the Right Acrylic Sheet Thickness for Your Project",
     excerpt:
       "A comprehensive guide to selecting the optimal acrylic thickness based on application, size, and structural requirements.",
@@ -100,7 +100,7 @@ When in doubt, always consult with your acrylic supplier's engineering team. The
     faq: [],
   },
   {
-    slug: "cast-vs-extruded-acrylic",
+    slug: "uv-resistant-vs-standard-acrylic-difference",
     title: "Cast vs. Extruded Acrylic: What B2B Buyers Need to Know",
     excerpt:
       "Understanding the critical differences between cast and extruded acrylic to make informed procurement decisions for your business.",
@@ -157,7 +157,7 @@ For most premium B2B applications, we recommend cast acrylic for its superior op
     faq: [],
   },
   {
-    slug: "acrylic-sustainability-recycling",
+    slug: "uv-resistant-acrylic-board-buying-guide",
     title: "Sustainability in Acrylic Manufacturing: Recycling and Eco-Friendly Practices",
     excerpt:
       "How the acrylic industry is evolving to meet sustainability demands and what B2B buyers should look for in eco-friendly suppliers.",
@@ -213,7 +213,7 @@ The acrylic industry is investing heavily in sustainability R&D, including bio-b
     faq: [],
   },
   {
-    slug: "maximizing-roi-custom-acrylic-displays",
+    slug: "acrylic-vs-glass-for-custom-displays",
     title: "Maximizing ROI with Custom Acrylic Displays: A B2B Buyer's Guide",
     excerpt:
       "How to calculate and maximize return on investment when procuring custom acrylic displays for your business.",

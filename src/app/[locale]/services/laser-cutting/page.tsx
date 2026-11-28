@@ -40,20 +40,67 @@ import {
   ClipboardList,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Custom Acrylic Laser Cutting Services",
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateServiceSchema,
+} from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
+
+
+const SERVICE_INFO = {
+  slug: "laser-cutting",
+  name: "Custom Acrylic Laser Cutting Services",
   description:
     "Precision CO₂ laser cutting for acrylic displays, signage, retail fixtures and industrial components. ±0.1mm tolerance, worldwide delivery.",
+  breadcrumbLabel: "Custom Acrylic Laser",
+};
+
+export const metadata: Metadata = {
+  title: SERVICE_INFO.name,
+  description: SERVICE_INFO.description,
 };
 
 export default async function LaserCuttingPage() {
   const s = await getSettings();
+  // Single source of truth: the visible FAQ list and the FAQPage schema
+  // must never drift apart, so both read this array.
+  const faqs = [
+    { q: "Can you manufacture from my drawings?", a: "Yes. Send us your DXF, DWG, AI or PDF files and our engineering team will review them for manufacturability before providing a quotation." },
+    { q: "Do you support prototype orders?", a: "Absolutely. Laser cutting has zero tooling cost, making it ideal for prototypes and small-batch production. We handle single units to full production runs." },
+    { q: "Which materials work best for laser cutting?", a: "Cast acrylic produces the best flame-polished edge finish. Extruded acrylic is more economical for volume production. PETG and polycarbonate are also compatible." },
+    { q: "Can laser cutting be combined with CNC machining?", a: "Yes. Many projects combine both processes — laser cutting for 2D profiles and CNC machining for 3D features, threaded holes and beveled edges." },
+    { q: "What file types do you accept?", a: "We accept AI, PDF, DXF, DWG, EPS and SVG vector files. Our engineering team can also work from sketches, photos or physical samples." },
+    { q: "How is quality inspected?", a: "Multi-stage inspection throughout production — incoming material check, in-process dimensional verification and final QC with documented photo reports before shipment." },
+    { q: "Do you support international shipping?", a: "Yes. We ship to over 30 countries with export-ready packaging including custom foam inserts, wooden crates and complete export documentation." },
+    { q: "How do I start my project?", a: "Upload your drawing through our website or contact our engineering team directly. We will review your requirements and provide a quotation within 24 hours." },
+  ];
+
   return (
     <>
+      <SchemaOrg
+        data={[
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Services", url: `${SITE_URL}/services` },
+            {
+              name: SERVICE_INFO.breadcrumbLabel,
+              url: `${SITE_URL}/services/${SERVICE_INFO.slug}`,
+            },
+          ]),
+          generateServiceSchema({
+            name: SERVICE_INFO.name,
+            description: SERVICE_INFO.description,
+            path: `/en/services/${SERVICE_INFO.slug}`,
+          }),
+          generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
+        ]}
+      />
             {/* ========== HERO SECTION ========== */}
       <section className="relative bg-white" aria-labelledby="laser-cutting-hero-heading">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Custom Acrylic Laser" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Custom Acrylic Laser" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="laser-cutting-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Custom Acrylic Laser Cutting Services</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Precision laser cutting solutions for custom acrylic displays, signage, retail fixtures, protective panels and industrial components.</p>
@@ -377,7 +424,7 @@ export default async function LaserCuttingPage() {
       </section>
       {/* ========== END COMPARISON SECTION ========== */}
 
-      {/* ========== 
+      {/* ==========
       {/* ========== END MATERIAL COMPATIBILITY SECTION ========== */}
 
       {/* ========== DESIGN GUIDELINES SECTION ========== */}
@@ -651,16 +698,7 @@ export default async function LaserCuttingPage() {
             <p className="mt-3 text-gray-500 max-w-2xl mx-auto leading-relaxed">Find answers to common questions about custom acrylic laser cutting, engineering support and project delivery.</p>
           </div>
           <div className="max-w-4xl mx-auto grid gap-4 sm:grid-cols-2">
-            {[
-              { q: "Can you manufacture from my drawings?", a: "Yes. Send us your DXF, DWG, AI or PDF files and our engineering team will review them for manufacturability before providing a quotation." },
-              { q: "Do you support prototype orders?", a: "Absolutely. Laser cutting has zero tooling cost, making it ideal for prototypes and small-batch production. We handle single units to full production runs." },
-              { q: "Which materials work best for laser cutting?", a: "Cast acrylic produces the best flame-polished edge finish. Extruded acrylic is more economical for volume production. PETG and polycarbonate are also compatible." },
-              { q: "Can laser cutting be combined with CNC machining?", a: "Yes. Many projects combine both processes — laser cutting for 2D profiles and CNC machining for 3D features, threaded holes and beveled edges." },
-              { q: "What file types do you accept?", a: "We accept AI, PDF, DXF, DWG, EPS and SVG vector files. Our engineering team can also work from sketches, photos or physical samples." },
-              { q: "How is quality inspected?", a: "Multi-stage inspection throughout production — incoming material check, in-process dimensional verification and final QC with documented photo reports before shipment." },
-              { q: "Do you support international shipping?", a: "Yes. We ship to over 30 countries with export-ready packaging including custom foam inserts, wooden crates and complete export documentation." },
-              { q: "How do I start my project?", a: "Upload your drawing through our website or contact our engineering team directly. We will review your requirements and provide a quotation within 24 hours." },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group rounded-xl border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden">
                 <summary className="cursor-pointer px-5 py-4 text-sm font-semibold text-[#0F2744] list-none flex items-start justify-between gap-3">
                   <span>{faq.q}</span>

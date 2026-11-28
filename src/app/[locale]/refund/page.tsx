@@ -17,7 +17,7 @@ export default async function RefundPage() {
   const content = s.refundContent || "";
   return (
     <Container className="py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: title }]} />
+      <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: title }]} />
       <div className="mt-6 max-w-3xl">
         <h1 className="text-4xl font-bold text-[#0F2744]">{title}</h1>
         {content ? <div className="mt-6 prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }} /> : (

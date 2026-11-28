@@ -6,16 +6,16 @@ import { cn } from "@/lib/utils";
 import { LayoutDashboard, Package, Wrench, Briefcase, FileText, Settings, ArrowLeft, LogOut, Globe, Menu, Info, Scale, BookOpen } from "lucide-react";
 
 const navItems = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/settings", label: "Homepage", icon: Globe },
-  { href: "/admin/products", label: "Products", icon: Package },
-  { href: "/admin/services", label: "Capabilities", icon: Wrench },
-  { href: "/admin/cases", label: "Projects", icon: Briefcase },
-  { href: "/admin/blogs", label: "Knowledge Center", icon: FileText },
-  { href: "/admin/guides", label: "Featured Guides", icon: BookOpen },
-  { href: "/admin/about", label: "About Page", icon: Info },
-  { href: "/admin/navigation", label: "Navigation", icon: Menu },
-  { href: "/admin/legal", label: "Legal Pages", icon: Scale },
+  { href: "/en/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/en/admin/settings", label: "Homepage", icon: Globe },
+  { href: "/en/admin/products", label: "Products", icon: Package },
+  { href: "/en/admin/services", label: "Capabilities", icon: Wrench },
+  { href: "/en/admin/cases", label: "Projects", icon: Briefcase },
+  { href: "/en/admin/blogs", label: "Knowledge Center", icon: FileText },
+  { href: "/en/admin/guides", label: "Featured Guides", icon: BookOpen },
+  { href: "/en/admin/about", label: "About Page", icon: Info },
+  { href: "/en/admin/navigation", label: "Navigation", icon: Menu },
+  { href: "/en/admin/legal", label: "Legal Pages", icon: Scale },
 ];
 
 export default function AdminSidebar({ onNavigate }: { onNavigate?: () => void }) {
@@ -49,7 +49,7 @@ export default function AdminSidebar({ onNavigate }: { onNavigate?: () => void }
       </nav>
 
       <div className="border-t border-[#1a3a5c] px-3 py-4 space-y-1">
-        <Link href="/" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-400 hover:bg-[#1a3a5c] hover:text-white transition-colors">
+        <Link href="/en" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-400 hover:bg-[#1a3a5c] hover:text-white transition-colors">
           <ArrowLeft className="h-4 w-4" />Back to Site
         </Link>
         <button onClick={handleLogout} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-400 hover:bg-[#1a3a5c] hover:text-white transition-colors">

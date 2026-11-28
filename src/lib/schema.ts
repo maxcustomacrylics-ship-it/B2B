@@ -126,6 +126,34 @@ export function generateProductSchema(
   };
 }
 
+/**
+ * Service schema for the fabrication-process pages.
+ *
+ * These pages describe a process we perform rather than a product with a
+ * published price, so `offers` is omitted for the same reason as in
+ * generateProductSchema(): a price of "0" reads as genuinely free, and there
+ * is no committed price for a custom quote.
+ */
+export function generateServiceSchema(opts: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: opts.name,
+    description: opts.description,
+    serviceType: opts.name,
+    url: `${SITE_URL}${opts.path}`,
+    provider: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+  };
+}
+
 export function generateFAQSchema(
   faqs: { question: string; answer: string }[]
 ) {

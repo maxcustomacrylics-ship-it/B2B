@@ -11,20 +11,67 @@ import {
   FileText, Ruler, ScanEye, Puzzle, MessageSquare, XCircle, ClipboardList, Check, FlaskConical,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "UV Digital Printing on Acrylic",
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateServiceSchema,
+} from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
+
+
+const SERVICE_INFO = {
+  slug: "uv-printing",
+  name: "UV Digital Printing on Acrylic",
   description:
     "Full-color UV flatbed printing directly onto acrylic — vibrant, durable, weather-resistant. CMYK + White ink, up to 2.5m × 1.3m, instant curing for fast turnaround.",
+  breadcrumbLabel: "UV Digital Printing",
+};
+
+export const metadata: Metadata = {
+  title: SERVICE_INFO.name,
+  description: SERVICE_INFO.description,
 };
 
 export default async function UvPrintingPage() {
   const s = await getSettings();
+  // Single source of truth: the visible FAQ list and the FAQPage schema
+  // must never drift apart, so both read this array.
+  const faqs = [
+    { q: "How durable is UV printing on acrylic?", a: "UV-cured inks form a strong mechanical and chemical bond with acrylic. The print is scratch-resistant and suitable for indoor and covered outdoor applications." },
+    { q: "Can you print white on clear acrylic?", a: "Yes. Our printers include white ink capability for solid white underlayers, white text on clear backgrounds, and layered effects combining white with CMYK for translucent graphics." },
+    { q: "What resolution do you print at?", a: "We print at up to 1,440 dpi for photo-quality output. Color matching to Pantone references is available for brand-critical applications." },
+    { q: "Can you match brand colors?", a: "Yes. Provide Pantone references for critical brand colors and our pre-press team will match them. Print proofs are available for your approval before production runs." },
+    { q: "What's the maximum print size?", a: "Up to 2.5m × 1.3m in a single pass. Larger projects can be produced across multiple panels with precise registration." },
+    { q: "Do you provide print proofs?", a: "Yes. We recommend print proofs for color-critical projects. You can approve the proof before we proceed with full production." },
+    { q: "Can you print on colored or frosted acrylic?", a: "Yes. White ink underlay ensures vibrant, opaque colors on dark, colored and frosted acrylic substrates. We can advise on the optimal print strategy for your material." },
+    { q: "How do I start my project?", a: "Send your artwork files for pre-press review. Our team will check file setup, recommend print strategies and provide a quotation within 24 hours." },
+  ];
+
   return (
     <>
+      <SchemaOrg
+        data={[
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Services", url: `${SITE_URL}/services` },
+            {
+              name: SERVICE_INFO.breadcrumbLabel,
+              url: `${SITE_URL}/services/${SERVICE_INFO.slug}`,
+            },
+          ]),
+          generateServiceSchema({
+            name: SERVICE_INFO.name,
+            description: SERVICE_INFO.description,
+            path: `/en/services/${SERVICE_INFO.slug}`,
+          }),
+          generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
+        ]}
+      />
             {/* ========== HERO SECTION ========== */}
       <section className="relative bg-white" aria-labelledby="uv-printing-hero-heading">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "UV Digital Printing" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "UV Digital Printing" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="uv-printing-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">UV Digital Printing on Acrylic</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Full-color CMYK + White direct-to-acrylic printing at 1440dpi. Durable, vibrant graphics for branded displays, signage and personalised products.</p>
@@ -99,7 +146,7 @@ export default async function UvPrintingPage() {
         </Container>
       </section>
 
-      {/* ========== 
+      {/* ==========
 
       {/* ========== DESIGN GUIDELINES SECTION ========== */}
       <section className="bg-white" aria-labelledby="uv-design-heading">
@@ -197,16 +244,7 @@ export default async function UvPrintingPage() {
         <Container>
           <div className="text-center mb-12"><h2 id="uv-faq-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Frequently Asked Questions</h2><p className="mt-3 text-gray-500 max-w-2xl mx-auto leading-relaxed">Find answers to common questions about UV digital printing on acrylic, artwork preparation and project delivery.</p></div>
           <div className="max-w-4xl mx-auto grid gap-4 sm:grid-cols-2">
-            {[
-              { q: "How durable is UV printing on acrylic?", a: "UV-cured inks form a strong mechanical and chemical bond with acrylic. The print is scratch-resistant and suitable for indoor and covered outdoor applications." },
-              { q: "Can you print white on clear acrylic?", a: "Yes. Our printers include white ink capability for solid white underlayers, white text on clear backgrounds, and layered effects combining white with CMYK for translucent graphics." },
-              { q: "What resolution do you print at?", a: "We print at up to 1,440 dpi for photo-quality output. Color matching to Pantone references is available for brand-critical applications." },
-              { q: "Can you match brand colors?", a: "Yes. Provide Pantone references for critical brand colors and our pre-press team will match them. Print proofs are available for your approval before production runs." },
-              { q: "What's the maximum print size?", a: "Up to 2.5m × 1.3m in a single pass. Larger projects can be produced across multiple panels with precise registration." },
-              { q: "Do you provide print proofs?", a: "Yes. We recommend print proofs for color-critical projects. You can approve the proof before we proceed with full production." },
-              { q: "Can you print on colored or frosted acrylic?", a: "Yes. White ink underlay ensures vibrant, opaque colors on dark, colored and frosted acrylic substrates. We can advise on the optimal print strategy for your material." },
-              { q: "How do I start my project?", a: "Send your artwork files for pre-press review. Our team will check file setup, recommend print strategies and provide a quotation within 24 hours." },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group rounded-xl border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden">
                 <summary className="cursor-pointer px-5 py-4 text-sm font-semibold text-[#0F2744] list-none flex items-start justify-between gap-3"><span>{faq.q}</span><span className="shrink-0 text-gray-400 group-open:hidden text-lg leading-none mt-0.5">+</span><span className="shrink-0 text-gray-400 hidden group-open:block text-lg leading-none mt-0.5">−</span></summary>
                 <p className="px-5 pb-4 text-sm text-gray-500 leading-relaxed">{faq.a}</p>

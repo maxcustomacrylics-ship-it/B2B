@@ -3,11 +3,11 @@ import Container from "@/components/ui/Container";
 import { footerServices, footerCompany, footerLegal } from "@/data/navigation";
 
 const productLinks = [
-  { label: "Custom Acrylic Products", href: "/products/custom-acrylic-products" },
-  { label: "Acrylic Displays", href: "/products/acrylic-displays-2" },
-  { label: "Acrylic Boxes", href: "/products/acrylic-boxes-2" },
-  { label: "Acrylic Signs", href: "/products/acrylic-signs-2" },
-  { label: "Protective Products", href: "/products/protective-products-2" },
+  { label: "Custom Acrylic Products", href: "/en/products/custom-acrylic-products" },
+  { label: "Acrylic Displays", href: "/en/products/acrylic-displays-2" },
+  { label: "Acrylic Boxes", href: "/en/products/acrylic-boxes-2" },
+  { label: "Acrylic Signs", href: "/en/products/acrylic-signs-2" },
+  { label: "Protective Products", href: "/en/products/protective-products-2" },
 ];
 
 export default function Footer() {

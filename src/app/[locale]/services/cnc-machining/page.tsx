@@ -13,20 +13,67 @@ import {
   FileText, ScanEye, Puzzle, MessageSquare, XCircle, ClipboardList,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Precision CNC Acrylic Machining Services",
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateServiceSchema,
+} from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
+
+
+const SERVICE_INFO = {
+  slug: "cnc-machining",
+  name: "Precision CNC Acrylic Machining Services",
   description:
     "Multi-axis CNC machining for 3D acrylic parts — contouring, beveling, drilling, tapping. Engineering review, quality inspection, worldwide delivery.",
+  breadcrumbLabel: "Precision CNC Acrylic",
+};
+
+export const metadata: Metadata = {
+  title: SERVICE_INFO.name,
+  description: SERVICE_INFO.description,
 };
 
 export default async function CncMachiningPage() {
   const s = await getSettings();
+  // Single source of truth: the visible FAQ list and the FAQPage schema
+  // must never drift apart, so both read this array.
+  const faqs = [
+    { q: "What's the difference between CNC and laser cutting?", a: "CNC machining handles 3D features including beveled edges, pockets, threaded holes and contoured surfaces. Laser cutting is best for 2D profile cutting with polished edges." },
+    { q: "Can you machine thick acrylic?", a: "Yes. We routinely machine acrylic up to 50mm thickness. For specialized applications, thicker blocks can be accommodated upon request." },
+    { q: "What tolerances can you achieve?", a: "Standard tolerance is ±0.1mm for most features. Tighter tolerances are achievable for critical dimensions — discuss your requirements during engineering review." },
+    { q: "Can you add threaded inserts?", a: "Yes. We can install brass and stainless steel threaded inserts for applications requiring frequent assembly and disassembly. Direct tapping into acrylic is also available." },
+    { q: "Do you need 3D CAD files?", a: "STEP or IGES files are preferred for 3D machining. We can also work from 2D DXF or DWG drawings, but 3D models enable faster and more accurate toolpath generation." },
+    { q: "How long does CNC machining take?", a: "Typical lead time is 10–18 business days depending on part complexity and quantity. Rush orders may be accommodated — discuss your timeline during quotation." },
+    { q: "Can you combine CNC with polishing?", a: "Yes. We regularly combine CNC machining with diamond polishing or flame polishing for parts requiring both 3D features and premium edge finish." },
+    { q: "How do I start my project?", a: "Send your 3D model or technical drawing for engineering review. Our team will assess manufacturability and provide a detailed quotation within 24 hours." },
+  ];
+
   return (
     <>
+      <SchemaOrg
+        data={[
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Services", url: `${SITE_URL}/services` },
+            {
+              name: SERVICE_INFO.breadcrumbLabel,
+              url: `${SITE_URL}/services/${SERVICE_INFO.slug}`,
+            },
+          ]),
+          generateServiceSchema({
+            name: SERVICE_INFO.name,
+            description: SERVICE_INFO.description,
+            path: `/en/services/${SERVICE_INFO.slug}`,
+          }),
+          generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
+        ]}
+      />
             {/* ========== HERO SECTION ========== */}
       <section className="relative bg-white" aria-labelledby="cnc-machining-hero-heading">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Precision CNC Acrylic" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Precision CNC Acrylic" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="cnc-machining-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Precision CNC Acrylic Machining Services</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Multi-axis CNC routing for 3D acrylic parts including beveled edges, threaded holes and contoured surfaces for structural and industrial applications.</p>
@@ -207,7 +254,7 @@ export default async function CncMachiningPage() {
       </section>
       {/* ========== END COMPARISON SECTION ========== */}
 
-      {/* ========== 
+      {/* ==========
 
       {/* ========== DESIGN GUIDELINES SECTION ========== */}
       <section className="bg-white" aria-labelledby="cnc-design-heading">
@@ -310,16 +357,7 @@ export default async function CncMachiningPage() {
         <Container>
           <div className="text-center mb-12"><h2 id="cnc-faq-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Frequently Asked Questions</h2><p className="mt-3 text-gray-500 max-w-2xl mx-auto leading-relaxed">Find answers to common questions about CNC acrylic machining, 3D capabilities and project delivery.</p></div>
           <div className="max-w-4xl mx-auto grid gap-4 sm:grid-cols-2">
-            {[
-              { q: "What's the difference between CNC and laser cutting?", a: "CNC machining handles 3D features including beveled edges, pockets, threaded holes and contoured surfaces. Laser cutting is best for 2D profile cutting with polished edges." },
-              { q: "Can you machine thick acrylic?", a: "Yes. We routinely machine acrylic up to 50mm thickness. For specialized applications, thicker blocks can be accommodated upon request." },
-              { q: "What tolerances can you achieve?", a: "Standard tolerance is ±0.1mm for most features. Tighter tolerances are achievable for critical dimensions — discuss your requirements during engineering review." },
-              { q: "Can you add threaded inserts?", a: "Yes. We can install brass and stainless steel threaded inserts for applications requiring frequent assembly and disassembly. Direct tapping into acrylic is also available." },
-              { q: "Do you need 3D CAD files?", a: "STEP or IGES files are preferred for 3D machining. We can also work from 2D DXF or DWG drawings, but 3D models enable faster and more accurate toolpath generation." },
-              { q: "How long does CNC machining take?", a: "Typical lead time is 10–18 business days depending on part complexity and quantity. Rush orders may be accommodated — discuss your timeline during quotation." },
-              { q: "Can you combine CNC with polishing?", a: "Yes. We regularly combine CNC machining with diamond polishing or flame polishing for parts requiring both 3D features and premium edge finish." },
-              { q: "How do I start my project?", a: "Send your 3D model or technical drawing for engineering review. Our team will assess manufacturability and provide a detailed quotation within 24 hours." },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group rounded-xl border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden">
                 <summary className="cursor-pointer px-5 py-4 text-sm font-semibold text-[#0F2744] list-none flex items-start justify-between gap-3"><span>{faq.q}</span><span className="shrink-0 text-gray-400 group-open:hidden text-lg leading-none mt-0.5">+</span><span className="shrink-0 text-gray-400 hidden group-open:block text-lg leading-none mt-0.5">−</span></summary>
                 <p className="px-5 pb-4 text-sm text-gray-500 leading-relaxed">{faq.a}</p>

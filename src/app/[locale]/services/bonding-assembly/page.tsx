@@ -12,20 +12,67 @@ import {
   FileText, Ruler, ScanEye, MessageSquare, XCircle, ClipboardList, Check, FlaskConical,
 } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Professional Acrylic Assembly & Packaging",
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import {
+  generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateServiceSchema,
+} from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
+
+
+const SERVICE_INFO = {
+  slug: "bonding-assembly",
+  name: "Professional Acrylic Assembly & Packaging",
   description:
     "Complete product assembly including hardware integration, bonding, quality inspection and export-ready packaging. Finished goods delivered ready for retail or end use.",
+  breadcrumbLabel: "Professional Acrylic Assembly",
+};
+
+export const metadata: Metadata = {
+  title: SERVICE_INFO.name,
+  description: SERVICE_INFO.description,
 };
 
 export default async function AssemblyPage() {
   const s = await getSettings();
+  // Single source of truth: the visible FAQ list and the FAQPage schema
+  // must never drift apart, so both read this array.
+  const faqs = [
+    { q: "What types of hardware can you integrate?", a: "We integrate hinges, locks, handles, standoffs, threaded inserts and custom hardware. We can also source specialty hardware based on your requirements." },
+    { q: "How strong are solvent-bonded joints?", a: "Solvent-bonded joints achieve approximately 80% of the base material strength. For most display and enclosure applications, this is more than sufficient." },
+    { q: "Will the bond line be visible?", a: "When done correctly by our experienced technicians, solvent-bonded joints are completely transparent with no visible bond line — a key advantage over adhesive-based joining." },
+    { q: "Can you package for retail?", a: "Yes. We offer branded retail boxes, barcode labeling, individual polybagging and custom foam inserts. Products arrive ready for retail display or distribution." },
+    { q: "Do you offer export crating?", a: "Yes. Custom foam inserts and wooden crates are available for international shipping. Packaging is designed based on product fragility, shipping method and destination." },
+    { q: "What's the minimum order for assembly?", a: "No strict minimum. We handle single prototypes to mass production. Assembly pricing becomes more economical at higher quantities." },
+    { q: "Can you source hardware for us?", a: "Yes. We can procure standard and specialty hardware including hinges, locks, threaded inserts and mounting brackets to your specifications." },
+    { q: "How do I start my project?", a: "Send your assembly drawings with hardware specifications. Our engineering team will review your requirements and provide a quotation within 24 hours." },
+  ];
+
   return (
     <>
+      <SchemaOrg
+        data={[
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Services", url: `${SITE_URL}/services` },
+            {
+              name: SERVICE_INFO.breadcrumbLabel,
+              url: `${SITE_URL}/services/${SERVICE_INFO.slug}`,
+            },
+          ]),
+          generateServiceSchema({
+            name: SERVICE_INFO.name,
+            description: SERVICE_INFO.description,
+            path: `/en/services/${SERVICE_INFO.slug}`,
+          }),
+          generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
+        ]}
+      />
             {/* ========== HERO SECTION ========== */}
       <section className="relative bg-white" aria-labelledby="bonding-assembly-hero-heading">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Professional Acrylic Assembly" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Professional Acrylic Assembly" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="bonding-assembly-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Professional Acrylic Assembly & Packaging</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Complete product assembly including hardware integration, bonding, quality inspection and export-ready packaging — finished goods delivered to your door.</p>
@@ -100,7 +147,7 @@ export default async function AssemblyPage() {
         </Container>
       </section>
 
-      {/* ========== 
+      {/* ==========
 
       {/* ========== DESIGN GUIDELINES SECTION ========== */}
       <section className="bg-white" aria-labelledby="assembly-design-heading">
@@ -198,16 +245,7 @@ export default async function AssemblyPage() {
         <Container>
           <div className="text-center mb-12"><h2 id="assembly-faq-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Frequently Asked Questions</h2><p className="mt-3 text-gray-500 max-w-2xl mx-auto leading-relaxed">Find answers to common questions about acrylic assembly, hardware integration and export packaging.</p></div>
           <div className="max-w-4xl mx-auto grid gap-4 sm:grid-cols-2">
-            {[
-              { q: "What types of hardware can you integrate?", a: "We integrate hinges, locks, handles, standoffs, threaded inserts and custom hardware. We can also source specialty hardware based on your requirements." },
-              { q: "How strong are solvent-bonded joints?", a: "Solvent-bonded joints achieve approximately 80% of the base material strength. For most display and enclosure applications, this is more than sufficient." },
-              { q: "Will the bond line be visible?", a: "When done correctly by our experienced technicians, solvent-bonded joints are completely transparent with no visible bond line — a key advantage over adhesive-based joining." },
-              { q: "Can you package for retail?", a: "Yes. We offer branded retail boxes, barcode labeling, individual polybagging and custom foam inserts. Products arrive ready for retail display or distribution." },
-              { q: "Do you offer export crating?", a: "Yes. Custom foam inserts and wooden crates are available for international shipping. Packaging is designed based on product fragility, shipping method and destination." },
-              { q: "What's the minimum order for assembly?", a: "No strict minimum. We handle single prototypes to mass production. Assembly pricing becomes more economical at higher quantities." },
-              { q: "Can you source hardware for us?", a: "Yes. We can procure standard and specialty hardware including hinges, locks, threaded inserts and mounting brackets to your specifications." },
-              { q: "How do I start my project?", a: "Send your assembly drawings with hardware specifications. Our engineering team will review your requirements and provide a quotation within 24 hours." },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group rounded-xl border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden">
                 <summary className="cursor-pointer px-5 py-4 text-sm font-semibold text-[#0F2744] list-none flex items-start justify-between gap-3"><span>{faq.q}</span><span className="shrink-0 text-gray-400 group-open:hidden text-lg leading-none mt-0.5">+</span><span className="shrink-0 text-gray-400 hidden group-open:block text-lg leading-none mt-0.5">−</span></summary>
                 <p className="px-5 pb-4 text-sm text-gray-500 leading-relaxed">{faq.a}</p>

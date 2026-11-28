@@ -60,7 +60,7 @@ export default async function CaseDetailPage({ params }: Props) {
       <Container className="py-12">
         <Breadcrumb
           items={[
-            { label: "Home", href: "/" },
+            { label: "Home", href: "/en" },
             { label: t("title"), href: "/en/cases" },
             { label: c.title },
           ]}

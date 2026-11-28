@@ -20,7 +20,7 @@ const LEGACY_REDIRECTS = [
   ["/products/acrylic-light-boxes", "/products/acrylic-light-box"],
   ["/products/makeup-organizer", "/products/acrylic-makeup-organizer"],
   ["/products/ballot-box", "/products/acrylic-ballot-box"],
-  ["/products/lock-box", "/products/lockable-box"],
+  ["/products/lock-box", "/products/acrylic-storage-box"],
   ["/products/acrylic-award", "/products/custom-acrylic-trophy"],
   ["/products/acrylic-display-stands", "/products/acrylic-display-rack-for-electronic-products"],
   ["/products/acrylic-ring-display", "/products/acrylic-jewelry-box"],
@@ -85,7 +85,24 @@ const LEGACY_REDIRECTS = [
   ["/products/display-shelf-2", "/products/display-shelf"],
 
   // ── The slug contains a raw "&", which the route cannot decode ──
-  ["/products/acrylic-&-wood-trophy", "/products/custom-shaped-acrylic-trophy"],
+  // The product itself is distinct ("Acrylic & Wood Trophy" — acrylic with a
+  // wooden backboard) from "Custom-Shaped Acrylic Trophy", so it keeps its own
+  // URL once the slug is encoded in the database.
+  ["/products/acrylic-&-wood-trophy", "/products/acrylic-and-wood-trophy"],
+
+  // ── Blog slugs that no longer match the article title ──
+  // Each article's body matches its title; only the slug was left over from an
+  // earlier draft. The old URLs are redirected so the ranking signal follows.
+  ["/blog/he-complete-guide-to-custom-acrylic-products", "/blog/acrylic-vs-polycarbonate-for-custom-displays"],
+  ["/blog/a-complete-guide-to-acrylic-cutting-methods-choosing-the-best-process-for-every-project-meta-description", "/blog/a-complete-guide-to-acrylic-cutting-methods"],
+  ["/blog/acrylic-sustainability-recycling", "/blog/uv-resistant-acrylic-board-buying-guide"],
+  ["/blog/cast-vs-extruded-acrylic", "/blog/uv-resistant-vs-standard-acrylic-difference"],
+  ["/blog/choosing-the-right-acrylic-thickness", "/blog/acrylic-vs-pvc-sheet-differences"],
+  ["/blog/maximizing-roi-custom-acrylic-displays", "/blog/acrylic-vs-glass-for-custom-displays"],
+  ["/blog/why-acrylic-is-the-future-of-retail-displays", "/blog/acrylic-vs-petg-differences"],
+
+  // ── Duplicate product: same name and category as acrylic-storage-box ──
+  ["/products/lockable-box", "/products/acrylic-storage-box"],
 ];
 
 /**
@@ -101,15 +118,15 @@ export function getLegacyRedirects() {
   const rules = [];
 
   for (const [source, destination] of LEGACY_REDIRECTS) {
-    rules.push({ source, destination, permanent: true });
+    rules.push({ source, destination, statusCode: 301 });
     // Locale-prefixed variant — next-intl redirects /x → /en/x, so the
     // explicit rule is needed for /en/x to reach the target directly.
-    rules.push({ source: `/en${source}`, destination: `/en${destination}`, permanent: true });
+    rules.push({ source: `/en${source}`, destination: `/en${destination}`, statusCode: 301 });
   }
 
   for (const [source, destination] of LEGACY_REDIRECT_PATTERNS) {
-    rules.push({ source, destination, permanent: true });
-    rules.push({ source: `/en${source}`, destination: `/en${destination}`, permanent: true });
+    rules.push({ source, destination, statusCode: 301 });
+    rules.push({ source: `/en${source}`, destination: `/en${destination}`, statusCode: 301 });
   }
 
   return rules;

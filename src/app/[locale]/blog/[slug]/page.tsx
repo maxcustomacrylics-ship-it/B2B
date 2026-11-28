@@ -60,7 +60,7 @@ export default async function BlogPostPage({ params }: Props) {
       <Container className="py-12">
         <Breadcrumb
           items={[
-            { label: "Home", href: "/" },
+            { label: "Home", href: "/en" },
             { label: "Blog", href: "/en/blog" },
             { label: post.title },
           ]}

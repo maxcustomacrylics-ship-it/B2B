@@ -26,7 +26,7 @@ export default async function AboutPage() {
       {/* ========== HERO ========== */}
       <section className="relative bg-white" aria-labelledby="about-hero">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" },{ label: "About Us" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "About Us" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="about-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">About Max Custom Acrylics</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">We help businesses develop custom acrylic products through engineering support, coordinated manufacturing and quality-focused project management.</p>

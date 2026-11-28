@@ -32,7 +32,7 @@ export default async function ProjectDetail({ params }: Props) {
     <>
       <SchemaOrg data={[articleSchema, bcSchema]} />
       <Container className="py-12">
-        <Breadcrumb items={[{ label: "Home", href: "/" },{ label: "Projects", href: "/projects" },{ label: p.title }]} />
+        <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Projects", href: "/en/projects" },{ label: p.title }]} />
         <Link href="/en/projects" className="mt-6 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#0F2744]"><ArrowLeft className="h-4 w-4" />Back to Projects</Link>
 
         {/* Hero */}

@@ -38,9 +38,8 @@ export const products: Product[] = [
   // ═══ 3. Acrylic Boxes ═══
   p("display-box", "Display Box", "acrylic-boxes", "Crystal-clear acrylic display box for premium product presentation and protection."),
   p("donation-box", "Donation Box", "acrylic-boxes", "Custom acrylic donation and collection box for charity, events and retail."),
-  p("suggestion-box", "Suggestion Box", "acrylic-boxes", "Acrylic suggestion box with custom slot and branding for customer feedback."),
+  p("acrylic-suggestion-box", "Acrylic Suggestion Box", "acrylic-boxes", "Acrylic suggestion box with custom slot and branding for customer feedback."),
   p("storage-box", "Storage Box", "acrylic-boxes", "Custom acrylic storage box for organized display and commercial applications."),
-  p("lockable-box", "Lockable Box", "acrylic-boxes", "Lockable acrylic display and storage box for valuable or secure items."),
   p("packaging-box", "Packaging Box", "acrylic-boxes", "Custom acrylic packaging box for luxury products, gifts and brand presentation."),
 
   // ═══ 4. Acrylic Signs ═══

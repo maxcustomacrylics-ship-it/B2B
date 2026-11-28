@@ -102,7 +102,7 @@ export default function CapabilitiesSection() {
             Our engineering team helps combine the right manufacturing methods to achieve the best quality, cost and delivery for your custom acrylic project.
           </p>
           <Link
-            href="/contact"
+            href="/en/contact"
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-5 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm"
           >
             <MessageCircle className="h-4 w-4" /> Discuss Your Project

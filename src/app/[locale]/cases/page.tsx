@@ -43,7 +43,7 @@ export default async function CasesPage() {
     <>
       <SchemaOrg data={[itemListSchema, breadcrumbSchema]} />
       <Container className="py-12">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: t("title") }]} />
+        <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: t("title") }]} />
         <SectionHeading as="h1" title={t("title")} subtitle={t("subtitle")} />
 
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">

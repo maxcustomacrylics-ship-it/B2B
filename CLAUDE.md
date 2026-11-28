@@ -48,7 +48,10 @@ Claude Code 原生识别，重启后可在输入框直接调用。
 ## 待办
 
 - 第一批 SEO 修复已提交（`bb130b9`），**构建通过但未上线** —— 推送 master 会触发 Vercel 生产部署，需用户确认。
+- 第二批已执行完毕（代码 + SQL），**同样未推送、未部署、未改生产数据**。
+  - ⏳ **待办 1**：在 Supabase SQL Editor 执行 `SEO-Management/batch2-db-migration.sql`
+    （修 3 个坏链接 + 7 个博客 slug + 2 处产品操作；脚本自带备份与回滚）
+  - ⏳ **待办 2**：授权推送 Git + 部署 Vercel
 - 技术审计已完成（2026-11-28），11 项发现，见 `audits/technical-audit-2026-11-28/report.html`。
-  最高优先是 2 篇博客正文里的 3 个坏链接 —— 数据在 Supabase，改代码修不掉。
-- 第二批（未开始）：工艺页 Service schema、分类页 ItemList、博客 slug/标题错配 6 处、
-  超长 title 39 个、案例页扩写。
+- 第三批（未开始）：超长 title 39 个、博客内链一律 `target="_blank"`、案例页扩写至 900-1500 词、
+  缺 llms.txt。

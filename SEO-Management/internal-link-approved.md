@@ -48,6 +48,36 @@
 - **理由**：分类页是重要内链落点
 - **执行**：2026-11-28 完成
 
+### A-006 ✅ 对象属性形式的 href 补 `/en` 前缀（Batch 1 漏项）
+- **范围**：`src/**/*.tsx` 中 `href: "..."` 与 `href="..."` 两种写法
+- **实测**：Batch 1 只处理了 JSX 属性形式，**对象属性形式（面包屑数组、admin 侧边栏、Footer）漏了 39 处**
+- **涉及**：22 个文件（面包屑 18 个页面页 + `AdminSidebar.tsx` + `Footer.tsx` + 6 个动态路由页）
+- **理由**：与 A-001 同因 —— `localePrefix: "always"`，裸路径每次点击多一次 307
+- **验证**：全站 `href` 裸路径归零（只剩 `mailto:` 与 `#` 锚点）
+- **执行**：2026-11-28 完成
+
+### A-007 ✅ 博客正文 9 处内链更新（对应改名与坏链修复）
+- **来源页**：5 篇 `/en/blog/{slug}`
+- **目标页**：
+  | 原链接 | 新链接 | 原因 |
+  |---|---|---|
+  | `/en/products/suggestion-box` | `/en/products/acrylic-suggestion-box` | 旧 slug 404 |
+  | `en/products/custom-acrylic-products` | `/en/products/acrylic-displays-2` | 缺前导斜杠 → 相对路径 → 404 |
+  | `https://www.maxcustomacrylics.comc/` | `/en/services/laser-cutting` | 域名多一个字母 → DNS 失败 |
+  | `/en/blog/maximizing-roi-custom-acrylic-displays` | `/en/blog/acrylic-vs-glass-for-custom-displays` | 目标即将改名，否则变成 301 目标 |
+  | `/en/blog/why-acrylic-is-the-future-of-retail-displays` | `/en/blog/acrylic-vs-petg-differences` | 同上 |
+  | `/en/blog/choosing-the-right-acrylic-thickness` | `/en/blog/acrylic-vs-pvc-sheet-differences` | 同上 |
+  | `/en/blog/he-complete-guide-to-custom-acrylic-products` | `/en/blog/acrylic-vs-polycarbonate-for-custom-displays` | 同上 |
+  | `/en/products/precision-instruments` ×2 | `/en/products` | 该 slug 已不存在，301 → /en/products |
+- **理由**：`SEO-RULES` §3.1 第 5 条「链接目标不得已 301」；坏链修复见任务一
+- **执行**：SQL 已交付（`SEO-Management/batch2-db-migration.sql` 阶段 1–2），**待用户在 Supabase 执行**
+
+### A-008 ✅ 工艺页 / 服务枢纽页面包屑修正
+- **来源页**：6 个 `/en/services/{slug}` + `/en/services`
+- **改动**：`Home` 的 `href` 由 `"/"` 改为 `"/en"`；工艺页面包屑加 `Services` 层级
+- **理由**：裸路径 307；加 Services 层后 BreadcrumbList 与页面层级一致
+- **执行**：2026-11-28 完成
+
 ---
 
 ## 待批准（Pending Approval）

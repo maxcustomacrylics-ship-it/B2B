@@ -33,21 +33,21 @@ export default function Hero() {
             {/* CTA Buttons — 3 */}
             <div className="mt-8 flex flex-col sm:flex-row gap-3" role="group" aria-label="Call to action buttons">
               <Link
-                href="/contact"
+                href="/en/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm"
                 aria-label="Request a quote for your custom acrylic project"
               >
                 Request a Quote <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/contact"
+                href="/en/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#0F2744] bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors"
                 aria-label="Upload your drawing for a fast quotation"
               >
                 <Upload className="h-4 w-4" /> Upload Your Drawing
               </Link>
               <Link
-                href="/products"
+                href="/en/products"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-gray-200 bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2744] hover:border-[#0F2744] transition-colors sm:mt-0 mt-0"
                 aria-label="Browse our acrylic product categories"
               >

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import { generateBreadcrumbSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
 import { getCaseStudies } from "@/lib/data-store";
 
 export const metadata: Metadata = {
@@ -17,7 +20,8 @@ export default async function ProjectsPage() {
       {/* ========== HERO ========== */}
       <section className="relative bg-white" aria-labelledby="projects-hero">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Projects" }]} />
+      <SchemaOrg data={[generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Projects", url: `${SITE_URL}/en/projects` }])]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Projects" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="projects-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Projects</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Explore a selection of custom acrylic projects developed for retail, hospitality, commercial and industrial applications.</p>

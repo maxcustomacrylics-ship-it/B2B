@@ -40,7 +40,7 @@ export default async function ContactPage() {
     <>
       <SchemaOrg data={[orgSchema, breadcrumbSchema]} />
       <Container className="py-12">
-        <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Contact Us" }]} />
+        <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Contact Us" }]} />
         <div className="mt-6 max-w-3xl">
           <h1 className="text-4xl font-bold text-[#0F2744] sm:text-5xl">Contact Us</h1>
           <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Get in touch for custom acrylic products. Request a quote, upload drawings, or contact our engineering team.</p>

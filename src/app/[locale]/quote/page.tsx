@@ -37,7 +37,7 @@ export default async function QuotePage() {
       <SchemaOrg data={[orgSchema, breadcrumbSchema]} />
       <Container className="py-12">
         <Breadcrumb
-          items={[{ label: t("breadcrumbHome"), href: "/" }, { label: t("breadcrumbQuote") }]}
+          items={[{ label: t("breadcrumbHome"), href: "/en" }, { label: t("breadcrumbQuote") }]}
         />
 
         <div className="mt-8">

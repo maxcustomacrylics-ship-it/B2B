@@ -49,7 +49,7 @@ export default function ServiceOverview({ services: propServices }: Props) {
         </div>
 
         <div className="mt-12 text-center">
-          <Button href="/services" variant="outline">
+          <Button href="/en/services" variant="outline">
             {t("viewAll")}
           </Button>
         </div>

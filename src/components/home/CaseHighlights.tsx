@@ -45,7 +45,7 @@ export default function CaseHighlights({ cases: propCases }: Props) {
         </div>
 
         <div className="mt-12 text-center">
-          <Button href="/cases" variant="outline">
+          <Button href="/en/cases" variant="outline">
             {t("viewAll")}
           </Button>
         </div>

@@ -8,13 +8,13 @@ import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Custom Acrylic Services",
-  description: "Complete custom acrylic fabrication services — laser cutting, CNC machining, diamond polishing, UV printing, thermoforming, bonding & assembly, and OEM project support.",
+  description: "Complete custom acrylic fabrication services — laser cutting, CNC machining, diamond polishing, UV printing, bonding & assembly, and OEM project support.",
 };
 
 export default function ServicesPage() {
   return (
     <Container className="py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" },{ label: "Services" }]} />
+      <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Services" }]} />
       <div className="mt-6">
         <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Custom Acrylic Services</h1>
         <p className="mt-4 max-w-2xl text-gray-500">Engineering-driven custom acrylic fabrication — from single prototypes to full production runs. Every service backed by professional project management and quality inspection.</p>

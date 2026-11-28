@@ -4,7 +4,7 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
-import { generateBreadcrumbSchema, generateProductSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateItemListSchema, generateProductSchema } from "@/lib/schema";
 import { buildOpenGraph } from "@/lib/opengraph";
 import { getProductBySlug, getProducts, getSettings } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
@@ -115,12 +115,22 @@ export default async function ProductPage({ params }: Props) {
     } catch {}
     const bcSchema = generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Products", url: `${SITE_URL}/products` }, { name: cat.title, url: `${SITE_URL}/products/${slug}` }]);
 
+    // ItemList tells search engines this page is a collection of specific
+    // products. Products whose slug the route cannot decode are left out:
+    // they are redirected, and a redirect inside a list of real products is
+    // noise rather than a listing entry.
+    const itemListSchema = generateItemListSchema(
+      products
+        .filter((p) => !p.slug.includes("&"))
+        .map((p) => ({ name: p.name, url: `${SITE_URL}/en/products/${p.slug}` }))
+    );
+
     return (
       <>
-        <SchemaOrg data={[bcSchema]} />
+        <SchemaOrg data={[bcSchema, itemListSchema]} />
         <section className="relative bg-white" aria-labelledby="cat-hero">
           <Container className="py-12 lg:py-16">
-            <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Products", href: "/products" }, { label: cat.title }]} />
+            <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Products", href: "/en/products" }, { label: cat.title }]} />
             <div className="mt-6 max-w-3xl">
               <h1 id="cat-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{cat.title}</h1>
               <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{cat.desc}</p>
@@ -254,8 +264,8 @@ export default async function ProductPage({ params }: Props) {
       <Container className="py-8 lg:py-12">
         <Breadcrumb
           items={[
-            { label: "Home", href: "/" },
-            { label: "Products", href: "/products" },
+            { label: "Home", href: "/en" },
+            { label: "Products", href: "/en/products" },
             ...(categoryTitle
               ? [{ label: categoryTitle, href: `/products/${categorySlug}` }]
               : []),
