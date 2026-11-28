@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Technical audit</title>
+		<style>
+			:root {
+				--ink: #0a0a0a;
+				--muted: #5b6070;
+				--faint: #8a8f9c;
+				--bg: #f6f7f9;
+				--panel: #ffffff;
+				--line: #e4e6eb;
+				--brand: #3012ca;
+				--brand-soft: #eeebfc;
+				--critical: #d92d4c;
+				--critical-soft: #fde8ec;
+				--high: #e8590c;
+				--high-soft: #fff0e6;
+				--medium: #b8860b;
+				--medium-soft: #fdf6dc;
+				--low: #5b6070;
+				--low-soft: #eef0f3;
+				--good: #0f9d6b;
+				--good-soft: #e3f6ee;
+				--radius: 14px;
+				--mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--ink);
+				font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+				-webkit-font-smoothing: antialiased;
+			}
+			a {
+				color: var(--brand);
+				text-decoration: none;
+				word-break: break-all;
+			}
+			a:hover {
+				text-decoration: underline;
+			}
+			.wrap {
+				max-width: 1080px;
+				margin: 0 auto;
+				padding: 0 24px;
+			}
+			.kicker {
+				font: 600 12px/1 var(--mono);
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--brand);
+			}
+			header.hero {
+				background: var(--ink);
+				color: #fff;
+				padding: 56px 0 44px;
+			}
+			header.hero .kicker {
+				color: #b9adff;
+			}
+			header.hero h1 {
+				font-size: clamp(30px, 5vw, 46px);
+				line-height: 1.1;
+				letter-spacing: -0.02em;
+				margin: 14px 0 10px;
+			}
+			header.hero .meta {
+				color: #b8bcc8;
+				font-size: 14px;
+			}
+			.verdict {
+				margin-top: 26px;
+				max-width: 760px;
+				font-size: 18px;
+				line-height: 1.55;
+				color: #eceef3;
+			}
+			nav.toc {
+				position: sticky;
+				top: 0;
+				z-index: 5;
+				background: rgba(246, 247, 249, 0.92);
+				backdrop-filter: blur(8px);
+				border-bottom: 1px solid var(--line);
+			}
+			nav.toc .wrap {
+				display: flex;
+				gap: 18px;
+				overflow-x: auto;
+				padding-top: 12px;
+				padding-bottom: 12px;
+				font-size: 13px;
+				white-space: nowrap;
+			}
+			nav.toc a {
+				color: var(--muted);
+			}
+			section {
+				padding: 40px 0 8px;
+			}
+			h2 {
+				font-size: 24px;
+				letter-spacing: -0.01em;
+				margin: 8px 0 18px;
+			}
+			.lead {
+				color: var(--muted);
+				margin: -8px 0 20px;
+				max-width: 760px;
+			}
+			.grid {
+				display: grid;
+				gap: 14px;
+			}
+			.grid.three {
+				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			}
+			.grid.cards {
+				grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+			}
+			.card {
+				background: var(--panel);
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				padding: 18px 20px;
+			}
+			.top-action {
+				position: relative;
+				padding-top: 46px;
+			}
+			.top-action .num {
+				position: absolute;
+				top: 16px;
+				left: 20px;
+				font: 700 13px/1 var(--mono);
+				color: var(--brand);
+			}
+			.top-action strong {
+				display: block;
+				font-size: 16px;
+				line-height: 1.4;
+			}
+			.top-action p {
+				margin: 8px 0 0;
+				color: var(--muted);
+				font-size: 14px;
+			}
+			.score .area {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				font-weight: 600;
+			}
+			.dot {
+				width: 10px;
+				height: 10px;
+				border-radius: 50%;
+				flex: none;
+			}
+			.dot.good {
+				background: var(--good);
+			}
+			.dot.warn {
+				background: var(--medium);
+			}
+			.dot.bad {
+				background: var(--critical);
+			}
+			.dot.unknown {
+				background: var(--line);
+				border: 1px solid var(--faint);
+			}
+			.score p {
+				margin: 8px 0 0;
+				color: var(--muted);
+				font-size: 14px;
+			}
+			.score .state {
+				margin-left: auto;
+				font: 500 11px/1 var(--mono);
+				text-transform: uppercase;
+				color: var(--faint);
+			}
+			.funnel .row {
+				display: grid;
+				grid-template-columns: 220px 1fr 80px;
+				align-items: center;
+				gap: 14px;
+				margin: 10px 0;
+				font-size: 14px;
+			}
+			.funnel .bar {
+				height: 22px;
+				background: var(--brand-soft);
+				border-radius: 6px;
+				overflow: hidden;
+			}
+			.funnel .bar span {
+				display: block;
+				height: 100%;
+				background: var(--brand);
+				border-radius: 6px;
+			}
+			.funnel .value {
+				text-align: right;
+				font: 600 14px var(--mono);
+			}
+			.filters {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-bottom: 18px;
+			}
+			.chip {
+				border: 1px solid var(--line);
+				background: var(--panel);
+				color: var(--muted);
+				border-radius: 999px;
+				padding: 6px 12px;
+				font: 500 13px/1 inherit;
+				cursor: pointer;
+			}
+			.chip[aria-pressed="true"] {
+				background: var(--ink);
+				border-color: var(--ink);
+				color: #fff;
+			}
+			.group-title {
+				display: flex;
+				align-items: baseline;
+				gap: 10px;
+				margin: 26px 0 10px;
+				font-size: 15px;
+			}
+			.group-title small {
+				color: var(--faint);
+				font-weight: 400;
+			}
+			details.finding {
+				background: var(--panel);
+				border: 1px solid var(--line);
+				border-left: 4px solid var(--low);
+				border-radius: 10px;
+				margin-bottom: 10px;
+			}
+			details.finding.critical {
+				border-left-color: var(--critical);
+			}
+			details.finding.high {
+				border-left-color: var(--high);
+			}
+			details.finding.medium {
+				border-left-color: var(--medium);
+			}
+			details.finding summary {
+				list-style: none;
+				cursor: pointer;
+				padding: 14px 18px;
+				display: grid;
+				grid-template-columns: 1fr auto;
+				gap: 6px 16px;
+				align-items: center;
+			}
+			details.finding summary::-webkit-details-marker {
+				display: none;
+			}
+			.f-title {
+				font-weight: 600;
+				font-size: 15.5px;
+			}
+			.f-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 6px;
+				grid-column: 1;
+			}
+			.f-side {
+				grid-row: 1 / span 2;
+				grid-column: 2;
+				text-align: right;
+				font: 500 12px/1.5 var(--mono);
+				color: var(--faint);
+			}
+			.tag {
+				font: 600 11px/1 var(--mono);
+				padding: 4px 7px;
+				border-radius: 5px;
+				background: var(--low-soft);
+				color: var(--low);
+				text-transform: uppercase;
+				letter-spacing: 0.03em;
+			}
+			.tag.critical {
+				background: var(--critical-soft);
+				color: var(--critical);
+			}
+			.tag.high {
+				background: var(--high-soft);
+				color: var(--high);
+			}
+			.tag.medium {
+				background: var(--medium-soft);
+				color: var(--medium);
+			}
+			.tag.channel {
+				background: var(--brand-soft);
+				color: var(--brand);
+			}
+			.tag.quick {
+				background: var(--good-soft);
+				color: var(--good);
+			}
+			.f-body {
+				padding: 2px 18px 18px;
+				border-top: 1px solid var(--line);
+			}
+			.f-body dl {
+				display: grid;
+				grid-template-columns: 150px 1fr;
+				gap: 10px 18px;
+				margin: 16px 0 0;
+			}
+			.f-body dt {
+				font: 600 12px/1.6 var(--mono);
+				text-transform: uppercase;
+				color: var(--faint);
+			}
+			.f-body dd {
+				margin: 0;
+				white-space: pre-line;
+			}
+			table {
+				width: 100%;
+				border-collapse: collapse;
+				font-size: 13.5px;
+				background: var(--panel);
+			}
+			.table-wrap {
+				border: 1px solid var(--line);
+				border-radius: 10px;
+				overflow: auto;
+			}
+			th,
+			td {
+				text-align: left;
+				padding: 9px 12px;
+				border-bottom: 1px solid var(--line);
+				vertical-align: top;
+			}
+			th {
+				font: 600 11.5px/1.4 var(--mono);
+				text-transform: uppercase;
+				color: var(--faint);
+				background: #fafbfc;
+				position: sticky;
+				top: 0;
+			}
+			tr:last-child td {
+				border-bottom: 0;
+			}
+			td.num {
+				font-family: var(--mono);
+				text-align: right;
+				white-space: nowrap;
+			}
+			.pill {
+				display: inline-block;
+				font: 600 11px/1 var(--mono);
+				padding: 4px 7px;
+				border-radius: 5px;
+				text-transform: uppercase;
+			}
+			.pill.ok {
+				background: var(--good-soft);
+				color: var(--good);
+			}
+			.pill.ko {
+				background: var(--critical-soft);
+				color: var(--critical);
+			}
+			.pill.warn {
+				background: var(--medium-soft);
+				color: var(--medium);
+			}
+			.pill.na {
+				background: var(--low-soft);
+				color: var(--low);
+			}
+			.urls {
+				margin-top: 6px;
+			}
+			.more {
+				color: var(--faint);
+				font-size: 13px;
+				margin-top: 6px;
+			}
+			ul.plain {
+				margin: 0;
+				padding-left: 18px;
+			}
+			ul.plain li {
+				margin: 6px 0;
+			}
+			footer {
+				margin-top: 56px;
+				padding: 28px 0 48px;
+				border-top: 1px solid var(--line);
+				color: var(--faint);
+				font-size: 13px;
+			}
+			footer .wrap {
+				display: flex;
+				justify-content: space-between;
+				gap: 16px;
+				flex-wrap: wrap;
+			}
+			.hidden {
+				display: none !important;
+			}
+			@media (max-width: 720px) {
+				.funnel .row {
+					grid-template-columns: 1fr 70px;
+				}
+				.funnel .bar {
+					grid-column: 1 / span 2;
+					grid-row: 2;
+				}
+				.f-body dl {
+					grid-template-columns: 1fr;
+				}
+				details.finding summary {
+					grid-template-columns: 1fr;
+				}
+				.f-side {
+					grid-row: auto;
+					grid-column: 1;
+					text-align: left;
+				}
+			}
+			@media print {
+				nav.toc,
+				.filters {
+					display: none;
+				}
+				body {
+					background: #fff;
+				}
+				details.finding {
+					break-inside: avoid;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header class="hero">
+			<div class="wrap">
+				<div class="kicker" id="kicker"></div>
+				<h1 id="site"></h1>
+				<div class="meta" id="meta"></div>
+				<p class="verdict" id="verdict"></p>
+			</div>
+		</header>
+		<nav class="toc"><div class="wrap" id="toc"></div></nav>
+		<main class="wrap" id="main"></main>
+		<footer>
+			<div class="wrap">
+				<span id="footer-left"></span>
+				<a href="https://holly-and-stick.com">holly-and-stick.com</a>
+			</div>
+		</footer>
+
+		<script id="audit-data" type="application/json">{"site": "maxcustomacrylics.com", "client": "Max Custom Acrylics", "date": "2026-11-28", "language": "en", "auditor": "Claude Code · technical-audit skill", "scope": "300 URLs crawled (raw HTML, 全部 300 个 URL 已访问，无遗漏) · 139 indexable · 151 sitemap URLs · AI/search bot UA 20 个 · GSC 未连接", "verdict": "技术基础是健康的：robots.txt 不拦截任何搜索与 AI 爬虫，20 个 bot 全部拿到与浏览器完全相同的 200 响应（174,305 字节），canonical 无一错误，soft 404 正确返回 404，站点已被 Google 收录。问题集中在内容层而非技术层 —— 页面正文里的坏链接、重复标题、slug 与标题错配，以及内链几乎为零。Batch 1 的 11 项修复已提交但未上线，其中 7 项会直接消掉本次报告的高危项。", "top_actions": [{"title": "修正 2 篇博客正文里的 3 个坏链接（数据在 Supabase，不在代码里）", "why": "这是本次唯一一组「线上真实 404 且 Batch 1 没有覆盖」的问题。两个链接在 Supabase 的 blog_posts.content 里，改代码修不掉，必须进后台改数据。"}, {"title": "上线 Batch 1（已在本地提交 bb130b9）", "why": "一次上线消掉：25 页品牌后缀重复 title、7 个多 H1 博客页、39 个超长 title 的后缀部分、158 条 307、20 个行业页与 4 个指南页进 sitemap、3 组重复内容 301。"}, {"title": "给 6 个工艺页补 Service + FAQPage + BreadcrumbList schema，给 9 个分类页补 ItemList", "why": "工艺页目前 schema 全空，是全站最大的 schema 缺口；generateItemListSchema() 已经写好却没接上分类页。6 个工艺页正好对准「acrylic laser cutting service」这类高价值长尾词。"}], "scorecard": [{"area": "Crawl & indexing", "status": "warn", "note": "20 个行业页 + 4 个指南页不在 sitemap，且无任何页面链入（Batch 1 已修 sitemap 部分，内链部分未修）"}, {"area": "AI access", "status": "good", "note": "20 个 bot 全部 200，字节数与浏览器完全一致，无 CDN 伪装拦截"}, {"area": "Canonicals & duplicates", "status": "good", "note": "canonical 缺失 0、指向他页 0、多个 0；重复 URL 已配 301（Batch 1）"}, {"area": "JavaScript rendering", "status": "good", "note": "原始 HTML 含完整正文（产品页 2198 词），empty_js_shell=false，无需 JS 渲染"}, {"area": "Keyword targeting", "status": "bad", "note": "17 篇博客中 6 篇 slug 与标题完全错配；1 组产品页标题完全重复；39 个 title 超 60 字符"}, {"area": "Internal linking", "status": "bad", "note": "139 个可索引页中 113 个没有上下文入链；101/105 个产品页无人链入"}, {"area": "Speed", "status": "unknown", "note": "PSI 无字段数据（keyless 配额耗尽）；TTFB 实测 2.4-2.7s"}, {"area": "Conversion path", "status": "good", "note": "robots.txt 禁 /admin 与 /en/admin；表单含 honeypot 与图纸上传（Batch 1）"}], "funnel": [{"label": "URLs in sitemap", "value": 151}, {"label": "Crawled (raw HTML)", "value": 300}, {"label": "Indexable", "value": 139}, {"label": "With contextual inlink", "value": 26}], "funnel_note": "sitemap 与爬取数据来自 crawl.py，2026-11-28。收录数未列 —— GSC 未连接，无法核实实际收录量；Google `site:` 查询确认站点已被收录（返回 /en/about、/en/blog、/en/products/display-stand、/en/products/custom-acrylic-trophy 等真实页面）。", "findings": [{"title": "2 篇博客正文里有 3 个坏链接，其中 2 个是线上真实 404", "impact": "high", "effort": "S", "channels": ["SEO"], "area": "Content integrity", "evidence": "crawl.py 在 /en/blog/acrylic-sustainability-recycling 抓到 href=\"en/products/custom-acrylic-products\"（缺前导斜杠，浏览器相对 /en/blog/ 解析成 /en/blog/en/products/custom-acrylic-products → 404）和 href=\"https://www.maxcustomacrylics.comc/\"（域名尾部多一个字母 c）。同一批数据里 /en/products/suggestion-box 也是 404，来源是 /en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications，锚文本「jewelry displays」—— 产品真实 slug 是 acrylic-suggestion-box。", "why": "这三条链接的 URL 写在 Supabase 的 blog_posts.content 字段里（markdown 源码），不在代码仓库里，所以代码扫描扫不到、代码修复也修不掉。404 链接会浪费抓取预算并把权重导向不存在的页面。", "fix": "进 https://www.maxcustomacrylics.com/en/admin/blogs/acrylic-sustainability-recycling 与 .../the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications，把 3 处链接分别改为 /en/products/custom-acrylic-products、https://www.maxcustomacrylics.com/、/en/products/acrylic-suggestion-box。", "owner": "内容负责人（后台编辑）", "affected_count": 3, "urls": [{"url": "https://www.maxcustomacrylics.com/en/blog/en/products/custom-acrylic-products", "note": "404 — 相对路径缺前导斜杠"}, {"url": "https://www.maxcustomacrylics.com/en/products/suggestion-box", "note": "404 — 正确 slug 是 acrylic-suggestion-box"}, {"url": "https://www.maxcustomacrylics.comc/", "note": "域名拼写错误"}], "source": "crawl.py + links.csv, 2026-11-28"}, {"title": "113/139 个可索引页面没有上下文入链，20 个行业页完全在抓取路径之外", "impact": "high", "effort": "M", "channels": ["SEO", "GEO"], "area": "Internal linking", "evidence": "summary.json 的 no_contextual_inlink = 113。/en/projects、/en/blog、/en/about、/en/products/acrylic-furniture、/en/services/uv-printing 等 all_inlinks = 0。线上 sitemap 里 0 个 /industries/ URL，20 个行业页从未被抓到 —— 唯一的发现途径是 sitemap，而它们不在 sitemap 里。101/105 个产品页无人链入。", "why": "行业页是本站长尾获客的主力（20 个行业场景词），但它们既不在 sitemap（线上）也没有任何页面链入，等于对搜索引擎不存在。AI 爬虫同样只能靠 sitemap 发现页面。", "fix": "Batch 1（bb130b9）已把 20 个行业页与 4 个指南页写进 sitemap，上线即解决「不可发现」。内链仍需单独做：按 internal-link-approved.md 的 P-001…P-010 逐条批准后执行。", "owner": "SEO + 开发者", "affected_count": 113, "urls": [{"url": "https://www.maxcustomacrylics.com/en/projects", "note": "all_inlinks = 0"}, {"url": "https://www.maxcustomacrylics.com/en/blog", "note": "all_inlinks = 0"}, {"url": "https://www.maxcustomacrylics.com/en/about", "note": "all_inlinks = 0"}], "source": "crawl.py summary.json, 2026-11-28"}, {"title": "6 个加工能力页的结构化数据完全为空", "impact": "high", "effort": "M", "channels": ["SEO", "GEO"], "area": "Structured data", "evidence": "逐页读取 schema_types：/en/services/laser-cutting、cnc-machining、diamond-polishing、uv-printing、bonding-assembly、oem-project-support 六页全部返回 []。全站 schema_types 计数里 Service = 0。同时 9 个分类页只有 BreadcrumbList，ItemList = 1（仅 1 页）。", "why": "工艺页正对准「acrylic laser cutting service」「acrylic CNC machining service」这类采购意图明确的词，没有 Service schema 就拿不到富媒体摘要和 AI 答案引用。generateItemListSchema() 已在 src/lib/schema.ts 里写好，只是没接到分类页上。", "fix": "在 6 个 service 页的 generateMetadata 同级位置接入 generateServiceSchema()（需新建）+ generateFAQSchema() + generateBreadcrumbSchema()；在 9 个分类页接入现有的 generateItemListSchema()。", "owner": "开发者", "affected_count": 15, "urls": [{"url": "https://www.maxcustomacrylics.com/en/services/laser-cutting", "note": "schema = []"}, {"url": "https://www.maxcustomacrylics.com/en/services/cnc-machining", "note": "schema = []"}, {"url": "https://www.maxcustomacrylics.com/en/products/acrylic-displays-2", "note": "有 BreadcrumbList，缺 ItemList"}], "source": "crawl.py pages.jsonl, 2026-11-28"}, {"title": "6 篇博客的 slug 与标题完全错配，另有 1 组产品页标题完全重复", "impact": "high", "effort": "M", "channels": ["SEO"], "area": "Keyword targeting", "evidence": "直查 Supabase blog_posts 表（17 条）：he-complete-guide-to-custom-acrylic-products 的标题是「Acrylic vs Polycarbonate」；acrylic-sustainability-recycling →「UV Resistant Acrylic Board」；cast-vs-extruded-acrylic →「The Difference Between UV-Resistant Acrylic…」；choosing-the-right-acrylic-thickness →「Acrylic vs PVC Sheet」；maximizing-roi-custom-acrylic-displays →「Acrylic vs Glass」；why-acrylic-is-the-future-of-retail-displays →「Acrylic vs PETG」。另：/en/products/lockable-box 与 /en/products/acrylic-storage-box 共用 title「Acrylic Storage Box | Max Custom Acrylics」。", "why": "slug 是 Google 读 URL 的主要信号，也是 AI 爬虫判断页面主题的强特征。slug 说 thickness、标题说 PVC Sheet，是两篇互相竞争的页面。存储盒的两个产品共用一个标题，等于自己跟自己抢词。", "fix": "在后台改 slug 并配 301：he-complete-guide-to-custom-acrylic-products → acrylic-vs-polycarbonate-custom-displays；acrylic-sustainability-recycling → uv-resistant-acrylic-board-guide；cast-vs-extruded-acrylic → uv-resistant-vs-standard-acrylic-difference；choosing-the-right-acrylic-thickness → acrylic-vs-pvc-sheet-differences；maximizing-roi-custom-acrylic-displays → acrylic-vs-glass-displays；why-acrylic-is-the-future-of-retail-displays → acrylic-vs-petg-differences。lockable-box 与 acrylic-storage-box 保留其一，另一个改 title。", "owner": "SEO + 内容负责人", "affected_count": 7, "urls": [{"url": "https://www.maxcustomacrylics.com/en/blog/he-complete-guide-to-custom-acrylic-products", "note": "slug 说的是 custom acrylic products，标题是 Acrylic vs Polycarbonate"}, {"url": "https://www.maxcustomacrylics.com/en/blog/choosing-the-right-acrylic-thickness", "note": "slug 说的是 thickness，标题是 Acrylic vs PVC Sheet"}, {"url": "https://www.maxcustomacrylics.com/en/products/lockable-box", "note": "与 acrylic-storage-box 标题完全相同"}], "source": "Supabase blog_posts 查询 + crawl.py title_duplicate, 2026-11-28"}, {"title": "线上 167 个裸路径 URL 各吃一次 307，canonical 与实际链接地址不一致", "impact": "medium", "effort": "S", "channels": ["SEO"], "area": "Crawl efficiency", "evidence": "crawl.py 的 temporary_redirects = 158，爬到的 300 个 URL 里 167 个是 /products/... 这类裸路径副本。site.json 确认 http://www. → 308 → https://www. → 307 → /en 的链路存在。", "why": "每个裸路径点击多一次跳转，且页面自身 canonical 指向 /en/... 而站内链接指向 /...，两套地址并存。爬虫要花两倍请求数才能走完一个页面。", "fix": "Batch 1（bb130b9）已把 src/ 下所有内部 href 加上 /en 前缀（共 60+ 处）并同步了 navigation.ts / Header / Footer。上线即消除。", "owner": "开发者（已改完，待上线）", "affected_count": 167, "urls": [{"url": "https://www.maxcustomacrylics.com/products", "note": "307 → /en/products"}, {"url": "https://www.maxcustomacrylics.com/blog", "note": "307 → /en/blog"}], "source": "crawl.py + site_checks.py, 2026-11-28"}, {"title": "39 个页面 title 超 60 字符，16 个超过 90 字符", "impact": "medium", "effort": "M", "channels": ["SEO", "GEO"], "area": "Metadata", "evidence": "最长三个：a-complete-guide-to-acrylic-cutting-methods-...-meta-description（127 字符）、he-complete-guide-to-custom-acrylic-products（117）、cast-vs-extruded-acrylic（116）。另有 25 个页面 title 出现「| Max Custom Acrylics | Max Custom Acrylics」品牌后缀重复，已被 Google 收录（site: 结果中 /en/blog 的标题即为「Knowledge Center Max Custom Acrylics Max Custom Acrylics」）。", "why": "SERP 标题在约 60 字符处截断，后半段（含关键词）被切掉。品牌后缀重复则白白浪费了 24 个字符。", "fix": "品牌后缀重复 Batch 1 已修（scripts/fix-title-duplication.mjs 剥离页面自带品牌，标题交给 layout 的 \"%s | Max Custom Acrylics\" 模板）。超长标题需在后台改文章标题本身，或在 generateMetadata 里加截断规则（保留关键词优先）。", "owner": "SEO + 内容负责人", "affected_count": 39, "urls": [{"url": "https://www.maxcustomacrylics.com/en/blog/a-complete-guide-to-acrylic-cutting-methods-choosing-the-best-process-for-every-project-meta-description", "note": "title 127 字符"}, {"url": "https://www.maxcustomacrylics.com/en/services/diamond-polishing", "note": "title 86 字符且品牌后缀重复"}], "source": "crawl.py on_page.title_over_65_chars, 2026-11-28"}, {"title": "7 个可索引页面不在 sitemap，其中 2 个是脏 slug", "impact": "medium", "effort": "S", "channels": ["SEO"], "area": "Crawl & indexing", "evidence": "indexable_not_in_sitemap = 7：4 个指南页（/en/blog/guides/{buying-guides,material-guides,design-ideas,manufacturing-tips}，均返回 200，slug 干净，源自 settings.guides_data）、2 个脏 slug 博客（he-complete-guide-... 和 a-complete-guide-...-meta-description）、/en/products/1。", "why": "sitemap 是没有内链的页面的唯一发现途径。脏 slug 页因为 isUsableSlug() 过滤被排除，等于主动放弃收录。", "fix": "指南页 Batch 1 已加入 sitemap（guideRoutes，4 条）。脏 slug 按上一条 finding 改 slug + 301 后自然进入。/en/products/1 Batch 1 已配 301 到 /en/products/acrylic-shoe-box。", "owner": "开发者（Batch 1）+ SEO（脏 slug）", "affected_count": 7, "urls": [{"url": "https://www.maxcustomacrylics.com/en/blog/guides/buying-guides", "note": "200 可索引但不在 sitemap"}, {"url": "https://www.maxcustomacrylics.com/en/blog/he-complete-guide-to-custom-acrylic-products", "note": "被 isUsableSlug 的 he- 规则排除"}], "source": "crawl.py indexable_not_in_sitemap, 2026-11-28"}, {"title": "博客正文里的内链一律 target=\"_blank\" 新窗口打开", "impact": "medium", "effort": "S", "channels": ["SEO", "CRO"], "area": "Conversion path", "evidence": "src/app/[locale]/blog/[slug]/page.tsx:126 的 markdown 链接渲染器对所有链接一律输出 target=\"_blank\" rel=\"noopener noreferrer\"，包括站内链接。实测 /en/blog/acrylic-sustainability-recycling 的正文链接全部是新窗口。", "why": "站内链接开新窗口会打断浏览动线、丢掉 session 感知，且移动端体验明显更差。对 SEO 本身影响有限，但属于内链体验的净损失。", "fix": "在 renderInline 的 <a> 上按 href 是否同域决定 target：站内链接不加 target，外部链接保留 target=\"_blank\" rel=\"noopener noreferrer\"。", "owner": "开发者", "affected_count": 17, "urls": [{"url": "https://www.maxcustomacrylics.com/en/blog/acrylic-sustainability-recycling", "note": "正文内链全部新窗口"}], "source": "crawl.py bot_fetch + 源码审阅, 2026-11-28"}, {"title": "6 个案例页中位 320 词，是全站最薄的内容类型", "impact": "medium", "effort": "L", "channels": ["SEO", "GEO"], "area": "Content depth", "evidence": "案例页 6 个，词数 297-336，中位 320。对比：产品页中位 2198 词、工艺页 1154、博客页 1135、指南页 411。SEO-RULES.md §2.4 要求案例页 900-1500 词 + 4-8 张实拍图。", "why": "案例页是 B2B 采购决策的信任证据，也是最适合被 AI 引用的内容类型（真实项目、具体尺寸、具体工艺参数）。320 词的空壳既撑不起信任，也引不起引用。", "fix": "扩写到 900-1500 词，补 4-8 张实拍图与一个工艺参数表。数据在 Supabase case_studies 表，但 challenge/solution/results 三个字段后台没有输入框，需要先在后台补上。", "owner": "内容负责人 + 开发者", "affected_count": 6, "urls": [{"url": "https://www.maxcustomacrylics.com/en/projects/museum-exhibition-acrylic-vitrines", "note": "文章型 schema 齐全，但正文 320 词"}], "source": "crawl.py word_count, 2026-11-28"}, {"title": "TTFB 2.4-2.7s，全站 force-dynamic 无 CDN 缓存", "impact": "medium", "effort": "L", "channels": ["SEO", "CRO"], "area": "Speed", "evidence": "slowest_html_responses_seconds 前十名：/products/donation-box 2.73s、/products/logo-sign 2.72s、/en/products/machine-guard 2.67s、/en/blog 2.53s、/ 2.5s。site.json 确认 server=Vercel、cdn=x-vercel-id。PSI 无字段数据（keyless 配额耗尽，返回 PSI status 0）。", "why": "首页 2.5s TTFB 对海外用户（美国/欧洲）意味着首屏渲染要等 3s 以上，直接压制 LCP 和转化率。这是本站最大的性能欠债。", "fix": "Batch 4：把产品/博客/案例页从 force-dynamic 改为 ISR（revalidate = 3600），首页与分类页同理。需要在 data-store 层做 revalidateTag。", "owner": "开发者", "affected_count": 300, "urls": [{"url": "https://www.maxcustomacrylics.com/en", "note": "TTFB 2.5s"}], "source": "crawl.py slowest_html_responses_seconds, 2026-11-28"}, {"title": "缺少 llms.txt", "impact": "low", "effort": "S", "channels": ["GEO"], "area": "AI access", "evidence": "site.json: /llms.txt 404，/llms-full.txt 404。robots.txt 正常，20 个 AI bot 全部可访问（这不是访问问题，只是没有为 AI 读者提供摘要文件）。", "why": "AI 答案引擎可以正常抓取本站页面，但 llms.txt 能让它们用更低成本拿到「公司做什么、能做什么、怎么询盘」的准确结构化摘要。属于低成本增量，不是必需项。", "fix": "在 public/ 下加 llms.txt，内容从 .seo-context.md 的 Site Basics + Business + Contact 段生成，并确保其中提到的 URL 都在 sitemap 里。", "owner": "SEO", "affected_count": 1, "urls": [{"url": "https://www.maxcustomacrylics.com/llms.txt", "note": "404"}], "source": "site_checks.py, 2026-11-28"}], "ai_bots": [{"token": "Googlebot", "owner": "Google", "purpose": "search", "robots": "allowed", "cdn": "ok", "note": "174,305 bytes，与浏览器一致"}, {"token": "Bingbot", "owner": "Microsoft", "purpose": "search", "robots": "allowed", "cdn": "ok", "note": ""}, {"token": "Applebot", "owner": "Apple", "purpose": "search", "robots": "allowed", "cdn": "ok", "note": ""}, {"token": "DuckDuckBot", "owner": "DuckDuckGo", "purpose": "search", "robots": "allowed", "cdn": "ok", "note": ""}, {"token": "OAI-SearchBot", "owner": "OpenAI", "purpose": "ai_search", "robots": "allowed", "cdn": "ok", "note": ""}, {"token": "Claude-SearchBot", "owner": "Anthropic", "purpose": "ai_search", "robots": "allowed", "cdn": "ok", "note": ""}, {"token": "PerplexityBot", "owner": "Perplexity", "purpose": "ai_search", "robots": "allowed", "cdn": "ok", "note": ""}, {"token": "GPTBot", "owner": "OpenAI", "purpose": "training", "robots": "allowed", "cdn": "ok", "note": ""}, {"token": "ClaudeBot", "owner": "Anthropic", "purpose": "training", "robots": "allowed", "cdn": "ok", "note": ""}, {"token": "CCBot", "owner": "Common Crawl", "purpose": "training", "robots": "allowed", "cdn": "ok", "note": ""}, {"token": "Bytespider", "owner": "ByteDance", "purpose": "training", "robots": "allowed", "cdn": "ok", "note": ""}], "index_presence": [{"engine": "Google", "status": "indexed", "evidence": "site:maxcustomacrylics.com 返回 /en/about、/en/blog、/en/products/display-stand、/en/products/custom-acrylic-trophy 等真实页面（2026-11-28）"}, {"engine": "Bing", "status": "unknown", "evidence": "未连接 Bing Webmaster Tools；本次未用浏览器做 site: 验证"}, {"engine": "Brave", "status": "unknown", "evidence": "同上"}, {"engine": "DuckDuckGo", "status": "unknown", "evidence": "同上"}], "keyword_map": [{"url": "https://www.maxcustomacrylics.com/en/products/lockable-box", "title": "Acrylic Storage Box | Max Custom Acrylics", "target_keyword": "acrylic storage box", "top_query": "—", "status": "mismatch", "suggested_title": "Lockable Acrylic Storage Box | Max Custom Acrylics"}, {"url": "https://www.maxcustomacrylics.com/en/products/acrylic-storage-box", "title": "Acrylic Storage Box | Max Custom Acrylics", "target_keyword": "acrylic storage box", "top_query": "—", "status": "mismatch", "suggested_title": "Custom Acrylic Storage Box | Max Custom Acrylics"}, {"url": "https://www.maxcustomacrylics.com/en/blog/he-complete-guide-to-custom-acrylic-products", "title": "Acrylic vs Polycarbonate: Which Material Is Better for Custom Displays and Cases", "target_keyword": "acrylic vs polycarbonate", "top_query": "—", "status": "mismatch", "suggested_title": "Acrylic vs Polycarbonate: Which Material Is Better for Custom Displays and Cases"}, {"url": "https://www.maxcustomacrylics.com/en/blog/choosing-the-right-acrylic-thickness", "title": "Acrylic vs PVC Sheet: Key Differences, Advantages, and Best Applications", "target_keyword": "acrylic vs pvc sheet", "top_query": "—", "status": "mismatch", "suggested_title": "Acrylic vs PVC Sheet: Key Differences, Advantages, and Best Applications"}, {"url": "https://www.maxcustomacrylics.com/en/services/laser-cutting", "title": "Laser Cutting for Acrylic: Precision, Tolerances, and Design Guide", "target_keyword": "acrylic laser cutting service", "top_query": "—", "status": "aligned", "suggested_title": ""}, {"url": "https://www.maxcustomacrylics.com/en/services/diamond-polishing", "title": "Premium Diamond Edge Polishing for Acrylic", "target_keyword": "diamond edge polishing acrylic", "top_query": "—", "status": "aligned", "suggested_title": ""}], "cannibalization": [{"query": "acrylic storage box", "pages": [{"url": "https://www.maxcustomacrylics.com/en/products/lockable-box", "clicks": null, "impressions": null, "position": null}, {"url": "https://www.maxcustomacrylics.com/en/products/acrylic-storage-box", "clicks": null, "impressions": null, "position": null}], "recommendation": "两个产品共用同一 title。标题确实不同（lockable vs storage）时保留两页但改 title 区分；若产品实为同款，合并并 301。"}, {"query": "acrylic thickness / acrylic vs pvc", "pages": [{"url": "https://www.maxcustomacrylics.com/en/blog/choosing-the-right-acrylic-thickness", "clicks": null, "impressions": null, "position": null}, {"url": "https://www.maxcustomacrylics.com/en/blog/how-to-choose-acrylic-thickness-for-your-project", "clicks": null, "impressions": null, "position": null}], "recommendation": "两篇 thickness 主题文章互相竞争，slug 与标题又都错配。需先看 GSC 查询数据再决定合并哪一篇。"}], "internal_links": [{"source": "https://www.maxcustomacrylics.com/en/materials", "anchor": "acrylic laser cutting", "target": "https://www.maxcustomacrylics.com/en/services/laser-cutting", "why": "材料页 698 词只链 /contact，是内容孤岛；材料↔工艺是天然关联"}, {"source": "https://www.maxcustomacrylics.com/en/capabilities", "anchor": "acrylic CNC machining services", "target": "https://www.maxcustomacrylics.com/en/services/cnc-machining", "why": "能力页当前不链任何工艺详情页"}, {"source": "https://www.maxcustomacrylics.com/en/about", "anchor": "custom acrylic project case studies", "target": "https://www.maxcustomacrylics.com/en/projects", "why": "about 页 0 条出链"}, {"source": "https://www.maxcustomacrylics.com/en/projects", "anchor": "acrylic materials guide", "target": "https://www.maxcustomacrylics.com/en/blog", "why": "projects 与 blog 两个 hub 互不相连"}], "internal_links_note": "以上 4 条为 internal-link-audit.md 中 A–E 项的建议摘要，完整清单（来源页/目标页/锚文本/理由/风险）在 SEO-Management/internal-link-approved.md「待批准」区 P-001…P-010，需用户逐条批准后才执行。", "speed": [], "speed_note": "无字段数据。PageSpeed Insights keyless 配额已耗尽（4 次请求全部返回 PSI status 0）。实测 TTFB 2.4-2.7s，见 speed finding。建议配置 PAGESPEED_API_KEY 环境变量后重跑，或在 pagespeed.web.dev 手动查看。", "schema_suggestions": [{"template": "Service page (6)", "present": "none", "add": "Service, FAQPage, BreadcrumbList", "why": "工艺页正对准「acrylic laser cutting service」类采购词，是全站最大的 schema 缺口"}, {"template": "Category page (9)", "present": "BreadcrumbList only", "add": "ItemList", "why": "generateItemListSchema() 已实现但未接入；ItemList 让分类页有机会进富媒体摘要"}, {"template": "Industry page (20)", "present": "unknown", "add": "Service/CollectionPage, BreadcrumbList", "why": "本次爬取未覆盖（线上不在 sitemap），Batch 1 上线后需复查"}, {"template": "Guide page (4)", "present": "unknown", "add": "Article, BreadcrumbList", "why": "同上，Batch 1 上线后复查"}, {"template": "Case study (6)", "present": "Article, BreadcrumbList", "add": "补 image 与 dateModified", "why": "schema 齐全，但正文仅 320 词，扩写后 schema 才有承载物"}], "next_steps": [{"when": "本周", "items": ["上线 Batch 1（bb130b9）—— 一次消掉 7 个高/中危项", "在后台修正 2 篇博客的 3 个坏链接（数据在 Supabase，改代码无效）", "给 6 个工艺页接入 Service + FAQPage + BreadcrumbList schema", "给 9 个分类页接入 generateItemListSchema()"]}, {"when": "本月", "items": ["修 6 篇博客的 slug + 配 301", "修 1 组重复的产品 title", "截断 39 个超长 title（优先 16 个 >90 字符的）", "把 internal-link-approved.md 的 P-001…P-010 逐条过审并执行内链", "配置 PAGESPEED_API_KEY 后重跑性能检查"]}, {"when": "本季度", "items": ["案例页扩写到 900-1500 词 + 实拍图", "force-dynamic 改 ISR（Batch 4）", "20 个行业页补 applicationGallery 真实图片", "接 GSC，让关键词目标从假设变成真实查询数据"]}], "ignored": ["118 个图片缺 alt（通过率约 60%）：本次关注点是可抓取性与关键词定位，alt 缺失的爬取影响远小于上述项。但 SEO-RULES.md §5.6 要求每张图有描述性 alt，BlogCard 的 alt=\"\" 已在 Batch 1 修掉。", "16 个 components/home/ 死组件（约 4900 词闲置文案）：无路由指向，不影响抓取。", "无 GA4 事件配置验证：检测到 GA4/gtag 已安装，但本次未核对询盘表单的转化事件是否触发。"], "limits": ["GSC 未连接：无法核实实际收录量、查询数据、真实外链、cannibalization 曝光数。funnel 中未列收录数，keyword_map 与 cannibalization 的 clicks/impressions/position 均为 null。", "无浏览器工具（WebFetch 对 github.com 被域名策略拦截，WebSearch 可用但不提供 site: 的完整结果）：Bing / Brave / DuckDuckGo 的索引状态标记为 unknown，未做 site: 验证。", "无本地 Chrome/Chromium：未做 headless 渲染比对。以原始 HTML 含完整正文（产品页 2198 词、empty_js_shell=false）作为 JS 渲染无遮蔽的替代证据。", "PageSpeed Insights 字段数据不可得（keyless 配额耗尽）：speed 为空，TTFB 数字来自本机 curl 测量，非用户视角。", "本次爬取上限 300 URL，恰好触顶但 frontier_left_unvisited=0、sitemap_urls_left_unvisited=0 —— 站内链接已全部走完。但线上 sitemap 外的 20 个行业页与 4 个指南页无从发现，不在本次抓取范围内。"]}</script>
+		<script>
+			const data = JSON.parse(document.getElementById("audit-data").textContent);
+			const fr = (data.language || "en").toLowerCase().startsWith("fr");
+			const T = fr
+				? {
+						kicker: "Audit technique · SEO · GEO · CRO",
+						top: "Si vous ne faites que 3 choses",
+						scorecard: "État des lieux",
+						funnel: "Du sitemap au top 3",
+						plan: "Plan d'action",
+						planLead: "Classé par impact sur le trafic, la visibilité dans les IA et les conversions. Cliquez sur un point pour voir les preuves et la correction.",
+						all: "Tout",
+						quick: "Quick wins",
+						critical: "Critique",
+						high: "Élevé",
+						medium: "Moyen",
+						low: "Faible",
+						evidence: "Constat",
+						why: "Pourquoi c'est important",
+						fix: "Correction",
+						owner: "Qui",
+						source: "Source",
+						urls: "URLs concernées",
+						more: (n) => `+ ${n} autres`,
+						affected: (n) => `${n} URL${n > 1 ? "s" : ""}`,
+						effort: { S: "< 1 h", M: "½ à 2 jours", L: "projet" },
+						ai: "Accès des robots IA",
+						aiLead: "Bloquer l'entraînement est un choix. Bloquer la recherche IA ou les requêtes des utilisateurs retire le site des réponses.",
+						index: "Présence dans les moteurs",
+						keywords: "Une page, un mot-clé",
+						keywordsLead: "Chaque page stratégique doit cibler une requête claire, visible dans le title et le H1.",
+						cannibal: "Cannibalisation",
+						links: "Maillage interne : liens à ajouter",
+						speed: "Vitesse (données terrain)",
+						schema: "Données structurées suggérées",
+						noise: "Ce qu'on a volontairement ignoré",
+						limits: "Limites de l'audit",
+						next: "Prochaines étapes",
+						status: { good: "OK", warn: "À surveiller", bad: "Problème", unknown: "Non vérifié" },
+					}
+				: {
+						kicker: "Technical audit · SEO · GEO · CRO",
+						top: "If you only do 3 things",
+						scorecard: "Where things stand",
+						funnel: "From sitemap to top 3",
+						plan: "Action plan",
+						planLead: "Ranked by impact on traffic, AI visibility and conversions. Open an item to see the evidence and the fix.",
+						all: "All",
+						quick: "Quick wins",
+						critical: "Critical",
+						high: "High",
+						medium: "Medium",
+						low: "Low",
+						evidence: "What we saw",
+						why: "Why it matters",
+						fix: "Fix",
+						owner: "Owner",
+						source: "Source",
+						urls: "Affected URLs",
+						more: (n) => `+ ${n} more`,
+						affected: (n) => `${n} URL${n > 1 ? "s" : ""}`,
+						effort: { S: "< 1 h", M: "½–2 days", L: "project" },
+						ai: "AI crawler access",
+						aiLead: "Blocking training is a choice. Blocking AI search or user-triggered fetchers removes the site from AI answers.",
+						index: "Search engine presence",
+						keywords: "One page, one keyword",
+						keywordsLead: "Every strategic page should target one clear query, visible in its title and H1.",
+						cannibal: "Cannibalization",
+						links: "Internal links to add",
+						speed: "Speed (field data)",
+						schema: "Suggested structured data",
+						noise: "What we deliberately ignored",
+						limits: "Audit limits",
+						next: "Next steps",
+						status: { good: "OK", warn: "Watch", bad: "Problem", unknown: "Not checked" },
+					};
+			const IMPACTS = ["critical", "high", "medium", "low"];
+			const esc = (v) =>
+				String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+			const link = (u) => (u && /^https?:\/\//.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, ""))}</a>` : esc(u));
+			const main = document.getElementById("main");
+			const toc = [];
+			const section = (id, title, html, lead) => {
+				if (!html) return;
+				toc.push([id, title]);
+				main.insertAdjacentHTML("beforeend", `<section id="${id}"><h2>${esc(title)}</h2>${lead ? `<p class="lead">${esc(lead)}</p>` : ""}${html}</section>`);
+			};
+			const table = (headers, rows) =>
+				rows?.length
+					? `<div class="table-wrap"><table><thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows
+							.map((r) => `<tr>${r.map((c) => (typeof c === "object" && c?.html ? `<td class="${c.cls || ""}">${c.html}</td>` : `<td>${esc(c)}</td>`)).join("")}</tr>`)
+							.join("")}</tbody></table></div>`
+					: "";
+			const VALUE_LABELS = fr
+				? {
+						allowed: "autorisé",
+						blocked: "bloqué",
+						ok: "ok",
+						refused: "refusé",
+						inconclusive: "incertain",
+						untested: "non testé",
+						"n/a": "n/a",
+						indexed: "indexé",
+						partial: "partiel",
+						absent: "absent",
+						unknown: "inconnu",
+						aligned: "aligné",
+						weak: "faible",
+						mismatch: "décalé",
+						"no-target": "sans cible",
+						FAST: "bon",
+						GOOD: "bon",
+						AVERAGE: "moyen",
+						NEEDS_IMPROVEMENT: "moyen",
+						SLOW: "lent",
+						POOR: "lent",
+					}
+				: { FAST: "good", GOOD: "good", AVERAGE: "average", NEEDS_IMPROVEMENT: "average", SLOW: "poor", POOR: "poor", "no-target": "no target", untested: "not tested" };
+			const pill = (value, cls) => ({ html: `<span class="pill ${cls}">${esc(VALUE_LABELS[value] ?? value)}</span>` });
+
+			// Hero
+			document.title = `${data.site} · ${T.kicker}`;
+			document.documentElement.lang = fr ? "fr" : "en";
+			document.getElementById("kicker").textContent = T.kicker;
+			document.getElementById("site").textContent = data.client ? `${data.client} · ${data.site}` : data.site;
+			document.getElementById("meta").textContent = [data.date, data.scope].filter(Boolean).join(" · ");
+			document.getElementById("verdict").textContent = data.verdict || "";
+			document.getElementById("footer-left").textContent = [data.auditor || "Holly&Stick", data.date].filter(Boolean).join(" · ");
+
+			// Top 3
+			section(
+				"top",
+				T.top,
+				data.top_actions?.length
+					? `<div class="grid three">${data.top_actions
+							.slice(0, 3)
+							.map((a, i) => {
+								const item = typeof a === "string" ? { title: a } : a;
+								return `<div class="card top-action"><span class="num">0${i + 1}</span><strong>${esc(item.title)}</strong>${item.why ? `<p>${esc(item.why)}</p>` : ""}</div>`;
+							})
+							.join("")}</div>`
+					: "",
+			);
+
+			// Scorecard
+			section(
+				"scorecard",
+				T.scorecard,
+				data.scorecard?.length
+					? `<div class="grid cards">${data.scorecard
+							.map((s) => `<div class="card score"><div class="area"><span class="dot ${esc(s.status)}"></span>${esc(s.area)}<span class="state">${esc(T.status[s.status] || s.status)}</span></div><p>${esc(s.note)}</p></div>`)
+							.join("")}</div>`
+					: "",
+			);
+
+			// Funnel
+			if (data.funnel?.length) {
+				const max = Math.max(...data.funnel.map((f) => f.value || 0)) || 1;
+				section(
+					"funnel",
+					T.funnel,
+					`<div class="card funnel">${data.funnel
+						.map((f) => `<div class="row"><span>${esc(f.label)}</span><div class="bar"><span style="width:${Math.max(1.5, (100 * (f.value || 0)) / max)}%"></span></div><span class="value">${esc((f.value ?? "–").toLocaleString())}</span></div>`)
+						.join("")}${data.funnel_note ? `<p class="more">${esc(data.funnel_note)}</p>` : ""}</div>`,
+				);
+			}
+
+			// Findings
+			const findings = [...(data.findings || [])].sort(
+				(a, b) => IMPACTS.indexOf(a.impact) - IMPACTS.indexOf(b.impact) || "SML".indexOf(a.effort || "M") - "SML".indexOf(b.effort || "M"),
+			);
+			const isQuick = (f) => ["critical", "high"].includes(f.impact) && f.effort === "S";
+			const channels = [...new Set(findings.flatMap((f) => f.channels || []))];
+			const findingHtml = (f) => {
+				const urls = f.urls || [];
+				const shown = urls.slice(0, 15);
+				const count = f.affected_count ?? urls.length;
+				const urlTable = shown.length
+					? `<div class="urls">${table(
+							["URL", ""],
+							shown.map((u) => (typeof u === "string" ? [{ html: link(u) }, ""] : [{ html: link(u.url) }, u.note || ""])),
+						)}${count > shown.length ? `<div class="more">${T.more(count - shown.length)}</div>` : ""}</div>`
+					: "";
+				return `<details class="finding ${esc(f.impact)}" data-impact="${esc(f.impact)}" data-channels="${esc((f.channels || []).join(" "))}" data-quick="${isQuick(f)}">
+					<summary>
+						<span class="f-title">${esc(f.title)}</span>
+						<span class="f-tags"><span class="tag ${esc(f.impact)}">${esc(T[f.impact] || f.impact)}</span>${(f.channels || []).map((c) => `<span class="tag channel">${esc(c)}</span>`).join("")}${isQuick(f) ? `<span class="tag quick">${esc(T.quick)}</span>` : ""}${f.area ? `<span class="tag">${esc(f.area)}</span>` : ""}</span>
+						<span class="f-side">${f.effort ? esc(T.effort[f.effort] || f.effort) : ""}${count ? `<br>${T.affected(count)}` : ""}</span>
+					</summary>
+					<div class="f-body"><dl>
+						${f.evidence ? `<dt>${T.evidence}</dt><dd>${esc(f.evidence)}</dd>` : ""}
+						${f.why ? `<dt>${T.why}</dt><dd>${esc(f.why)}</dd>` : ""}
+						${f.fix ? `<dt>${T.fix}</dt><dd>${esc(f.fix)}</dd>` : ""}
+						${f.owner ? `<dt>${T.owner}</dt><dd>${esc(f.owner)}</dd>` : ""}
+						${urlTable ? `<dt>${T.urls}</dt><dd>${urlTable}</dd>` : ""}
+						${f.source ? `<dt>${T.source}</dt><dd>${esc(f.source)}</dd>` : ""}
+					</dl></div>
+				</details>`;
+			};
+			if (findings.length) {
+				const chips = [`<button class="chip" data-filter="all" aria-pressed="true">${T.all} (${findings.length})</button>`]
+					.concat(
+						findings.some(isQuick) ? [`<button class="chip" data-filter="quick" aria-pressed="false">${T.quick} (${findings.filter(isQuick).length})</button>`] : [],
+						channels.map((c) => `<button class="chip" data-filter="ch:${esc(c)}" aria-pressed="false">${esc(c)} (${findings.filter((f) => (f.channels || []).includes(c)).length})</button>`),
+					)
+					.join("");
+				const groups = IMPACTS.map((impact) => {
+					const items = findings.filter((f) => f.impact === impact);
+					return items.length
+						? `<div class="group" data-group="${impact}"><div class="group-title"><span class="tag ${impact}">${T[impact]}</span><small>${items.length}</small></div>${items.map(findingHtml).join("")}</div>`
+						: "";
+				}).join("");
+				section("plan", T.plan, `<div class="filters">${chips}</div>${groups}`, T.planLead);
+				document.querySelectorAll(".chip").forEach((chip) =>
+					chip.addEventListener("click", () => {
+						document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+						const filter = chip.dataset.filter;
+						document.querySelectorAll("details.finding").forEach((el) => {
+							const show =
+								filter === "all" || (filter === "quick" && el.dataset.quick === "true") || (filter.startsWith("ch:") && el.dataset.channels.split(" ").includes(filter.slice(3)));
+							el.classList.toggle("hidden", !show);
+						});
+						document.querySelectorAll(".group").forEach((g) => g.classList.toggle("hidden", !g.querySelector("details.finding:not(.hidden)")));
+					}),
+				);
+			}
+
+			// AI crawlers
+			const purposeLabel = fr
+				? { search: "Moteur de recherche", ai_search: "Recherche IA", ai_user: "Requête utilisateur", training: "Entraînement" }
+				: { search: "Search engine", ai_search: "AI search", ai_user: "User-triggered", training: "Training" };
+			const access = (v) => pill(v || "n/a", { allowed: "ok", ok: "ok", blocked: "ko", refused: "ko", inconclusive: "warn" }[v] || "na");
+			section(
+				"ai",
+				T.ai,
+				table(
+					["Agent", fr ? "Usage" : "Purpose", "robots.txt", "CDN / WAF", fr ? "Note" : "Note"],
+					(data.ai_bots || []).map((b) => [{ html: `<strong>${esc(b.token)}</strong><br><small>${esc(b.owner || "")}</small>` }, purposeLabel[b.purpose] || b.purpose, access(b.robots), access(b.cdn), b.note || ""]),
+				),
+				T.aiLead,
+			);
+
+			// Index presence
+			// `expected` marks the desired state, e.g. a staging host that should be absent.
+			const presence = (v, expected) => pill(v, expected ? (v === expected ? "ok" : "ko") : { indexed: "ok", partial: "warn", absent: "ko" }[v] || "na");
+			section("index", T.index, table([fr ? "Moteur" : "Engine", fr ? "Statut" : "Status", fr ? "Constat" : "Evidence"], (data.index_presence || []).map((e) => [e.engine, presence(e.status, e.expected), e.evidence || ""])));
+
+			// Keyword targeting
+			const kwStatus = (v) => pill(v, { aligned: "ok", weak: "warn", mismatch: "ko", "no-target": "ko" }[v] || "na");
+			section(
+				"keywords",
+				T.keywords,
+				table(
+					["Page", fr ? "Title actuel" : "Current title", fr ? "Mot-clé cible" : "Target keyword", fr ? "1re requête GSC" : "Top GSC query", fr ? "Statut" : "Status", fr ? "Title suggéré" : "Suggested title"],
+					(data.keyword_map || []).map((k) => [{ html: link(k.url) }, k.title || "", k.target_keyword || "–", k.top_query || "–", kwStatus(k.status), k.suggested_title || ""]),
+				),
+				T.keywordsLead,
+			);
+
+			// Cannibalization
+			section(
+				"cannibal",
+				T.cannibal,
+				table(
+					[fr ? "Requête" : "Query", "Pages", fr ? "Recommandation" : "Recommendation"],
+					(data.cannibalization || []).map((c) => [
+						c.query,
+						{ html: (c.pages || []).map((p) => `${link(p.url)} <small>${[p.clicks != null ? `${p.clicks} clics` : "", p.impressions != null ? `${p.impressions} impr.` : "", p.position != null ? `pos. ${p.position}` : ""].filter(Boolean).join(" · ")}</small>`).join("<br>") },
+						c.recommendation || "",
+					]),
+				),
+			);
+
+			// Internal links
+			section(
+				"links",
+				T.links,
+				table(
+					["Source", fr ? "Ancre" : "Anchor", fr ? "Cible" : "Target", fr ? "Pourquoi" : "Why"],
+					(data.internal_links || []).map((l) => [{ html: link(l.source) }, l.anchor || "", { html: link(l.target) }, l.why || ""]),
+				),
+				data.internal_links_note,
+			);
+
+			// Speed
+			const cwv = (v) => pill(String(v || "n/a").toUpperCase(), { FAST: "ok", GOOD: "ok", AVERAGE: "warn", NEEDS_IMPROVEMENT: "warn", SLOW: "ko", POOR: "ko" }[String(v).toUpperCase()] || "na");
+			section(
+				"speed",
+				T.speed,
+				table(
+					["Page", "LCP", "INP", "CLS", fr ? "Score labo" : "Lab score"],
+					(data.speed || []).map((s) => [{ html: link(s.url) }, { html: `${esc(s.lcp ?? "–")} ${s.lcp_category ? cwv(s.lcp_category).html : ""}` }, { html: `${esc(s.inp ?? "–")} ${s.inp_category ? cwv(s.inp_category).html : ""}` }, { html: `${esc(s.cls ?? "–")} ${s.cls_category ? cwv(s.cls_category).html : ""}` }, { html: esc(s.lab_score ?? "–"), cls: "num" }]),
+				),
+				data.speed_note,
+			);
+
+			// Schema suggestions
+			section("schema", T.schema, table(["Template", fr ? "Présent" : "Present", fr ? "À ajouter" : "Add", fr ? "Pourquoi" : "Why"], (data.schema_suggestions || []).map((s) => [s.template, s.present || "–", s.add, s.why || ""])));
+
+			// Next steps, noise, limits
+			const list = (items) => (items?.length ? `<div class="card"><ul class="plain">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>` : "");
+			section(
+				"next",
+				T.next,
+				data.next_steps?.length ? `<div class="grid three">${data.next_steps.map((s) => `<div class="card"><div class="kicker">${esc(s.when)}</div><ul class="plain">${(s.items || []).map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>` : "",
+			);
+			section("noise", T.noise, list(data.ignored));
+			section("limits", T.limits, list(data.limits));
+
+			document.getElementById("toc").innerHTML = toc.map(([id, title]) => `<a href="#${id}">${esc(title)}</a>`).join("");
+		</script>
+	</body>
+</html>

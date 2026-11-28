@@ -1,0 +1,859 @@
+{
+ "start": "https://www.maxcustomacrylics.com/en",
+ "totals": {
+  "fetched": 300,
+  "html_200": 297,
+  "indexable": 139,
+  "sitemap_urls": 151,
+  "status_codes": {
+   "200": 297,
+   "404": 3
+  },
+  "blocked_by_robots_for_this_crawler": 0,
+  "frontier_left_unvisited": 0,
+  "sitemap_urls_left_unvisited": 0
+ },
+ "robots": {
+  "status": 200,
+  "looks_like_html": false,
+  "sitemaps_declared": [
+   "https://www.maxcustomacrylics.com/sitemap.xml"
+  ]
+ },
+ "sitemap_files": [
+  {
+   "url": "https://www.maxcustomacrylics.com/sitemap.xml",
+   "status": 200,
+   "final_url": "https://www.maxcustomacrylics.com/sitemap.xml",
+   "type": "urlset",
+   "count": 151,
+   "lastmod_count": 151
+  }
+ ],
+ "sitemap": {
+  "not_fetched": 19,
+  "non_200": {
+   "count": 0,
+   "examples": []
+  },
+  "redirected": {
+   "count": 0,
+   "examples": []
+  },
+  "noindex": {
+   "count": 0,
+   "examples": []
+  },
+  "canonicalized_elsewhere": {
+   "count": 0,
+   "examples": []
+  },
+  "other_host_or_scheme": {
+   "count": 0,
+   "examples": []
+  },
+  "lastmod_coverage": "151/151"
+ },
+ "indexable_not_in_sitemap": {
+  "count": 7,
+  "examples": [
+   "https://www.maxcustomacrylics.com/en/blog/guides/buying-guides",
+   "https://www.maxcustomacrylics.com/en/blog/guides/material-guides",
+   "https://www.maxcustomacrylics.com/en/blog/guides/design-ideas",
+   "https://www.maxcustomacrylics.com/en/blog/guides/manufacturing-tips",
+   "https://www.maxcustomacrylics.com/en/blog/he-complete-guide-to-custom-acrylic-products",
+   "https://www.maxcustomacrylics.com/en/blog/a-complete-guide-to-acrylic-cutting-methods-choosing-the-best-process-for-every-project-meta-description",
+   "https://www.maxcustomacrylics.com/en/products/1"
+  ]
+ },
+ "llms_txt": {
+  "status": 404,
+  "listed_urls": 0,
+  "redirected_or_broken": {
+   "count": 0,
+   "examples": []
+  },
+  "not_in_sitemap": {
+   "count": 0,
+   "examples": []
+  }
+ },
+ "noindex_pages": {
+  "count": 0,
+  "examples": []
+ },
+ "canonicals": {
+  "missing": {
+   "count": 0,
+   "examples": []
+  },
+  "multiple": {
+   "count": 0,
+   "examples": []
+  },
+  "points_elsewhere": {
+   "count": 0,
+   "examples": []
+  },
+  "to_non_200": {
+   "count": 0,
+   "examples": []
+  },
+  "to_other_scheme_or_host": {
+   "count": 0,
+   "examples": []
+  },
+  "parameter_urls_self_canonical": {
+   "count": 0,
+   "examples": []
+  }
+ },
+ "on_page": {
+  "title_missing": {
+   "count": 0,
+   "examples": []
+  },
+  "title_duplicate": {
+   "count": 1,
+   "examples": [
+    {
+     "title": "acrylic storage box | max custom acrylics",
+     "urls": [
+      "https://www.maxcustomacrylics.com/en/products/lockable-box",
+      "https://www.maxcustomacrylics.com/en/products/acrylic-storage-box"
+     ],
+     "count": 2
+    }
+   ]
+  },
+  "title_over_65_chars": {
+   "count": 32,
+   "examples": [
+    {
+     "url": "https://www.maxcustomacrylics.com/en/products",
+     "title": "Custom Acrylic Products | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 67
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/materials",
+     "title": "Material Compatibility | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 66
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/services/cnc-machining",
+     "title": "Precision CNC Acrylic Machining Services | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 84
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/services/diamond-polishing",
+     "title": "Premium Diamond Edge Polishing for Acrylic | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 86
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/services/uv-printing",
+     "title": "UV Digital Printing on Acrylic | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 74
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/services/bonding-assembly",
+     "title": "Professional Acrylic Assembly & Packaging | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 85
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/services/oem-project-support",
+     "title": "Acrylic Quality Control & Project Support | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 85
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects/museum-exhibition-acrylic-vitrines",
+     "title": "Museum-Grade Exhibition Vitrines for National Museum | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 96
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects/luxury-hotel-acrylic-feature-wall",
+     "title": "Luxury Hotel Lobby Acrylic Feature Wall Installation | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 96
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects/corporate-office-acrylic-partitions",
+     "title": "Corporate HQ Acrylic Partition & Branding System | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 92
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications",
+     "title": "The Complete Guide to Acrylic Polishing Process: Methods, Benefits, and Applications | Max Custom Acrylics",
+     "length": 106
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/choosing-the-right-acrylic-thickness",
+     "title": "Acrylic vs PVC Sheet: Key Differences, Advantages, and Best Applications | Max Custom Acrylics",
+     "length": 94
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects/retail-chain-display-system",
+     "title": "Nationwide Retail Chain Display System Rollout | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 90
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects/cosmetics-brand-retail-displays",
+     "title": "Premium Cosmetics Brand Retail Display Program | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 90
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects/exhibition-stand-acrylic-construction",
+     "title": "International Trade Show Exhibition Stand Construction | Max Custom Acrylics | Max Custom Acrylics",
+     "length": 98
+    }
+   ]
+  },
+  "title_under_25_chars": {
+   "count": 0,
+   "examples": []
+  },
+  "h1_missing": {
+   "count": 0,
+   "examples": []
+  },
+  "h1_multiple": {
+   "count": 7,
+   "examples": [
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications",
+     "h1": [
+      "The Complete Guide to Acrylic Polishing Process: Methods, Benefits, and Applications",
+      "Introduction",
+      "What Is Acrylic Polishing?"
+     ]
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project",
+     "h1": [
+      "UV Printing vs. Laser Engraving on Acrylic: Which Is the Better Choice for Your Project?",
+      "Introduction",
+      "UV Printing vs. Laser Engraving: A Side-by-Side Comparison"
+     ]
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/acrylic-hot-bending-temperature-control-tips-for-smooth-bubble-free-bends",
+     "h1": [
+      "Acrylic Hot Bending: Temperature Control Tips for Smooth, Bubble-Free Bends",
+      "Introduction",
+      "Why Temperature Control Is So Important"
+     ]
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose",
+     "h1": [
+      "Cast Acrylic vs Extruded Acrylic: What's the Difference and Which Should You Choose?",
+      "Introduction",
+      "What are the differences between cast and extruded acrylic sheets?"
+     ]
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide",
+     "h1": [
+      "Acrylic Signs: Types, Benefits, Applications, and Customization Guide",
+      "Introduction",
+      "Why Choose Acrylic for Signage?"
+     ]
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/how-to-choose-acrylic-thickness-for-your-project",
+     "h1": [
+      "How to Choose Acrylic Thickness for Your Project",
+      "Introduction",
+      "Acrylic Thickness Is Important"
+     ]
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist",
+     "h1": [
+      "How to Choose an Acrylic Display Manufacturer in China: A Sourcing Agent’s Checklist",
+      "The Price Trap: Why Your Quote is 30% Lower",
+      "Factory vs. Trading Company: Who is Protecting Your Interests?"
+     ]
+    }
+   ]
+  },
+  "meta_description_missing": {
+   "count": 1,
+   "examples": [
+    "https://www.maxcustomacrylics.com/en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications"
+   ]
+  },
+  "lang_missing": {
+   "count": 0,
+   "examples": []
+  },
+  "viewport_missing": {
+   "count": 0,
+   "examples": []
+  }
+ },
+ "rendering_suspicion": {
+  "thin_raw_html": {
+   "count": 3,
+   "examples": [
+    {
+     "url": "https://www.maxcustomacrylics.com/en/terms",
+     "words": 105,
+     "links": 32
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/refund",
+     "words": 103,
+     "links": 32
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/shipping",
+     "words": 103,
+     "links": 32
+    }
+   ]
+  },
+  "few_links_in_raw_html": {
+   "count": 0,
+   "examples": []
+  },
+  "fake_links": {
+   "count": 0,
+   "examples": []
+  }
+ },
+ "internal_linking": {
+  "pages_by_depth": {
+   "0": 1,
+   "2": 34,
+   "3": 104
+  },
+  "orphans_in_sitemap": {
+   "count": 0,
+   "examples": []
+  },
+  "deeper_than_3": {
+   "count": 0,
+   "examples": []
+  },
+  "single_inlink": {
+   "count": 0,
+   "examples": []
+  },
+  "no_contextual_inlink": {
+   "count": 113,
+   "examples": [
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/about",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/products/acrylic-furniture",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/products/acrylic-trophies",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/products/acrylic-accessories",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/services/uv-printing",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/services/bonding-assembly",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects/museum-exhibition-acrylic-vitrines",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects/luxury-hotel-acrylic-feature-wall",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/projects/corporate-office-acrylic-partitions",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/privacy",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/terms",
+     "all_inlinks": 0
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/refund",
+     "all_inlinks": 0
+    }
+   ]
+  },
+  "sections": [
+   {
+    "section": "/en/",
+    "indexable_pages": 138,
+    "in_sitemap": 131,
+    "hub": "https://www.maxcustomacrylics.com/en",
+    "hub_links_to_section": 0,
+    "not_reachable_by_links": 0,
+    "no_contextual_inlink": 113,
+    "median_inlinks": 0,
+    "pagination_links_on_hub": 0
+   }
+  ],
+  "links_to_redirects": {
+   "count": 159,
+   "examples": [
+    {
+     "url": "https://www.maxcustomacrylics.com/",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/about"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/products",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/projects",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/projects",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/blog",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/blog",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/about",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/about",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/contact",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/contact",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-displays-2",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/products/acrylic-displays-2",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-boxes-2",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/products/acrylic-boxes-2",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-signs-2",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/products/acrylic-signs-2",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/protective-products-2",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/products/protective-products-2",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/custom-acrylic-products",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/products/custom-acrylic-products",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/materials",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/materials",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/services/laser-cutting",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/services/laser-cutting",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/services/cnc-machining",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/services/cnc-machining",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/services/diamond-polishing",
+     "status": 307,
+     "final_url": "https://www.maxcustomacrylics.com/en/services/diamond-polishing",
+     "linked_from": 296,
+     "example_source": "https://www.maxcustomacrylics.com/"
+    }
+   ]
+  },
+  "links_to_errors": {
+   "count": 2,
+   "examples": [
+    {
+     "url": "https://www.maxcustomacrylics.com/en/products/suggestion-box",
+     "status": 404,
+     "final_url": "https://www.maxcustomacrylics.com/en/products/suggestion-box",
+     "linked_from": 2,
+     "example_source": "https://www.maxcustomacrylics.com/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications"
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/en/blog/en/products/custom-acrylic-products",
+     "status": 404,
+     "final_url": "https://www.maxcustomacrylics.com/en/blog/en/products/custom-acrylic-products",
+     "linked_from": 2,
+     "example_source": "https://www.maxcustomacrylics.com/blog/acrylic-sustainability-recycling"
+    }
+   ]
+  },
+  "links_with_other_host_or_scheme": {
+   "count": 0,
+   "examples": []
+  },
+  "template_targets": [
+   "https://www.maxcustomacrylics.com/",
+   "https://www.maxcustomacrylics.com/about",
+   "https://www.maxcustomacrylics.com/blog",
+   "https://www.maxcustomacrylics.com/contact",
+   "https://www.maxcustomacrylics.com/materials",
+   "https://www.maxcustomacrylics.com/privacy",
+   "https://www.maxcustomacrylics.com/products",
+   "https://www.maxcustomacrylics.com/products/acrylic-accessories",
+   "https://www.maxcustomacrylics.com/products/acrylic-boxes-2",
+   "https://www.maxcustomacrylics.com/products/acrylic-displays-2",
+   "https://www.maxcustomacrylics.com/products/acrylic-furniture",
+   "https://www.maxcustomacrylics.com/products/acrylic-signs-2",
+   "https://www.maxcustomacrylics.com/products/acrylic-trays-shelves",
+   "https://www.maxcustomacrylics.com/products/acrylic-trophies",
+   "https://www.maxcustomacrylics.com/products/custom-acrylic-products",
+   "https://www.maxcustomacrylics.com/products/protective-products-2",
+   "https://www.maxcustomacrylics.com/projects",
+   "https://www.maxcustomacrylics.com/refund",
+   "https://www.maxcustomacrylics.com/services/bonding-assembly",
+   "https://www.maxcustomacrylics.com/services/cnc-machining",
+   "https://www.maxcustomacrylics.com/services/diamond-polishing",
+   "https://www.maxcustomacrylics.com/services/laser-cutting",
+   "https://www.maxcustomacrylics.com/services/oem-project-support",
+   "https://www.maxcustomacrylics.com/services/uv-printing",
+   "https://www.maxcustomacrylics.com/shipping",
+   "https://www.maxcustomacrylics.com/terms"
+  ],
+  "top_contextual_inlinks": [
+   {
+    "url": "https://www.maxcustomacrylics.com/contact",
+    "contextual_inlinks": 106,
+    "all_inlinks": 296
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-pet-breeding-box",
+    "contextual_inlinks": 62,
+    "all_inlinks": 62
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-gift-boxes",
+    "contextual_inlinks": 62,
+    "all_inlinks": 62
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-cigar-boxes",
+    "contextual_inlinks": 62,
+    "all_inlinks": 62
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-watch-boxes",
+    "contextual_inlinks": 62,
+    "all_inlinks": 62
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-nail-display",
+    "contextual_inlinks": 42,
+    "all_inlinks": 42
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-cosmetic-display-rack",
+    "contextual_inlinks": 42,
+    "all_inlinks": 42
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-color-swatch-display-rack",
+    "contextual_inlinks": 42,
+    "all_inlinks": 42
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-figurine-display-stand",
+    "contextual_inlinks": 42,
+    "all_inlinks": 42
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/blog",
+    "contextual_inlinks": 36,
+    "all_inlinks": 296
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-magazine-display-shelf",
+    "contextual_inlinks": 26,
+    "all_inlinks": 26
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-nail-polish-shelves",
+    "contextual_inlinks": 26,
+    "all_inlinks": 26
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-cosmetic-shelves",
+    "contextual_inlinks": 26,
+    "all_inlinks": 26
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-retail-shelves",
+    "contextual_inlinks": 26,
+    "all_inlinks": 26
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-magnetic-signs",
+    "contextual_inlinks": 18,
+    "all_inlinks": 18
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-seat-signs",
+    "contextual_inlinks": 18,
+    "all_inlinks": 18
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-table-signs",
+    "contextual_inlinks": 18,
+    "all_inlinks": 18
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-wayfinding-signs",
+    "contextual_inlinks": 18,
+    "all_inlinks": 18
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/en/products/acrylic-displays-2",
+    "contextual_inlinks": 16,
+    "all_inlinks": 16
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/protective-cover",
+    "contextual_inlinks": 14,
+    "all_inlinks": 14
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/safety-screen",
+    "contextual_inlinks": 14,
+    "all_inlinks": 14
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/protective-shield",
+    "contextual_inlinks": 14,
+    "all_inlinks": 14
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/machine-guard",
+    "contextual_inlinks": 14,
+    "all_inlinks": 14
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/acrylic-guide-sign",
+    "contextual_inlinks": 14,
+    "all_inlinks": 14
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/products/counter-display",
+    "contextual_inlinks": 14,
+    "all_inlinks": 14
+   }
+  ]
+ },
+ "urls": {
+  "trailing_slash_duplicates": {
+   "count": 0,
+   "examples": []
+  },
+  "parameter_urls_crawled": {
+   "count": 0,
+   "examples": []
+  },
+  "tracking_params_in_internal_links": {
+   "count": 0,
+   "examples": []
+  },
+  "uppercase_paths": {
+   "count": 0,
+   "examples": []
+  },
+  "redirect_chains": {
+   "count": 0,
+   "examples": []
+  },
+  "temporary_redirects": {
+   "count": 158,
+   "examples": [
+    {
+     "url": "https://www.maxcustomacrylics.com/",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/projects",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/blog",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/about",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/contact",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-displays-2",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-boxes-2",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-signs-2",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-trays-shelves",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/protective-products-2",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-furniture",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-trophies",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/acrylic-accessories",
+     "status": 307
+    },
+    {
+     "url": "https://www.maxcustomacrylics.com/products/custom-acrylic-products",
+     "status": 307
+    }
+   ]
+  }
+ },
+ "schema_types": {
+  "BreadcrumbList": 122,
+  "ListItem": 122,
+  "Organization": 113,
+  "Answer": 95,
+  "FAQPage": 95,
+  "Question": 95,
+  "Brand": 86,
+  "Product": 86,
+  "Article": 23,
+  "Person": 17,
+  "ContactPoint": 4,
+  "PostalAddress": 4,
+  "WebSite": 1,
+  "ItemList": 1
+ },
+ "schema_invalid_json": {
+  "count": 0,
+  "examples": []
+ },
+ "hreflang_pages": 297,
+ "slowest_html_responses_seconds": [
+  {
+   "url": "https://www.maxcustomacrylics.com/products/donation-box",
+   "seconds": 2.73
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/products/logo-sign",
+   "seconds": 2.72
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/en/products/machine-guard",
+   "seconds": 2.67
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/en/products/acrylic-makeup-organizer",
+   "seconds": 2.67
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/blog",
+   "seconds": 2.53
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/",
+   "seconds": 2.5
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/products/acrylic-storage-box",
+   "seconds": 2.45
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/en/products/acrylic-light-box",
+   "seconds": 2.39
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/en/products/acrylic-cosmetic-tray",
+   "seconds": 2.38
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/en/products/acrylic-candy-boxes",
+   "seconds": 2.38
+  }
+ ],
+ "robots_blocked_examples": []
+}

@@ -46,3 +46,11 @@ next-env.d.ts
 # Search Console exports (audit reference data, not source)
 /*.csv
 /*.csv.zip
+
+# Audit raw crawl artifacts (regenerate with the technical-audit skill)
+/audits/**/pages.jsonl
+/audits/**/links.csv
+
+# Python bytecode
+__pycache__/
+*.pyc

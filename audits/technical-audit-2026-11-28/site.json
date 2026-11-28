@@ -1,0 +1,844 @@
+{
+ "start": "https://www.maxcustomacrylics.com/",
+ "home": "https://www.maxcustomacrylics.com/en",
+ "hosts": {
+  "variants": [
+   {
+    "url": "http://maxcustomacrylics.com/",
+    "status": 0,
+    "final_url": "http://maxcustomacrylics.com/",
+    "hops": [],
+    "error": "URLError: <urlopen error timed out>"
+   },
+   {
+    "url": "http://www.maxcustomacrylics.com/",
+    "status": 200,
+    "final_url": "https://www.maxcustomacrylics.com/en",
+    "hops": [
+     "308 http://www.maxcustomacrylics.com/",
+     "307 https://www.maxcustomacrylics.com/"
+    ],
+    "error": null
+   },
+   {
+    "url": "https://maxcustomacrylics.com/",
+    "status": 0,
+    "final_url": "https://maxcustomacrylics.com/",
+    "hops": [],
+    "error": "URLError: <urlopen error timed out>"
+   },
+   {
+    "url": "https://www.maxcustomacrylics.com/",
+    "status": 200,
+    "final_url": "https://www.maxcustomacrylics.com/en",
+    "hops": [
+     "307 https://www.maxcustomacrylics.com/"
+    ],
+    "error": null
+   }
+  ],
+  "single_origin": true,
+  "canonical_origin": "https://www.maxcustomacrylics.com/en",
+  "https_enforced": true,
+  "temporary_or_unusual_redirects": [
+   {
+    "url": "https://www.maxcustomacrylics.com/",
+    "status": 200,
+    "final_url": "https://www.maxcustomacrylics.com/en",
+    "hops": [
+     "307 https://www.maxcustomacrylics.com/"
+    ],
+    "error": null
+   }
+  ],
+  "multi_hop": [
+   {
+    "url": "http://www.maxcustomacrylics.com/",
+    "status": 200,
+    "final_url": "https://www.maxcustomacrylics.com/en",
+    "hops": [
+     "308 http://www.maxcustomacrylics.com/",
+     "307 https://www.maxcustomacrylics.com/"
+    ],
+    "error": null
+   }
+  ]
+ },
+ "robots": {
+  "url": "https://www.maxcustomacrylics.com/robots.txt",
+  "status": 200,
+  "content_type": "text/plain",
+  "served_html_instead_of_text": false,
+  "bytes": 131,
+  "sitemaps": [
+   "https://www.maxcustomacrylics.com/sitemap.xml"
+  ],
+  "content_signals": [],
+  "other_directives": [],
+  "groups": [
+   {
+    "agents": [
+     "*"
+    ],
+    "rules": 4
+   }
+  ],
+  "verdicts": [
+   {
+    "token": "Googlebot",
+    "purpose": "search",
+    "owner": "Google",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Bingbot",
+    "purpose": "search",
+    "owner": "Microsoft (also feeds Copilot and other engines)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Applebot",
+    "purpose": "search",
+    "owner": "Apple (Spotlight, Siri, Safari suggestions)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "DuckDuckBot",
+    "purpose": "search",
+    "owner": "DuckDuckGo",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "OAI-SearchBot",
+    "purpose": "ai_search",
+    "owner": "OpenAI (ChatGPT search)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Claude-SearchBot",
+    "purpose": "ai_search",
+    "owner": "Anthropic (Claude search)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "PerplexityBot",
+    "purpose": "ai_search",
+    "owner": "Perplexity",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "DuckAssistBot",
+    "purpose": "ai_search",
+    "owner": "DuckDuckGo (Duck.ai answers)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "meta-webindexer",
+    "purpose": "ai_search",
+    "owner": "Meta (Meta AI search)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Amzn-SearchBot",
+    "purpose": "ai_search",
+    "owner": "Amazon (Rufus, Alexa answers)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "MistralAI-Index",
+    "purpose": "ai_search",
+    "owner": "Mistral (Le Chat search index)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "ChatGPT-User",
+    "purpose": "ai_user",
+    "owner": "OpenAI (user-triggered fetch)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Claude-User",
+    "purpose": "ai_user",
+    "owner": "Anthropic (user-triggered fetch)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Perplexity-User",
+    "purpose": "ai_user",
+    "owner": "Perplexity (user-triggered fetch)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "MistralAI-User",
+    "purpose": "ai_user",
+    "owner": "Mistral (Le Chat, user-triggered fetch)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "meta-externalfetcher",
+    "purpose": "ai_user",
+    "owner": "Meta (user-triggered fetch)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Amzn-User",
+    "purpose": "ai_user",
+    "owner": "Amazon (user-triggered fetch)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "GPTBot",
+    "purpose": "training",
+    "owner": "OpenAI",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "ClaudeBot",
+    "purpose": "training",
+    "owner": "Anthropic",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Google-Extended",
+    "purpose": "training",
+    "owner": "Google (Gemini training and grounding; token only, fetched by Googlebot)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Applebot-Extended",
+    "purpose": "training",
+    "owner": "Apple (token only, fetched by Applebot)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "meta-externalagent",
+    "purpose": "training",
+    "owner": "Meta",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "CCBot",
+    "purpose": "training",
+    "owner": "Common Crawl (used by many model builders)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Bytespider",
+    "purpose": "training",
+    "owner": "ByteDance",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "MistralAI-Training",
+    "purpose": "training",
+    "owner": "Mistral",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   },
+   {
+    "token": "Amazonbot",
+    "purpose": "training",
+    "owner": "Amazon (training)",
+    "group_used": "*",
+    "blocked_urls": 0,
+    "of": 5,
+    "examples": []
+   }
+  ],
+  "text": "User-Agent: *\nAllow: /\nDisallow: /api/\nDisallow: /_next/\nDisallow: /admin/\n\nSitemap: https://www.maxcustomacrylics.com/sitemap.xml\n"
+ },
+ "bot_fetch": {
+  "url": "https://www.maxcustomacrylics.com/en",
+  "rows": [
+   {
+    "agent": "Browser",
+    "purpose": "baseline",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {}
+   },
+   {
+    "agent": "Googlebot",
+    "purpose": "search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Bingbot",
+    "purpose": "search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Applebot",
+    "purpose": "search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "DuckDuckBot",
+    "purpose": "search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "OAI-SearchBot",
+    "purpose": "ai_search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Claude-SearchBot",
+    "purpose": "ai_search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "PerplexityBot",
+    "purpose": "ai_search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "DuckAssistBot",
+    "purpose": "ai_search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "ChatGPT-User",
+    "purpose": "ai_user",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Claude-User",
+    "purpose": "ai_user",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Perplexity-User",
+    "purpose": "ai_user",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "MistralAI-User",
+    "purpose": "ai_user",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "GPTBot",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "ClaudeBot",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "meta-externalagent",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "CCBot",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Bytespider",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Amazonbot",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   }
+  ],
+  "blocked_ai_agents": [],
+  "reading": "No AI search or user agent is treated differently from a browser.",
+  "untested": [
+   "meta-webindexer",
+   "Amzn-SearchBot",
+   "MistralAI-Index",
+   "meta-externalfetcher",
+   "Amzn-User"
+  ]
+ },
+ "bot_fetch_inner": {
+  "url": "https://www.maxcustomacrylics.com/en",
+  "rows": [
+   {
+    "agent": "Browser",
+    "purpose": "baseline",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {}
+   },
+   {
+    "agent": "Googlebot",
+    "purpose": "search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Bingbot",
+    "purpose": "search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Applebot",
+    "purpose": "search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "DuckDuckBot",
+    "purpose": "search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "OAI-SearchBot",
+    "purpose": "ai_search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Claude-SearchBot",
+    "purpose": "ai_search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "PerplexityBot",
+    "purpose": "ai_search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "DuckAssistBot",
+    "purpose": "ai_search",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "ChatGPT-User",
+    "purpose": "ai_user",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Claude-User",
+    "purpose": "ai_user",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Perplexity-User",
+    "purpose": "ai_user",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "MistralAI-User",
+    "purpose": "ai_user",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "GPTBot",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "ClaudeBot",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "meta-externalagent",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "CCBot",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Bytespider",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   },
+   {
+    "agent": "Amazonbot",
+    "purpose": "training",
+    "status": 200,
+    "bytes": 174305,
+    "words": 571,
+    "challenge": false,
+    "block_headers": {},
+    "differs_from_browser": false
+   }
+  ],
+  "blocked_ai_agents": [],
+  "reading": "No AI search or user agent is treated differently from a browser.",
+  "untested": [
+   "meta-webindexer",
+   "Amzn-SearchBot",
+   "MistralAI-Index",
+   "meta-externalfetcher",
+   "Amzn-User"
+  ]
+ },
+ "url_variants": {
+  "clean": {
+   "requested": "https://www.maxcustomacrylics.com/en",
+   "status": 200,
+   "final_url": "https://www.maxcustomacrylics.com/en",
+   "hops": [],
+   "canonical": "https://www.maxcustomacrylics.com/en",
+   "noindex": false,
+   "ok": true
+  },
+  "trailing_slash_toggled": {
+   "requested": "https://www.maxcustomacrylics.com/en/",
+   "status": 200,
+   "final_url": "https://www.maxcustomacrylics.com/en",
+   "hops": [
+    "308 https://www.maxcustomacrylics.com/en/"
+   ],
+   "canonical": "https://www.maxcustomacrylics.com/en",
+   "noindex": false,
+   "ok": true
+  },
+  "tracking_param": {
+   "requested": "https://www.maxcustomacrylics.com/en?utm_source=audit&utm_medium=test",
+   "status": 200,
+   "final_url": "https://www.maxcustomacrylics.com/en?utm_source=audit&utm_medium=test",
+   "hops": [],
+   "canonical": "https://www.maxcustomacrylics.com/en",
+   "noindex": false,
+   "ok": true
+  },
+  "search_param": {
+   "requested": "https://www.maxcustomacrylics.com/en?q=test&page=2",
+   "status": 200,
+   "final_url": "https://www.maxcustomacrylics.com/en?q=test&page=2",
+   "hops": [],
+   "canonical": "https://www.maxcustomacrylics.com/en",
+   "noindex": false,
+   "ok": true
+  },
+  "uppercase": {
+   "requested": "https://www.maxcustomacrylics.com/EN",
+   "status": 200,
+   "final_url": "https://www.maxcustomacrylics.com/en",
+   "hops": [
+    "307 https://www.maxcustomacrylics.com/EN"
+   ],
+   "canonical": "https://www.maxcustomacrylics.com/en",
+   "noindex": false,
+   "ok": true
+  }
+ },
+ "soft_404": {
+  "requested": "https://www.maxcustomacrylics.com/00aade5aa948-does-not-exist",
+  "status": 404,
+  "final_url": "https://www.maxcustomacrylics.com/en/00aade5aa948-does-not-exist",
+  "hops": [
+   "307 https://www.maxcustomacrylics.com/00aade5aa948-does-not-exist"
+  ],
+  "ok": true
+ },
+ "llms_txt": {
+  "/llms.txt": {
+   "status": 404,
+   "bytes": 0,
+   "text": ""
+  },
+  "/llms-full.txt": {
+   "status": 404,
+   "bytes": 0,
+   "text": ""
+  }
+ },
+ "stack": {
+  "cms_or_framework": [
+   "Next.js"
+  ],
+  "empty_js_shell": false,
+  "raw_words": 571,
+  "raw_links": 58,
+  "analytics": [
+   "GA4/gtag"
+  ],
+  "server": "Vercel",
+  "cdn": "x-vercel-id"
+ },
+ "sample_urls": [
+  "https://www.maxcustomacrylics.com/en",
+  "https://www.maxcustomacrylics.com/en",
+  "https://www.maxcustomacrylics.com/en/products/acrylic-jewelry-box",
+  "https://www.maxcustomacrylics.com/en/services/laser-cutting",
+  "https://www.maxcustomacrylics.com/en/blog"
+ ],
+ "psi": [
+  {
+   "url": "https://www.maxcustomacrylics.com/en",
+   "error": "PSI status 0",
+   "detail": ""
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/en",
+   "error": "PSI status 0",
+   "detail": ""
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/en/products/acrylic-jewelry-box",
+   "error": "PSI status 0",
+   "detail": ""
+  },
+  {
+   "url": "https://www.maxcustomacrylics.com/en/services/laser-cutting",
+   "error": "PSI status 0",
+   "detail": ""
+  }
+ ]
+}

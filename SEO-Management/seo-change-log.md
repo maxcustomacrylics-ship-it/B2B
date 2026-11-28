@@ -137,3 +137,51 @@
 - 新增 Applications & Limitations / How to Order / Quality & Compliance 区块
 - 每产品参数选项后台可配（`product_spec_options` settings key）
 - 移动端 sticky CTA 跳页内表单
+
+---
+
+## 2026-11-28 — 技术 SEO 审计 + 安装 SEO Skills
+
+**类型**：技术 SEO（审计）+ 工具链
+**影响页面**：全站 300 个爬取 URL
+**执行状态**：✅ 审计完成（只读，无代码改动）；⏳ 修复项待批准后执行
+
+### 1. 安装 5 个开源 SEO Skill
+- **来源**：`github.com/younesbenallal/seo-skills`（MIT，Holly&Stick 出品）
+- **安装位置**：`.claude/skills/{seo-context,technical-audit,internal-linking,linking-opportunities,backlink-outreach}/`
+- **安全审查**：克隆后逐文件检查 —— 脚本只用 Python 标准库，无凭据读取、无数据外传；
+  `subprocess` 仅用于调用本机 Chrome headless 渲染；唯一环境变量是可选的 `PAGESPEED_API_KEY`
+- **有意排除**：`backlink-buying`（付费外链市场，违反「不得购买外链」边界）
+- **依赖**：共享 preflight 文档随 `docs/` 一并安装，解决 skill 内的 `../docs/` 相对引用
+- **踩坑**：脚本用 `open()` 未指定 encoding，Windows 默认 GBK 写入 `pages.jsonl` 时报
+  `UnicodeEncodeError`。运行时加 `PYTHONUTF8=1` 即可，未修改 skill 源码
+- **顺带建立**：`.seo-context.md`（seo-context skill 的项目上下文，含工具清单与未确认项）
+
+### 2. 第一次技术 SEO 审计
+- **产出**：`audits/technical-audit-2026-11-28/`（`report.html` / `audit.json` / `summary.json` / `site.json`）
+- **方法**：crawl.py 爬 300 URL（原始 HTML）→ site_checks.py 站点级检查 + 20 个 bot UA → Supabase 直查验证 slug/title 对应关系
+- **健康项**：robots.txt 不拦截任何搜索/AI 爬虫；20 个 bot 全部拿到与浏览器完全相同的 200 响应
+  （174,305 字节）；canonical 缺失 0 / 指向他页 0；soft 404 正确返回 404；站点已被 Google 收录
+- **发现 11 项**，见 `report.html`。与第一批修复重叠 7 项，Batch 1 上线即可消掉。
+
+### 3. 审计发现的新问题（Batch 1 未覆盖）
+
+| # | 问题 | 影响面 | 状态 |
+|---|---|---|---|
+| 1 | 2 篇博客正文里 3 个坏链接（相对路径缺斜杠、域名多字母 c、错误产品 slug）→ 线上真实 404 | 3 个链接 | ⏳ **最高优先** —— 数据在 Supabase `blog_posts.content`，改代码无效，需后台编辑 |
+| 2 | 6 个工艺页 schema 完全为空（Service/FAQPage/BreadcrumbList 全无） | 6 页 | ⏳ 第 2 批 |
+| 3 | 9 个分类页缺 ItemList（`generateItemListSchema()` 已实现但未接入） | 9 页 | ⏳ 第 2 批 |
+| 4 | 6 篇博客 slug 与标题完全错配（he-complete-guide→Acrylic vs Polycarbonate 等） | 6 页 | ⏳ 需改 slug + 301 |
+| 5 | 1 组产品页标题完全重复（lockable-box 与 acrylic-storage-box 都叫「Acrylic Storage Box」） | 2 页 | ⏳ 第 2 批 |
+| 6 | 39 个 title 超 60 字符，16 个超 90 | 39 页 | ⏳ 第 2 批（Batch 1 已修其中的品牌后缀重复部分） |
+| 7 | 博客正文内链一律 `target="_blank"` 新窗口打开（含站内链接） | 17 页 | ⏳ 第 2 批 |
+| 8 | 案例页中位 320 词（全站最薄），SEO-RULES 要求 900-1500 | 6 页 | ⏳ 第 3 批 |
+| 9 | 缺 llms.txt（AI 可访问，但无摘要文件） | 1 文件 | ⏳ 低优先 |
+| 10 | TTFB 2.4-2.7s，全站 force-dynamic | 全站 | ⏳ 第 4 批 |
+
+### 4. 审计未能覆盖的部分（需用户配合）
+- GSC 未连接 → 无法核实实际收录量、真实查询数据、外链现状。`keyword_map` 与
+  `cannibalization` 的 clicks/impressions/position 均为空
+- 无浏览器工具 → Bing / Brave / DuckDuckGo 索引状态标记为 `unknown`
+- 无本地 Chrome → 未做 headless 渲染比对；以原始 HTML 含完整正文作为替代证据
+- PageSpeed Insights keyless 配额耗尽 → 无字段速度数据，仅有本机 curl 实测 TTFB
