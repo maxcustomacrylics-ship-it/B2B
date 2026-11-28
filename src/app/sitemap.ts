@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
-import { getProducts, getCaseStudies, getBlogPosts } from "@/lib/data-store";
+import { getProducts, getCaseStudies, getBlogPosts, getGuides } from "@/lib/data-store";
+import { industryPages } from "@/data/industry-pages";
+import { SITE_URL } from "@/lib/utils";
 
-const BASE_URL = "https://www.maxcustomacrylics.com";
+const BASE_URL = SITE_URL;
 // The site is served under a mandatory locale prefix ("always"), so every
 // sitemap entry must include it — otherwise Google is handed 145 redirecting
 // URLs instead of the final ones.
@@ -27,6 +29,7 @@ function isUsableSlug(slug: string | undefined | null): slug is string {
   if (/^\d+$/.test(slug)) return false; // numeric database id
   if (slug.includes("meta-description")) return false; // SEO text leaked into slug
   if (slug.startsWith("he-")) return false; // truncated slug
+  if (slug.includes("&")) return false; // undecodable in the route
   return true;
 }
 
@@ -39,6 +42,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/${LOCALE}/materials`, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${BASE_URL}/${LOCALE}/about`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/contact`, changeFrequency: "monthly" as const, priority: 0.7 },
+    { url: `${BASE_URL}/${LOCALE}/quote`, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${BASE_URL}/${LOCALE}/capabilities`, changeFrequency: "monthly" as const, priority: 0.7 },
+    { url: `${BASE_URL}/${LOCALE}/manufacturing`, changeFrequency: "monthly" as const, priority: 0.7 },
+    { url: `${BASE_URL}/${LOCALE}/services`, changeFrequency: "monthly" as const, priority: 0.8 },
+    // Custom solutions
+    { url: `${BASE_URL}/${LOCALE}/custom-solutions`, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${BASE_URL}/${LOCALE}/custom-solutions/fabrication`, changeFrequency: "monthly" as const, priority: 0.7 },
+    { url: `${BASE_URL}/${LOCALE}/custom-solutions/industries`, changeFrequency: "monthly" as const, priority: 0.7 },
+    { url: `${BASE_URL}/${LOCALE}/custom-solutions/oem-odm`, changeFrequency: "monthly" as const, priority: 0.7 },
     // Product category landing pages
     { url: `${BASE_URL}/${LOCALE}/products/acrylic-displays-2`, changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/products/acrylic-boxes-2`, changeFrequency: "weekly" as const, priority: 0.8 },
@@ -93,5 +105,34 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     }));
 
-  return [...staticRoutes, ...productRoutes, ...projectRoutes, ...blogRoutes];
+  // Industry landing pages — 20 long-tail entry points that were missing
+  // from the sitemap entirely.
+  const industryRoutes = industryPages
+    .filter((i) => isUsableSlug(i.slug))
+    .map((i) => ({
+      url: toLoc(`${BASE_URL}/${LOCALE}/industries/${i.slug}`),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    }));
+
+  // Buying guides
+  const guides = await getGuides();
+  const guideRoutes = guides
+    .filter((g) => isUsableSlug(g.slug))
+    .map((g) => ({
+      url: toLoc(`${BASE_URL}/${LOCALE}/blog/guides/${g.slug}`),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }));
+
+  return [
+    ...staticRoutes,
+    ...productRoutes,
+    ...projectRoutes,
+    ...blogRoutes,
+    ...industryRoutes,
+    ...guideRoutes,
+  ];
 }

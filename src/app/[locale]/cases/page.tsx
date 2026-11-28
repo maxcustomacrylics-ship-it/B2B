@@ -6,6 +6,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateItemListSchema, generateBreadcrumbSchema } from "@/lib/schema";
+import { buildOpenGraph } from "@/lib/opengraph";
 import { getCaseStudies } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
 
@@ -15,10 +16,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: t("title"),
     description: t("subtitle"),
-    openGraph: {
-      title: `${t("title")} | AcrylicPro Custom`,
+    openGraph: buildOpenGraph({
+      title: t("title"),
       description: t("subtitle"),
-    },
+      path: "/en/cases",
+    }),
   };
 }
 
@@ -42,13 +44,13 @@ export default async function CasesPage() {
       <SchemaOrg data={[itemListSchema, breadcrumbSchema]} />
       <Container className="py-12">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: t("title") }]} />
-        <SectionHeading title={t("title")} subtitle={t("subtitle")} />
+        <SectionHeading as="h1" title={t("title")} subtitle={t("subtitle")} />
 
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {allCases.map((c) => (
             <Link
               key={c.slug}
-              href={`/cases/${c.slug}`}
+              href={`/en/cases/${c.slug}`}
               className="group overflow-hidden rounded-xl border border-border bg-white transition-all hover:shadow-lg"
             >
               <div className="aspect-video bg-gradient-to-br from-primary-100 to-accent-100 flex items-center justify-center">

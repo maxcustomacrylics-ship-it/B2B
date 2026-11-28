@@ -42,3 +42,7 @@ next-env.d.ts
 
 .vercel
 .env*
+
+# Search Console exports (audit reference data, not source)
+/*.csv
+/*.csv.zip

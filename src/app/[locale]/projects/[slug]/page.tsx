@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getCaseBySlug(slug);
   if (!p) return {};
-  return { title: `${p.title} | Max Custom Acrylics`, description: p.challenge || p.title };
+  return { title: p.title, description: p.challenge || p.title };
 }
 
 export default async function ProjectDetail({ params }: Props) {
@@ -33,7 +33,7 @@ export default async function ProjectDetail({ params }: Props) {
       <SchemaOrg data={[articleSchema, bcSchema]} />
       <Container className="py-12">
         <Breadcrumb items={[{ label: "Home", href: "/" },{ label: "Projects", href: "/projects" },{ label: p.title }]} />
-        <Link href="/projects" className="mt-6 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#0F2744]"><ArrowLeft className="h-4 w-4" />Back to Projects</Link>
+        <Link href="/en/projects" className="mt-6 inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#0F2744]"><ArrowLeft className="h-4 w-4" />Back to Projects</Link>
 
         {/* Hero */}
         <div className="mt-8">
@@ -88,7 +88,7 @@ export default async function ProjectDetail({ params }: Props) {
         <div className="mt-16 rounded-xl bg-[#0F2744] p-8 text-center text-white">
           <h2 className="text-2xl font-bold">Start Your Custom Acrylic Project</h2>
           <p className="mt-2 text-blue-200">Tell us about your requirements and receive a detailed proposal within 24 hours.</p>
-          <div className="mt-6"><Link href="/contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50">Request a Quote <ArrowRight className="h-4 w-4" /></Link></div>
+          <div className="mt-6"><Link href="/en/contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50">Request a Quote <ArrowRight className="h-4 w-4" /></Link></div>
         </div>
       </Container>
     </>

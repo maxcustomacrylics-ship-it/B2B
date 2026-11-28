@@ -7,7 +7,7 @@ import { sanitizeHtml } from "@/lib/sanitize-html";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Refund Policy | Max Custom Acrylics",
+  title: "Refund Policy",
   description: "Refund Policy.",
 };
 

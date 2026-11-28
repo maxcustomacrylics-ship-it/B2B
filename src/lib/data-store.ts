@@ -177,7 +177,19 @@ export async function getProducts(): Promise<Product[]> {
 
 export async function getProductBySlug(slug: string): Promise<Product | undefined> {
   const all = await getProducts();
-  return all.find((p) => p.slug === slug);
+  // The route hands over the raw path segment, which is still percent-encoded.
+  // Compare against both forms so a slug containing "&" or a space resolves.
+  let decoded = slug;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
+    // Malformed escape sequence — fall back to the raw value.
+  }
+  return (
+    all.find((p) => p.slug === slug) ||
+    all.find((p) => p.slug === decoded) ||
+    all.find((p) => encodeURIComponent(p.slug) === slug)
+  );
 }
 
 export async function saveProducts(products: Product[]): Promise<void> {

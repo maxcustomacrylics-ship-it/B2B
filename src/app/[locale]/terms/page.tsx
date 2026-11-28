@@ -7,7 +7,7 @@ import { sanitizeHtml } from "@/lib/sanitize-html";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Max Custom Acrylics",
+  title: "Terms of Service",
   description: "Terms of Service.",
 };
 

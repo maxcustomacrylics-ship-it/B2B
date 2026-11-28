@@ -65,6 +65,8 @@ export default function QuoteCalculator() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Honeypot value — bots fill every input, humans never see this one.
+  const [website, setWebsite] = useState("");
 
   // Fetch pricing configuration on mount
   useEffect(() => {
@@ -106,10 +108,11 @@ export default function QuoteCalculator() {
     setErrorMessage(null);
 
     try {
-      const response = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      // Multipart so an optional drawing can travel with the specification.
+      const payload = new FormData();
+      payload.append(
+        "params",
+        JSON.stringify({
           ...form,
           estimate: {
             area: estimate.area,
@@ -121,7 +124,22 @@ export default function QuoteCalculator() {
             surfaceCost: estimate.surfaceCost,
             leadTime: form.leadTime,
           },
-        }),
+        })
+      );
+
+      // Honeypot — hidden from real users, filled by bots.
+      payload.append("website", website);
+
+      const fileInput = (event.target as HTMLFormElement).querySelector(
+        'input[type="file"]'
+      ) as HTMLInputElement | null;
+      if (fileInput?.files?.[0]) {
+        payload.append("drawing", fileInput.files[0]);
+      }
+
+      const response = await fetch("/api/quote", {
+        method: "POST",
+        body: payload,
       });
 
       if (!response.ok) {
@@ -138,6 +156,7 @@ export default function QuoteCalculator() {
           phone: "",
           message: "",
         }));
+        setWebsite("");
       }
     } catch (error) {
       setErrorMessage(t("error"));
@@ -149,6 +168,20 @@ export default function QuoteCalculator() {
 
   return (
     <form onSubmit={handleSubmit} className="rounded-3xl border border-border bg-white p-6 shadow-sm">
+      {/* Honeypot — hidden from real users, filled by bots */}
+      <div aria-hidden="true" className="absolute left-[-9999px] top-[-9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="quote-website-field">Website</label>
+        <input
+          type="text"
+          id="quote-website-field"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+
       <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
         <div className="space-y-4">
           <div>
@@ -338,6 +371,27 @@ export default function QuoteCalculator() {
               placeholder={t("message")}
               rows={4}
             />
+            {/* Drawing upload — the single most useful thing a custom
+                buyer can send, and what the contact form already accepts. */}
+            <div className="rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/50 p-4">
+              <label className="block text-sm font-semibold text-foreground mb-1">
+                📐 Attach a drawing or reference file (optional)
+              </label>
+              <p className="text-xs text-muted mb-3">
+                PDF, DWG, DXF, AI, STEP, JPG, PNG — max 10 MB. A drawing gets you
+                a far more accurate quotation.
+              </p>
+              <label className="inline-flex items-center gap-2 rounded-lg bg-white border border-border px-4 py-2.5 text-sm font-medium text-foreground hover:bg-gray-50 cursor-pointer transition-colors shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5"/></svg>
+                Choose File
+                <input
+                  type="file"
+                  name="drawing"
+                  accept=".pdf,.dwg,.dxf,.ai,.eps,.step,.iges,.stl,.jpg,.jpeg,.png,.webp"
+                  className="hidden"
+                />
+              </label>
+            </div>
             {status === "error" && (
               <p className="text-sm text-red-500">{errorMessage || t("error")}</p>
             )}

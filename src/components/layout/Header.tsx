@@ -37,7 +37,7 @@ export default function Header() {
         <Container>
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
-            <Link href="/" className="text-xl font-bold text-[#0F2744] shrink-0">
+            <Link href="/en" className="text-xl font-bold text-[#0F2744] shrink-0">
               {settings.companyName}
             </Link>
 
@@ -102,7 +102,7 @@ export default function Header() {
             {/* Desktop CTA */}
             <div className="hidden lg:flex items-center gap-3 shrink-0">
               <Link
-                href="/contact"
+                href="/en/contact"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F2744] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm"
               >
                 Request a Quote
@@ -145,7 +145,7 @@ export default function Header() {
               );
             })}
             <div style={{padding:"16px 20px",borderTop:"1px solid #e5e7eb",marginTop:8}}>
-              <Link href="/contact" onClick={() => setMobileOpen(false)} style={{display:"block",width:"100%",padding:"12px 0",textAlign:"center",background:"#0F2744",color:"#fff",borderRadius:8,fontSize:14,fontWeight:600,textDecoration:"none"}}>Request a Quote</Link>
+              <Link href="/en/contact" onClick={() => setMobileOpen(false)} style={{display:"block",width:"100%",padding:"12px 0",textAlign:"center",background:"#0F2744",color:"#fff",borderRadius:8,fontSize:14,fontWeight:600,textDecoration:"none"}}>Request a Quote</Link>
             </div>
           </div>
         </div>

@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+const typography = require("@tailwindcss/typography");
+
 module.exports = {
   content: [
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
@@ -37,5 +39,7 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  // The blog body uses `prose` classes for readable long-form typography.
+  // Without this plugin those classes had no styles at all.
+  plugins: [typography],
 };

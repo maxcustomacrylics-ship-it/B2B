@@ -5,6 +5,7 @@ import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema, generateProductSchema } from "@/lib/schema";
+import { buildOpenGraph } from "@/lib/opengraph";
 import { getProductBySlug, getProducts, getSettings } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
@@ -64,7 +65,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (catMap[slug]) {
     const c = catMap[slug];
     // The layout template already appends the brand, so don't repeat it here.
-    return { title: c.title, description: c.desc, openGraph: { type: "website", title: `${c.title} | Max Custom Acrylics`, description: c.desc } };
+    return {
+      title: c.title,
+      description: c.desc,
+      openGraph: buildOpenGraph({
+        title: `${c.title} | Max Custom Acrylics`,
+        description: c.desc,
+        path: `/en/products/${slug}`,
+      }),
+    };
   }
   const p = await getProductBySlug(slug);
   if (!p) return {};
@@ -72,8 +81,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: p.name,
     description: p.description,
-    openGraph: { type: "website", title: `${p.name} | Max Custom Acrylics`, description: p.description, ...(image ? { images: [image] } : {}) },
-    twitter: { card: "summary_large_image", title: `${p.name} | Max Custom Acrylics`, description: p.description, ...(image ? { images: [image] } : {}) },
+    openGraph: buildOpenGraph({
+      title: `${p.name} | Max Custom Acrylics`,
+      description: p.description,
+      path: `/en/products/${slug}`,
+      images: image ? [image] : undefined,
+    }),
+    twitter: {
+      card: "summary_large_image",
+      title: `${p.name} | Max Custom Acrylics`,
+      description: p.description,
+      ...(image ? { images: [image] } : {}),
+    },
   };
 }
 
@@ -113,7 +132,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="mb-12"><h2 id="products-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Product Collection</h2><p className="mt-3 text-gray-500 max-w-2xl leading-relaxed">Browse our {cat.title.toLowerCase()} range. Click any product to view details.</p></div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {products.map((p, i) => (
-                <Link key={p.slug} href={`/products/${p.slug}`} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                <Link key={p.slug} href={`/en/products/${p.slug}`} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
                   <div className={`aspect-[4/3] flex items-center justify-center overflow-hidden ${["bg-gradient-to-br from-blue-50 to-blue-200/50","bg-gradient-to-br from-sky-50 to-sky-200/50","bg-gradient-to-br from-indigo-50 to-indigo-200/50","bg-gradient-to-br from-emerald-50 to-emerald-200/50"][i % 4]}`}>
                     {p.images?.[0] ? <img src={getImgUrl(p.images[0])} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <svg className="w-10 h-10 text-gray-400/25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>}
                   </div>
@@ -147,7 +166,7 @@ export default async function ProductPage({ params }: Props) {
               ))}
             </div>
             <div className="mt-10 text-center">
-              <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F2744] hover:text-blue-700 transition-colors">Need a fully customized solution?<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
+              <Link href="/en/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F2744] hover:text-blue-700 transition-colors">Need a fully customized solution?<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
             </div>
           </Container>
         </section>
@@ -170,8 +189,8 @@ export default async function ProductPage({ params }: Props) {
               <h2 id="cta-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl lg:text-5xl">Need a Custom Acrylic Solution?</h2>
               <p className="mt-5 text-base text-gray-500 leading-relaxed sm:text-lg">Tell us about your project and we'll recommend the best acrylic solution.</p>
               <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F2744] px-8 py-4 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm">Request a Quote<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
-                <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#0F2744] bg-white px-8 py-4 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Upload Your Drawing</Link>
+                <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F2744] px-8 py-4 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm">Request a Quote<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
+                <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#0F2744] bg-white px-8 py-4 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Upload Your Drawing</Link>
               </div>
               <p className="mt-8 text-sm text-gray-400">Our team typically responds within one business day.</p>
             </div>

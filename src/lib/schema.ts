@@ -1,26 +1,78 @@
 import type { Product, BlogPost, CaseStudy } from "@/lib/types";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/utils";
 
-export function generateOrganizationSchema() {
+export function generateOrganizationSchema(settings?: Record<string, string>) {
+  // Read the real company details from settings when they are available.
+  // Hardcoded placeholder values here would tell search engines a phone
+  // number and address that do not match the ones on the contact page.
+  const telephone = settings?.phone || "";
+  const email = settings?.email || "";
+  const address = settings?.address || "";
+
+  // "No. 888, Industrial Avenue, Guangzhou, China" → street / city / country
+  const addressParts = address.split(",").map((p) => p.trim()).filter(Boolean);
+  const streetAddress = addressParts.slice(0, -2).join(", ");
+  const addressLocality = addressParts.length >= 2 ? addressParts[addressParts.length - 2] : "";
+  const addressCountry = addressParts.length >= 1 ? addressParts[addressParts.length - 1] : "";
+
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: SITE_NAME,
+    name: settings?.companyName || SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.svg`,
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+86-138-0000-0000",
-      contactType: "sales",
-      availableLanguage: ["English"],
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "No. 888, Industrial Avenue",
-      addressLocality: "Guangzhou",
-      addressCountry: "CN",
-    },
+    ...(telephone
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            telephone,
+            contactType: "sales",
+            availableLanguage: ["English"],
+            ...(email ? { email } : {}),
+          },
+        }
+      : {}),
+    ...(streetAddress || addressLocality
+      ? {
+          address: {
+            "@type": "PostalAddress",
+            ...(streetAddress ? { streetAddress } : {}),
+            ...(addressLocality ? { addressLocality } : {}),
+            ...(addressCountry ? { addressCountry } : {}),
+          },
+        }
+      : {}),
+  };
+}
+
+/**
+ * Build a BreadcrumbList schema.
+ *
+ * The site serves every page under a mandatory locale prefix, so the URLs
+ * handed in here (which are written without it) are normalised to their
+ * canonical form. Publishing "/about" while the page actually lives at
+ * "/en/about" tells search engines the wrong address.
+ */
+export function generateBreadcrumbSchema(
+  items: { name: string; url: string }[]
+) {
+  const withLocale = (url: string) => {
+    if (!url.startsWith(SITE_URL)) return url;
+    const path = url.slice(SITE_URL.length) || "/";
+    if (path === "/" || path.startsWith("/en")) return url;
+    return `${SITE_URL}/en${path}`;
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: withLocale(item.url),
+    })),
   };
 }
 
@@ -30,21 +82,6 @@ export function generateWebSiteSchema() {
     "@type": "WebSite",
     name: SITE_NAME,
     url: SITE_URL,
-  };
-}
-
-export function generateBreadcrumbSchema(
-  items: { name: string; url: string }[]
-) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
   };
 }
 

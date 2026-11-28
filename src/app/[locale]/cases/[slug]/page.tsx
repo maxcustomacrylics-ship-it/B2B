@@ -12,6 +12,7 @@ import {
   generateBreadcrumbSchema,
 } from "@/lib/schema";
 import { getCaseBySlug } from "@/lib/data-store";
+import { buildOpenGraph } from "@/lib/opengraph";
 import { SITE_URL } from "@/lib/utils";
 import { ArrowLeft } from "lucide-react";
 
@@ -29,10 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: c.title,
     description: c.challenge,
-    openGraph: {
-      title: `${c.title} | AcrylicPro Custom`,
+    openGraph: buildOpenGraph({
+      title: c.title,
       description: c.challenge,
-    },
+      path: `/en/cases/${slug}`,
+      images: c.image ? [c.image] : undefined,
+      type: "article",
+    }),
   };
 }
 
@@ -57,13 +61,13 @@ export default async function CaseDetailPage({ params }: Props) {
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
-            { label: t("title"), href: "/cases" },
+            { label: t("title"), href: "/en/cases" },
             { label: c.title },
           ]}
         />
 
         <Link
-          href="/cases"
+          href="/en/cases"
           className="mt-6 inline-flex items-center gap-2 text-sm text-muted hover:text-primary-600 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -100,7 +104,7 @@ export default async function CaseDetailPage({ params }: Props) {
         </article>
 
         <div className="mt-16 text-center">
-          <Button href="/contact" variant="primary">
+          <Button href="/en/contact" variant="primary">
             Start Your Project
           </Button>
         </div>

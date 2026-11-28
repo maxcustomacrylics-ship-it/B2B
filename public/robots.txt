@@ -1,6 +1,10 @@
 User-agent: *
 Allow: /
+# The admin area is served under a locale prefix too, so both forms are
+# disallowed — "/admin" alone does not cover "/en/admin".
 Disallow: /admin
+Disallow: /en/admin
 Disallow: /api
+Disallow: /en/api
 
 Sitemap: https://www.maxcustomacrylics.com/sitemap.xml

@@ -7,21 +7,21 @@ import { industryPages } from "@/data/industry-pages";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Industries We Serve | Max Custom Acrylics",
+  title: "Industries We Serve",
   description: "Custom acrylic solutions for 20+ industries — retail, cosmetics, hospitality, medical, electronics, and more. Industry-specific manufacturing with engineering support.",
 };
 
 export default function IndustriesPage() {
   return (
     <Container className="py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" },{ label: "Custom Solutions", href: "/custom-solutions" },{ label: "Industries" }]} />
+      <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Custom Solutions", href: "/en/custom-solutions" },{ label: "Industries" }]} />
       <div className="mt-6">
         <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Industries We Serve</h1>
         <p className="mt-4 max-w-2xl text-gray-500">Custom acrylic solutions for over 20 industries. Each industry page includes application examples, recommended products, manufacturing capabilities, and project FAQs.</p>
       </div>
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {industryPages.map((ind) => (
-          <Link key={ind.slug} href={`/industries/${ind.slug}`} className="group rounded-xl border border-gray-200 bg-white p-5 hover:shadow-md hover:border-blue-200 transition-all">
+          <Link key={ind.slug} href={`/en/industries/${ind.slug}`} className="group rounded-xl border border-gray-200 bg-white p-5 hover:shadow-md hover:border-blue-200 transition-all">
             <h2 className="font-semibold text-[#0F2744] group-hover:text-blue-700">{ind.name}</h2>
             <p className="mt-2 text-xs text-gray-500 line-clamp-2">{ind.metaDesc}</p>
             <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#0F2744]"><ArrowRight className="h-3 w-3" /></span>

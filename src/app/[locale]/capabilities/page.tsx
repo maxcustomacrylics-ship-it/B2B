@@ -5,7 +5,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Our Capabilities | Max Custom Acrylics",
+  title: "Our Capabilities",
   description: "Complete custom acrylic fabrication capabilities under one roof.",
 };
 
@@ -32,7 +32,7 @@ export default function CapabilitiesPage() {
         <p className="mt-2 text-blue-200 max-w-xl mx-auto">
           Our engineering team will review your requirements and recommend the best manufacturing approach.
         </p>
-        <Link href="/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors">
+        <Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors">
           Request a Quote <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

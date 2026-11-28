@@ -5,7 +5,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import InquiryForm from "@/components/products/InquiryForm";
 
 export const metadata: Metadata = {
-  title: "OEM & ODM Acrylic Manufacturing | AcrylicPro Custom",
+  title: "OEM & ODM Acrylic Manufacturing",
   description: "Private label acrylic manufacturing — custom design, prototyping, low MOQ, mass production, quality control, and global shipping.",
 };
 
@@ -23,8 +23,8 @@ const steps = [
 export default function OEMODMPage() {
   return (
     <Container className="py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Custom Solutions", href: "/custom-solutions" }, { label: "OEM & ODM" }]} />
-      <SectionHeading title="OEM & ODM Manufacturing" subtitle="Your manufacturing partner for custom acrylic products. From concept to container, we deliver quality at scale." />
+      <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Solutions", href: "/en/custom-solutions" }, { label: "OEM & ODM" }]} />
+      <SectionHeading as="h1" title="OEM & ODM Manufacturing" subtitle="Your manufacturing partner for custom acrylic products. From concept to container, we deliver quality at scale." />
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {steps.map((s) => (

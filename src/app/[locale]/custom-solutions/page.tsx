@@ -10,14 +10,14 @@ import { SITE_URL } from "@/lib/utils";
 import { Cog, Wrench, Building2, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Custom Acrylic Solutions | AcrylicPro Custom",
+  title: "Custom Acrylic Solutions",
   description: "OEM & ODM custom acrylic manufacturing — private label, custom fabrication, and industry-specific solutions. Low MOQ, global shipping.",
 };
 
 const solutions = [
-  { title: "OEM & ODM", href: "/custom-solutions/oem-odm", desc: "Private label manufacturing, custom design, prototyping, and mass production for brands worldwide.", icon: Cog },
-  { title: "Custom Fabrication", href: "/custom-solutions/fabrication", desc: "Laser cutting, CNC machining, diamond polishing, UV printing — full in-house manufacturing capabilities.", icon: Wrench },
-  { title: "Industries We Serve", href: "/custom-solutions/industries", desc: "Tailored acrylic solutions for cosmetics, retail, jewelry, hospitality, medical, and more.", icon: Building2 },
+  { title: "OEM & ODM", href: "/en/custom-solutions/oem-odm", desc: "Private label manufacturing, custom design, prototyping, and mass production for brands worldwide.", icon: Cog },
+  { title: "Custom Fabrication", href: "/en/custom-solutions/fabrication", desc: "Laser cutting, CNC machining, diamond polishing, UV printing — full in-house manufacturing capabilities.", icon: Wrench },
+  { title: "Industries We Serve", href: "/en/custom-solutions/industries", desc: "Tailored acrylic solutions for cosmetics, retail, jewelry, hospitality, medical, and more.", icon: Building2 },
 ];
 
 export default function CustomSolutionsPage() {
@@ -28,7 +28,7 @@ export default function CustomSolutionsPage() {
       <SchemaOrg data={[bcSchema]} />
       <Container className="py-12">
         <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Custom Solutions" }]} />
-        <SectionHeading title="Custom Solutions" subtitle="We don't just sell acrylic products — we manufacture them. From concept to delivery, every project is built to your exact specifications." />
+        <SectionHeading as="h1" title="Custom Solutions" subtitle="We don't just sell acrylic products — we manufacture them. From concept to delivery, every project is built to your exact specifications." />
 
         <div className="mt-12 grid gap-8 sm:grid-cols-3">
           {solutions.map((s) => (

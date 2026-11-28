@@ -18,7 +18,7 @@ export default async function HomePage() {
   const projects = await getCaseStudies();
   const s = await getSettings();
 
-  const orgSchema = generateOrganizationSchema();
+  const orgSchema = generateOrganizationSchema(s);
   const webSiteSchema = generateWebSiteSchema();
 
   return (
@@ -43,8 +43,8 @@ export default async function HomePage() {
             {s.heroSubheadline || "From concept to delivery, we manufacture premium custom acrylic products for retail, commercial and industrial applications."}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm">Request a Quote<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
-            <Link href="/products" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-transparent px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">View Products<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
+            <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm">Request a Quote<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
+            <Link href="/en/products" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-transparent px-7 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors">View Products<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {["Low MOQ · From 1 Piece", "Prototype in 7 Days", "24h Quotation"].map((b) => (
@@ -78,7 +78,7 @@ export default async function HomePage() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F2744] px-8 py-4 text-sm font-semibold text-white hover:bg-blue-800 transition-colors shadow-sm">{s.sbCta || "Get Your Small-Batch Quote"}<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
+            <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F2744] px-8 py-4 text-sm font-semibold text-white hover:bg-blue-800 transition-colors shadow-sm">{s.sbCta || "Get Your Small-Batch Quote"}<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
           </div>
         </Container>
       </section>
@@ -92,15 +92,15 @@ export default async function HomePage() {
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { title: "Acrylic Displays", slug: "/products/acrylic-displays-2", color: "from-sky-100 to-sky-200/60", imgKey: "catImg2" },
-              { title: "Acrylic Boxes", slug: "/products/acrylic-boxes-2", color: "from-indigo-100 to-indigo-200/60", imgKey: "catImg3" },
-              { title: "Acrylic Signs", slug: "/products/acrylic-signs-2", color: "from-emerald-100 to-emerald-200/60", imgKey: "catImg4" },
-              { title: "Acrylic Trays & Shelves", slug: "/products/acrylic-trays-shelves", color: "from-amber-100 to-amber-200/60", imgKey: "catImg5" },
-              { title: "Protective Products", slug: "/products/protective-products-2", color: "from-purple-100 to-purple-200/60", imgKey: "catImg6" },
-              { title: "Acrylic Furniture", slug: "/products/acrylic-furniture", color: "from-teal-100 to-teal-200/60", imgKey: "catImg8" },
-              { title: "Acrylic Trophies", slug: "/products/acrylic-trophies", color: "from-yellow-100 to-yellow-200/60", imgKey: "catImg9" },
-              { title: "Acrylic Accessories", slug: "/products/acrylic-accessories", color: "from-orange-100 to-orange-200/60", imgKey: "catImg10" },
-              { title: "Custom Acrylic Products", slug: "/products/custom-acrylic-products", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
+              { title: "Acrylic Displays", slug: "/en/products/acrylic-displays-2", color: "from-sky-100 to-sky-200/60", imgKey: "catImg2" },
+              { title: "Acrylic Boxes", slug: "/en/products/acrylic-boxes-2", color: "from-indigo-100 to-indigo-200/60", imgKey: "catImg3" },
+              { title: "Acrylic Signs", slug: "/en/products/acrylic-signs-2", color: "from-emerald-100 to-emerald-200/60", imgKey: "catImg4" },
+              { title: "Acrylic Trays & Shelves", slug: "/en/products/acrylic-trays-shelves", color: "from-amber-100 to-amber-200/60", imgKey: "catImg5" },
+              { title: "Protective Products", slug: "/en/products/protective-products-2", color: "from-purple-100 to-purple-200/60", imgKey: "catImg6" },
+              { title: "Acrylic Furniture", slug: "/en/products/acrylic-furniture", color: "from-teal-100 to-teal-200/60", imgKey: "catImg8" },
+              { title: "Acrylic Trophies", slug: "/en/products/acrylic-trophies", color: "from-yellow-100 to-yellow-200/60", imgKey: "catImg9" },
+              { title: "Acrylic Accessories", slug: "/en/products/acrylic-accessories", color: "from-orange-100 to-orange-200/60", imgKey: "catImg10" },
+              { title: "Custom Acrylic Products", slug: "/en/products/custom-acrylic-products", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
             ].map((cat) => (
               <Link key={cat.slug} href={cat.slug} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-all">
                 <div className={`relative overflow-hidden bg-gradient-to-br ${cat.color}`} style={{ paddingBottom: "62.5%" }}>
@@ -151,13 +151,13 @@ export default async function HomePage() {
           </div>
           <div className="flex gap-5 overflow-x-auto pb-4 -mx-4 px-4 snap-x">
             {[
-              { title: "Materials", slug: "/materials", color: "from-slate-100 to-slate-200/60", imgKey: "capImg1" },
-              { title: "Laser Cutting", slug: "/services/laser-cutting", color: "from-blue-100 to-blue-200/60", imgKey: "capImg2" },
-              { title: "CNC Machining", slug: "/services/cnc-machining", color: "from-indigo-100 to-indigo-200/60", imgKey: "capImg3" },
-              { title: "Diamond Polishing", slug: "/services/diamond-polishing", color: "from-amber-100 to-amber-200/60", imgKey: "capImg4" },
-              { title: "UV Printing", slug: "/services/uv-printing", color: "from-purple-100 to-purple-200/60", imgKey: "capImg5" },
-              { title: "Assembly & Packaging", slug: "/services/bonding-assembly", color: "from-emerald-100 to-emerald-200/60", imgKey: "capImg6" },
-              { title: "Quality Control", slug: "/services/oem-project-support", color: "from-teal-100 to-teal-200/60", imgKey: "capImg7" },
+              { title: "Materials", slug: "/en/materials", color: "from-slate-100 to-slate-200/60", imgKey: "capImg1" },
+              { title: "Laser Cutting", slug: "/en/services/laser-cutting", color: "from-blue-100 to-blue-200/60", imgKey: "capImg2" },
+              { title: "CNC Machining", slug: "/en/services/cnc-machining", color: "from-indigo-100 to-indigo-200/60", imgKey: "capImg3" },
+              { title: "Diamond Polishing", slug: "/en/services/diamond-polishing", color: "from-amber-100 to-amber-200/60", imgKey: "capImg4" },
+              { title: "UV Printing", slug: "/en/services/uv-printing", color: "from-purple-100 to-purple-200/60", imgKey: "capImg5" },
+              { title: "Assembly & Packaging", slug: "/en/services/bonding-assembly", color: "from-emerald-100 to-emerald-200/60", imgKey: "capImg6" },
+              { title: "Quality Control", slug: "/en/services/oem-project-support", color: "from-teal-100 to-teal-200/60", imgKey: "capImg7" },
             ].map((cap) => (
               <Link key={cap.title} href={cap.slug} className="group flex-shrink-0 w-[220px] snap-start rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-all">
                 <div className={`aspect-[4/3] bg-gradient-to-br ${cap.color} relative overflow-hidden`}>
@@ -182,7 +182,7 @@ export default async function HomePage() {
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
             {projects[0] && (
-              <Link href={`/projects/${projects[0].slug}`} className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow lg:row-span-2">
+              <Link href={`/en/projects/${projects[0].slug}`} className="group relative rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow lg:row-span-2">
                 <div className="aspect-[4/5] lg:aspect-auto lg:h-full bg-gradient-to-br from-blue-100 to-blue-200/50 flex items-center justify-center">
                   {projects[0].image ? <img src={projects[0].image} alt={projects[0].title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700" /> : <svg className="w-16 h-16 text-gray-300/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>}
                 </div>
@@ -195,7 +195,7 @@ export default async function HomePage() {
             )}
             <div className="grid gap-6">
               {projects.slice(1, 3).map((p, i) => (
-                <Link key={p.slug} href={`/projects/${p.slug}`} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex">
+                <Link key={p.slug} href={`/en/projects/${p.slug}`} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex">
                   <div className={`w-2/5 bg-gradient-to-br flex items-center justify-center shrink-0 ${["from-sky-100 to-sky-200/50","from-indigo-100 to-indigo-200/50"][i]}`}>
                     {p.image ? <img src={p.image} alt={p.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <svg className="w-8 h-8 text-gray-300/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>}
                   </div>
@@ -247,11 +247,11 @@ export default async function HomePage() {
               <h2 id="insights-heading" className="text-3xl font-bold tracking-tight text-[#0F2744] sm:text-4xl">{s.insTitle || "Industry Insights"}</h2>
               <p className="mt-3 text-gray-500 leading-relaxed">{s.insSub || "Practical guides and design ideas for custom acrylic projects."}</p>
             </div>
-            <Link href="/blog" className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-[#0F2744] hover:text-blue-700 transition-colors shrink-0">View All Articles<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
+            <Link href="/en/blog" className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-[#0F2744] hover:text-blue-700 transition-colors shrink-0">View All Articles<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
           </div>
           <div className="grid gap-8 sm:grid-cols-2">
             {posts.slice(0, 2).map((post) => (
-              <Link key={post.slug} href={`/blog/${post.slug}`} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+              <Link key={post.slug} href={`/en/blog/${post.slug}`} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                 <div className="aspect-[16/9] bg-gradient-to-br from-blue-50 to-gray-100 flex items-center justify-center">
                   {post.images?.[0] ? <img src={post.images[0]} alt={post.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <svg className="w-12 h-12 text-gray-300/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>}
                 </div>
@@ -297,8 +297,8 @@ export default async function HomePage() {
           <h2 id="cta-heading" className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">{s.ctaTitle || "Let's Build Your Next Acrylic Project"}</h2>
           <p className="mt-5 text-lg text-blue-200 leading-relaxed max-w-[560px] mx-auto">{s.ctaSub || "Tell us your ideas and we'll provide the right acrylic solution."}</p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm">Request a Quote<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
-            <Link href="/contact" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-transparent px-8 py-4 text-sm font-semibold text-white hover:bg-white/10 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Upload Your Drawing</Link>
+            <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm">Request a Quote<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
+            <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-transparent px-8 py-4 text-sm font-semibold text-white hover:bg-white/10 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Upload Your Drawing</Link>
           </div>
           <p className="mt-8 text-sm text-blue-300/70">Low MOQ from 1 piece · 7-day prototype · 24h quote response</p>
         </Container>

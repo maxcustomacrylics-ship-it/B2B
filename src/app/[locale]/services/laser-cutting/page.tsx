@@ -198,7 +198,7 @@ export default async function LaserCuttingPage() {
               most suitable manufacturing process based on your project goals.
             </p>
             <Link
-              href="/contact"
+              href="/en/contact"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
@@ -358,14 +358,14 @@ export default async function LaserCuttingPage() {
             </p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3">
               <Link
-                href="/services/cnc-machining"
+                href="/en/services/cnc-machining"
                 className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#0F2744] bg-white px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"
               >
                 View CNC Machining
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/contact"
+                href="/en/contact"
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"
               >
                 Request a Quote
@@ -516,7 +516,7 @@ export default async function LaserCuttingPage() {
               feedback on manufacturability before you commit to production.
             </p>
             <Link
-              href="/contact"
+              href="/en/contact"
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"
             >
               <Upload className="h-4 w-4" aria-hidden="true" />
@@ -568,7 +568,7 @@ export default async function LaserCuttingPage() {
             <p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">
               Our engineering team is happy to review your drawings before production.
             </p>
-            <Link href="/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2">
+            <Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2">
               <Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing
             </Link>
           </div>
@@ -635,7 +635,7 @@ export default async function LaserCuttingPage() {
             <p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">
               Our engineering team can review your drawings and provide feedback before you finalize production files.
             </p>
-            <Link href="/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2">
+            <Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2">
               <Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing
             </Link>
           </div>
@@ -720,14 +720,14 @@ export default async function LaserCuttingPage() {
               </p>
               <div className="mt-6 flex flex-col gap-3">
                 <Link
-                  href="/contact"
+                  href="/en/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2744]"
                 >
                   Request a Quote
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
-                  href="/contact"
+                  href="/en/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/30 bg-transparent px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2744]"
                 >
                   <Upload className="h-4 w-4" aria-hidden="true" />

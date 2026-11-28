@@ -7,7 +7,7 @@ import { servicePages } from "@/data/service-pages";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Custom Acrylic Services | Max Custom Acrylics",
+  title: "Custom Acrylic Services",
   description: "Complete custom acrylic fabrication services — laser cutting, CNC machining, diamond polishing, UV printing, thermoforming, bonding & assembly, and OEM project support.",
 };
 
@@ -22,7 +22,7 @@ export default function ServicesPage() {
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {servicePages.map((s) => (
-          <Link key={s.slug} href={`/services/${s.slug}`} className="group rounded-xl border border-gray-200 bg-white p-6 hover:shadow-md hover:border-blue-200 transition-all">
+          <Link key={s.slug} href={`/en/services/${s.slug}`} className="group rounded-xl border border-gray-200 bg-white p-6 hover:shadow-md hover:border-blue-200 transition-all">
             <h2 className="text-xl font-semibold text-[#0F2744] group-hover:text-blue-700">{s.title}</h2>
             <p className="mt-2 text-sm text-gray-500 line-clamp-2">{s.metaDesc}</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#0F2744]"><ArrowRight className="h-4 w-4" /></span>

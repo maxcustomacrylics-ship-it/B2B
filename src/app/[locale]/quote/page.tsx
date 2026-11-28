@@ -5,27 +5,31 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import QuoteCalculator from "@/components/products/QuoteCalculator";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema, generateOrganizationSchema } from "@/lib/schema";
+import { buildOpenGraph } from "@/lib/opengraph";
+import { getSettings } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("quote");
 
   return {
-    title: `${t("title")} | AcrylicPro Custom`,
+    title: t("title"),
     description: t("subtitle"),
-    openGraph: {
-      title: `${t("title")} | AcrylicPro Custom`,
+    openGraph: buildOpenGraph({
+      title: `${t("title")} | Max Custom Acrylics`,
       description: t("subtitle"),
-    },
+      path: "/en/quote",
+    }),
   };
 }
 
 export default async function QuotePage() {
   const t = await getTranslations("quote");
-  const orgSchema = generateOrganizationSchema();
+  const settings = await getSettings();
+  const orgSchema = generateOrganizationSchema(settings);
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: t("breadcrumbHome"), url: SITE_URL },
-    { name: t("breadcrumbQuote"), url: `${SITE_URL}/quote` },
+    { name: t("breadcrumbHome"), url: `${SITE_URL}/en` },
+    { name: t("breadcrumbQuote"), url: `${SITE_URL}/en/quote` },
   ]);
 
   return (

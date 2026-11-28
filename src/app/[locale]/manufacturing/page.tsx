@@ -8,7 +8,7 @@ import { services } from "@/data/services";
 import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Manufacturing Capabilities | AcrylicPro Custom",
+  title: "Manufacturing Capabilities",
   description: "Full in-house acrylic manufacturing — laser cutting, CNC machining, diamond polishing, UV printing, hot bending, bonding, assembly and packaging.",
 };
 
@@ -16,11 +16,11 @@ export default function ManufacturingPage() {
   return (
     <Container className="py-12">
       <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Manufacturing" }]} />
-      <SectionHeading title="Manufacturing Capabilities" subtitle="ISO-certified factory with complete in-house manufacturing. Every process controlled under one roof for quality, speed, and cost efficiency." />
+      <SectionHeading as="h1" title="Manufacturing Capabilities" subtitle="ISO-certified factory with complete in-house manufacturing. Every process controlled under one roof for quality, speed, and cost efficiency." />
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s) => (
-          <Link key={s.slug} href={`/manufacturing/${s.slug}`} className="group rounded-xl border border-border bg-white p-6 hover:shadow-md hover:border-primary-200 transition-all">
+          <Link key={s.slug} href={`/en/services/${s.slug}`} className="group rounded-xl border border-border bg-white p-6 hover:shadow-md hover:border-primary-200 transition-all">
             <h3 className="font-semibold text-foreground group-hover:text-primary-600">{s.title}</h3>
             <p className="mt-2 text-sm text-muted leading-relaxed">{s.description}</p>
             <ul className="mt-3 flex flex-wrap gap-1.5">

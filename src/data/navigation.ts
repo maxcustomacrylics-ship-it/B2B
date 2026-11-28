@@ -1,55 +1,63 @@
 import type { NavItem } from "@/lib/types";
 
+/**
+ * The site is served under a mandatory locale prefix ("always"), so every
+ * internal link needs the "/en" segment. Without it each click costs an
+ * extra 307 redirect from the middleware, and the link target disagrees with
+ * the canonical URL the page publishes.
+ */
+const L = "/en";
+
 export const mainNav: NavItem[] = [
-  { label: "home", href: "/" },
+  { label: "home", href: L },
   {
     label: "capabilities", href: "",
     children: [
-      { label: "Materials", href: "/materials" },
-      { label: "Laser Cutting", href: "/services/laser-cutting" },
-      { label: "CNC Machining", href: "/services/cnc-machining" },
-      { label: "Diamond Polishing", href: "/services/diamond-polishing" },
-      { label: "UV Printing", href: "/services/uv-printing" },
-      { label: "Assembly & Packaging", href: "/services/bonding-assembly" },
-      { label: "Quality Control", href: "/services/oem-project-support" },
+      { label: "Materials", href: `${L}/materials` },
+      { label: "Laser Cutting", href: `${L}/services/laser-cutting` },
+      { label: "CNC Machining", href: `${L}/services/cnc-machining` },
+      { label: "Diamond Polishing", href: `${L}/services/diamond-polishing` },
+      { label: "UV Printing", href: `${L}/services/uv-printing` },
+      { label: "Assembly & Packaging", href: `${L}/services/bonding-assembly` },
+      { label: "Quality Control", href: `${L}/services/oem-project-support` },
     ],
   },
-  { label: "products", href: "/products" },
-  { label: "projects", href: "/projects" },
-  { label: "resources", href: "/blog" },
-  { label: "about", href: "/about" },
-  { label: "contact", href: "/contact" },
+  { label: "products", href: `${L}/products` },
+  { label: "projects", href: `${L}/projects` },
+  { label: "resources", href: `${L}/blog` },
+  { label: "about", href: `${L}/about` },
+  { label: "contact", href: `${L}/contact` },
 ];
 
 export const footerProducts: NavItem[] = [
-  { label: "Display Solutions", href: "/products" },
-  { label: "Signage", href: "/products" },
-  { label: "Storage & Organization", href: "/products" },
-  { label: "Retail Fixtures", href: "/products" },
-  { label: "Protective Products", href: "/products" },
-  { label: "Custom Components", href: "/products" },
+  { label: "Display Solutions", href: `${L}/products` },
+  { label: "Signage", href: `${L}/products` },
+  { label: "Storage & Organization", href: `${L}/products` },
+  { label: "Retail Fixtures", href: `${L}/products` },
+  { label: "Protective Products", href: `${L}/products` },
+  { label: "Custom Components", href: `${L}/products` },
 ];
 
 export const footerServices: NavItem[] = [
-  { label: "Laser Cutting", href: "/services/laser-cutting" },
-  { label: "CNC Machining", href: "/services/cnc-machining" },
-  { label: "Diamond Polishing", href: "/services/diamond-polishing" },
-  { label: "UV Printing", href: "/services/uv-printing" },
-  { label: "Assembly & Packaging", href: "/services/bonding-assembly" },
-  { label: "Quality Control", href: "/services/oem-project-support" },
-  { label: "Materials", href: "/materials" },
+  { label: "Laser Cutting", href: `${L}/services/laser-cutting` },
+  { label: "CNC Machining", href: `${L}/services/cnc-machining` },
+  { label: "Diamond Polishing", href: `${L}/services/diamond-polishing` },
+  { label: "UV Printing", href: `${L}/services/uv-printing` },
+  { label: "Assembly & Packaging", href: `${L}/services/bonding-assembly` },
+  { label: "Quality Control", href: `${L}/services/oem-project-support` },
+  { label: "Materials", href: `${L}/materials` },
 ];
 
 export const footerCompany: NavItem[] = [
-  { label: "About Us", href: "/about" },
-  { label: "Projects", href: "/projects" },
-  { label: "Knowledge Center", href: "/blog" },
-  { label: "Contact Us", href: "/contact" },
+  { label: "About Us", href: `${L}/about` },
+  { label: "Projects", href: `${L}/projects` },
+  { label: "Knowledge Center", href: `${L}/blog` },
+  { label: "Contact Us", href: `${L}/contact` },
 ];
 
 export const footerLegal: NavItem[] = [
-  { label: "Privacy Policy", href: "/privacy" },
-  { label: "Terms of Service", href: "/terms" },
-  { label: "Refund Policy", href: "/refund" },
-  { label: "Shipping Policy", href: "/shipping" },
+  { label: "Privacy Policy", href: `${L}/privacy` },
+  { label: "Terms of Service", href: `${L}/terms` },
+  { label: "Refund Policy", href: `${L}/refund` },
+  { label: "Shipping Policy", href: `${L}/shipping` },
 ];

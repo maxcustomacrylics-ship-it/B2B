@@ -1,0 +1,244 @@
+# Internal Link Approved — Max Custom Acrylics
+
+> **已批准执行的内链改动清单。** 只有列在此文件中的改动才允许直接修改代码。
+> 任何不在此列表的内链改动，必须先获得用户明确确认。
+> 最后更新：2026-11-28
+
+---
+
+## 使用规则
+
+1. **改动前**：在本文件登记（编号、来源页、目标页、锚文本、理由、批准状态）
+2. **执行时**：逐条实施，每条完成后在 `seo-change-log.md` 记录
+3. **未登记 = 未批准**，即使技术上合理
+4. 涉及**修改现有页面正文内容或内链**的，一律先问用户
+
+---
+
+## 已批准（Approved）
+
+### A-001 ✅ 全站内链补 `/en` 前缀
+- **范围**：全站 `src/app/[locale]/**/*.tsx`、`src/components/layout/*`、`src/data/navigation.ts`
+- **理由**：`localePrefix: "always"` 导致每次点击多一次 307；且与 canonical 信号不一致
+- **执行**：2026-11-28 完成
+- **验证**：链接数 86 → 0 需跳转
+
+### A-002 ✅ 修 `/manufacturing/{slug}` 死链
+- **来源页**：`/en/manufacturing`、`/en/custom-solutions/fabrication`
+- **目标页**：`/en/services/{slug}`（6 个真实存在的工艺页）
+- **锚文本**：保持原样（服务名）
+- **理由**：原链接指向不存在的路由，404
+- **执行**：2026-11-28 完成
+
+### A-003 ✅ 三组重复内容 301
+- `/en/cases` → `/en/projects`；`/en/cases/:slug` → `/en/projects/:slug`
+- `/en/products/1` → `/en/products/acrylic-shoe-box`
+- `/en/products/display-shelf-2` → `/en/products/display-shelf`
+- **理由**：两套 URL 同一内容，各自自指 canonical，权重分散
+- **执行**：2026-11-28 完成（`src/lib/legacy-redirects.mjs`）
+
+### A-004 ✅ `acrylic-&-wood-trophy` slug 301 + 解码归一化
+- **理由**：slug 含裸 `&`，路由参数拿到未解码值 → 精确匹配失败 → 404
+- **执行**：2026-11-28 完成
+
+### A-005 ✅ 面包屑加分类层
+- **来源页**：`/en/products/{slug}`
+- **目标页**：`/en/products/{对应分类}`
+- **锚文本**：分类名（如 "Acrylic Boxes"）
+- **理由**：分类页是重要内链落点
+- **执行**：2026-11-28 完成
+
+---
+
+## 待批准（Pending Approval）
+
+> 以下为审计建议，**未获批准前不得实施**。
+
+### P-001 materials 页 → 6 个工艺页
+- **来源页**：`/en/materials`
+- **目标页**：`/en/services/laser-cutting`、`cnc-machining`、`diamond-polishing`、`uv-printing`、`bonding-assembly`、`oem-project-support`
+- **建议锚文本**：
+  - "acrylic laser cutting" / "acrylic CNC machining" / "diamond edge polishing" / "UV printing on acrylic" / "acrylic bonding and assembly" / "quality control for acrylic parts"
+- **理由**：材料页 698 词但只链 `/contact`，是内容孤岛；材料↔工艺是天然相关
+- **风险**：低
+
+### P-002 6 个工艺页 → materials 页
+- **来源页**：各 `/en/services/{slug}`
+- **目标页**：`/en/materials`
+- **建议锚文本**："acrylic material compatibility"、"acrylic material selection guide"
+- **理由**：反向补齐，形成双向内链
+- **风险**：低
+
+### P-003 capabilities 页 → 6 个工艺页
+- **来源页**：`/en/capabilities`
+- **目标页**：6 个工艺详情页
+- **建议锚文本**：工艺名 + 修饰（"CNC machining for acrylic parts"）
+- **理由**：该页是"能力总览"却只链 `/contact`，浪费枢纽价值
+- **风险**：低
+
+### P-004 about 页出链
+- **来源页**：`/en/about`
+- **目标页**：`/en/projects`（案例）、`/en/manufacturing`（制造能力）、`/en/blog`（洞察）、`/en/materials`
+- **建议锚文本**："our custom acrylic projects"、"how we manufacture acrylic"、"acrylic industry insights"
+- **理由**：786 词的品牌页 0 出链，无法把权重导向商业页
+- **风险**：低
+
+### P-005 projects ↔ blog 互链 + custom-solutions 子页互链
+- **来源页**：`/en/projects`、`/en/blog`、4 个 `/en/custom-solutions/*`
+- **目标页**：互链
+- **建议锚文本**：用栏目名，不用泛化的 "click here"
+- **理由**：hub 页之间互不相连，权重无法流动
+- **风险**：低
+
+### P-006 博客「相关阅读」+「相关产品」模块
+- **来源页**：17 篇 `/en/blog/{slug}`
+- **目标页**：3 篇同级博客 + 2 个相关产品
+- **建议锚文本**：用文章主题词（"acrylic thickness guide"、"custom acrylic display stands"），**禁止** "read more" / "click here"
+- **理由**：每篇仅 4-8 条内链且几乎不链同级博客，内容集群断裂
+- **风险**：中（需为 17 篇各配 5 条链接）
+
+### P-007 产品详情页加内链
+- **来源页**：105 个 `/en/products/{slug}`
+- **目标页**：所属分类页 1 + 相关行业页 1-2 + 对应工艺页 1-2
+- **建议锚文本**：分类名 / 行业应用名 / 工艺名
+- **理由**：产品页是转化核心，也是内链枢纽
+- **风险**：中（需建立 category → industry / service 的映射表）
+
+### P-008 修行业页 featuredProducts 死链
+- **前置**：先比对线上 105 个产品 slug，确认死链率
+- **做法**：在 `industry-pages.ts` 渲染时用真实产品库过滤不存在的 slug，或更新为线上真实 slug
+- **风险**：低
+
+### P-009 合并两篇 thickness 主题文章
+- **来源页**：`/en/blog/choosing-the-right-acrylic-thickness`
+- **目标页**：`/en/blog/how-to-choose-acrylic-thickness-for-your-project`
+- **理由**：主题重叠、关键词自相竞争
+- **风险**：中（需 301 + 内容取舍确认）
+
+### P-010 `/en/contact` 加出链
+- **来源页**：`/en/contact`
+- **目标页**：`/en/products`、`/en/materials`、`/en/services`、`/en/projects`、`/en/blog`
+- **理由**：当前是单向 sink
+- **风险**：低
+
+---
+
+## 已拒绝（Rejected）
+
+| # | 提案 | 拒绝原因 |
+|---|---|---|
+| — | 暂无 | —
+
+---
+
+## 锚文本规范（所有内链通用）
+
+| 规则 | 说明 |
+|---|---|
+| 用关键词 | `custom acrylic display stands`、`acrylic CNC machining` |
+| 禁止泛化 | ❌ "read more" "click here" "learn more" "here" |
+| 长度 | 2-8 个词 |
+| 描述目标内容 | 不用 "this page" / "the above" |
+| 品牌词 | 品牌名不用于通用锚文本，只在指代公司时使用 |
+| 同页不重复 | 同一目标页在同一页面最多出现 2 次 |
+| 位置自然 | 放在正文语境中，不堆砌 |
+
+---
+
+# Skill: internal-linking
+
+> 触发语："检查内链""加内链""优化内链""页面互链""相关产品""相关阅读""孤岛页面"
+
+## 铁律
+
+1. **只执行本文档「已批准」区的改动。**「待批准」区的建议必须先经用户确认。
+2. **所有内部链接必须带 `/en` 前缀** —— `next-intl` 的 `localePrefix: "always"`，裸路径会 307。
+3. **禁止擅自修改现有页面的正文内容或链接** —— 未经用户确认不改。
+4. 每次改动后更新 `seo-change-log.md` 和本文档的执行状态。
+
+## 站内 URL 速查
+
+```
+/en                              首页
+/en/products                     产品总览（9 分类）
+/en/products/{slug}              产品详情（105）
+/en/projects                     案例列表
+/en/projects/{slug}              案例详情
+/en/services                     能力总纲
+/en/services/{slug}              工艺页（6）
+/en/industries/{slug}            行业页（20）
+/en/custom-solutions             定制方案 hub
+/en/custom-solutions/{oem-odm|fabrication|industries}
+/en/capabilities                  能力总览
+/en/manufacturing                 制造能力
+/en/materials                    材料兼容
+/en/blog                         博客列表
+/en/blog/{slug}                  文章（17）
+/en/blog/guides/{slug}           指南（4）
+/en/about  /en/contact  /en/quote
+/en/{privacy,terms,refund,shipping}
+```
+
+⚠️ 分类页 slug 带 `-2` 后缀（`acrylic-boxes-2` 等）——历史遗留，新增链接用带 `-2` 的形式。
+⚠️ `/en/cases/*` 已 301 到 `/en/projects/*`，**不要**再链 `/cases`。
+
+## 审计流程
+
+### 1. 抽取出链
+```bash
+# 源码层
+grep -rn 'href="/[a-z]' "src/app/[locale]" --include="*.tsx" | grep -v 'href="/en/'
+grep -rn 'href={`/[a-z]' "src/app/[locale]" --include="*.tsx"
+
+# 线上层（渲染后真实链接）
+curl -s "https://www.maxcustomacrylics.com/en" | grep -oE 'href="/[^"]*"' | sort -u
+```
+
+### 2. 校验目标状态
+```bash
+for u in /en/products /en/services/laser-cutting; do
+  printf "%-40s " "$u"
+  curl -s -o /dev/null -w "%{http_code}\n" "https://www.maxcustomacrylics.com$u"
+done
+```
+- `200` ✅
+- `308`/`301` ⚠️ 目标已迁走，改用重定向后的 URL
+- `404` ❌ 死链，必须修
+
+### 3. 检查孤岛
+- **入链 0**：其他页面链不到它 → 找相关页面加链接
+- **出链 0**：它不链向任何地方 → 补出链
+
+已知孤岛见 `internal-link-audit.md` 第 4 节。
+
+## 各页面类型的内链要求
+
+| 页面类型 | 最少出链 | 应包含的目标 |
+|---|---|---|
+| 产品详情页 | 5+ | 分类页 1、相关产品 4、行业页 1-2、工艺页 1-2、案例 1 |
+| 分类页 | 3+ | 各产品、相关工艺页、相关行业页 |
+| 工艺页 | 3+ | 其他工艺页、材料页、定制方案、相关产品分类 |
+| 行业页 | 3+ | 分类页、featuredProducts、相关工艺页、案例页 |
+| 案例页 | 3-5 | 相关产品 3-5、工艺页 2-3、相关案例 2-3 |
+| 博客文章 | 5 | 相关博客 3+、相关产品 2+ |
+| 博客列表 | 3+ | 各文章、指南页 |
+| /en/contact | 3+ | 产品、材料、工艺、案例、博客（当前是单向 sink） |
+| /en/quote | 3+ | 材料、工艺、相关产品（当前是孤岛） |
+
+## 输出格式
+
+```
+## 内链审计 — <页面或范围>
+
+### 死链
+| 链接来源 | 目标 | 状态码 | 建议 |
+
+### 缺前缀
+| 文件:行 | 当前 href | 应为 |
+
+### 孤岛
+| 页面 | 类型（入链0/出链0）| 建议链接目标 |
+
+### 建议（待批准）
+| # | 来源 | 目标 | 锚文本 | 理由 | 风险 |
+```

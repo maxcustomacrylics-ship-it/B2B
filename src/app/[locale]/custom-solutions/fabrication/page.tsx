@@ -7,19 +7,19 @@ import InquiryForm from "@/components/products/InquiryForm";
 import { services } from "@/data/services";
 
 export const metadata: Metadata = {
-  title: "Custom Acrylic Fabrication | AcrylicPro Custom",
+  title: "Custom Acrylic Fabrication",
   description: "Full in-house acrylic fabrication — laser cutting, CNC machining, diamond polishing, UV printing, hot bending, bonding, assembly, and packaging.",
 };
 
 export default function FabricationPage() {
   return (
     <Container className="py-12">
-      <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Custom Solutions", href: "/custom-solutions" }, { label: "Fabrication" }]} />
-      <SectionHeading title="Custom Acrylic Fabrication" subtitle="Complete in-house manufacturing capabilities. Every process under one roof — faster turnaround, better quality control, lower cost." />
+      <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Solutions", href: "/en/custom-solutions" }, { label: "Fabrication" }]} />
+      <SectionHeading as="h1" title="Custom Acrylic Fabrication" subtitle="Complete in-house manufacturing capabilities. Every process under one roof — faster turnaround, better quality control, lower cost." />
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {services.map((s) => (
-          <Link key={s.slug} href={`/manufacturing/${s.slug}`} className="group rounded-xl border border-border bg-white p-6 hover:shadow-md hover:border-primary-200 transition-all">
+          <Link key={s.slug} href={`/en/services/${s.slug}`} className="group rounded-xl border border-border bg-white p-6 hover:shadow-md hover:border-primary-200 transition-all">
             <h3 className="font-semibold text-foreground group-hover:text-primary-600 transition-colors">{s.title}</h3>
             <p className="mt-2 text-sm text-muted">{s.description}</p>
             <ul className="mt-3 flex flex-wrap gap-1.5">

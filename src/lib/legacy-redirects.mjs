@@ -77,6 +77,24 @@ const LEGACY_REDIRECTS = [
   ["/materials/extruded-acrylic", "/materials"],
   ["/materials/petg", "/materials"],
   ["/materials/pvc-foam-board", "/materials"],
+
+  // ── Duplicate content (both copies returned 200 with self-referencing
+  //    canonicals, so they competed with each other) ──
+  ["/cases", "/projects"],
+  ["/products/1", "/products/acrylic-shoe-box"],
+  ["/products/display-shelf-2", "/products/display-shelf"],
+
+  // ── The slug contains a raw "&", which the route cannot decode ──
+  ["/products/acrylic-&-wood-trophy", "/products/custom-shaped-acrylic-trophy"],
+];
+
+/**
+ * Path-pattern redirects, applied alongside the exact-match list.
+ * ":slug" is a Next.js path parameter.
+ */
+const LEGACY_REDIRECT_PATTERNS = [
+  // /cases/{slug} duplicated /projects/{slug} — same data, same content.
+  ["/cases/:slug", "/projects/:slug"],
 ];
 
 export function getLegacyRedirects() {
@@ -86,6 +104,11 @@ export function getLegacyRedirects() {
     rules.push({ source, destination, permanent: true });
     // Locale-prefixed variant — next-intl redirects /x → /en/x, so the
     // explicit rule is needed for /en/x to reach the target directly.
+    rules.push({ source: `/en${source}`, destination: `/en${destination}`, permanent: true });
+  }
+
+  for (const [source, destination] of LEGACY_REDIRECT_PATTERNS) {
+    rules.push({ source, destination, permanent: true });
     rules.push({ source: `/en${source}`, destination: `/en${destination}`, permanent: true });
   }
 

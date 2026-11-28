@@ -11,6 +11,7 @@ import {
   generateBreadcrumbSchema,
 } from "@/lib/schema";
 import { safeJsonLd } from "@/lib/jsonld";
+import { buildOpenGraph } from "@/lib/opengraph";
 import { getBlogBySlug } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
 import { ArrowLeft } from "lucide-react";
@@ -29,10 +30,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.excerpt,
-    openGraph: {
-      title: `${post.title} | AcrylicPro Custom`,
+    openGraph: buildOpenGraph({
+      title: post.title,
       description: post.excerpt,
-    },
+      path: `/en/blog/${slug}`,
+      images: post.images?.[0] ? [post.images[0]] : undefined,
+      type: "article",
+    }),
   };
 }
 
@@ -57,13 +61,13 @@ export default async function BlogPostPage({ params }: Props) {
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
-            { label: "Blog", href: "/blog" },
+            { label: "Blog", href: "/en/blog" },
             { label: post.title },
           ]}
         />
 
         <Link
-          href="/blog"
+          href="/en/blog"
           className="mt-6 inline-flex items-center gap-2 text-sm text-muted hover:text-primary-600 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
@@ -134,12 +138,16 @@ export default async function BlogPostPage({ params }: Props) {
                 });
               }
 
-              // Pre-group consecutive table rows into table blocks
+              // Pre-group consecutive table rows and bullet lists into blocks
               const lines = post.content.split("\n");
-              const blocks: { type: "line" | "table"; data: string | string[] }[] = [];
+              const blocks: {
+                type: "line" | "table" | "list";
+                data: string | string[];
+              }[] = [];
               for (let li = 0; li < lines.length; li++) {
                 const l = lines[li];
                 const isTableRow = /^\|.+\|/.test(l) && l.split("|").filter(Boolean).length >= 2;
+                const isBullet = /^- /.test(l);
                 if (isTableRow) {
                   const group: string[] = [];
                   while (li < lines.length && /^\|.+\|/.test(lines[li])) {
@@ -148,12 +156,33 @@ export default async function BlogPostPage({ params }: Props) {
                   }
                   li--;
                   blocks.push({ type: "table", data: group });
+                } else if (isBullet) {
+                  // Group consecutive bullets so they render inside a real
+                  // <ul> — a bare <li> without a list parent is invalid HTML.
+                  const group: string[] = [];
+                  while (li < lines.length && /^- /.test(lines[li])) {
+                    group.push(lines[li].replace(/^- /, ""));
+                    li++;
+                  }
+                  li--;
+                  blocks.push({ type: "list", data: group });
                 } else {
                   blocks.push({ type: "line", data: l });
                 }
               }
 
               return blocks.map((block, bi) => {
+                // ── List block: consecutive bullets inside a real <ul> ──
+                if (block.type === "list") {
+                  return (
+                    <ul key={`ul-${bi}`} className="ml-5 list-disc space-y-1.5 text-muted leading-relaxed">
+                      {(block.data as string[]).map((item, ii) => (
+                        <li key={`li-${bi}-${ii}`}>{renderInline(item, `li-${bi}-${ii}`)}</li>
+                      ))}
+                    </ul>
+                  );
+                }
+
                 // ── Table block: multi-column markdown table ──
                 if (block.type === "table") {
                   const rows = (block.data as string[]).map(r =>
@@ -235,10 +264,12 @@ export default async function BlogPostPage({ params }: Props) {
                 }
 
                 if (line.startsWith("# ")) {
+                  // Rendered as an h2 — the page already has an h1 with the
+                  // article title, and a second h1 breaks the heading outline.
                   return (
-                    <h1 key={i} className="text-3xl font-bold text-foreground mt-10 mb-4">
-                      {renderInline(line.replace("# ", ""), `h1-${i}`)}
-                    </h1>
+                    <h2 key={i} className="text-3xl font-bold text-foreground mt-10 mb-4">
+                      {renderInline(line.replace("# ", ""), `h2-${i}`)}
+                    </h2>
                   );
                 }
                 if (line.startsWith("## ")) {
@@ -268,13 +299,6 @@ export default async function BlogPostPage({ params }: Props) {
                     <h3 key={i} className="text-xl font-semibold text-foreground mt-6 mb-3">
                       {renderInline(line.replace(/^\*\*\s+/, ""), `h3-${i}`)}
                     </h3>
-                  );
-                }
-                if (line.startsWith("- ")) {
-                  return (
-                    <li key={i} className="ml-4 text-muted leading-relaxed">
-                      {renderInline(line.replace("- ", ""), `li-${i}`)}
-                    </li>
                   );
                 }
                 if (line.trim() === "") return <br key={i} />;
@@ -320,7 +344,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="mt-16 rounded-xl bg-[#0F2744] p-8 text-center text-white max-w-3xl mx-auto">
           <h2 className="text-2xl font-bold">Need a Custom Acrylic Solution?</h2>
           <p className="mt-2 text-blue-200 max-w-xl mx-auto">Our engineering team will review your requirements and provide a detailed quotation within 24 hours.</p>
-          <div className="mt-6"><Link href="/contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50">Request a Quote</Link></div>
+          <div className="mt-6"><Link href="/en/contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50">Request a Quote</Link></div>
         </div>
       </Container>
     </>

@@ -4,6 +4,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import InquiryForm from "@/components/products/InquiryForm";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema, generateOrganizationSchema } from "@/lib/schema";
+import { buildOpenGraph } from "@/lib/opengraph";
 import { SITE_URL } from "@/lib/utils";
 import { getSettings } from "@/lib/data-store";
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
@@ -11,16 +12,17 @@ import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 export const metadata: Metadata = {
   title: "Contact Us — Custom Acrylic Solutions",
   description: "Get in touch for custom acrylic products. Request a quote, upload drawings, or contact our engineering team for project support.",
-  openGraph: {
-    title: "Contact Us | Max Custom Acrylics",
-    description: "Get in touch for custom acrylic products. Request a quote, upload drawings, or contact our engineering team.",
-    type: "website",
-  },
+  openGraph: buildOpenGraph({
+    title: "Contact Us",
+    description:
+      "Get in touch for custom acrylic products. Request a quote, upload drawings, or contact our engineering team.",
+    path: "/en/contact",
+  }),
 };
 
 export default async function ContactPage() {
   const settings = await getSettings();
-  const orgSchema = generateOrganizationSchema();
+  const orgSchema = generateOrganizationSchema(settings);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: SITE_URL },
     { name: "Contact Us", url: `${SITE_URL}/contact` },
