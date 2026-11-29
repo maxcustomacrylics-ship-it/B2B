@@ -24,10 +24,10 @@ import { SITE_URL } from "@/lib/utils";
 
 const SERVICE_INFO = {
   slug: "cnc-machining",
-  name: "Precision CNC Acrylic Machining Services",
+  name: "CNC Machining for Acrylic Parts",
   description:
     "Multi-axis CNC machining for 3D acrylic parts — contouring, beveling, drilling, tapping. Engineering review, quality inspection, worldwide delivery.",
-  breadcrumbLabel: "Precision CNC Acrylic",
+  breadcrumbLabel: "CNC Machining for Acrylic",
 };
 
 export const metadata: Metadata = {
@@ -73,9 +73,9 @@ export default async function CncMachiningPage() {
             {/* ========== HERO SECTION ========== */}
       <section className="relative bg-white" aria-labelledby="cnc-machining-hero-heading">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Precision CNC Acrylic" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "CNC Machining for Acrylic" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="cnc-machining-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Precision CNC Acrylic Machining Services</h1>
+            <h1 id="cnc-machining-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">CNC Machining for Acrylic Parts</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Multi-axis CNC routing for 3D acrylic parts including beveled edges, threaded holes and contoured surfaces for structural and industrial applications.</p>
           </div>
         </Container>

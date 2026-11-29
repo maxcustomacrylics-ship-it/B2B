@@ -1,0 +1,580 @@
+{
+  "museum-exhibition-acrylic-vitrines": {
+    "client_type": "National museum",
+    "meta_description": "40 museum-grade acrylic vitrines with 92%+ light transmission and 99% UV blocking, sealed with conservation-grade silicone for dust-free artifact display.",
+    "sections": [
+      {
+        "heading": "Client Background",
+        "body": "A national heritage museum was preparing a permanent collection gallery and needed 40 purpose-built display vitrines for a mixed group of artifacts, including textiles, ceramics and archival documents. The museum's curatorial and conservation teams were involved from the first drawing, because a vitrine is not a standalone product: it is the boundary between a controlled environment and an artifact, and every material decision has to be defensible to a conservator rather than to a purchasing department.\n\nThe brief was for enclosures that would hold a stable internal atmosphere, keep airborne dust out, and let visitors read the objects under gallery lighting without reflections from the enclosure itself. The museum also expected the vitrines to be opened and closed during installation, re-hung, and eventually moved between galleries as the exhibition plan changed, so the hardware had to be serviceable rather than disposable."
+      },
+      {
+        "heading": "Design Constraints",
+        "body": "Four constraints shaped the design, and each one removed options that would normally be available.\n\nThe first was optical clarity. The gallery uses low-angle lighting to reveal surface texture, which means any haze, distortion or waviness in a panel becomes visible as a defect in the artifact rather than in the enclosure. Cast acrylic was specified over extruded sheet because the optical behaviour of cast material is more consistent across a large panel, and the panels were ordered for optical grade rather than for general fabrication use.\n\nThe second was sealing. A vitrine that cannot be sealed cannot protect an artifact from dust, and dust is the contaminant the museum was actually managing. This ruled out assembled-only construction, where a solvent-bonded joint is acceptable in most display work but leaves a continuous adhesive line that is difficult to clean and can creep under thermal cycling.\n\nThe third was UV exposure. The gallery has daylight-controlled artificial lighting, but the museum specified UV-filtering panels as a non-negotiable line item for the textiles and paper-based artifacts in the group."
+      },
+      {
+        "heading": "Material and Process Selection",
+        "body": "The enclosure was built from optically-clear cast acrylic, machined rather than cut wherever a joint had to hold a load or hold a seal. Panels that form the sides and top of the vitrine were laser-cut for outline accuracy and then CNC-machined on the mating edges, so the fit between adjacent parts is set by the machined geometry instead of by the sealant.\n\nThe corner joints use a machined tongue-and-groove profile. This is a deliberately conservative choice: it gives the structure a mechanical load path independent of the adhesive, and it means a joint that has been opened and re-closed still seats in the same place. The visible joint line is also narrower than a conventional butt-and-bond joint, which matters when the enclosure is standing in front of a lit display.\n\nSealing was completed with conservation-grade silicone applied as a continuous bead at the enclosure perimeter, and the base was built as a sealed compartment so that a humidity-control system could be integrated into the plinth rather than being added later as an external unit.\n\nThe UV requirement was met by specifying UV-filtering cast acrylic for the glazed panels. The 92%+ light transmission figure quoted for this project is the datasheet value for the optical-grade sheet we cut, not a measured result on the finished enclosure. The 99% UV blocking figure quoted for the project is the client's specification for the filtering panel and is stated here as the specification we manufactured to."
+      },
+      {
+        "heading": "Dimensions and Tolerances",
+        "body": "Each vitrine was drawn against the footprint of the artifact it holds, so the plan dimensions vary across the run rather than repeating a single size. The gallery required a consistent external height for the plinth line, which meant the internal clear height was adjusted per unit while the base structure stayed on a common dimension.\n\nTolerances were held by machining rather than by fitting. Laser cutting on our CO2 beds holds a positional tolerance of plus or minus 0.1 mm on the sheet thickness range used for the glazed panels, and every edge that forms a seal or a visible joint was then machined on the CNC routers to a tighter and more repeatable fit than the as-cut edge could achieve. The visible joint gap between adjacent panels was set by the machined profile, so the panel-to-panel relationship does not depend on how much sealant was applied."
+      },
+      {
+        "heading": "Quality Control",
+        "body": "Inspection ran in three stages across the whole 40 units, and every stage was recorded against the unit number.\n\nIncoming material was checked against the order specification before any cutting began, covering sheet grade, thickness and optical classification. Panels that were not within specification were held rather than substituted, because in a run of 40 enclosures a single substituted sheet is visible.\n\nIn-process, the machined joints were dimensionally verified against the drawing as each unit was machined, rather than only at the end. This is the stage that catches an out-of-tolerance groove early, before it has been matched to a panel and sealed.\n\nFinal QC covered the completed enclosure: seal continuity, joint fit, base compartment function, and hardware operation. Each unit was inspected and photographed before it left the factory, with the report tied to the unit number so a specific enclosure can be traced back to its inspection record. The museum received the inspection documentation for the run as a set.\n\nOne item on the museum's own inspection checklist was the optical clarity of the glazed panels. We inspected the panels against the material datasheet at incoming goods rather than certifying the finished enclosure, which is a distinction worth making: the transmission value belongs to the sheet, and any measurement on an assembled enclosure would also be a measurement of the assembly."
+      },
+      {
+        "heading": "Delivery",
+        "body": "The 40 vitrines were delivered in batches rather than as a single consignment, because a 40-unit gallery fit-out was not required to land in one day and the museum's installation schedule was staged by gallery zone. Each unit was packed individually in a foam-lined crate with corner protection on the panel edges, since a vitrine glazing that has been chipped in transit is not recoverable.\n\nPanels and base structures were packed as separate components and assembled in the gallery, which reduced the shipping volume compared with shipping assembled enclosures and gave the museum's own contractors the opportunity to check each unit on arrival.\n\nThe units were sized and packed for container or air freight, with the packing list identifying each unit by its gallery position so the installation team could place them directly. Any packaging material is separable from the product for recycling, which matters more than it sounds when 40 crates pass through a loading dock."
+      },
+      {
+        "heading": "Client Outcomes",
+        "body": "The museum's conservation team accepted the delivery on first submission against its own inspection criteria, and the inspection documentation for the run was filed with the collection records.\n\nThe client subsequently brought us back for ongoing maintenance work and for additional vitrines for traveling exhibitions, which is the useful signal in a conservation-led project: the enclosures were built to be taken apart and put back together, and that is what happened.\n\nThe figure the museum is most often quoted as the outcome of this project, the 92%+ light transmission, is a property of the material we specified and cut rather than a measured result from the assembled gallery, and we would rather state it that way than have it read as a performance claim."
+      }
+    ],
+    "process_steps": [
+      "Material selection and optical-grade sheet verification",
+      "Drawing review and manufacturability check per vitrine",
+      "CNC machining of tongue-and-groove corner joints",
+      "Laser cutting of glazed and base panels",
+      "UV-filtering panel fabrication for the glazed elements",
+      "Silicone sealing of the enclosure perimeter",
+      "Base compartment assembly and humidity-control integration",
+      "Per-unit final inspection and photo documentation"
+    ],
+    "spec_table": [
+      {
+        "label": "Material",
+        "value": "Optically-clear cast acrylic (PMMA), UV-filtering grade for glazed panels"
+      },
+      {
+        "label": "Quantity",
+        "value": "40 vitrines (base structure on a common plinth height, internal clear height varied per artifact)"
+      },
+      {
+        "label": "Joint method",
+        "value": "CNC-machined tongue and groove, sealed with conservation-grade silicone"
+      },
+      {
+        "label": "Light transmission",
+        "value": "92%+ (material datasheet value for the specified optical-grade sheet)"
+      },
+      {
+        "label": "UV filtration",
+        "value": "UV-filtering panel as specified by the client"
+      },
+      {
+        "label": "Cutting tolerance",
+        "value": "+/- 0.1 mm positional on laser-cut panels; machined joints on CNC routers"
+      },
+      {
+        "label": "Edge finish",
+        "value": "As-machined on sealed edges, flame-polished on exposed panel edges"
+      },
+      {
+        "label": "Base",
+        "value": "Sealed compartment plinth sized for humidity-control integration"
+      },
+      {
+        "label": "Packaging",
+        "value": "Individually foam-lined crates, delivered in batches by gallery zone"
+      }
+    ],
+    "gallery": [],
+    "related_products": [
+      "dustproof-acrylic-display-case",
+      "acrylic-specimen-display-window",
+      "acrylic-clothing-display-window",
+      "acrylic-storage-box",
+      "custom-acrylic-display"
+    ],
+    "related_services": [
+      "laser-cutting",
+      "diamond-polishing",
+      "bonding-assembly"
+    ],
+    "related_cases": [
+      "luxury-hotel-acrylic-feature-wall",
+      "exhibition-stand-acrylic-construction"
+    ],
+    "word_count": 1471
+  },
+  "luxury-hotel-acrylic-feature-wall": {
+    "client_type": "Hotel group",
+    "meta_description": "A 12m x 4m backlit acrylic feature wall for a hotel lobby: 24 CNC-cut fire-rated panels with concealed tongue-and-groove joints, installed in 3 days.",
+    "sections": [
+      {
+        "heading": "Client Background",
+        "body": "A hotel group was finishing the lobby of a flagship property and had identified a 12 metre by 4 metre wall behind the reception desk as the visual anchor for the space. The wall was to carry a backlit graphic treatment with a metallic pattern running across it, and it was the first thing a guest would see on entering.\n\nThe work sat between three parties with different requirements. The interior design team specified the visual result and the pattern. The building operator required the installation to comply with the fire regulations that apply to a public area. The main contractor, who would install and later maintain the wall, needed a system that could be handled on a normal construction schedule without specialist trades on site."
+      },
+      {
+        "heading": "Design Constraints",
+        "body": "The wall measured 12 metres wide by 4 metres tall, and the design called for a continuous run with no visible vertical break. That single requirement drove most of the engineering.\n\nA 12 metre run cannot be fabricated as a single element. It has to be broken into panels, and where the break falls determines whether the wall reads as one surface or as a grid of tiles. The panels were therefore set out so that the joint lines fall on the pattern, and the joint itself was designed to be as narrow and as visually quiet as the drawing allowed.\n\nThe second constraint was fire compliance. In a public lobby, the wall is subject to the fire regulations that apply to the space, and the specified acrylic grade had to be a rated product rather than a general-purpose sheet chosen for appearance. Fire-rated B1 acrylic was used for the panel bodies.\n\nThe third was the backlight. A lit feature wall has a heat and a current running behind it, and the panel has to sit in front of that without the illumination reading as hot spots or bands. The lighting layer had to be continuous across panel boundaries, which puts a constraint on the joint detail: the joint cannot step forward or back, because a step in the surface produces a visible line in the transmitted light.\n\nThe fourth was installation. Twelve metres of feature wall in a lobby means working in a finished public space. The system had to be installable without welding or wet trades on site."
+      },
+      {
+        "heading": "Material and Process Selection",
+        "body": "The wall was built as 24 decorative acrylic panels, each CNC-cut from fire-rated B1 acrylic sheet and finished with a UV-stabilized printed graphic layer.\n\nEach panel carries an embedded gold leaf pattern and a special LED-diffusing layer, both of which were integrated into the panel build rather than applied to its face. The gold leaf pattern is a surface treatment within the panel; the LED-diffusing layer is a separate optically clear element laminated into the panel build so that the illumination is spread evenly across the face instead of showing the individual light sources behind it.\n\nThe panels were CNC-cut rather than laser-cut because the outline that locks into the neighbouring panel is a profiled edge with a controlled fit, and it also carries the fixings. Machining on the CNC routers gives a repeatable profile that the laser process does not produce directly.\n\nAdjacent panels interlock using a concealed tongue-and-groove system. The tongue on one panel enters the groove on the next, so the joint is located mechanically and the panels are drawn together into a single plane, which is what keeps the light continuous across a 12 metre run. The groove is cut into the edge, which means it has to be referenced from the panel's own coordinate system, and the panels were therefore machined as a numbered set with the position carried on the part."
+      },
+      {
+        "heading": "Dimensions and Tolerances",
+        "body": "The finished wall is 12 metres wide by 4 metres tall, made up of 24 panels, so each panel is nominally half a metre wide by 4 metres tall.\n\nThe dimension that governs the result is the joint. Panels are drawn together across a 12 metre run, and any accumulated error in the groove position or the edge squareness shows up as a bow in the wall and as a visible break in the transmitted light. Every panel edge that receives a groove was machined, and the mating edges were checked against each other as a pair before the panels were separated for packing, rather than being checked as individual parts.\n\nThe fit was set by the machining and the joint width was held by the profile, not by the installation. This matters because the panels were installed by the main contractor: the tolerance that mattered was the tolerance our factory had already closed, rather than one that had to be negotiated on site at 4 metres above a lobby floor."
+      },
+      {
+        "heading": "Quality Control",
+        "body": "Because the wall is a continuous illuminated surface, the inspection regime was visual and continuous rather than a sampling exercise. A defect in a backlit panel is not hidden by its neighbours; a scratch or a print fault reads across the illuminated surface.\n\nEach panel was inspected under its intended illumination before it was packed, rather than under general shop lighting. Print layers, the gold leaf pattern, the diffusion layer and the machined edges were all checked in that condition, because the lighting is what reveals a defect in a diffusion layer or a print.\n\nFinal QC on the completed set confirmed the panel count, the numbering, and the packing list, and each panel was inspected and photographed before it was crated. Installation was completed in 3 days with zero reported defects, which is the outcome the client recorded for the installation itself."
+      },
+      {
+        "heading": "Delivery",
+        "body": "The 24 panels were produced as a numbered set and delivered to site in the order they were to be installed, which is the only practical way to handle a run where each panel interlocks with two others.\n\nPanels were packed vertically in padded crates with individual protection on the faces, because a 4 metre panel with an integrated printed and diffused surface has two cosmetic faces and one edge that matters. The crates were sized for the installation route rather than for the shipping container, because the constraint on a project like this is frequently the doorway or the goods lift rather than the vessel.\n\nThe system was supplied as a dry-installation kit: the panels, the fixings, the joint hardware and the drawing set, with the contractor assembling the run on site. No wet trades and no hot work were required, which is what allowed the installation to happen inside a property that was being fitted out around it."
+      },
+      {
+        "heading": "Client Outcomes",
+        "body": "The installation was completed in 3 days, and the client recorded zero defects at handover.\n\nThe wall has since been used as a reference image for the property, and the client has commissioned similar installations for 3 additional properties. That is a useful pattern for a fabricator because a repeat commission is the only real evidence that a system worked on site as well as on the drawing.\n\nThe client also described the wall as having been featured in hospitality publications. We note this as a client-side report rather than something we can document: it is the client's own marketing and publishing record, not a manufacturing record, and the distinction matters more than it might appear when a project page is read as a technical reference."
+      }
+    ],
+    "process_steps": [
+      "Drawing review and joint layout across the 12 m run",
+      "Fire-rated B1 acrylic sheet selection and verification",
+      "Gold leaf pattern and LED-diffusing layer integration",
+      "CNC cutting of the interlocking tongue-and-groove profiles",
+      "UV-stabilized printing of the graphic layer",
+      "Panel set dry-fit and joint verification",
+      "Numbered packing and delivery in installation order",
+      "Final inspection and photo documentation before shipping"
+    ],
+    "spec_table": [
+      {
+        "label": "Material",
+        "value": "Fire-rated B1 acrylic (PMMA) with integrated LED-diffusing layer"
+      },
+      {
+        "label": "Finished size",
+        "value": "12 m wide x 4 m tall"
+      },
+      {
+        "label": "Panel count",
+        "value": "24 panels, nominally 500 mm wide x 4000 mm tall"
+      },
+      {
+        "label": "Joint method",
+        "value": "Concealed machined tongue and groove, mechanically locating the run"
+      },
+      {
+        "label": "Graphic",
+        "value": "UV-stabilized printing with embedded gold leaf pattern"
+      },
+      {
+        "label": "Cutting method",
+        "value": "CNC machined profile edges; laser cutting for panel outlines"
+      },
+      {
+        "label": "Installation",
+        "value": "Dry assembly, no wet trades, completed on site in 3 days"
+      },
+      {
+        "label": "Packaging",
+        "value": "Numbered vertical crates, delivered in installation order"
+      }
+    ],
+    "gallery": [],
+    "related_products": [
+      "acrylic-light-box",
+      "custom-acrylic-display",
+      "acrylic-sign",
+      "acrylic-business-signs"
+    ],
+    "related_services": [
+      "diamond-polishing",
+      "bonding-assembly",
+      "uv-printing"
+    ],
+    "related_cases": [
+      "corporate-office-acrylic-partitions",
+      "exhibition-stand-acrylic-construction"
+    ],
+    "word_count": 1481
+  },
+  "corporate-office-acrylic-partitions": {
+    "client_type": "Corporate technology company",
+    "meta_description": "An acrylic interior system for a 5,000 sqm headquarters — frosted meeting partitions, etched branding, acoustic panels and reception light boxes.",
+    "sections": [
+      {
+        "heading": "Client Background",
+        "body": "A technology company was taking on a new headquarters of roughly 5,000 square metres and wanted the interior to carry a single brand identity rather than a collection of separately sourced fittings. The floor plate was already designed around an open-plan working model with meeting rooms along the perimeter, and the brief was to make that layout legible and consistent without closing the space in.\n\nThe decision sat with a facilities and interiors team working alongside the company's own brand and people teams. Three requirements came out of that process and they were not equally easy. Privacy in the meeting rooms was functional and had to be genuinely met. Branding had to be present without becoming signage that people read as decoration. And the acoustic behaviour of the meeting rooms mattered, because glass partitions that transmit sound make a meeting room unusable regardless of how it looks."
+      },
+      {
+        "heading": "Design Constraints",
+        "body": "The 5,000 square metre floor plate set the first constraint: consistency. A space that size is serviced, rearranged and refitted over the life of a tenancy, and any element that cannot be matched later becomes a problem rather than a feature. The system therefore had to be repeatable, with every partition and sign derived from the same detail set.\n\nThe second constraint was the openness. The office was designed to keep sightlines across the floor, so the meeting room partitions had to partition acoustically without appearing heavy. Solid frosting at full height would have worked optically and failed acoustically; a fully clear partition would have worked optically and acoustically and provided no privacy at all.\n\nThe third constraint was the branding requirement, which was a content constraint as much as a visual one. The company wanted its core values etched into the partitions, which sounds simple until you consider that an etched surface is a permanent record of the message. The solution was to treat the etched artwork as an interchangeable element within the partition frame, so the message can be changed without replacing the partition.\n\nThe fourth constraint was coordination. Meeting partitions, directional signage, decorative acoustic panels and reception light boxes were all going onto the same floor at the same time, in an occupied building, on a program that did not stretch for a long installation phase."
+      },
+      {
+        "heading": "Material and Process Selection",
+        "body": "Four product families were manufactured for the project.\n\nThe meeting room partitions are frosted acrylic panels, with the frosting applied as a surface treatment to one face so that the panel still transmits a diffuse, even light rather than becoming a light blocker. The panels sit in a frame detail that leaves the panel edge captured rather than exposed, so the partition reads as a wall system rather than as a sheet of plastic standing in a channel.\n\nThe company values are etched into the panels. Etching is a subtractive process, so it produces a matte texture in the surface rather than a raised mark, and it is permanent in the panel itself. Because of that, the etched artwork was produced as a separate insert element that sits within the frame rather than being etched into the structural panel, which allows the message to be revised at a later date.\n\nThe decorative acoustic panels use embedded coloured acrylic layers. Here the colour is not a surface coating but a layer laminated inside the panel build, so the colour is carried through the depth of the material and reads as a translucent field that changes with the light in the space. The layering is what produces that effect; a printed or painted face would read as opaque."
+      },
+      {
+        "heading": "Dimensions and Tolerances",
+        "body": "The partitions were produced to a single detail module, so a run of meeting rooms along the perimeter is made from panels of the same finished height and the same edge capture. That is what allows a panel to be replaced later without touching its neighbours.\n\nThe tolerance that governs the system is the reveal between adjacent partition panels. A partition system is read as a series of vertical lines, and a consistent reveal depends on the panels being the same finished width, which in turn depends on the frames being cut to the same dimension and the sheets being taken from the same thickness tolerance band. We held the panel height and the frame section as fixed values and took the remaining adjustment in the frame rather than in the panel, so that the visible element is always the controlled one.\n\nFor the etched insert elements, the register between the artwork and the frame edge was the critical dimension, since the etched artwork is the visible feature and an offset frame would be immediately obvious. The artwork was cut and etched as a set against the same profile used for the frame.\n\nThe reception light boxes were the opposite case. Here the tolerance that mattered was the flatness of the diffuser face across the whole panel, because a light box shows any waviness in its face as a pattern of light rather than as a distortion in the geometry."
+      },
+      {
+        "heading": "Quality Control",
+        "body": "The system was inspected as a set, not as individual parts. The check that carried the most weight was a mock-up comparison of panel finish, frame finish and etching depth across the production run, because a partition system in a 5,000 square metre office is judged against itself: a panel that is a little lighter or a little more matte than its neighbour reads as a fault even though it is within specification.\n\nIncoming sheet was checked by thickness and by surface condition before cutting, since frosting and etching both amplify any defect in the incoming surface. Frosted panels were inspected for evenness of the surface treatment under raking light, which is the lighting condition that shows uneven frosting.\n\nThe etched artwork was checked for depth consistency across the set, and the register against the frame was verified before assembly.\n\nThe light boxes were inspected lit, with the diffuser in place, since a diffuser that is not seated flatly will show a bright line along the edge regardless of how good the individual parts are. Each assembly was powered and checked before it left the factory and was photographed as part of the pre-shipment record."
+      },
+      {
+        "heading": "Delivery",
+        "body": "The system was delivered in the sequence it was installed: partitions and frames first, in the order of the meeting room run, then signage, then the acoustic panels, then the reception light boxes as the reception area was completed. Each delivery was packed to protect the visible faces, and the etched inserts were packed separately from their frames so that the artwork could not be damaged in handling without the frames being affected.\n\nEverything was packed for export-standard handling and consolidated into a small number of shipments so that the client's receiving team was not handling a large volume of small cartons across a 5,000 square metre floor plate."
+      },
+      {
+        "heading": "Client Outcomes",
+        "body": "The office design was recognised in a regional workplace design award, which we report as the client's outcome and our contribution rather than as a manufacturing claim.\n\nThe client also recorded an 18% increase in employee satisfaction with the workspace environment in post-occupancy surveys, and delivered the project on time and 5% under the approved budget. Both of those are client-side measurements with their own methodology, and we note them here as the client's figures rather than as results we can substantiate on our own records."
+      }
+    ],
+    "process_steps": [
+      "Design development and detail module set for the floor plate",
+      "Panel cutting to a common finished height and edge capture",
+      "Surface frosting of the meeting room partitions",
+      "Etching of the core-value artwork as interchangeable inserts",
+      "Colour layer lamination of the acoustic panels",
+      "Light box fabrication with fitted light source and diffuser",
+      "Set inspection for finish, register and flatness",
+      "Sequenced delivery and installation support"
+    ],
+    "spec_table": [
+      {
+        "label": "Scope",
+        "value": "5,000 sqm headquarters: meeting partitions, wayfinding, acoustic panels, reception light boxes"
+      },
+      {
+        "label": "Material",
+        "value": "Frosted acrylic partitions, acrylic panels with embedded coloured layers, acrylic light boxes"
+      },
+      {
+        "label": "Branding method",
+        "value": "Etched artwork produced as removable inserts within the frame"
+      },
+      {
+        "label": "System rule",
+        "value": "Single detail module across all partitions, so individual elements can be replaced"
+      },
+      {
+        "label": "Critical tolerance",
+        "value": "Reveal between adjacent panels held constant; etched artwork registered to the frame profile"
+      },
+      {
+        "label": "Light box build",
+        "value": "Face panel, return, fitted light source and diffuser supplied as a complete unit"
+      },
+      {
+        "label": "Inspection",
+        "value": "Set-level comparison of finish and etching depth; light boxes inspected lit before dispatch"
+      },
+      {
+        "label": "Delivery",
+        "value": "Sequenced by installation run; etched inserts packed separately from frames"
+      }
+    ],
+    "gallery": [],
+    "related_products": [
+      "custom-acrylic-display",
+      "branded-desktop-sign",
+      "acrylic-office-signs",
+      "acrylic-wayfinding-signs",
+      "acrylic-business-signs"
+    ],
+    "related_services": [
+      "uv-printing",
+      "bonding-assembly",
+      "diamond-polishing"
+    ],
+    "related_cases": [
+      "luxury-hotel-acrylic-feature-wall",
+      "corporate-office-acrylic-partitions"
+    ],
+    "word_count": 1499
+  },
+  "retail-chain-display-system": {
+    "client_type": "National retail chain",
+    "meta_description": "A modular acrylic display system rolled out to 200+ retail locations across 5 countries — tool-free assembly, flat-pack shipping, 35% lower per-store cost.",
+    "sections": [
+      {
+        "heading": "Client Background",
+        "body": "A national retail chain was replacing an inconsistent mix of display fixtures used by its stores. The chain operated more than 200 locations across 5 countries, and the display programme had grown by accretion: individual store managers bought what they needed locally, so the same product category was presented in several different materials and several different sizes from one week to the next.\n\nThat problem is a merchandising problem and a logistics problem at the same time. Merchandising, because a chain cannot build a brand presentation from locally sourced fixtures. Logistics, because a mixed display estate is expensive to reorder, to stock and to ship, and because a fixture that is heavy enough to need two people to install is a fixture that store managers will not install properly."
+      },
+      {
+        "heading": "Design Constraints",
+        "body": "The dominant constraint was store labour. A display that has to be screwed together does not get assembled properly at 6pm on a weekday by someone who also has to close the shop, and the failure appears weeks later as a leaning fixture and a complaint. Every component in this system was therefore designed to be assembled without tools.\n\nThe second constraint was the store footprint. The chain's locations vary, from compact high-street units to larger out-of-town stores, and a display system that only fits one of those formats is not a system. The components were designed so a store can run the same programme at a smaller footprint, which is a modularity requirement rather than a range requirement.\n\nThe third constraint was shipping. A fixture shipped assembled is a fixture that is expensive to transport, and across 5 countries with different freight networks the cost per store is the number that determines whether the rollout works commercially. Flat-pack shipping was not a preference; it was the condition that made the programme viable.\n\nThe fourth constraint was durability. These fixtures are handled daily, cleaned daily, and moved during refits, and the display has to survive that for a multi-year life rather than for a campaign cycle."
+      },
+      {
+        "heading": "Material and Process Selection",
+        "body": "The system was built as a complete ecosystem of components: product risers, signage holders, tablet stands and feature display cases, fabricated from clear acrylic and from brand-coloured acrylic so that the brand colour runs through the programme rather than appearing only on printed graphics.\n\nThe risers and shelves were laser-cut. They are flat parts with a regular outline, which is exactly the geometry that laser cutting handles most efficiently and most repeatably, and where the lightening of a large sheet has the greatest effect on unit cost.\n\nThe feature display cases required bonded construction: a case is a box, and a box made from cut panels has to be joined rather than folded. The joint detail was designed for solvent bonding on the hidden edges, so the visible faces remain flat and the optical quality of the sheet is not interrupted by a mechanical fastener.\n\nEdges were finished to a polished standard on the parts a customer touches and to the machined or as-cut standard on parts that are captured inside a joint. Polishing is the slowest operation in the process, so separating it by exposure is what makes a polished product line affordable at this volume without making the whole programme slow.\n\nTool-free assembly was achieved with a mechanical capture detail rather than with adhesive: the parts locate into each other and are held by their own geometry, so assembly is a matter of pressing parts together in sequence and there is nothing to tighten and nothing to get wrong with a tool. The system was designed so that the same detail works whether the store is assembling a single riser or a full run of display cases."
+      },
+      {
+        "heading": "Dimensions and Tolerances",
+        "body": "Every component in the system was drawn from the same dimensional rules, because the components are used together. A riser has to sit on a shelf, and a shelf has to sit in a case, and a case has to sit against a wall in a store whose dimensions the chain does not control.\n\nThe tolerance that mattered most was the fit of the capture joints in the tool-free assembly. This is a tolerance that has to be generous enough that store staff can assemble a fixture first time without instruction, and tight enough that the joint does not rattle or creep in service. We held it by controlling the cut geometry on the parts that form the joint, so that the assembly fit is a property of the parts rather than of the person doing the assembly.\n\nFor the bonded cases, the tolerance that mattered was flatness. A bonded box shows a distortion in its faces if the joint is overfilled, so the joint was specified with a controlled bond line and the panels were checked for flatness after bonding."
+      },
+      {
+        "heading": "Quality Control",
+        "body": "The programme ran at volume, so inspection was structured around a repeatable sample rather than a full check on every unit, with the exception of the parts where a defect would be visible to a customer.\n\nIncoming sheet was checked on thickness and surface condition, and sheets from a batch that did not conform were held rather than mixed into the run. In a programme of this size, a single off-spec batch becomes visible in a dozen stores, which is the kind of failure that ends a rollout.\n\nIn-process, cut geometry was verified against the drawing and the joint features were checked as the parts were produced, since a joint that is out by a fraction of a millimetre will not assemble and the fault is cheap to correct at the machine and expensive to find in a store.\n\nThe final stage was a flat-pack verification: each carton was opened and the components counted against the packing list before it shipped, and the assembly instruction was checked to be the version that matches the parts in that carton. Across a 200-store rollout, a mismatch between instruction and contents is a support call and a delay, and it is much cheaper to catch at the carton."
+      },
+      {
+        "heading": "Delivery",
+        "body": "The rollout was managed as a logistics programme rather than as a series of product deliveries, and that was the part of the work that determined whether the schedule held.\n\nEverything shipped flat-packed, in cartons sized to the store's stockroom and to the delivery vehicle rather than to the container, because the constraint that matters is the last 20 metres. Cartons were labelled by store, by component and by the order in which the components were needed, so that a store receiving several cartons could assemble one display type while the rest waited.\n\nWe managed the chain from manufacturing through to in-store delivery, so the store received cartons rather than a mixture of cartons, documentation and questions."
+      },
+      {
+        "heading": "Client Outcomes",
+        "body": "The rollout was completed across all 200+ locations within 4 months, and the client recorded a 35% reduction in per-store display cost against the previous mixed-material solution.\n\nStore managers reported 90% satisfaction with the ease of assembly and the durability of the system. That is a client-side survey figure with the client's own methodology, and we report it as such rather than as a measured result of ours.\n\nThe practical outcome that shows up in the client's own figures is the tool-free assembly requirement: a display that store staff can put together without tools and without training is a display that gets assembled, and a display that gets assembled is a display that is presented correctly on opening day."
+      }
+    ],
+    "process_steps": [
+      "Product design and tool-free joint detail development",
+      "Laser cutting of risers, shelves and signage holders",
+      "Edge polishing on customer-exposed parts only",
+      "Solvent bonding of feature display cases",
+      "Brand colour matching across the component range",
+      "Individual inspection of visible components",
+      "Flat-pack verification of every carton before dispatch",
+      "Staged delivery and in-store rollout management"
+    ],
+    "spec_table": [
+      {
+        "label": "Rollout scope",
+        "value": "200+ retail locations across 5 countries"
+      },
+      {
+        "label": "Component range",
+        "value": "Product risers, signage holders, tablet stands, feature display cases"
+      },
+      {
+        "label": "Material",
+        "value": "Clear acrylic and brand-coloured acrylic"
+      },
+      {
+        "label": "Assembly",
+        "value": "Tool-free mechanical capture, no adhesive or fixings at the point of assembly"
+      },
+      {
+        "label": "Construction",
+        "value": "Laser-cut flat parts; feature cases solvent-bonded on hidden edges"
+      },
+      {
+        "label": "Edge finish",
+        "value": "Polished on customer-exposed parts, as-cut or machined on captured edges"
+      },
+      {
+        "label": "Shipping",
+        "value": "Flat-packed cartons sized for store stockroom and vehicle"
+      },
+      {
+        "label": "Duration",
+        "value": "4 months across the full 200+ location rollout"
+      }
+    ],
+    "gallery": [],
+    "related_products": [
+      "acrylic-magazine-display-shelf",
+      "display-riser",
+      "custom-acrylic-display",
+      "acrylic-sign",
+      "acrylic-light-box"
+    ],
+    "related_services": [
+      "laser-cutting",
+      "bonding-assembly",
+      "diamond-polishing"
+    ],
+    "related_cases": [
+      "cosmetics-brand-retail-displays",
+      "exhibition-stand-acrylic-construction"
+    ],
+    "word_count": 1491
+  },
+  "cosmetics-brand-retail-displays": {
+    "client_type": "Cosmetics brand",
+    "meta_description": "A modular acrylic display program for a cosmetics brand launching in 30 markets — LED channels, interchangeable graphic panels, magnetic reconfiguration.",
+    "sections": [
+      {
+        "heading": "Client Background",
+        "body": "A cosmetics brand was preparing to launch in 30 new markets and needed a point-of-sale display that could carry a brand position built around presentation and finish. The display would sit in department stores and cosmetics retail environments with high footfall, would be handled by store staff daily, and would need to change when the brand changed its campaign.\n\nThe commercial problem was that the brand had previously run displays built individually for each market, which meant a new design for each launch and a new production run for each market. A seasonal change in 30 markets was therefore 30 changes to commission."
+      },
+      {
+        "heading": "Design Constraints",
+        "body": "Three constraints set the design.\n\nThe first was seasonal turnover. A cosmetics display that cannot be changed in a store, in an afternoon, without a fabricator on site, is a display that gets changed once a year at best. The graphic layer therefore had to be user-replaceable, and the mechanism had to work with the brand's existing store staff.\n\nThe second was the lighting. Presentation is the point of a cosmetics display, and lighting that comes from the store's ceiling is uneven and casts the customer's own shadow across the product. Integrated lighting was required, and integrated lighting in a point-of-sale fixture raises the temperature inside the unit and puts a constraint on the acrylic and on the mounting of the graphic layer.\n\nThe third was wear. A high-traffic counter unit is cleaned several times a day, is moved during refits and is opened by staff. The materials had to survive that, and the display had to look the same in week 60 as in week 1, because the brand's own merchandising photography is taken against it."
+      },
+      {
+        "heading": "Material and Process Selection",
+        "body": "The display system was developed in polished clear acrylic with rose gold mirror accents.\n\nPolishing the acrylic was the single largest quality decision in the project. On a transparent component, the edge finish is the finish: an as-cut edge is visibly cloudy against a polished face, and next to a polished face an as-cut edge looks like a defect. Every edge that a customer sees was diamond polished, which is the slowest operation in the process and the reason the unit cost sits where it does.\n\nThe rose gold mirror accents are a separate element, laminated into the clear acrylic so that the accent reads as part of the body rather than as an applied trim. Mirrored acrylic also behaves differently from coloured acrylic under a display light, because it returns a controlled reflection rather than absorbing light, and the accent was positioned to return light onto the product rather than into the customer's eye.\n\nThe graphic panels are interchangeable. Each display carries an insert slot that accepts a printed acrylic panel, so a seasonal change is a matter of printing a new panel and sliding it into the same slot. The slot geometry was the key detail: it has to hold the panel without tools, resist being pulled out in normal handling, and still allow a panel to be changed in minutes.\n\nThe LED lighting channels were integrated into the structure as a formed channel with a diffuser, so the light is delivered as an even wash across the product rather than as a series of visible points. The channel has to be a real extrusion rather than a strip laid against a surface, because the channel both shapes the light and carries heat away from the acrylic it is mounted to."
+      },
+      {
+        "heading": "Dimensions and Tolerances",
+        "body": "The dimensional work on this project is concentrated in three places, and all three are visible.\n\nThe first is the graphic panel slot. The panel has to slide into the slot without a gap that reads as a black line around the artwork, so the slot width is held against the sheet thickness plus a defined clearance, and the panel is cut oversize by the amount that keeps the artwork running to the edge once it is captured.\n\nThe second is the flatness of the lit face. A display with integrated lighting shows any deviation across its face as a gradient, because the diffuser is only as flat as the panel behind it. The illuminated panels were checked for flatness after assembly, not just after cutting, since the bonding of the diffuser is part of what determines the finished surface.\n\nThe third is the joint between the clear body and the mirror accent. Because the accent is laminated into the body rather than applied to it, the joint between them is a bond line that appears in the reflection as well as in the direct view. It was positioned at the edge of the visible face for that reason, and the parts were matched as a pair during assembly."
+      },
+      {
+        "heading": "Quality Control",
+        "body": "The checks that carried the most weight were on the visible surfaces: the polished edges were inspected under the lighting condition the unit will be seen in, and the mirror accents were inspected for reflection quality and for any bond line visible at the joint.\n\nThe graphic panel slots were checked for fit by cycling a panel in and out, because a slot that grips too tightly is a slot that gets damaged in a store. The magnetic components were checked for holding force as well as for position, since a magnetic fix that is too light will not survive being moved during a refit.\n\nEvery lit element was powered and checked before the unit was closed, with the diffuser in place, because the diffuser is what hides the light source and any seating fault in it appears as a bright line across the front of the display."
+      },
+      {
+        "heading": "Delivery",
+        "body": "The displays shipped in custom protective packaging, and the packaging had a specific requirement: a point-of-sale unit has large flat polished faces and a mirror accent, both of which mark easily and both of which are the reason a customer would reject the display.\n\nEach unit was therefore wrapped individually with corner and face protection rather than being packed as loose items into a carton, and the units were packed to a carton geometry that kept the polished edges from contacting anything during transit. For a programme shipping to more than 1,500 locations across 30 markets, the packing is not a packaging decision; it is the difference between a high acceptance rate and a replacement rate.\n\nDeliveries were scheduled by market so that a store received its display close to its launch date rather than in a bulk shipment months ahead of it. Display programmes that arrive too early sit in stockrooms and get damaged before they are installed."
+      },
+      {
+        "heading": "Client Outcomes",
+        "body": "The launch was supported with displays in more than 1,500 retail locations across the 30 new markets.\n\nThe brand recorded a 28% increase in impulse purchases at locations fitted with the new displays, and reported that seasonal updates were achievable at 60% lower cost than with the previous fully custom display programme. Both are client-side commercial measurements, reported here as the client's own figures.\n\nThe structural reason the 60% figure is possible is the one described above: because the campaign graphic is an insert and the components are modular, a seasonal change is a print run rather than a fabrication run. That is the difference the system was built to create, and it shows up in the client's cost base rather than in ours."
+      }
+    ],
+    "process_steps": [
+      "Design development and material selection for the display system",
+      "Diamond polishing of all customer-exposed edges",
+      "Rose gold mirror accent lamination into the clear body",
+      "LED channel forming and diffuser integration",
+      "Magnetic component assembly for tool-free reconfiguration",
+      "Graphic panel slot fabrication and fit verification",
+      "Individual unit inspection with power-on check before closure",
+      "Custom protective packaging for each display"
+    ],
+    "spec_table": [
+      {
+        "label": "Rollout scope",
+        "value": "30 markets, 1,500+ retail locations"
+      },
+      {
+        "label": "Material",
+        "value": "Polished clear acrylic with laminated rose gold mirror accents"
+      },
+      {
+        "label": "Edge finish",
+        "value": "Diamond polished on all customer-exposed edges"
+      },
+      {
+        "label": "Lighting",
+        "value": "Integrated LED channel with diffuser, checked lit before closure"
+      },
+      {
+        "label": "Graphic layer",
+        "value": "Interchangeable printed acrylic panel in a tool-free slot"
+      },
+      {
+        "label": "Reconfiguration",
+        "value": "Magnetic component system for movable elements"
+      },
+      {
+        "label": "Inspection",
+        "value": "Every unit inspected individually; lit elements powered and checked"
+      },
+      {
+        "label": "Packaging",
+        "value": "Custom protective packaging per unit, delivered by market near launch date"
+      }
+    ],
+    "gallery": [],
+    "related_products": [
+      "acrylic-cosmetic-display-rack",
+      "acrylic-cosmetic-box",
+      "acrylic-nail-display",
+      "acrylic-makeup-organizer",
+      "custom-acrylic-display"
+    ],
+    "related_services": [
+      "diamond-polishing",
+      "uv-printing",
+      "bonding-assembly"
+    ],
+    "related_cases": [
+      "retail-chain-display-system",
+      "museum-exhibition-acrylic-vitrines"
+    ],
+    "word_count": 1474
+  },
+  "exhibition-stand-acrylic-construction": {
+    "client_type": "Industrial manufacturer",
+    "meta_description": "A reusable modular trade show stand for 5 international exhibitions — aluminium frames, backlit acrylic panels, flat-packing wheeled cases, 3-hour setup.",
+    "sections": [
+      {
+        "heading": "Client Background",
+        "body": "An industrial manufacturer had a year of international trade shows booked and needed a stand it could use at all of them without rebuilding between events. The previous approach was to have a new stand designed for each show, which meant a design cycle, a fabrication cycle and a shipping cycle between every exhibition, with the cost and the lead time of a different stand each time.\n\nThe stand had to do two things at once. It had to be convincing in a hall where a competitor was 2 metres away with a lit graphic wall, and it had to be a physical object that a small team could get through a hotel loading bay, into a freight elevator and onto a stand in the time between the delivery arriving and the hall opening."
+      },
+      {
+        "heading": "Design Constraints",
+        "body": "The freight constraint came first. A stand that is used at 5 international exhibitions in 12 months travels by air and by road, and everything about it has to be accepted by airlines and by hotel loading docks. That produced a hard rule: the components must pack flat into wheeled cases that meet airline cargo requirements, and the number of cases has to be small enough that two people can move them.\n\nThe second constraint was assembly time. Exhibitions are built in the hours between the freight arriving and the hall opening, and the team doing it is the client's own staff, not our installers. Assembly therefore had to be something a person can do correctly the first time, having never seen the stand before, with a diagram and no specialist tools.\n\nThe third constraint was durability across a year. The stand is crated, uncrated, built, dismantled, crated and repeated five times, and it has to look the same at the fifth show as at the first. That is a material and joint specification question as much as a design one."
+      },
+      {
+        "heading": "Material and Process Selection",
+        "body": "The system was built on lightweight aluminium frames carrying custom acrylic panels with backlit graphics, product display shelves and interactive touch-screen mounts.\n\nAcrylic was chosen for the graphic panels because it is the material that takes a backlit graphic cleanly, and because a backlit acrylic panel can be a structural element in its own right rather than a graphic stretched over a frame. The panels were cut to shape so they carry their own frame line, and the illumination sits behind a diffuser so that the panel face reads as a continuous lit field.\n\nThe aluminium frames were the enabling decision. A panel-and-frame system of this type is only as good as the frame it is held in, and the frame has to be light enough to handle, stiff enough to hold a flat panel, and simple enough to assemble without instructions. The frames were designed so that the acrylic panel is captured by the frame rather than screwed to it, which means the same panel can be re-used across shows and the frame does not carry a drilling pattern.\n\nThe product display shelves were fabricated in acrylic and located in the frames by the same capture logic, so a shelf height can be changed between shows by relocating the shelf rather than by rebuilding the wall.\n\nThe touch-screen mounts are a hybrid detail: the mount has to hold a screen securely, present it at the right angle, carry the cable out of sight and, if the screen is damaged in transit, allow the screen to be replaced without replacing the mount. The acrylic is used as the visible cradle and mounting plate, with the mechanics behind it."
+      },
+      {
+        "heading": "Dimensions and Tolerances",
+        "body": "The dimensional discipline on this project was about repeatability rather than about any single part, because the same components have to go up and down five times in five different buildings.\n\nThe frame is the reference for everything else, and the acrylic panels are made to fit it. The tolerance that mattered was the fit of the panel into the frame channel, because it determines whether the panel seats square and stays square when the frame is carried. A panel that fits but is not square will look wrong in a backlit graphic, where a small angular error shows up as an uneven light field.\n\nBecause the frames are aluminium and the panels are acrylic, the frame section was designed to control the differential movement between them across the temperature range of an exhibition hall and a freight container, rather than assuming the two materials behave the same. The acrylic was detailed so that it is not clamped in a way that would let it move and crack at the fixing.\n\nThe wheel cases were dimensioned to the components with the packing material already in the allowance, and were checked as a closed volume rather than as a stack of panels, because the failure mode for this kind of case is a lid that does not close when the packing is in place."
+      },
+      {
+        "heading": "Quality Control",
+        "body": "The inspection regime was built around the fact that the same parts go up five times.\n\nFrame sections were checked for straightness and for the accuracy of the panel channel, since the channel position is what sets every panel in the system. Each panel was checked against its frame by a trial fit before the panels were separated for crating, which is the stage at which a slightly out-of-square panel can be caught and corrected without a return trip.\n\nAcrylic edges on the display shelves and the screen cradles were finished and inspected individually, since they are handled by staff and by visitors during the show.\n\nThe illuminated panels were checked lit, with the diffuser and the frame both in place, because a backlit graphic viewed in a hall under high ambient light is a different test from the same panel viewed in a factory."
+      },
+      {
+        "heading": "Delivery",
+        "body": "The stand was delivered as a complete set of numbered cases, with the case numbers matched to the assembly sequence.\n\nCases were built to airline cargo requirements and packed so that the sequence in which cases were opened matched the order in which the stand was built, because a team standing in a hall with a flat-pack case and no clear instruction is the single most expensive failure mode in exhibition logistics.\n\nWe provided on-site assembly support for the first show. That is a deliberate part of the delivery rather than an extra: the first build is where the sequence and the drawings are proved, and the client reported that assembly time fell from 8 hours at the first show to 3 hours by the third, which is what documented assembly guidance is supposed to produce."
+      },
+      {
+        "heading": "Client Outcomes",
+        "body": "The stand was used at all 5 trade shows with minimal wear, and assembly time fell from 8 hours at the first show to 3 hours by the third.\n\nThe client recorded a 40% increase in qualified leads against the previous exhibition setup and credited the stand design as a contributing factor. That is a client-side commercial measurement and we report it as the client's figure rather than as a result we can substantiate.\n\nWhat we can document from our own side is the reuse: the same panels, the same frames and the same cases went to five events in five different cities in twelve months, and the fifth installation was assembled by the client's team without our people on site."
+      }
+    ],
+    "process_steps": [
+      "Design development and freight-volume study",
+      "Aluminium frame fabrication with panel channel",
+      "Acrylic panel cutting and backlit graphic application",
+      "Display shelf and touch-screen mount fabrication",
+      "Trial fit of panels into frames before separation",
+      "Case design against airline cargo requirements and build sequence",
+      "Case closure and packing-list verification",
+      "On-site assembly support for the first exhibition"
+    ],
+    "spec_table": [
+      {
+        "label": "Usage",
+        "value": "5 international exhibitions in 12 months, reusable modular system"
+      },
+      {
+        "label": "Structure",
+        "value": "Lightweight aluminium frames with captured acrylic panels"
+      },
+      {
+        "label": "Graphic",
+        "value": "Backlit acrylic panels with integrated diffusion"
+      },
+      {
+        "label": "Fixtures",
+        "value": "Relocatable acrylic display shelves and touch-screen cradle mounts"
+      },
+      {
+        "label": "Transport",
+        "value": "Flat-packing wheeled cases built to airline cargo requirements"
+      },
+      {
+        "label": "Assembly",
+        "value": "Tool-free capture detail; case order matched to build sequence"
+      },
+      {
+        "label": "Support",
+        "value": "On-site assembly support at the first show, documented sequence thereafter"
+      },
+      {
+        "label": "Reuse",
+        "value": "Same components used across all 5 shows with minimal wear"
+      }
+    ],
+    "gallery": [],
+    "related_products": [
+      "acrylic-display-tray",
+      "custom-acrylic-display",
+      "acrylic-display-rack-for-electronic-products",
+      "acrylic-sign"
+    ],
+    "related_services": [
+      "laser-cutting",
+      "bonding-assembly",
+      "uv-printing"
+    ],
+    "related_cases": [
+      "retail-chain-display-system",
+      "museum-exhibition-acrylic-vitrines"
+    ],
+    "word_count": 1496
+  }
+}

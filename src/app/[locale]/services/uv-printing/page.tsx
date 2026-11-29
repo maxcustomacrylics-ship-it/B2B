@@ -24,7 +24,7 @@ const SERVICE_INFO = {
   slug: "uv-printing",
   name: "UV Digital Printing on Acrylic",
   description:
-    "Full-color UV flatbed printing directly onto acrylic — vibrant, durable, weather-resistant. CMYK + White ink, up to 2.5m × 1.3m, instant curing for fast turnaround.",
+    "UV flatbed printing on acrylic — CMYK plus white ink, up to 2.5m x 1.3m, instant curing. Full-colour graphics that withstand handling.",
   breadcrumbLabel: "UV Digital Printing",
 };
 

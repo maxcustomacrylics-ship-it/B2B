@@ -4,7 +4,7 @@ export const seedGuides: Guide[] = [
   {
     slug: "buying-guides",
     title: "Buying Guides",
-    desc: "What to look for when sourcing custom acrylic products — from material selection to supplier evaluation.",
+    desc: "What to check when sourcing custom acrylic products — material grade, thickness, tooling, tolerances and how to compare supplier quotes.",
     image: "",
     imageColor: "from-blue-100 to-blue-200/60",
     sections: [
@@ -18,7 +18,7 @@ export const seedGuides: Guide[] = [
   {
     slug: "material-guides",
     title: "Material Guides",
-    desc: "Understand acrylic grades, properties, and how to select the right material for your application.",
+    desc: "Acrylic material guides — cast vs. extruded sheet, grades, thickness selection and how each behaves under load, heat and UV.",
     image: "",
     imageColor: "from-emerald-100 to-emerald-200/60",
     sections: [
@@ -32,7 +32,7 @@ export const seedGuides: Guide[] = [
   {
     slug: "design-ideas",
     title: "Design Ideas",
-    desc: "Inspiration and practical concepts for custom acrylic products across industries and applications.",
+    desc: "Design ideas and practical concepts for custom acrylic products, from retail displays and packaging to signage and exhibition fixtures.",
     image: "",
     imageColor: "from-amber-100 to-amber-200/60",
     sections: [
@@ -46,7 +46,7 @@ export const seedGuides: Guide[] = [
   {
     slug: "manufacturing-tips",
     title: "Manufacturing Tips",
-    desc: "Practical advice for better fabrication, finishing, and quality results in custom acrylic production.",
+    desc: "Practical tips for fabrication and finishing acrylic — nesting, tooling, polishing, bonding and quality checks that reduce rejects.",
     image: "",
     imageColor: "from-purple-100 to-purple-200/60",
     sections: [

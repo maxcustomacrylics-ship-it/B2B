@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Learn how we collect, use, and protect your personal information.",
+  description: "How we collect, use and protect your personal information when you request a quote or contact our team. Read our full privacy policy.",
 };
 
 export default async function PrivacyPage() {

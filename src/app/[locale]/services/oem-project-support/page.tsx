@@ -23,9 +23,9 @@ import { SITE_URL } from "@/lib/utils";
 
 const SERVICE_INFO = {
   slug: "oem-project-support",
-  name: "Acrylic Quality Control & Project Support",
+  name: "Acrylic Quality Control and OEM Support",
   description:
-    "Multi-stage inspection throughout production with documented reports — incoming materials, in-process checks and final QC. Engineering support for custom acrylic projects.",
+    "Acrylic quality control and OEM project support — incoming material checks, in-process inspection and documented final QC reports.",
   breadcrumbLabel: "Acrylic Quality Control",
 };
 
@@ -74,7 +74,7 @@ export default async function QualityControlPage() {
         <Container className="py-12 lg:py-16">
           <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Acrylic Quality Control" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="oem-project-support-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Acrylic Quality Control & Project Support</h1>
+            <h1 id="oem-project-support-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Acrylic Quality Control and OEM Support</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Multi-stage inspection throughout production with documented reports — from incoming materials to pre-shipment approval.</p>
           </div>
         </Container>

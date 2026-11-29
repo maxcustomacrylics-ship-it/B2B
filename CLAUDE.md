@@ -15,8 +15,27 @@ Next.js 14 App Router + TypeScript + Tailwind + next-intl（`/en` 强制前缀�
 
 ## SEO Skills
 
-已安装 5 个开源 SEO Skill 到 `.claude/skills/`（来源：`github.com/younesbenallal/seo-skills`，MIT）。
-Claude Code 原生识别，重启后可在输入框直接调用。
+已安装 5 个开源 SEO Skill（来源：`github.com/younesbenallal/seo-skills`，MIT）。Claude Code 原生识别，
+在输入框打 `/seo-context` 等即可调用。
+
+**安装位置（两处，内容逐字节一致）**：
+
+| 位置 | 作用 |
+|---|---|
+| `C:\Users\82169\.claude\skills\`（用户级） | **生效的关键副本** —— 任何工作目录下都能加载 |
+| `.claude/skills/`（项目级，本仓库内） | 随仓库分发，保证换机器/换人时依赖齐全 |
+
+⚠️ **两处都装的原因**：VSCode 扩展的工作区根目录曾是 `C:\Users\82169`（项目目录的上一级），
+而 Claude Code 的**项目级** skill 只从「会话启动时的 cwd」下的 `.claude/skills/` 读取 ——
+从父目录启动时 `project=[]`，5 个 skill 全部不加载。装到用户级后与 cwd 无关，任何位置都能用。
+
+> **副作用**：从 `acrylic-b2b` 目录启动时，同名 skill 会在斜杠菜单里出现两次
+> （debug 日志：`Loaded 10 unique skills … user: 5, project: 5` → `10 skill dir commands`）。
+> 内容完全一致，功能无影响。若要去重，删掉项目级那一份即可（需确认）。
+>
+> **改 Skill 时记得两边都改**，否则会出现版本漂移。
+> `docs/` 目录被各 SKILL.md 用 `../docs/credentials-and-tooling.md` 相对引用，
+> 必须与 skill 目录同级 —— 复制时别漏。
 
 | Skill | 安装位置 | 功能 | 触发场景 |
 |---|---|---|---|
@@ -47,11 +66,30 @@ Claude Code 原生识别，重启后可在输入框直接调用。
 
 ## 待办
 
-- 第一批 SEO 修复已提交（`bb130b9`），**构建通过但未上线** —— 推送 master 会触发 Vercel 生产部署，需用户确认。
-- 第二批已执行完毕（代码 + SQL），**同样未推送、未部署、未改生产数据**。
-  - ⏳ **待办 1**：在 Supabase SQL Editor 执行 `SEO-Management/batch2-db-migration.sql`
-    （修 3 个坏链接 + 7 个博客 slug + 2 处产品操作；脚本自带备份与回滚）
-  - ⏳ **待办 2**：授权推送 Git + 部署 Vercel
+- 第一批（`bb130b9`）、第二批、第三批**已全部合并到 master 并部署 Vercel**（2026-11-29）。
+- ⏳ **待办 1（必须由用户手动执行）**：在 Supabase SQL Editor **按顺序**跑三个脚本 ——
+  1. `SEO-Management/batch2-db-migration.sql`（7 个博客 slug、1 个产品 slug、删除 lockable-box、3 条坏链接）
+  2. `SEO-Management/batch3-products.sql`（104 个产品的 name / description / category）
+  3. `SEO-Management/batch3-migration.sql`（6 个案例页 title/client/industry、14 篇博客 title/excerpt、
+     settings 的 companyName / heroBadge / guides_data）
+
+  每个脚本都自带备份表、验证查询与回滚语句。**顺序不能反** —— 后两个脚本按第二批改完之后的 slug 定位行。
+- ⏳ **待办 2（真实 bug，非本批范围）**：`.env.local` 里的 `SUPABASE_SERVICE_ROLE_KEY` 是
+  **占位符**（16 字符中文，不是 JWT）。后果是**所有后台写操作（products / blog_posts /
+  case_studies / settings 的保存）都会静默失败** —— 请换成真实的 service role key。
+  目前所有数据库变更只能靠手动跑 SQL 绕过。
 - 技术审计已完成（2026-11-28），11 项发现，见 `audits/technical-audit-2026-11-28/report.html`。
-- 第三批（未开始）：超长 title 39 个、博客内链一律 `target="_blank"`、案例页扩写至 900-1500 词、
-  缺 llms.txt。
+- 第三批已执行完毕（2026-11-29），方案与交付物在 `SEO-Management/`：
+  - `batch3-title-optimization.md` —— 首页双重品牌模板的**根因**（Next.js 的
+    `resolve-metadata.js` 里 `i < metadataItems.length - 2` 守卫会让根 layout 的 template 被跳过）、
+    品牌实体不一致、28 条 title 改写
+  - `batch3-meta-description.md` —— 54 条非产品页 description 逐条改写表
+  - `batch3-blog-link-audit.md` —— 70 条链接**全部** `target="_blank"`（站内其实一条真外链都没有）；
+    另有 12 条锚文本↔目标错配、5 条死链、6 篇重复指向同一 URL
+  - `batch3-project-content-audit.md` —— 6 个案例页扩写方案
+  - `batch3-llms-txt-plan.md` —— 建议做 `public/llms.txt`，但定位为「AI 代理能力说明书」，
+    **不作 SEO KPI**（2026 实测：97% 零请求，Google 明确不用）
+- ⏳ **未处理（需用户单独批准，因为要改正文）**：博客正文里 12 条锚文本↔目标错配、
+  5 篇文章内链不足、6 篇文章重复指向同一 URL。见 `batch3-blog-link-audit.md` §5。
+- ⏳ **未处理**：案例页主图仍有 3 张超过 200 KB（最大 4.3 MB），需压图；
+  各案例页还缺 3-5 张实拍图。

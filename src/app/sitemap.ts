@@ -39,6 +39,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/${LOCALE}/products`, changeFrequency: "weekly" as const, priority: 0.9 },
     { url: `${BASE_URL}/${LOCALE}/projects`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/blog`, changeFrequency: "weekly" as const, priority: 0.8 },
+    // Hub pages that were missing entirely — /en/industries and /en/blog/guides
+    // both returned 404, leaving 20 industry pages and 4 guide pages orphaned.
+    { url: `${BASE_URL}/${LOCALE}/industries`, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${BASE_URL}/${LOCALE}/blog/guides`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/materials`, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${BASE_URL}/${LOCALE}/about`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/contact`, changeFrequency: "monthly" as const, priority: 0.7 },

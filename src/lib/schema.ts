@@ -18,7 +18,11 @@ export function generateOrganizationSchema(settings?: Record<string, string>) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: settings?.companyName || SITE_NAME,
+    // The Organization name is the brand entity search engines key on. It is
+    // taken from the single source of truth rather than the `settings` row:
+    // the seeded settings still carried the previous brand, which split the
+    // entity across two names.
+    name: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.svg`,
@@ -172,12 +176,34 @@ export function generateFAQSchema(
 }
 
 export function generateArticleSchema(post: BlogPost | CaseStudy) {
+  const isBlog = "date" in post;
+  // Case studies had no date column, so they published without a
+  // datePublished value at all. Both dates now come from something real:
+  // the blog post date, or the case study's created_at.
+  const published = isBlog ? post.date : (post as CaseStudy).createdAt;
+  const modified = (post as BlogPost).updatedAt ?? (post as CaseStudy).updatedAt;
+
+  const image = isBlog
+    ? post.images?.[0]
+    : (post as CaseStudy).image;
+  const absoluteImage = image
+    ? image.startsWith("http")
+      ? image
+      : `${SITE_URL}${image.startsWith("/") ? "" : "/"}${image}`
+    : undefined;
+
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
     description: "excerpt" in post ? post.excerpt : post.challenge,
-    datePublished: "date" in post ? post.date : undefined,
+    image: absoluteImage,
+    datePublished: published ? new Date(published).toISOString() : undefined,
+    dateModified: modified
+      ? new Date(modified).toISOString()
+      : published
+      ? new Date(published).toISOString()
+      : undefined,
     author: "author" in post ? { "@type": "Person", name: post.author } : undefined,
     publisher: {
       "@type": "Organization",
@@ -198,5 +224,24 @@ export function generateItemListSchema(
       name: item.name,
       url: item.url,
     })),
+  };
+}
+
+/**
+ * CollectionPage marks a hub that groups same-type child pages (industry
+ * application pages, guide collections). It sits alongside BreadcrumbList so
+ * the hub itself can carry a description.
+ */
+export function generateCollectionPageSchema(opts: {
+  name: string;
+  description: string;
+  url: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
   };
 }

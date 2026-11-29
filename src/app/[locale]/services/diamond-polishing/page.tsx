@@ -23,10 +23,10 @@ import { SITE_URL } from "@/lib/utils";
 
 const SERVICE_INFO = {
   slug: "diamond-polishing",
-  name: "Premium Diamond Edge Polishing for Acrylic",
+  name: "Diamond Edge Polishing for Acrylic",
   description:
-    "Optical-grade diamond polishing for acrylic edges — crystal-clear, glass-like finish. Premium finishing for luxury displays, awards, and high-end retail products.",
-  breadcrumbLabel: "Premium Diamond Edge",
+    "Diamond edge polishing for acrylic — a glass-like transparent finish on cut edges, for displays, awards and retail products that sit close to the eye.",
+  breadcrumbLabel: "Diamond Edge Polishing",
 };
 
 export const metadata: Metadata = {
@@ -72,9 +72,9 @@ export default async function DiamondPolishingPage() {
             {/* ========== HERO SECTION ========== */}
       <section className="relative bg-white" aria-labelledby="diamond-polishing-hero-heading">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Premium Diamond Edge" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Diamond Edge Polishing" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="diamond-polishing-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Premium Diamond Edge Polishing for Acrylic</h1>
+            <h1 id="diamond-polishing-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Diamond Edge Polishing for Acrylic</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Optical-grade edge finishing using progressive diamond abrasives — the premium choice for luxury displays, awards and high-end retail products.</p>
           </div>
         </Container>

@@ -84,6 +84,15 @@ function sanitizeAttributes(tag: string, attrs: string): string {
   if (!allowed) return "";
 
   const out: string[] = [];
+
+  // Only external links open in a new tab. Internal links keep the current
+  // tab so the back button returns to the reading position.
+  const hrefMatch = attrs.match(/href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/i);
+  const currentHref = (hrefMatch?.[1] ?? hrefMatch?.[2] ?? hrefMatch?.[3] ?? "").trim();
+  const isExternalHref =
+    /^https?:\/\//i.test(currentHref) &&
+    !/^https?:\/\/(www\.)?maxcustomacrylics\.com/i.test(currentHref);
+
   // Attributes arrive as `name="value"` or `name='value'` or bare `name`.
   const re = /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*(?:=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
   let m: RegExpExecArray | null;
@@ -102,12 +111,12 @@ function sanitizeAttributes(tag: string, attrs: string): string {
     }
 
     if (name === "target") {
-      out.push('target="_blank"');
+      if (isExternalHref) out.push('target="_blank"');
       continue;
     }
 
     if (name === "rel") {
-      out.push('rel="noopener noreferrer"');
+      if (isExternalHref) out.push('rel="noopener noreferrer"');
       continue;
     }
 

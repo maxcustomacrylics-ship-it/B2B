@@ -9,8 +9,14 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata: Metadata = {
-  title: "Custom Acrylic Products — Max Custom Acrylics",
-  description: "Premium custom acrylic products for retail, commercial and industrial applications. Engineering support, quality inspection, worldwide delivery.",
+  // `absolute` bypasses every template in the stack. The homepage is the one
+  // route whose metadata stack is too short for the locale layout template to
+  // be stashed, so it needs to own its title outright.
+  title: {
+    absolute: "Custom Acrylic Products Manufacturer | Max Custom Acrylics",
+  },
+  description:
+    "Custom acrylic products manufactured from your drawings — laser cutting, CNC machining, UV printing, bonding and polishing. Small-batch MOQ, worldwide delivery.",
 };
 
 export default async function HomePage() {

@@ -122,8 +122,20 @@ export default async function BlogPostPage({ params }: Props) {
                   if (part.startsWith("[")) {
                     const m = part.match(/^\[(.+?)\]\((.+?)\)$/);
                     if (m) {
+                      // Internal links open in the same tab; only genuinely
+                      // external links open a new one. Opening internal links
+                      // in a new tab breaks the back button and splits the
+                      // article → product → enquiry path across tabs.
+                      const isExternal =
+                        /^https?:\/\//i.test(m[2]) &&
+                        !/^https?:\/\/(www\.)?maxcustomacrylics\.com/i.test(m[2]);
                       return (
-                        <a key={`${keyPrefix}-a-${j}`} href={m[2]} target="_blank" rel="noopener noreferrer" className="text-primary-600 hover:underline font-medium">
+                        <a
+                          key={`${keyPrefix}-a-${j}`}
+                          href={m[2]}
+                          {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          className="text-primary-600 hover:underline font-medium"
+                        >
                           {renderInline(m[1], `${keyPrefix}-a-${j}`)}
                         </a>
                       );

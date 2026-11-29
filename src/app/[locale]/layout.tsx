@@ -47,20 +47,20 @@ export async function generateMetadata({
       template: "%s | Max Custom Acrylics",
     },
     description:
-      "Premium custom acrylic products engineered for your business. From design review to worldwide delivery — displays, boxes, signs, trays, and protective products.",
+      "Custom acrylic products engineered for your business. From design review to worldwide delivery — displays, boxes, signs, trays, and protective products.",
     openGraph: {
       type: "website",
       siteName: "Max Custom Acrylics",
       title: "Max Custom Acrylics — Custom Acrylic Solutions",
       description:
-        "Premium custom acrylic products engineered for your business. Engineering support, quality inspection, worldwide delivery.",
+        "Custom acrylic products engineered for your business. Engineering support, quality inspection, worldwide delivery.",
       url: canonical,
       locale: "en_US",
     },
     twitter: {
       card: "summary_large_image",
       title: "Max Custom Acrylics — Custom Acrylic Solutions",
-      description: "Premium custom acrylic products engineered for your business.",
+      description: "Custom acrylic products engineered for your business.",
     },
     robots: { index: true, follow: true },
     alternates: {

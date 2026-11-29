@@ -18,7 +18,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2">
             <Link href="/en" className="text-2xl font-bold text-white tracking-tight">Max Custom Acrylics</Link>
-            <p className="mt-4 text-sm leading-relaxed text-gray-400 max-w-sm">Premium custom acrylic products engineered for your business. From design review to worldwide delivery.</p>
+            <p className="mt-4 text-sm leading-relaxed text-gray-400 max-w-sm">Custom acrylic products engineered for your business. From design review to worldwide delivery.</p>
             <a href="mailto:info@maxcustomacrylics.com" className="mt-5 inline-block text-sm text-gray-400 hover:text-white transition-colors">info@maxcustomacrylics.com</a>
           </div>
 

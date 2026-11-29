@@ -47,15 +47,15 @@ const customizationOptions = [
 
 // ── Category slug mapping ──
 const catMap: Record<string, { title: string; desc: string; oldCats: string[] }> = {
-  "acrylic-displays-2": { title: "Acrylic Displays", desc: "Custom acrylic displays for retail, exhibitions and commercial merchandising.", oldCats: ["acrylic-displays"] },
-  "acrylic-boxes-2": { title: "Acrylic Boxes", desc: "Custom acrylic boxes for display, storage, packaging and commercial applications.", oldCats: ["acrylic-boxes"] },
-  "acrylic-signs-2": { title: "Acrylic Signs", desc: "Custom acrylic signs for branding, offices, retail and hospitality.", oldCats: ["acrylic-signage"] },
-  "acrylic-trays-shelves": { title: "Acrylic Trays & Shelves", desc: "Functional acrylic trays and shelving solutions for retail, office and commercial environments.", oldCats: ["acrylic-home-office"] },
-  "protective-products-2": { title: "Protective Products", desc: "Protective acrylic panels and safety products for commercial and industrial applications.", oldCats: ["acrylic-awards-gifts"] },
-  "acrylic-furniture": { title: "Acrylic Furniture", desc: "Modern acrylic furniture including tables, chairs, shelves and decorative pieces for residential and commercial spaces.", oldCats: ["acrylic-furniture"] },
-  "acrylic-trophies": { title: "Acrylic Trophies", desc: "Custom acrylic trophies, plaques, and recognition awards for corporate events, competitions, and celebrations.", oldCats: ["acrylic-trophies"] },
-  "acrylic-accessories": { title: "Acrylic Accessories", desc: "Premium acrylic accessories including stands, holders, organizers, and decorative accents for retail and home.", oldCats: ["acrylic-accessories"] },
-  "custom-acrylic-products": { title: "Custom Acrylic Products", desc: "From concept to finished product, we manufacture completely customized acrylic products based on your drawings and business requirements.", oldCats: ["custom-acrylic"] },
+  "acrylic-displays-2": { title: "Acrylic Displays", desc: "Custom acrylic displays for retail, exhibitions and merchandising — counters, risers, showcases and branded fixtures in any size, with short lead time.", oldCats: ["acrylic-displays"] },
+  "acrylic-boxes-2": { title: "Acrylic Boxes", desc: "Custom acrylic boxes for display, storage and packaging — jewelry boxes, gift boxes, display cases and bespoke enclosures cut to your drawings.", oldCats: ["acrylic-boxes"] },
+  "acrylic-signs-2": { title: "Acrylic Signs", desc: "Custom acrylic signs for branding, offices, retail and hospitality — logo panels, wayfinding, room numbers and directional signage.", oldCats: ["acrylic-signage"] },
+  "acrylic-trays-shelves": { title: "Acrylic Trays & Shelves", desc: "Custom acrylic trays and shelving for retail, office and commercial use — cut-to-size trays, risers and wall shelves in clear, frosted or color.", oldCats: ["acrylic-home-office"] },
+  "protective-products-2": { title: "Protective Products", desc: "Protective acrylic panels and safety products for commercial and industrial use — machine guards, equipment covers, inspection windows and barriers.", oldCats: ["acrylic-awards-gifts"] },
+  "acrylic-furniture": { title: "Acrylic Furniture", desc: "Modern acrylic furniture for residential and commercial spaces — tables, chairs, shelves and decorative pieces made to your dimensions.", oldCats: ["acrylic-furniture"] },
+  "acrylic-trophies": { title: "Acrylic Trophies", desc: "Custom acrylic trophies, plaques and recognition awards for corporate events, competitions and celebrations — engraved, printed or metal-edged.", oldCats: ["acrylic-trophies"] },
+  "acrylic-accessories": { title: "Acrylic Accessories", desc: "Acrylic stands, holders, organizers and decorative accessories for retail counters, offices and homes — custom sizes, colors and branding.", oldCats: ["acrylic-accessories"] },
+  "custom-acrylic-products": { title: "Fully Custom Acrylic Products", desc: "Fully custom acrylic manufacturing — from your drawings or idea to a finished product, with material selection, prototyping, tooling and QC.", oldCats: ["custom-acrylic"] },
 };
 
 type Props = { params: Promise<{ slug: string }> };

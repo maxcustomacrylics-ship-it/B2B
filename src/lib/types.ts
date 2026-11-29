@@ -85,6 +85,29 @@ export type CaseStudy = {
   results: string;
   image: string;
   featured: boolean;
+  /** Anonymised description of the buyer type (e.g. "National retail chain"). */
+  client_type?: string;
+  /** The real process route for this project — not a shared constant. */
+  process_steps?: string[];
+  /** Manufacturing parameters shown as a spec table. */
+  spec_table?: { label: string; value: string }[];
+  /** Structured long-form body sections, rendered under "Project Detail". */
+  sections?: { heading: string; body: string }[];
+  /** Additional project photos. Currently only one photo per case exists. */
+  gallery?: string[];
+  /** Word count of the rendered body, kept for the content audit. */
+  word_count?: number;
+  /** Slugs of products this project produced. */
+  related_products?: string[];
+  /** Slugs of the service pages involved in this project. */
+  related_services?: string[];
+  /** Slugs of other case studies in the same family. */
+  related_cases?: string[];
+  /** Hand-written meta description (110-160 chars) for the page header. */
+  meta_description?: string;
+  /** Present on records read from Supabase (snake_case columns → camelCase). */
+  createdAt?: string;
+  updatedAt?: string;
 };
 
 export type BlogPost = {
@@ -97,6 +120,8 @@ export type BlogPost = {
   date: string;
   images: string[];
   faq: { question: string; answer: string }[];
+  /** Present on records read from Supabase (snake_case columns → camelCase). */
+  updatedAt?: string;
 };
 
 export type Testimonial = {

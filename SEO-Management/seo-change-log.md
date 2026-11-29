@@ -281,3 +281,106 @@ npm run build             → 通过
 - ⏳ 待推送 Git + 部署 Vercel（需用户明确授权，推 master 会触发生产部署）
 - ⏳ 坏链 #1 的锚文本是「jewelry displays」，但句子讲的是珠宝展示；批准方案指向 `Acrylic Suggestion Box`。若你希望锚文本与目标语义一致，可改为 `/en/products/acrylic-jewelry-box`（同一篇已链过该产品）
 - ⏳ 审计发现 #6（39 个 title 超 60 字符）、#7（博客内链一律 `target="_blank"`）未处理 —— 见下批
+
+---
+
+## 2026-11-29 · 第三批 SEO 修复（Batch 3）
+
+> 执行依据：`SEO-Management/batch3-title-optimization.md`、`batch3-meta-description.md`、
+> `batch3-blog-link-audit.md`、`batch3-project-content-audit.md`（均已获用户批准）
+> ⚠️ **代码已改并构建通过并已推送部署；Supabase 数据变更仍未执行（需用户手动跑 SQL）。**
+
+### 1. 首页 title 双重品牌（根因修复）
+
+- **文件**：`src/app/layout.tsx`、`src/app/[locale]/page.tsx`
+- **根因**：Next.js 的 `resolve-metadata.js` 有 `if (i < metadataItems.length - 2)` 的 stash 守卫 ——
+  首页的 metadata 栈只有 3 层（root / locale / page），**根 layout 的 title.template 会被跳过**，
+  于是 locale layout 的模板又套了一层 → `... | Max Custom Acrylics | AcrylicPro Custom`。
+- **修法**：根 layout 的 `metadata` 改为空对象（去掉模板），首页 title 改成 `title.absolute`
+  —— `absolute` 绕过栈里所有模板。
+- **验证**：`/en` 实测 `<title>Custom Acrylic Products Manufacturer | Max Custom Acrylics</title>`（57 字符，单一品牌）
+
+### 2. 品牌实体统一为 "Max Custom Acrylics"
+
+- **文件**：`src/messages/en.json`、`src/lib/data-store.ts`、`src/lib/schema.ts`、
+  `src/components/providers/SettingsProvider.tsx`、`src/data/settings.json`、
+  `src/data/testimonials.json`、`src/data/testimonials.ts`、`src/components/layout/Footer.tsx`
+- **动机**：Organization schema 的 `name` 与页脚、评价、设置里的品牌名不一致，
+  搜索端会把实体劈成两半。
+- **修法**：`generateOrganizationSchema()` 改为读单一真源 `SITE_NAME`（不再用 settings 行），
+  其余各处的 "AcrylicPro Custom" / "Max Custom Acrylic" 全部统一。
+- **验证**：`/en` 源码中 `AcrylicPro` 出现 **0** 次；Organization schema `name` = "Max Custom Acrylics"
+
+### 3. 标题优化（28 条）
+
+- **首页**（1）：见上
+- **工艺页**（4）：`src/app/[locale]/services/{slug}/page.tsx` 的 `SERVICE_INFO.name`
+  —— 删 "Premium" / "Professional" 零信号词，"&" 改 "and"，`cnc-machining` 改为
+  §2.3 要求的 `{工艺} for Custom Acrylic {用途}` 结构
+- **产品页**（5）：改 `products.name`（同时是 H1 / Product schema / ItemList 条目名 / 网格条目）
+- **博客页**（14）：见 §7 的 SQL
+- **案例页**（6）：见 §7 的 SQL
+- **规范**：Page Title ≤ 43 字符 → 加模板后缀 22 字符后最终 title ≤ 65（用户拍板允许 61-65）
+
+### 4. Meta description 优化（54 条非产品页 + 104 个产品页）
+
+- **非产品页**（54）：行业页 16 + 工艺页 4 + 分类页 9 + 指南页 4 + 案例页 6 + 其它 7 + 首页 1 + 博客 7
+  —— 逐条重写，全部落在 110-160 字符
+- **产品页**（104）：**不改数据库**，改为在 `products` 表的 `description` 字段直接重写（见 §7 的 SQL A），
+  文案全部由该产品自己的 `specs` 派生，不编造参数
+- **生成脚本**：`scripts/batch3-product-content.py`（子句装配 + 110-160 长度收敛 + 去零信号词 + 唯一性校验）
+
+### 5. 博客正文链接不再强制 `_blank`（70 条）
+
+- **文件**：`src/app/[locale]/blog/[slug]/page.tsx`、`src/lib/sanitize-html.ts`
+- **动机**：70 条链接**全部**是站内链接却被强制 `target="_blank"`，而站内**没有一条真外链** ——
+  这条规则从一开始就不该生效。
+- **修法**：改为「仅对站外绝对链接加 `target="_blank" rel="noopener noreferrer"`」，
+  站内链接（含站内绝对 URL）一律不开新窗口。
+- **验证**：抽查博客页，`target="_blank"` 仅剩 1 条（wa.me 外链），39 条站内链接均无 target
+
+### 6. 案例页扩写（6 页，247-284 词 → 1471-1499 词）
+
+- **新增**：`src/data/case-details.json`（结构化正文、规格参数表、实际工艺链、内链）
+  + `src/lib/data-store.ts` 的 `mergeCaseDetails()` 把 JSON 合并到 DB 行上
+- **内容**：每页 7 个板块（客户背景 / 设计约束 / 材料工艺 / 尺寸公差 / 质检 / 交付 / 客户成果），
+  规格参数表 9 行，工艺链每页互不相同（原来 6 页共用同一个模块级常量）
+- **客户信息**：按用户拍板做**刻意匿名化** —— `client` 统一改成客户类型描述
+  （"National museum" / "Hotel group" / …），正文里的 "TechStyle" / "GlobalTech" 一并改成泛指主语
+- **不可验证断言**：百分比类成果（35% / 18% / 28% / 40% / 60%）在正文里一律写成
+  "client reported / client measured" 的归因表述，不再像审计过的数据；
+  museum 的 "92%+ light transmission" 明确写成**材料 datasheet 值**而不是成品实测值。
+- **图片**：主图从裸 `<img>`（无 width/height，违反 §5.5 CLS）改为 `next/image` + 显式宽高
+- **内链**：每页新增 3-5 个产品 + 3 个工艺 + 2 个相关案例（§2.4 要求，原本为 0）
+- **Article schema**：补 `image` / `datePublished` / `dateModified`（§2.4 要求，原本全缺）
+
+### 7. Supabase 数据变更（**尚未执行 —— 需用户手动跑 SQL**）
+
+| 文件 | 内容 | 顺序 |
+|---|---|---|
+| `SEO-Management/batch2-db-migration.sql` | 第二批（7 个博客 slug、1 个产品 slug、删除 lockable-box、3 条坏链接） | **1** |
+| `SEO-Management/batch3-products.sql` | 第三批 A：104 个产品的 name / description / category | **2** |
+| `SEO-Management/batch3-migration.sql` | 第三批 B：6 个案例页、14 篇博客页、settings（companyName / heroBadge / guides_data） | **3** |
+
+> ⚠️ `.env.local` 里的 `SUPABASE_SERVICE_ROLE_KEY` 是**占位符**（16 字符中文，不是 JWT），
+> 所以无法由脚本代跑，只能生成 SQL 交给用户在 Supabase SQL Editor 执行。
+
+### 8. robots.txt / llms.txt / 聚合页
+
+- **删除** `src/app/robots.ts`（metadata route），保留 `public/robots.txt` ——
+  前者只 disallow 了 `/admin/`（匹配不到 `/en/admin`），后者两个都禁
+- **新增** `public/llms.txt`（llms.txt v2 格式，37 条链接），定位为「给 AI 代理的能力说明书」，
+  **不作 SEO KPI**（2026 实测：97% 的 llms.txt 零请求，Google 明确不用）
+- **新增** `src/app/[locale]/industries/page.tsx` 与 `src/app/[locale]/blog/guides/page.tsx`
+  —— 这两个聚合页**线上原本 404**，导致 20 个行业页与 4 个指南页是孤儿页；
+  已同步加入 `sitemap.ts` 与 `navigation.ts`
+
+### 9. 验证
+
+- `npx tsc --noEmit` 通过；`npm run build` 通过
+- 本地生产构建全站爬取（179 个 200 页面）：首页 title 单品牌、robots.txt 为强版本、
+  `/en/industries` 与 `/en/blog/guides` 均 200 且在 sitemap 内、案例页 7 个板块 + 参数表 + 内链齐全、
+  Article schema 带 image/datePublished/dateModified
+- 余下的 description / title 偏差**全部落在待执行的 SQL 范围内**
+  （98 个产品页 + 7 篇博客 + 4 个指南页 + 6 个案例页 + 2 组重名 title）
+

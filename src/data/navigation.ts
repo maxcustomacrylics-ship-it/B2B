@@ -23,8 +23,29 @@ export const mainNav: NavItem[] = [
     ],
   },
   { label: "products", href: `${L}/products` },
+  {
+    label: "industries",
+    href: `${L}/industries`,
+    children: [
+      { label: "Retail Display", href: `${L}/industries/retail-display` },
+      { label: "Cosmetics Display", href: `${L}/industries/cosmetics-display` },
+      { label: "Jewelry Display", href: `${L}/industries/jewelry-display` },
+      { label: "Museum & Art Gallery", href: `${L}/industries/museum-art-gallery` },
+      { label: "Exhibition & Trade Show", href: `${L}/industries/exhibition-trade-show` },
+      { label: "Medical & Healthcare", href: `${L}/industries/medical-healthcare` },
+      { label: "Advertising & Signage", href: `${L}/industries/advertising-signage` },
+      { label: "All Industries", href: `${L}/industries` },
+    ],
+  },
   { label: "projects", href: `${L}/projects` },
-  { label: "resources", href: `${L}/blog` },
+  {
+    label: "resources",
+    href: `${L}/blog`,
+    children: [
+      { label: "All Articles", href: `${L}/blog` },
+      { label: "Guides", href: `${L}/blog/guides` },
+    ],
+  },
   { label: "about", href: `${L}/about` },
   { label: "contact", href: `${L}/contact` },
 ];
@@ -50,8 +71,10 @@ export const footerServices: NavItem[] = [
 
 export const footerCompany: NavItem[] = [
   { label: "About Us", href: `${L}/about` },
+  { label: "Industries", href: `${L}/industries` },
   { label: "Projects", href: `${L}/projects` },
   { label: "Knowledge Center", href: `${L}/blog` },
+  { label: "Guides", href: `${L}/blog/guides` },
   { label: "Contact Us", href: `${L}/contact` },
 ];
 

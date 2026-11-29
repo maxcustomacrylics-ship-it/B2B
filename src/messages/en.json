@@ -15,7 +15,7 @@
   },
   "quote": {
     "title": "Smart Quote Calculator",
-    "subtitle": "Estimate custom acrylic board costs instantly and request a detailed quote.",
+    "subtitle": "Estimate custom acrylic board and product costs, then request a detailed quote. Small-batch MOQ, engineering review, worldwide delivery.",
     "description": "Enter your product parameters and receive a transparent cost estimate for material, cutting, finishing, and delivery planning.",
     "breadcrumbHome": "Home",
     "breadcrumbQuote": "Smart Quote",
@@ -64,7 +64,7 @@
     "email": "info@acrylicb2b.com",
     "hours": "Mon-Fri: 8:00 AM - 6:00 PM (CST)",
     "followUs": "Follow Us",
-    "copyright": "© 2026 AcrylicPro Custom. All rights reserved.",
+    "copyright": "© 2026 Max Custom Acrylics. All rights reserved.",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service"
   },
@@ -76,7 +76,7 @@
       "cta2": "View Products"
     },
     "about": {
-      "title": "Why Choose AcrylicPro",
+      "title": "Why Choose Us",
       "subtitle": "Your trusted partner for custom acrylic board manufacturing",
       "feature1Title": "ISO Certified",
       "feature1Desc": "ISO 9001:2015 certified manufacturing facility with strict quality control processes.",
@@ -185,8 +185,8 @@
     "message": "Chat with us on WhatsApp"
   },
   "schema": {
-    "organizationName": "AcrylicPro Custom",
+    "organizationName": "Max Custom Acrylics",
     "organizationDescription": "Professional B2B acrylic board customization service provider with over 15 years of industry experience.",
-    "websiteName": "AcrylicPro Custom"
+    "websiteName": "Max Custom Acrylics"
   }
 }

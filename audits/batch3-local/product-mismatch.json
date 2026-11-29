@@ -1,0 +1,905 @@
+[
+  {
+    "slug": "acrylic-cake-display-stand",
+    "name": "Acrylic Cake Display Stand",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "cake"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Food-grade acrylic cake display stand for bakeries, cafés, and dessert shops."
+  },
+  {
+    "slug": "acrylic-pet-enclosure-box",
+    "name": "Acrylic Pet Enclosure Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "pet",
+      "enclosure"
+    ],
+    "nameHit": 2,
+    "descHit": 2,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Transparent acrylic pet enclosure for reptiles, insects, amphibians, and small animals."
+  },
+  {
+    "slug": "display-stand",
+    "name": "High End Acrylic Cosmetics Display Rack",
+    "category": "acrylic-displays",
+    "slugTokens": [],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Premium custom acrylic display for retail, exhibition and commercial presentation."
+  },
+  {
+    "slug": "acrylic-jersey-display-rack",
+    "name": "Acrylic Jersey Display Rack",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "jersey"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic jersey display racks designed for showcasing sports jerseys, team uniforms, and collectible apparel in retail stores, exhibitions, sports clubs, "
+  },
+  {
+    "slug": "donation-box",
+    "name": "Acrylic Product Display Case",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "donation"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom acrylic product display cases for retail stores, exhibitions, and showrooms. Durable, crystal-clear, and fully customizable to protect and showcase produ"
+  },
+  {
+    "slug": "display-shelf",
+    "name": "Illuminated Acrylic Display Stand",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "shelf"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom illuminated acrylic display stands for retail stores, exhibitions, and brand promotions. Featuring LED lighting and premium acrylic construction to showc"
+  },
+  {
+    "slug": "display-shelf-2",
+    "name": "UV-resistant Acrylic Protective Cover",
+    "category": "acrylic-awards-gifts",
+    "slugTokens": [
+      "shelf"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Custom UV-resistant acrylic protective covers manufactured from premium UV-stabilized PMMA to protect equipment, displays, control panels, and outdoor devices f"
+  },
+  {
+    "slug": "acrylic-donation-boxes",
+    "name": "Acrylic Donation Boxes",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "donation"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic donation boxes designed for collecting donations, contributions, ballots, tips, and fundraising materials in charities, events, retail stores, sc"
+  },
+  {
+    "slug": "wall-shelf",
+    "name": "Acrylic Protective Cover for Equipment Panel",
+    "category": "acrylic-awards-gifts",
+    "slugTokens": [
+      "wall",
+      "shelf"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Custom acrylic equipment panel covers manufactured from premium cast acrylic (PMMA) to protect control panels, displays, touch screens, instruments, and electro"
+  },
+  {
+    "slug": "lockable-box",
+    "name": "Acrylic Storage Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "lockable"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "acrylic storage boxes for homes, offices, retail stores, and commercial displays. Durable, crystal-clear, and fully customizable for organized storage and styli"
+  },
+  {
+    "slug": "1",
+    "name": "Acrylic Shoe Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Transparent acrylic shoe box for sneaker storage, display, and dust protection."
+  },
+  {
+    "slug": "directional-sign",
+    "name": "Acrylic Business Card Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "directional"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom acrylic business card holders for offices, reception areas, exhibitions, and promotional events. Crystal-clear, durable, and customizable to display busi"
+  },
+  {
+    "slug": "menu-holder",
+    "name": "Acrylic Tissue Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "menu"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom acrylic tissue boxes for hotels, offices, homes, and commercial spaces. Crystal-clear, durable, and stylishly designed to enhance interior décor with cus"
+  },
+  {
+    "slug": "acrylic-basketball-display-case",
+    "name": "Acrylic Basketball Display Case",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "basketball"
+    ],
+    "nameHit": 1,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Large acrylic display case for basketballs, signed memorabilia, and sports collections."
+  },
+  {
+    "slug": "display-riser",
+    "name": "Acrylic Wine Cabinet",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "riser"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom acrylic wine cabinets for homes, restaurants, bars, and wine retailers. Elegant, durable, and fully customizable to display and store wine collections wi"
+  },
+  {
+    "slug": "acrylic-trophy-display-case",
+    "name": "Acrylic Trophy Display Case",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "trophy"
+    ],
+    "nameHit": 1,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Protective acrylic display case for trophies, awards, and memorabilia."
+  },
+  {
+    "slug": "table-sign",
+    "name": "Acrylic Pencil Case",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "table"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom acrylic pencil cases for offices, schools, retail displays, and promotional use. Durable, transparent, and customizable for organized storage with a slee"
+  },
+  {
+    "slug": "packaging-box",
+    "name": "Transparent Acrylic Display Box with Base",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "packaging"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Transparent acrylic display boxes with bases for retail stores, exhibitions, museums, and collectible displays. Crystal-clear, durable, and fully customizable t"
+  },
+  {
+    "slug": "acrylic-makeup-organizer",
+    "name": "Acrylic Makeup Organizer",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "makeup",
+      "organizer"
+    ],
+    "nameHit": 2,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Elegant acrylic organizer for cosmetics, skincare products, and beauty accessories."
+  },
+  {
+    "slug": "sneeze-guard",
+    "name": "Acrylic Equipment Protective Cover",
+    "category": "acrylic-awards-gifts",
+    "slugTokens": [
+      "sneeze",
+      "guard"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "acrylic equipment protective covers for industrial machinery, automation systems, and electronic equipment. Durable, transparent, and precision-made to provide "
+  },
+  {
+    "slug": "acrylic-shoe-boxes",
+    "name": "Acrylic Shoe Boxes",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "shoe"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic shoe boxes designed for storing, protecting, and displaying sneakers, shoes, and footwear collections in homes, retail stores, showrooms, and com"
+  },
+  {
+    "slug": "acrylic-food-boxes",
+    "name": "Acrylic Food Boxes",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "food"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic food boxes designed for displaying, storing, and protecting packaged foods, bakery products, snacks, and promotional food items in retail and hos"
+  },
+  {
+    "slug": "safety-screen",
+    "name": "Acrylic Spherical Protective Cover",
+    "category": "acrylic-awards-gifts",
+    "slugTokens": [
+      "safety",
+      "screen"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "acrylic spherical protective covers for machinery, lighting, instruments, and display equipment. Crystal-clear, impact-resistant, and precision-crafted for reli"
+  },
+  {
+    "slug": "classic-acrylic-nightstand",
+    "name": "Classic Acrylic Nightstand",
+    "category": "acrylic-furniture",
+    "slugTokens": [
+      "classic",
+      "nightstand"
+    ],
+    "nameHit": 2,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Classic acrylic nightstands feature a timeless design with transparent acrylic construction, offering a clean, elegant look that complements modern, minimalist,"
+  },
+  {
+    "slug": "brochure-holder",
+    "name": "Acrylic Display Rack for Electronic Devices",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "brochure"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom acrylic display racks for electronic devices in retail stores, exhibitions, and showrooms. Durable, crystal-clear, and fully customizable to showcase sma"
+  },
+  {
+    "slug": "acrylic-raffle-box",
+    "name": "Acrylic Raffle Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "raffle"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic raffle boxes designed for collecting raffle tickets, entries, ballots, and promotional materials at events, fundraisers, retail promotions, trade"
+  },
+  {
+    "slug": "acrylic-heat-bending-stand",
+    "name": "Acrylic Desktop Stand Sign",
+    "category": "acrylic-signage",
+    "slugTokens": [
+      "heat",
+      "bending"
+    ],
+    "nameHit": 0,
+    "descHit": 2,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Custom acrylic heat-bending stands for retail displays, product merchandising, exhibitions, and countertop presentations."
+  },
+  {
+    "slug": "counter-display",
+    "name": "Acrylic Industrial Products",
+    "category": "custom-acrylic",
+    "slugTokens": [
+      "counter"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Custom acrylic industrial products for manufacturing, automation, laboratory, and engineering applications. Precision-crafted, durable, and fully customizable t"
+  },
+  {
+    "slug": "machine-guard",
+    "name": "Acrylic protective face shield",
+    "category": "acrylic-awards-gifts",
+    "slugTokens": [
+      "machine",
+      "guard"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "High-definition acrylic protective face shields for machinery, industrial equipment, and safety applications. Crystal-clear, impact-resistant, and precision-cra"
+  },
+  {
+    "slug": "acrylic-suggestion-box",
+    "name": "Acrylic Suggestion Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "suggestion"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic suggestion boxes designed for collecting customer feedback, employee suggestions, ballots, comments, and survey forms in offices, schools, hotels"
+  },
+  {
+    "slug": "acrylic-cosmetic-box",
+    "name": "Acrylic Cosmetic Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "cosmetic"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic cosmetic boxes designed for storing, organizing, and displaying makeup, skincare products, perfumes, and beauty accessories in homes, salons, ret"
+  },
+  {
+    "slug": "display-box",
+    "name": "High-end Acrylic Display Case",
+    "category": "acrylic-displays",
+    "slugTokens": [],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "high-end acrylic display cases for luxury retail, museums, exhibitions, and collectibles. Premium-quality, crystal-clear, and fully customizable to showcase val"
+  },
+  {
+    "slug": "acrylic-ballot-box",
+    "name": "Acrylic Ballot Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "ballot"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Secure acrylic ballot box for voting, raffles, surveys, and public events."
+  },
+  {
+    "slug": "acrylic-clothing-display-window",
+    "name": "Acrylic Clothing Display Window",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "clothing",
+      "window"
+    ],
+    "nameHit": 2,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic display window for retail products, collectibles, exhibitions, and premium product showcases."
+  },
+  {
+    "slug": "wall-sign",
+    "name": "Hotel Acrylic Storage Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "wall"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom hotel acrylic storage boxes for guest rooms, reception areas, and hospitality spaces. Durable, crystal-clear, and customizable for organized storage with"
+  },
+  {
+    "slug": "acrylic-storage-box",
+    "name": "Acrylic Storage Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic storage boxes designed for organizing and protecting cosmetics, jewelry, stationery, collectibles, accessories, and household items with a clear "
+  },
+  {
+    "slug": "magnetic-acrylic-display",
+    "name": "Magnetic Acrylic Display",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "magnetic"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom magnetic acrylic displays designed for retail, exhibitions, offices, and commercial environments, offering a secure and elegant way to showcase products,"
+  },
+  {
+    "slug": "acrylic-keychain",
+    "name": "Acrylic Keychain",
+    "category": "acrylic-accessories",
+    "slugTokens": [
+      "keychain"
+    ],
+    "nameHit": 1,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic keychains designed for promotional giveaways, souvenirs, brand merchandise, and personalized gifts, offering lightweight, durable, and colorful c"
+  },
+  {
+    "slug": "custom-acrylic-tray",
+    "name": "Floating Illuminated Acrylic Billboard",
+    "category": "custom-acrylic",
+    "slugTokens": [
+      "tray"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Custom floating illuminated acrylic billboards for retail stores, commercial spaces, and brand displays. Featuring LED edge lighting and premium acrylic for eye"
+  },
+  {
+    "slug": "acrylic-ornaments",
+    "name": "Acrylic Ornaments",
+    "category": "acrylic-accessories",
+    "slugTokens": [
+      "ornaments"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic ornaments designed for home décor, holiday decorations, gifts, events, and promotional applications, offering lightweight, durable, and visually "
+  },
+  {
+    "slug": "oem-acrylic-product",
+    "name": "Office Acrylic Partition",
+    "category": "custom-acrylic",
+    "slugTokens": [
+      "oem"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Custom office acrylic partitions for workplaces, reception areas, and commercial spaces. Durable, transparent, and customizable to provide privacy, safety, and "
+  },
+  {
+    "slug": "colored-acrylic-box",
+    "name": "Colored Acrylic Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "colored"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom colored acrylic boxes designed for storage, display, packaging, and promotional applications, offering vibrant colors, durability, and a modern appearanc"
+  },
+  {
+    "slug": "acrylic-gift-boxes",
+    "name": "Acrylic Gift Boxes",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "gift"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic gift boxes designed for premium packaging, promotional gifts, wedding favors, retail products, and special occasions, offering a clear and elegan"
+  },
+  {
+    "slug": "acrylic-color-swatch-display-rack",
+    "name": "Acrylic Color Swatch Display Rack",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "color",
+      "swatch"
+    ],
+    "nameHit": 2,
+    "descHit": 2,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic color swatch display racks designed for organizing and showcasing color samples, material swatches, and finish collections in showrooms, retail s"
+  },
+  {
+    "slug": "storage-box",
+    "name": "Acrylic Cosmetic Display Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic cosmetic display boxes for retail stores, beauty salons, and brand promotions. Durable, crystal-clear, and fully customizable to showcase skincar"
+  },
+  {
+    "slug": "high-grade-acrylic-table",
+    "name": "Custom Acrylic Table",
+    "category": "acrylic-furniture",
+    "slugTokens": [
+      "high",
+      "grade",
+      "table"
+    ],
+    "nameHit": 1,
+    "descHit": 2,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Custom high-grade acrylic tables for luxury homes, hotels, offices, retail spaces, and commercial interiors."
+  },
+  {
+    "slug": "acrylic-specimen-display-window",
+    "name": "Acrylic Specimen Display Window",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "specimen",
+      "window"
+    ],
+    "nameHit": 2,
+    "descHit": 2,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic specimen display window for showcasing biological samples, educational models, collectibles, and scientific exhibits."
+  },
+  {
+    "slug": "dustproof-acrylic-display-case",
+    "name": "Dustproof Acrylic Display Case",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "dustproof"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom dustproof acrylic display cases for collectibles, models, retail stores, and exhibitions. Crystal-clear, durable, and designed to protect displayed items"
+  },
+  {
+    "slug": "acrylic-pet-breeding-box",
+    "name": "Acrylic Pet Breeding Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "pet",
+      "breeding"
+    ],
+    "nameHit": 2,
+    "descHit": 2,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic pet breeding boxes designed for safe observation, temporary housing, and breeding environments for small pets and reptiles, providing clear visib"
+  },
+  {
+    "slug": "logo-sign",
+    "name": "Acrylic Coin Display Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "logo"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom acrylic coin display boxes for collectors, museums, exhibitions, and retail displays. Crystal-clear, durable, and fully customizable to protect and showc"
+  },
+  {
+    "slug": "acrylic-figurine-display-stand",
+    "name": "Acrylic Figurine Display Stand",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "figurine"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic figurine display stands designed for showcasing collectible figures, action figures, anime models, statues, and merchandise with a clear, durable"
+  },
+  {
+    "slug": "pop-display",
+    "name": "Acrylic Precision Parts",
+    "category": "custom-acrylic",
+    "slugTokens": [
+      "pop"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Custom acrylic precision parts for industrial, medical, laboratory, and automation applications. Precision-machined with tight tolerances, excellent clarity, an"
+  },
+  {
+    "slug": "acrylic-cigar-boxes",
+    "name": "Acrylic Cigar Boxes",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "cigar"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic cigar boxes designed for storing and displaying cigars, providing a clear, elegant, and durable packaging solution for cigar retailers, collector"
+  },
+  {
+    "slug": "acrylic-business-card-holder",
+    "name": "Acrylic Business Card Holder",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "business",
+      "card"
+    ],
+    "nameHit": 2,
+    "descHit": 2,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic business card holders designed for offices, reception desks, retail counters, exhibitions, and trade shows, providing an elegant and organized wa"
+  },
+  {
+    "slug": "acrylic-jewelry-box",
+    "name": "Acrylic Jewelry Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "jewelry"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic jewelry boxes designed for storing and displaying rings, earrings, necklaces, bracelets, watches, and other accessories in retail stores, boutiqu"
+  },
+  {
+    "slug": "acrylic-medicine-storage-box",
+    "name": "Acrylic Medicine Storage Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "medicine"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Durable acrylic medicine storage box for organizing medications and medical supplies."
+  },
+  {
+    "slug": "acrylic-baseball-display-case",
+    "name": "Acrylic Baseball Display Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "baseball"
+    ],
+    "nameHit": 1,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Clear acrylic display case for protecting and showcasing baseballs and sports memorabilia."
+  },
+  {
+    "slug": "name-plate",
+    "name": "Acrylic Ornament Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "name",
+      "plate"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": false,
+    "description": "Custom acrylic ornament boxes for gifts, collectibles, retail displays, and home decoration. Crystal-clear, durable, and customizable to protect and showcase or"
+  },
+  {
+    "slug": "acrylic-refrigerator-magnets",
+    "name": "Acrylic Refrigerator Magnets",
+    "category": "acrylic-accessories",
+    "slugTokens": [
+      "refrigerator",
+      "magnets"
+    ],
+    "nameHit": 2,
+    "descHit": 2,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic refrigerator magnets designed for promotional gifts, souvenirs, brand merchandise, and decorative applications, offering colorful, durable, and l"
+  },
+  {
+    "slug": "acrylic-barrier",
+    "name": "Custom Acrylic Protective Cover",
+    "category": "custom-acrylic",
+    "slugTokens": [
+      "barrier"
+    ],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": false,
+    "categoryMatch": true,
+    "description": "Custom acrylic spherical protective covers for machinery, lighting, instruments, and display equipment. Crystal-clear, impact-resistant, and precision-crafted f"
+  },
+  {
+    "slug": "acrylic-product-display-sign",
+    "name": "Acrylic Product Display Sign",
+    "category": "acrylic-displays",
+    "slugTokens": [],
+    "nameHit": 0,
+    "descHit": 0,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic product display signs designed for retail stores, supermarkets, exhibitions, and commercial environments, providing a clear and professional way "
+  },
+  {
+    "slug": "acrylic-display-rack-for-electronic-products",
+    "name": "Acrylic Display Rack for Electronic Products",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "electronic"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic display racks designed for electronic products, providing a durable and modern solution for showcasing smartphones, tablets, headphones, smart de"
+  },
+  {
+    "slug": "acrylic-candy-box",
+    "name": "Acrylic Candy Box",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "candy"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Food-grade acrylic candy box for displaying candies, snacks, and confectionery products."
+  },
+  {
+    "slug": "acrylic-cosmetic-display-rack",
+    "name": "Acrylic Cosmetic Display Rack",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "cosmetic"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic cosmetic display racks designed for showcasing skincare, makeup, perfumes, and beauty products in retail stores, salons, exhibitions, and promoti"
+  },
+  {
+    "slug": "acrylic-creative-display-window",
+    "name": "Acrylic Creative Display Window",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "creative",
+      "window"
+    ],
+    "nameHit": 2,
+    "descHit": 2,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic creative display window designed for unique product presentations, artistic showcases, exhibitions, and branded displays."
+  },
+  {
+    "slug": "acrylic-candy-boxes",
+    "name": "Acrylic Candy Boxes",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "candy"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic candy boxes designed for displaying, storing, and packaging candies, chocolates, sweets, and party favors, providing a clear and attractive prese"
+  },
+  {
+    "slug": "acrylic-watch-boxes",
+    "name": "Acrylic Watch Boxes",
+    "category": "acrylic-boxes",
+    "slugTokens": [
+      "watch"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic watch boxes designed for storing, protecting, and displaying watches, luxury timepieces, and accessories in retail stores, boutiques, exhibitions"
+  },
+  {
+    "slug": "acrylic-nail-display",
+    "name": "Acrylic Nail Display",
+    "category": "acrylic-displays",
+    "slugTokens": [
+      "nail"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic nail displays designed for showcasing nail tips, nail art samples, polish colors, and manicure designs in beauty salons, nail studios, retail sto"
+  },
+  {
+    "slug": "custom-acrylic-storage-cabinets",
+    "name": "Custom Acrylic Storage Cabinets",
+    "category": "acrylic-furniture",
+    "slugTokens": [
+      "cabinets"
+    ],
+    "nameHit": 1,
+    "descHit": 1,
+    "nameMatch": true,
+    "categoryMatch": false,
+    "description": "Custom acrylic storage cabinets for homes, offices, retail stores, hotels, and commercial interiors."
+  }
+]

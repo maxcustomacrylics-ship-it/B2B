@@ -8,6 +8,7 @@ import type { Product, Service, CaseStudy, BlogPost, Guide, Testimonial, Pricing
 import { products as seedProducts } from "@/data/products";
 import { services as seedServices } from "@/data/services";
 import { caseStudies as seedCaseStudies } from "@/data/cases";
+import caseDetailsJson from "@/data/case-details.json";
 import { blogPosts as seedBlogPosts } from "@/data/blogs";
 import { seedGuides } from "@/data/guides";
 import { testimonials as seedTestimonials } from "@/data/testimonials";
@@ -28,8 +29,23 @@ const MSG_DIR = process.env.VERCEL ? "/tmp/messages" : path.join(process.cwd(), 
 // ─── Types ───
 export type Settings = Record<string, string>;
 
+/** Structured case content, keyed by case slug. See src/data/case-details.json. */
+type CaseDetails = {
+  client_type?: string;
+  sections?: { heading: string; body: string }[];
+  process_steps?: string[];
+  spec_table?: { label: string; value: string }[];
+  gallery?: string[];
+  related_products?: string[];
+  related_services?: string[];
+  related_cases?: string[];
+  word_count?: number;
+  meta_description?: string;
+};
+const caseDetails = caseDetailsJson as Record<string, CaseDetails>;
+
 const defaultSettings: Settings = {
-  companyName: "AcrylicPro Custom",
+  companyName: "Max Custom Acrylics",
   phone: "+86 138-0000-0000",
   email: "info@acrylicb2b.com",
   address: "No. 888, Industrial Avenue, Guangzhou, China",
@@ -396,12 +412,46 @@ export async function saveServices(services: Service[]): Promise<void> {
 //  CASE STUDIES
 // ═══════════════════════════════════════════
 
-export async function getCaseStudies(): Promise<CaseStudy[]> {
-  const supabase = await supabaseGet("case_studies");
-  if (supabase) return supabase.map((r) => snakeToCamel(r) as unknown as CaseStudy);
+function readSeedCaseStudies(): CaseStudy[] {
   const fp = path.join(DATA_DIR, "cases.json");
   try { if (fs.existsSync(fp)) return JSON.parse(fs.readFileSync(fp, "utf-8")); } catch {}
   return seedCaseStudies;
+}
+
+export async function getCaseStudies(): Promise<CaseStudy[]> {
+  const supabase = await supabaseGet("case_studies");
+  const list: CaseStudy[] = supabase
+    ? supabase.map((r) => snakeToCamel(r) as unknown as CaseStudy)
+    : readSeedCaseStudies();
+  return list.map(mergeCaseDetails);
+}
+
+/**
+ * Structured case content (long-form sections, the real process route, the
+ * spec table, related links) lives in `src/data/case-details.json` rather
+ * than in the `case_studies` table.
+ *
+ * The table only ever held a fixed set of columns, and adding new ones would
+ * need a migration that has to be run by hand in the Supabase SQL editor.
+ * Keeping the structured part in the repository means it ships with the
+ * deployment and cannot drift out of sync with the template that renders it.
+ */
+function mergeCaseDetails(c: CaseStudy): CaseStudy {
+  const details = caseDetails[c.slug];
+  if (!details) return c;
+  return {
+    ...c,
+    client_type: details.client_type ?? c.client_type,
+    sections: details.sections ?? c.sections,
+    process_steps: details.process_steps ?? c.process_steps,
+    spec_table: details.spec_table ?? c.spec_table,
+    gallery: details.gallery ?? c.gallery,
+    related_products: details.related_products ?? c.related_products,
+    related_services: details.related_services ?? c.related_services,
+    related_cases: details.related_cases ?? c.related_cases,
+    word_count: details.word_count ?? c.word_count,
+    meta_description: details.meta_description ?? c.meta_description,
+  };
 }
 
 export async function getCaseBySlug(slug: string): Promise<CaseStudy | undefined> {

@@ -23,10 +23,10 @@ import { SITE_URL } from "@/lib/utils";
 
 const SERVICE_INFO = {
   slug: "bonding-assembly",
-  name: "Professional Acrylic Assembly & Packaging",
+  name: "Acrylic Bonding and Assembly Services",
   description:
-    "Complete product assembly including hardware integration, bonding, quality inspection and export-ready packaging. Finished goods delivered ready for retail or end use.",
-  breadcrumbLabel: "Professional Acrylic Assembly",
+    "Acrylic bonding and assembly — solvent bonding, mechanical fixing, hardware integration, inspection and export-ready packaging for finished parts.",
+  breadcrumbLabel: "Acrylic Bonding and Assembly",
 };
 
 export const metadata: Metadata = {
@@ -72,9 +72,9 @@ export default async function AssemblyPage() {
             {/* ========== HERO SECTION ========== */}
       <section className="relative bg-white" aria-labelledby="bonding-assembly-hero-heading">
         <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Professional Acrylic Assembly" }]} />
+          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Acrylic Bonding and Assembly" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="bonding-assembly-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Professional Acrylic Assembly & Packaging</h1>
+            <h1 id="bonding-assembly-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Acrylic Bonding and Assembly Services</h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Complete product assembly including hardware integration, bonding, quality inspection and export-ready packaging — finished goods delivered to your door.</p>
           </div>
         </Container>

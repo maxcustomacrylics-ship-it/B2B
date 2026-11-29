@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Our Capabilities",
-  description: "Complete custom acrylic fabrication capabilities under one roof.",
+  description: "Custom acrylic fabrication capabilities under one roof — laser cutting, CNC machining, bonding, polishing, UV printing and OEM support.",
 };
 
 export default function CapabilitiesPage() {

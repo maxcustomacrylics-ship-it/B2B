@@ -7,14 +7,20 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    template: "%s | AcrylicPro Custom",
-    default: "AcrylicPro Custom — B2B Acrylic Board Customization Services",
-  },
-  description:
-    "Professional B2B acrylic board customization service — precision manufacturing, custom cutting, UV printing, and global shipping. ISO certified factory with 15+ years of experience.",
-};
+// The root layout deliberately declares no `title` and no `description`.
+//
+// Two title templates used to live here ("%s | AcrylicPro Custom") and in
+// `src/app/[locale]/layout.tsx` ("%s | Max Custom Acrylics"). Next.js only
+// stashes a template when `i < metadataItems.length - 2`, so on `/en` — whose
+// metadata stack is [root, locale, page] — the locale template was skipped
+// and the root one won, producing "… | Max Custom Acrylics | AcrylicPro
+// Custom". Removing the root template leaves exactly one template in play.
+//
+// The root description was also stale (old brand, "ISO certified", "15+ years
+// of experience") and leaked onto any page without its own description. Every
+// page now declares its own.
+
+export const metadata: Metadata = {};
 
 export default function RootLayout({
   children,

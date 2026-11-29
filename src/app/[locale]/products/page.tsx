@@ -15,15 +15,15 @@ export const metadata: Metadata = {
 };
 
 const categories = [
-  { title: "Acrylic Displays", slug: "acrylic-displays-2", desc: "Custom acrylic displays for retail, exhibitions and commercial merchandising.", color: "from-sky-100 to-sky-200/60", imgKey: "catImg2" },
-  { title: "Acrylic Boxes", slug: "acrylic-boxes-2", desc: "Custom acrylic boxes for display, storage, packaging and commercial applications.", color: "from-indigo-100 to-indigo-200/60", imgKey: "catImg3" },
-  { title: "Acrylic Signs", slug: "acrylic-signs-2", desc: "Custom acrylic signs for branding, offices, retail and hospitality.", color: "from-emerald-100 to-emerald-200/60", imgKey: "catImg4" },
-  { title: "Acrylic Trays & Shelves", slug: "acrylic-trays-shelves", desc: "Functional acrylic trays and shelving solutions for retail, office and commercial environments.", color: "from-amber-100 to-amber-200/60", imgKey: "catImg5" },
-  { title: "Protective Products", slug: "protective-products-2", desc: "Protective acrylic panels and safety products for commercial and industrial applications.", color: "from-purple-100 to-purple-200/60", imgKey: "catImg6" },
-  { title: "Acrylic Furniture", slug: "acrylic-furniture", desc: "Modern acrylic furniture including tables, chairs, shelves and decorative pieces for residential and commercial spaces.", color: "from-teal-100 to-teal-200/60", imgKey: "catImg8" },
-  { title: "Acrylic Trophies", slug: "acrylic-trophies", desc: "Custom acrylic trophies, plaques, and recognition awards for corporate events, competitions, and celebrations.", color: "from-yellow-100 to-yellow-200/60", imgKey: "catImg9" },
-  { title: "Acrylic Accessories", slug: "acrylic-accessories", desc: "Premium acrylic accessories including stands, holders, organizers, and decorative accents for retail and home.", color: "from-orange-100 to-orange-200/60", imgKey: "catImg10" },
-  { title: "Custom Acrylic Products", slug: "custom-acrylic-products", desc: "Fully customized acrylic products designed according to your drawings, ideas and project requirements.", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
+  { title: "Acrylic Displays", slug: "acrylic-displays-2", desc: "Custom acrylic displays for retail, exhibitions and merchandising — counters, risers, showcases and branded fixtures in any size, with short lead time.", color: "from-sky-100 to-sky-200/60", imgKey: "catImg2" },
+  { title: "Acrylic Boxes", slug: "acrylic-boxes-2", desc: "Custom acrylic boxes for display, storage and packaging — jewelry boxes, gift boxes, display cases and bespoke enclosures cut to your drawings.", color: "from-indigo-100 to-indigo-200/60", imgKey: "catImg3" },
+  { title: "Acrylic Signs", slug: "acrylic-signs-2", desc: "Custom acrylic signs for branding, offices, retail and hospitality — logo panels, wayfinding, room numbers and directional signage.", color: "from-emerald-100 to-emerald-200/60", imgKey: "catImg4" },
+  { title: "Acrylic Trays & Shelves", slug: "acrylic-trays-shelves", desc: "Custom acrylic trays and shelving for retail, office and commercial use — cut-to-size trays, risers and wall shelves in clear, frosted or color.", color: "from-amber-100 to-amber-200/60", imgKey: "catImg5" },
+  { title: "Protective Products", slug: "protective-products-2", desc: "Protective acrylic panels and safety products for commercial and industrial use — machine guards, equipment covers, inspection windows and barriers.", color: "from-purple-100 to-purple-200/60", imgKey: "catImg6" },
+  { title: "Acrylic Furniture", slug: "acrylic-furniture", desc: "Modern acrylic furniture for residential and commercial spaces — tables, chairs, shelves and decorative pieces made to your dimensions.", color: "from-teal-100 to-teal-200/60", imgKey: "catImg8" },
+  { title: "Acrylic Trophies", slug: "acrylic-trophies", desc: "Custom acrylic trophies, plaques and recognition awards for corporate events, competitions and celebrations — engraved, printed or metal-edged.", color: "from-yellow-100 to-yellow-200/60", imgKey: "catImg9" },
+  { title: "Acrylic Accessories", slug: "acrylic-accessories", desc: "Acrylic stands, holders, organizers and decorative accessories for retail counters, offices and homes — custom sizes, colors and branding.", color: "from-orange-100 to-orange-200/60", imgKey: "catImg10" },
+  { title: "Custom Acrylic Products", slug: "custom-acrylic-products", desc: "Fully custom acrylic products made from your drawings, ideas and project requirements.", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
 ];
 
 export default async function ProductsPage() {

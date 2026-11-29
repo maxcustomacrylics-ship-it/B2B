@@ -33,7 +33,7 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["cnc-machining","diamond-polishing","uv-printing","oem-project-support"],
   },
   {
-    slug: "cnc-machining", title: "CNC Machining", h1: "Precision CNC Acrylic Machining Services",
+    slug: "cnc-machining", title: "CNC Machining", h1: "CNC Machining for Acrylic Parts",
     metaDesc: "Multi-axis CNC machining for acrylic parts — 3D contouring, beveling, drilling, tapping. Tight tolerances, consistent quality for industrial and commercial applications.",
     intro: "Our CNC machining service handles complex 3D acrylic fabrication that goes beyond flat sheet cutting. With multi-axis CNC routers, we produce beveled edges, V-grooves, drilled and tapped holes, 3D contours, and precision mechanical features. This capability enables sophisticated acrylic components for industrial, commercial, and architectural applications.",
     whatIs: "CNC (Computer Numerical Control) machining uses rotating cutting tools guided by computer programs to remove material from acrylic sheets and blocks. Unlike laser cutting which is limited to 2D profiles, CNC machining can create 3D features including angled edges, pockets, threaded holes, and contoured surfaces. This makes it the preferred method for parts requiring mechanical assembly, structural features, or three-dimensional geometry.",
@@ -54,8 +54,8 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["laser-cutting","diamond-polishing","uv-printing","bonding-assembly"],
   },
   {
-    slug: "diamond-polishing", title: "Diamond Polishing", h1: "Premium Diamond Edge Polishing for Acrylic",
-    metaDesc: "Optical-grade diamond polishing for acrylic edges — crystal-clear, glass-like finish. Premium finishing for luxury displays, awards, and high-end retail products.",
+    slug: "diamond-polishing", title: "Diamond Polishing", h1: "Diamond Edge Polishing for Acrylic",
+    metaDesc: "Diamond edge polishing for acrylic — a glass-like transparent finish on cut edges, for displays, awards and retail products that sit close to the eye.",
     intro: "Diamond polishing delivers the highest quality edge finish available for acrylic products. Using progressively finer diamond abrasives, we achieve optical-grade transparency on cut edges — the clarity rivals the sheet surface itself. This labor-intensive process is the gold standard for luxury retail displays, premium awards, architectural features, and any application where edge appearance is critical.",
     whatIs: "Diamond polishing is a multi-stage abrasive process that progressively smooths acrylic edges using diamond-impregnated tools of increasingly fine grit. Starting with coarse grit to remove cutting marks, the process advances through medium, fine, and ultra-fine stages until the edge achieves optical clarity. The result is a completely transparent, glass-like edge that enhances the premium appearance of acrylic products.",
     overview: {
@@ -75,7 +75,7 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["laser-cutting","cnc-machining","flame-polishing","uv-printing"],
   },
   {
-    slug: "flame-polishing", title: "Flame Polishing", h1: "Professional Acrylic Flame Polishing Services",
+    slug: "flame-polishing", title: "Flame Polishing", h1: "Acrylic Flame Polishing Services",
     metaDesc: "High-quality flame polishing for acrylic edges — glossy, smooth finish. Cost-effective alternative to diamond polishing for production volumes with fast turnaround.",
     intro: "Flame polishing provides an efficient, cost-effective method for achieving glossy, smooth edges on cut acrylic components. Using precisely controlled high-temperature flame, the process melts and reflows the surface layer of cut edges, producing a clean, glossy finish. Ideal for production volumes where diamond polishing lead times or costs would be prohibitive.",
     whatIs: "Flame polishing uses a controlled hydrogen-oxygen or propane-oxygen flame to briefly melt the surface of a cut acrylic edge. As the molten surface cools, it reflows into a smooth, glossy finish. The process is fast — edges can be polished at rates of several meters per minute — making it highly economical for production quantities while still delivering a professional appearance.",
@@ -97,7 +97,7 @@ export const servicePages: ServicePageData[] = [
   },
   {
     slug: "uv-printing", title: "UV Printing", h1: "UV Digital Printing on Acrylic",
-    metaDesc: "Full-color UV flatbed printing directly onto acrylic — vibrant, durable, weather-resistant. CMYK + White ink, up to 2.5m × 1.3m, instant curing for fast turnaround.",
+    metaDesc: "UV flatbed printing on acrylic — CMYK plus white ink, up to 2.5m x 1.3m, instant curing. Full-colour graphics that withstand handling.",
     intro: "Our UV digital printing service delivers stunning full-color graphics printed directly onto acrylic surfaces. Industrial UV flatbed printers apply CMYK and white inks that cure instantly under UV light, producing vibrant, scratch-resistant, and weather-durable results. Perfect for branded retail displays, custom signage, decorative panels, and personalized products.",
     whatIs: "UV digital printing uses piezoelectric print heads to deposit UV-curable inks directly onto acrylic surfaces. The inks are cured instantly by UV LED lamps mounted on the print carriage, creating a durable bond without the need for drying time, lamination, or protective coatings. White ink capability enables printing on clear, colored, and dark acrylic with full opacity control — from transparent effects to solid opaque graphics.",
     overview: {
@@ -117,7 +117,7 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["laser-cutting","cnc-machining","diamond-polishing","oem-project-support"],
   },
   {
-    slug: "thermoforming", title: "Thermoforming", h1: "Acrylic Thermoforming & Heat Bending",
+    slug: "thermoforming", title: "Thermoforming", h1: "Acrylic Thermoforming and Heat Bending",
     metaDesc: "Precision thermoforming and heat bending for acrylic — 3D shapes, curved displays, custom enclosures. Consistent quality with custom jigs and temperature-controlled processes.",
     intro: "Our thermoforming and heat bending services transform flat acrylic sheets into three-dimensional products. Using precision-controlled heating and custom forming jigs, we produce consistent bends, curves, and formed shapes for display products, protective covers, retail fixtures, and architectural elements. From simple 90° bends to complex multi-axis forms, our experienced team delivers accurate, repeatable results.",
     whatIs: "Thermoforming heats acrylic sheet to its softening temperature (typically 140–180°C), making it pliable enough to be shaped over or into a mold. Heat bending uses localized heating along a bend line to create precise angles. Both processes use custom jigs and fixtures to ensure consistent geometry across production runs. Once cooled, the acrylic retains its new shape with full structural integrity.",
@@ -138,7 +138,7 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["laser-cutting","cnc-machining","uv-printing","bonding-assembly"],
   },
   {
-    slug: "bonding-assembly", title: "Bonding & Assembly", h1: "Professional Acrylic Bonding & Assembly",
+    slug: "bonding-assembly", title: "Bonding & Assembly", h1: "Acrylic Bonding and Assembly Services",
     metaDesc: "Seamless solvent bonding and precision assembly for acrylic products — crystal-clear joints, structural strength, hardware integration. Complete product assembly from components to finished goods.",
     intro: "Our bonding and assembly service transforms individual acrylic components into complete, finished products. Using solvent bonding techniques that create molecular-level welds, we produce crystal-clear, structurally sound joints. Combined with hardware integration, quality inspection, cleaning, and packaging, we deliver products ready for retail display, distribution, or end-use installation.",
     whatIs: "Solvent bonding uses a chemical solvent that temporarily dissolves the surface of acrylic components at the joint interface. When the solvent evaporates, the materials re-solidify as a single piece — creating a bond as strong as the acrylic itself. This technique produces completely transparent, bubble-free joints that maintain the optical clarity of the product. For non-acrylic materials or specialized applications, we also use UV-cure and structural adhesives.",

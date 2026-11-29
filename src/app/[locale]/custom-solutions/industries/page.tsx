@@ -8,7 +8,7 @@ import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Industries We Serve",
-  description: "Custom acrylic solutions for 20+ industries — retail, cosmetics, hospitality, medical, electronics, and more. Industry-specific manufacturing with engineering support.",
+  description: "Custom acrylic solutions for 20+ industries — retail, cosmetics, hospitality, medical and electronics. Industry-specific fabrication with engineering review.",
 };
 
 export default function IndustriesPage() {

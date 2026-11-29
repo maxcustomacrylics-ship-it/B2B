@@ -24,7 +24,7 @@ export function useSettings(): Settings {
   const ctx = useContext(SettingsContext);
   if (!ctx) {
     return {
-      companyName: "AcrylicPro Custom",
+      companyName: "Max Custom Acrylics",
       phone: "+86 138-0000-0000",
       email: "info@acrylicb2b.com",
       address: "No. 888, Industrial Avenue, Guangzhou, China",

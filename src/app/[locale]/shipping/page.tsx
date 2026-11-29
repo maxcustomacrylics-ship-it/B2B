@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Shipping Policy",
-  description: "Shipping Policy.",
+  description: "How we ship custom acrylic orders — packaging standards, Incoterms, transit times, and delivery to the US, UK, Canada, Australia and Europe.",
 };
 
 export default async function ShippingPage() {

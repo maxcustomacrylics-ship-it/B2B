@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
-  description: "Terms of Service.",
+  description: "The terms governing use of this site and orders placed with Max Custom Acrylics — warranties, liability, intellectual property and governing law.",
 };
 
 export default async function TermsPage() {
