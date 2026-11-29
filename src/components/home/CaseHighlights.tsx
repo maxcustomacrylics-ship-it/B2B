@@ -22,7 +22,7 @@ export default function CaseHighlights({ cases: propCases }: Props) {
           {cases.slice(0, 3).map((c) => (
             <Link
               key={c.slug}
-              href={`/cases/${c.slug}`}
+              href={`/en/projects/${c.slug}`}
               className="group overflow-hidden rounded-xl bg-white border border-border transition-all hover:shadow-lg"
             >
               <div className="aspect-video bg-gradient-to-br from-primary-100 to-accent-100 flex items-center justify-center">

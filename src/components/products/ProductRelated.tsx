@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Product, ProductImage } from "@/lib/types";
+import { productPath } from "@/lib/urls";
 
 function getImgUrl(img: string | ProductImage): string {
   return typeof img === "string" ? img : img.src;
@@ -18,7 +19,7 @@ export default function ProductRelated({ current, allProducts }: { current: Prod
       <p className="text-gray-500 text-sm mb-6">Explore more products in this category.</p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {related.map((p) => (
-          <Link key={p.slug} href={`/products/${p.slug}`} className="group rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+          <Link key={p.slug} href={productPath(p.slug)} className="group rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
             <div className="aspect-[4/3] bg-gradient-to-br from-blue-50 to-blue-200/50 flex items-center justify-center">
               {p.images?.[0] ? (
                 <img src={getImgUrl(p.images[0])} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />

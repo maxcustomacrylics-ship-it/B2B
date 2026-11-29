@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getProducts, getCaseStudies, getBlogPosts, getGuides } from "@/lib/data-store";
 import { industryPages } from "@/data/industry-pages";
 import { SITE_URL } from "@/lib/utils";
+import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
 
 const BASE_URL = SITE_URL;
 // The site is served under a mandatory locale prefix ("always"), so every
@@ -81,6 +82,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const products = await getProducts();
   const productRoutes = products
+    // The slug is checked *after* the rename, so a product still stored under
+    // "1" is listed at the URL it will have once the migration has run.
+    .map((p) => ({ ...p, slug: canonicalSlug(p.slug, PRODUCT_SLUG_RENAMES) }))
     .filter((p) => isUsableSlug(p.slug))
     .map((p) => ({
       url: toLoc(`${BASE_URL}/${LOCALE}/products/${p.slug}`),
@@ -101,6 +105,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogs = await getBlogPosts();
   const blogRoutes = blogs
+    .map((b) => ({ ...b, slug: canonicalSlug(b.slug, BLOG_SLUG_RENAMES) }))
     .filter((b) => isUsableSlug(b.slug))
     .map((b) => ({
       url: toLoc(`${BASE_URL}/${LOCALE}/blog/${b.slug}`),

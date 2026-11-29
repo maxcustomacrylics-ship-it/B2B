@@ -105,6 +105,9 @@ export type CaseStudy = {
   related_cases?: string[];
   /** Hand-written meta description (110-160 chars) for the page header. */
   meta_description?: string;
+  /** Optimised hero image shipped with the repo (replaces the bucket URL). */
+  image_width?: number;
+  image_height?: number;
   /** Present on records read from Supabase (snake_case columns → camelCase). */
   createdAt?: string;
   updatedAt?: string;

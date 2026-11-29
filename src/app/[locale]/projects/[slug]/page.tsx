@@ -128,8 +128,8 @@ export default async function ProjectDetail({ params }: Props) {
             <Image
               src={p.image}
               alt={`${p.title} — fabricated acrylic project`}
-              width={1680}
-              height={720}
+              width={p.image_width ?? 1680}
+              height={p.image_height ?? 720}
               sizes="(max-width: 1024px) 100vw, 1200px"
               className="h-auto w-full object-cover"
               priority

@@ -85,7 +85,7 @@ export default function CapabilitiesSection() {
                   ))}
                 </ul>
                 <Link
-                  href={`/services/${cap.slug}`}
+                  href={`/en/services/${cap.slug}`}
                   className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#0F2744] hover:text-blue-700 transition-colors"
                 >
                   Learn More <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />

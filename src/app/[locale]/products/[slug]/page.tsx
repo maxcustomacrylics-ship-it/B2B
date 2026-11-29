@@ -8,6 +8,7 @@ import { generateBreadcrumbSchema, generateItemListSchema, generateProductSchema
 import { buildOpenGraph } from "@/lib/opengraph";
 import { getProductBySlug, getProducts, getSettings } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
+import { productPath } from "@/lib/urls";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductSEOIntro from "@/components/products/ProductSEOIntro";
@@ -142,7 +143,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="mb-12"><h2 id="products-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Product Collection</h2><p className="mt-3 text-gray-500 max-w-2xl leading-relaxed">Browse our {cat.title.toLowerCase()} range. Click any product to view details.</p></div>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {products.map((p, i) => (
-                <Link key={p.slug} href={`/en/products/${p.slug}`} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
+                <Link key={p.slug} href={productPath(p.slug)} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
                   <div className={`aspect-[4/3] flex items-center justify-center overflow-hidden ${["bg-gradient-to-br from-blue-50 to-blue-200/50","bg-gradient-to-br from-sky-50 to-sky-200/50","bg-gradient-to-br from-indigo-50 to-indigo-200/50","bg-gradient-to-br from-emerald-50 to-emerald-200/50"][i % 4]}`}>
                     {p.images?.[0] ? <img src={getImgUrl(p.images[0])} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /> : <svg className="w-10 h-10 text-gray-400/25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>}
                   </div>

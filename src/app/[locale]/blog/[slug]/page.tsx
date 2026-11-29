@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -13,6 +14,8 @@ import {
 import { safeJsonLd } from "@/lib/jsonld";
 import { buildOpenGraph } from "@/lib/opengraph";
 import { getBlogBySlug } from "@/lib/data-store";
+import { BLOG_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
+import { blogPath } from "@/lib/urls";
 import { SITE_URL } from "@/lib/utils";
 import { ArrowLeft } from "lucide-react";
 
@@ -33,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: buildOpenGraph({
       title: post.title,
       description: post.excerpt,
-      path: `/en/blog/${slug}`,
+      path: blogPath(slug),
       images: post.images?.[0] ? [post.images[0]] : undefined,
       type: "article",
     }),
@@ -50,8 +53,8 @@ export default async function BlogPostPage({ params }: Props) {
   const articleSchema = generateArticleSchema(post);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: SITE_URL },
-    { name: "Blog", url: `${SITE_URL}/blog` },
-    { name: post.title, url: `${SITE_URL}/blog/${post.slug}` },
+    { name: "Blog", url: `${SITE_URL}/en/blog` },
+    { name: post.title, url: `${SITE_URL}${blogPath(post.slug)}` },
   ]);
 
   return (
@@ -77,10 +80,14 @@ export default async function BlogPostPage({ params }: Props) {
         {/* Cover Image */}
         {post.images?.[0] && (
           <div className="mt-8 mx-auto max-w-3xl">
-            <img
+            <Image
               src={post.images[0]}
               alt={post.title}
+              width={1200}
+              height={675}
+              sizes="(max-width: 768px) 100vw, 768px"
               className="w-full rounded-xl object-cover aspect-video"
+              priority
             />
           </div>
         )}

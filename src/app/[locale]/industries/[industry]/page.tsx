@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
+import { productPath } from "@/lib/urls";
 import { getIndustry } from "@/data/industry-pages";
 
 type Props = { params: Promise<{ industry: string }> };
@@ -78,7 +79,7 @@ export default async function IndustryPage({ params }: Props) {
             {d.featuredProducts.map((product, i) => (
               <Link
                 key={product.slug}
-                href={`/en/products/${product.slug}`}
+                href={productPath(product.slug)}
                 className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
               >
                 <div className={`aspect-[16/10] bg-gradient-to-br flex items-center justify-center relative ${

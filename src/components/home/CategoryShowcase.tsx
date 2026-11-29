@@ -83,7 +83,7 @@ export default function CategoryShowcase() {
           {industries.map((ind) => (
             <Link
               key={ind.slug}
-              href={`/industries/${ind.slug}`}
+              href={`/en/industries/${ind.slug}`}
               className="group flex flex-col rounded-xl border border-gray-200 bg-white overflow-hidden hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
             >
               {/* Image */}

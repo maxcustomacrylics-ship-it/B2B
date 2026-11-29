@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import type { BlogPost } from "@/lib/types";
+import { blogPath } from "@/lib/urls";
 
 export default function BlogPreview({ posts }: { posts: BlogPost[] }) {
   const recent = posts.slice(0, 3);
@@ -22,7 +23,7 @@ export default function BlogPreview({ posts }: { posts: BlogPost[] }) {
           {recent.map((post) => (
             <Link
               key={post.slug}
-              href={`/blog/${post.slug}`}
+              href={blogPath(post.slug)}
               className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
             >
               <div className="aspect-[4/3] bg-gradient-to-br from-blue-50 to-gray-100 flex items-center justify-center">

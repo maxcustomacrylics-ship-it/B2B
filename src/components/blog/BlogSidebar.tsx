@@ -17,7 +17,7 @@ export default function BlogSidebar() {
           {categories.map((cat) => (
             <li key={cat}>
               <Link
-                href={`/blog`}
+                href={`/en/blog`}
                 className="text-sm text-muted hover:text-primary-600 transition-colors"
               >
                 {cat}

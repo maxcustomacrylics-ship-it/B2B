@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
@@ -40,8 +41,8 @@ export default async function ProjectsPage() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {projects.slice(0, 6).map((p) => (
             <Link key={p.slug} href={`/en/projects/${p.slug}`} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
-              <div className="aspect-[4/3] bg-gradient-to-br from-blue-50 to-gray-100 flex items-center justify-center">
-                {p.image ? <img src={p.image} alt={p.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" /> : (
+              <div className="relative aspect-[4/3] bg-gradient-to-br from-blue-50 to-gray-100 flex items-center justify-center overflow-hidden">
+                {p.image ? <Image src={p.image} alt={p.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" /> : (
                   <svg className="w-12 h-12 text-gray-300/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
                 )}
               </div>
@@ -75,14 +76,14 @@ export default async function ProjectsPage() {
             {projects.slice(0, 9).map((p, i) => (
               <Link
                 key={p.slug}
-                href={`/projects/${p.slug}`}
+                href={`/en/projects/${p.slug}`}
                 className="group block break-inside-avoid rounded-2xl overflow-hidden relative shadow-sm hover:shadow-md transition-shadow"
               >
-                <div className={`bg-gradient-to-br from-blue-50 to-gray-100 flex items-center justify-center ${
+                <div className={`relative bg-gradient-to-br from-blue-50 to-gray-100 flex items-center justify-center ${
                   i % 3 === 0 ? "aspect-[4/3]" : i % 3 === 1 ? "aspect-square" : "aspect-[3/4]"
                 }`}>
                   {p.image ? (
-                    <img src={p.image} alt={p.title} className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <Image src={p.image} alt={p.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500" />
                   ) : (
                     <svg className="w-10 h-10 text-gray-300/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
                   )}

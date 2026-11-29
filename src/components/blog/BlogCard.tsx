@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { BlogPost } from "@/lib/types";
+import { blogPath } from "@/lib/urls";
 
 type BlogCardProps = {
   post: BlogPost;
@@ -8,7 +9,7 @@ type BlogCardProps = {
 export default function BlogCard({ post }: BlogCardProps) {
   return (
     <Link
-      href={`/en/blog/${post.slug}`}
+      href={blogPath(post.slug)}
       className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col"
     >
       <div className="aspect-[4/3] bg-gradient-to-br from-blue-50 to-gray-100 flex items-center justify-center">

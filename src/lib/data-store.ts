@@ -2,6 +2,7 @@ import "server-only";
 import fs from "fs";
 import path from "path";
 import { getSupabase, getSupabaseAdmin, hasSupabase } from "@/lib/supabase";
+import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, pendingSlug } from "@/lib/slug-renames";
 import type { Product, Service, CaseStudy, BlogPost, Guide, Testimonial, PricingConfig } from "@/lib/types";
 
 // ─── Seed data ───
@@ -41,6 +42,9 @@ type CaseDetails = {
   related_cases?: string[];
   word_count?: number;
   meta_description?: string;
+  image?: string;
+  image_width?: number;
+  image_height?: number;
 };
 const caseDetails = caseDetailsJson as Record<string, CaseDetails>;
 
@@ -201,10 +205,20 @@ export async function getProductBySlug(slug: string): Promise<Product | undefine
   } catch {
     // Malformed escape sequence — fall back to the raw value.
   }
-  return (
+  const direct =
     all.find((p) => p.slug === slug) ||
     all.find((p) => p.slug === decoded) ||
-    all.find((p) => encodeURIComponent(p.slug) === slug)
+    all.find((p) => encodeURIComponent(p.slug) === slug);
+  if (direct) return direct;
+
+  // The slug this record will carry once the Batch 2 / Batch 3 migration has
+  // run. Until then the database still holds the old one, and the 301 that
+  // points at the new slug would land on a 404.
+  const legacy = pendingSlug(decoded, PRODUCT_SLUG_RENAMES) ?? pendingSlug(slug, PRODUCT_SLUG_RENAMES);
+  if (!legacy) return undefined;
+  return (
+    all.find((p) => p.slug === legacy) ||
+    all.find((p) => encodeURIComponent(p.slug) === legacy)
   );
 }
 
@@ -451,6 +465,11 @@ function mergeCaseDetails(c: CaseStudy): CaseStudy {
     related_cases: details.related_cases ?? c.related_cases,
     word_count: details.word_count ?? c.word_count,
     meta_description: details.meta_description ?? c.meta_description,
+    // The repo ships a compressed copy of the hero image. Using it here means
+    // the page no longer pulls a 4 MB file out of the storage bucket.
+    image: details.image ?? c.image,
+    image_width: details.image_width ?? c.image_width,
+    image_height: details.image_height ?? c.image_height,
   };
 }
 
@@ -479,7 +498,13 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
 
 export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined> {
   const all = await getBlogPosts();
-  return all.find((b) => b.slug === slug);
+  const direct = all.find((b) => b.slug === slug);
+  if (direct) return direct;
+
+  // See getProductBySlug — the new slug is what the 301 points at, but the
+  // database keeps the old one until the migration runs.
+  const legacy = pendingSlug(slug, BLOG_SLUG_RENAMES);
+  return legacy ? all.find((b) => b.slug === legacy) : undefined;
 }
 
 export async function saveBlogPosts(posts: BlogPost[]): Promise<void> {

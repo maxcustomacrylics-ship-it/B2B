@@ -82,7 +82,11 @@ const LEGACY_REDIRECTS = [
   //    canonicals, so they competed with each other) ──
   ["/cases", "/projects"],
   ["/products/1", "/products/acrylic-shoe-box"],
-  ["/products/display-shelf-2", "/products/display-shelf"],
+  // NOTE: "/products/display-shelf-2" is deliberately NOT redirected.
+  // It was assumed to be a duplicate of "/products/display-shelf", but the two
+  // are different products: display-shelf is an acrylic display shelf and
+  // display-shelf-2 is a separate shelf panel (both renamed in Batch 3).
+  // Redirecting them merged two product pages into one.
 
   // ── The slug contains a raw "&", which the route cannot decode ──
   // The product itself is distinct ("Acrylic & Wood Trophy" — acrylic with a

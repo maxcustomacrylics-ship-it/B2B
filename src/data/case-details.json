@@ -97,7 +97,11 @@
       "luxury-hotel-acrylic-feature-wall",
       "exhibition-stand-acrylic-construction"
     ],
-    "word_count": 1471
+    "word_count": 1471,
+    "image": "/images/cases/museum-exhibition-acrylic-vitrines.jpg",
+    "image_width": 1440,
+    "image_height": 1058,
+    "image_bytes": 121037
   },
   "luxury-hotel-acrylic-feature-wall": {
     "client_type": "Hotel group",
@@ -192,7 +196,11 @@
       "corporate-office-acrylic-partitions",
       "exhibition-stand-acrylic-construction"
     ],
-    "word_count": 1481
+    "word_count": 1481,
+    "image": "/images/cases/luxury-hotel-acrylic-feature-wall.jpg",
+    "image_width": 733,
+    "image_height": 469,
+    "image_bytes": 92464
   },
   "corporate-office-acrylic-partitions": {
     "client_type": "Corporate technology company",
@@ -288,7 +296,11 @@
       "luxury-hotel-acrylic-feature-wall",
       "corporate-office-acrylic-partitions"
     ],
-    "word_count": 1499
+    "word_count": 1499,
+    "image": "/images/cases/corporate-office-acrylic-partitions.jpg",
+    "image_width": 1440,
+    "image_height": 1228,
+    "image_bytes": 170279
   },
   "retail-chain-display-system": {
     "client_type": "National retail chain",
@@ -384,7 +396,11 @@
       "cosmetics-brand-retail-displays",
       "exhibition-stand-acrylic-construction"
     ],
-    "word_count": 1491
+    "word_count": 1491,
+    "image": "/images/cases/retail-chain-display-system.jpg",
+    "image_width": 666,
+    "image_height": 500,
+    "image_bytes": 83769
   },
   "cosmetics-brand-retail-displays": {
     "client_type": "Cosmetics brand",
@@ -480,7 +496,11 @@
       "retail-chain-display-system",
       "museum-exhibition-acrylic-vitrines"
     ],
-    "word_count": 1474
+    "word_count": 1474,
+    "image": "/images/cases/cosmetics-brand-retail-displays.jpg",
+    "image_width": 1440,
+    "image_height": 1246,
+    "image_bytes": 198499
   },
   "exhibition-stand-acrylic-construction": {
     "client_type": "Industrial manufacturer",
@@ -575,6 +595,10 @@
       "retail-chain-display-system",
       "museum-exhibition-acrylic-vitrines"
     ],
-    "word_count": 1496
+    "word_count": 1496,
+    "image": "/images/cases/exhibition-stand-acrylic-construction.jpg",
+    "image_width": 1440,
+    "image_height": 1010,
+    "image_bytes": 204345
   }
 }

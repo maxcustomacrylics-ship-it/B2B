@@ -33,9 +33,13 @@
 ### A-003 ✅ 三组重复内容 301
 - `/en/cases` → `/en/projects`；`/en/cases/:slug` → `/en/projects/:slug`
 - `/en/products/1` → `/en/products/acrylic-shoe-box`
-- `/en/products/display-shelf-2` → `/en/products/display-shelf`
+- ~~`/en/products/display-shelf-2` → `/en/products/display-shelf`~~ **已撤销（2026-11-29）**
 - **理由**：两套 URL 同一内容，各自自指 canonical，权重分散
 - **执行**：2026-11-28 完成（`src/lib/legacy-redirects.mjs`）
+- **2026-11-29 撤销第三条**：实测生产库发现 `display-shelf` 与 `display-shelf-2` 是**两个不同产品**
+  （前者 DB 名 "Illuminated Acrylic Display Stand"，后者 "UV-resistant Acrylic Protective Cover"，
+  分类也不同）。Batch 3 改名后分别是 "Acrylic Display Shelf" 与 "Acrylic Display Shelf Panel"。
+  这条 301 把两个产品页并成了一个，已从 `legacy-redirects.mjs` 删除。
 
 ### A-004 ✅ `acrylic-&-wood-trophy` slug 301 + 解码归一化
 - **理由**：slug 含裸 `&`，路由参数拿到未解码值 → 精确匹配失败 → 404
@@ -77,6 +81,42 @@
 - **改动**：`Home` 的 `href` 由 `"/"` 改为 `"/en"`；工艺页面包屑加 `Services` 层级
 - **理由**：裸路径 307；加 Services 层后 BreadcrumbList 与页面层级一致
 - **执行**：2026-11-28 完成
+
+### A-009 ✅ 改名未落地时的新旧 slug 双解析（2026-11-29）
+- **来源页**：全站产品页 / 博客页
+- **改动**：新增 `src/lib/slug-renames.ts`（与 Batch 2 / Batch 3 的 SQL 保持同一张改名表）；
+  `getProductBySlug` / `getBlogBySlug` 在按新 slug 查不到时回落到数据库里仍存在的旧 slug；
+  `src/lib/urls.ts` 统一产出 `/en/products/{slug}` 与 `/en/blog/{slug}`；
+  sitemap 与所有内链改用**改名后的** slug
+- **理由**：Batch 2 的 301 已上线、但数据库迁移尚未执行 → 7 篇博客 + 2 个产品
+  经由自己的 301 落到 404，sitemap 里也全是这些 404 URL
+- **执行**：2026-11-29 完成
+
+### A-010 ✅ 剩余 8 处缺 `/en` 前缀的内链（Batch 1 漏项）
+- **文件**：`BlogSidebar` / `BlogPreview` / `CapabilitiesSection` / `CaseHighlights` /
+  `CategoryShowcase` / `ProductCard` / `ProductRelated` / `SettingsProvider`
+- **改动**：`/blog` → `/en/blog`；`/blog/{slug}` → `/en/blog/{slug}`；
+  `/services/{slug}` → `/en/services/{slug}`；`/cases/{slug}` → **`/en/projects/{slug}`**
+  （`/en/cases/:slug` 本身 301 到 `/en/projects/:slug`，直指目标少一跳）；
+  `/industries/{slug}` → `/en/industries/{slug}`；`/products/{slug}` → `/en/products/{slug}`；
+  `heroBtnPrimaryUrl` / `heroBtnSecondaryUrl` → `/en/contact` / `/en/products`
+- **理由**：裸路径每次点击多一次 307
+- **执行**：2026-11-29 完成
+
+### A-011 ✅ 博客页 BreadcrumbList 补 `/en` + 封面图走 next/image
+- **来源页**：17 个 `/en/blog/{slug}`
+- **改动**：BreadcrumbList 的 `Blog` 与文章 URL 由 `/blog/...` 改为 `/en/blog/...`；
+  封面 `<img>` 改为 `next/image` + 显式 1200×675
+- **理由**：schema 给搜索引擎的是错地址；裸 `<img>` 无 width/height 违反 CLS
+- **执行**：2026-11-29 完成
+
+### A-012 ✅ 案例页主图改用仓库内压缩副本 + 尺寸写入 case-details.json
+- **来源页**：6 个 `/en/projects/{slug}`
+- **改动**：6 张主图压到 ≤200 KB（最大 4.3 MB → 194 KB），存 `public/images/cases/`；
+  压缩后的宽高写进 `src/data/case-details.json`，模板按真实宽高声明；
+  项目列表页的两个裸 `<img>` 改为 `next/image`
+- **理由**：SEO-RULES §5.6「主图 <200 KB」；原图宽高与模板声明的 1680×720 不符 → CLS
+- **执行**：2026-11-29 完成
 
 ---
 

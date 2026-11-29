@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import type { Product } from "@/lib/types";
+import { productPath } from "@/lib/urls";
 
 type ProductCardProps = {
   product: Product;
@@ -15,7 +16,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link
-      href={`/products/${product.slug}`}
+      href={productPath(product.slug)}
       className="group overflow-hidden rounded-xl border border-border bg-white transition-all hover:shadow-lg"
     >
       <div className="aspect-square bg-gradient-to-br from-primary-50 to-accent-50 flex items-center justify-center relative">
