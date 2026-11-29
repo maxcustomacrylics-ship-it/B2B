@@ -66,14 +66,18 @@ Next.js 14 App Router + TypeScript + Tailwind + next-intl（`/en` 强制前缀�
 
 ## 待办
 
-- 第一批（`bb130b9`）、第二批、第三批**已全部合并到 master 并部署 Vercel**（2026-11-29）。
-- ⏳ **待办 1（必须由用户手动执行）**：在 Supabase SQL Editor **按顺序**跑三个脚本 ——
+- 第一批（`bb130b9`）、第二批、第三批、第四批（博客内链质量）
+  **已全部合并到 master 并部署 Vercel**（2026-11-29）。
+- ⏳ **待办 1（必须由用户手动执行）**：在 Supabase SQL Editor **按顺序**跑四个脚本 ——
   1. `SEO-Management/batch2-db-migration.sql`（7 个博客 slug、1 个产品 slug、删除 lockable-box、3 条坏链接）
   2. `SEO-Management/batch3-products.sql`（104 个产品的 name / description / category）
   3. `SEO-Management/batch3-migration.sql`（6 个案例页 title/client/industry、14 篇博客 title/excerpt、
      settings 的 companyName / heroBadge / guides_data）
+  4. `SEO-Management/batch4-blog-links.sql`（32 条博客正文链接纠错 —— **可选**，
+     站点侧已用渲染期纠错表修好，跑它是为了让库里的正文也一致）
 
-  每个脚本都自带备份表、验证查询与回滚语句。**顺序不能反** —— 后两个脚本按第二批改完之后的 slug 定位行。
+  前三个脚本都自带备份表、验证查询与回滚语句。**顺序不能反** —— 后两个脚本按第二批改完之后的 slug 定位行。
+  第四个脚本与顺序无关（同时匹配新旧 slug，幂等）。
 - ⏳ **待办 2（真实 bug，非本批范围）**：`.env.local` 里的 `SUPABASE_SERVICE_ROLE_KEY` 是
   **占位符**（16 字符中文，不是 JWT）。后果是**所有后台写操作（products / blog_posts /
   case_studies / settings 的保存）都会静默失败** —— 请换成真实的 service role key。
@@ -89,7 +93,11 @@ Next.js 14 App Router + TypeScript + Tailwind + next-intl（`/en` 强制前缀�
   - `batch3-project-content-audit.md` —— 6 个案例页扩写方案
   - `batch3-llms-txt-plan.md` —— 建议做 `public/llms.txt`，但定位为「AI 代理能力说明书」，
     **不作 SEO KPI**（2026 实测：97% 零请求，Google 明确不用）
-- ⏳ **未处理（需用户单独批准，因为要改正文）**：博客正文里 12 条锚文本↔目标错配、
-  5 篇文章内链不足、6 篇文章重复指向同一 URL。见 `batch3-blog-link-audit.md` §5。
-- ⏳ **未处理**：案例页主图仍有 3 张超过 200 KB（最大 4.3 MB），需压图；
-  各案例页还缺 3-5 张实拍图。
+- 第四批已完成（2026-11-29），见 `SEO-Management/seo-change-log.md` 的「第四批」条目：
+  - 32 条博客正文链接纠错 —— **渲染期生效**（`src/lib/blog-links.ts` 读
+    `src/data/blog-link-corrections.json`），库里的正文由 `batch4-blog-links.sql` 改
+  - 每篇文章下方新增「相关文章 3 篇 + 相关产品 2-3 个」模块（SEO-RULES §2.5）
+  - `/en/about` 标题去重（双重品牌）、面包屑 Home 项补 `/en`
+- ✅ 案例页主图压缩已做完（6 张全部 ≤200 KB，最大 4.3 MB → 194 KB，尺寸写进 `case-details.json`）
+- ⏳ **仍未处理**：各案例页还缺 3-5 张**实拍图** —— 需要真实拍摄或客户授权照片，
+  AI 生成图不能用于案例页（等同伪造客户项目）。

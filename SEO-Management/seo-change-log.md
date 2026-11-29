@@ -386,3 +386,73 @@ npm run build             → 通过
 - 余下的 description / title 偏差**全部落在待执行的 SQL 范围内**
   （98 个产品页 + 7 篇博客 + 4 个指南页 + 6 个案例页 + 2 组重名 title）
 
+---
+
+## 2026-11-29 · 第四批：博客内链质量（Deploy 2）
+
+> 执行依据：用户在本轮对话中授权「全部由你来决定」。
+> 交付物：`src/lib/blog-links.ts`、`src/data/blog-link-corrections.json`、
+> `src/app/[locale]/blog/[slug]/page.tsx`、`SEO-Management/batch4-blog-links.sql`、
+> `scripts/batch4-generate-link-sql.py`、`scripts/batch4-test-link-sql.py`、
+> `scripts/batch3-check-blog-links.py`
+
+### 1. 博客正文链接纠错（32 条）
+
+审计出的 12 条锚文本↔目标错配、5 条死链、6 篇重复指向同一 URL，全部处理。
+纠正方式做成**渲染期纠错表**（`src/lib/blog-links.ts`），不改库：
+
+| 类型 | 条数 | 例子 |
+|---|---|---|
+| 死链 | 5 | `/en/products/precision-instruments` → `/en/products/machine-guard` |
+| 锚文本↔目标错配 | 16 | 锚文本「jewelry stands」→ 落地页「Acrylic Jewelry Box」 |
+| 产品词指向分类页 | 5 | 锚文本「acrylic display stand」→ 落地页「Acrylic Displays」分类 |
+| 同目标重复链接 | 5 | 两处 FAQ 都指向 `/en/products/protective-products-2` |
+| 指向即将改名的旧 slug | 4 | `/en/blog/maximizing-roi-custom-acrylic-displays` → 新 slug |
+| 站内绝对 URL | 1 | `https://www.maxcustomacrylics.com/en` → `/en` |
+
+**为什么用渲染期而不是直接改库**：正文在 Supabase，改库要跑 SQL，
+而纠错表按「文章 slug（规范化后）+ 锚文本」匹配 ——
+第二批 SQL 只改 href 不改锚文本，所以**两种库状态下纠错表都生效**。
+
+**踩到的坑**：库里的正文带着渲染后看不见的字符 ——
+零宽空格（U+200B）、软连字符（U+00AD，写成 `anti­static`）、
+以及加粗链接的 `**`。规范化时必须分别处理：
+零宽字符族删除、软连字符还原成 ASCII 连字符、`**` 剥离。
+（第一次写的正则把 U+200B 写成了 U+200D，导致 5 条纠错静默不生效。）
+
+### 2. 每篇文章补「相关文章 / 相关产品」模块
+
+SEO-RULES §2.5 要求每篇 ≥3 条同级博客链接 + ≥2 条产品链接 ——
+审计发现 5 篇文章内链不足、1 篇一条内链都没有。
+文章正文下方新增区块：
+
+- **相关文章 3 篇**：按标题/摘要词元重合度 + 同分类加权排序
+- **相关产品 2-3 个**：优先取正文自己链到的产品，不足 2 个时按 `RELATED_PRODUCT_FALLBACKS` 补齐
+
+### 3. 顺手修掉的问题
+
+- **`/en/about` 标题双重品牌**：`About Us — Max Custom Acrylics | Max Custom Acrylics`（41 字符）
+  → 页面自己不再带品牌名，模板只加一次 → `About Us | Max Custom Acrylics`
+- **面包屑 Home 项指向裸域名**：`generateBreadcrumbSchema()` 把 `SITE_URL` 根路径原样输出，
+  但首页 canonical 是 `/en` → 统一改成 `https://www.maxcustomacrylics.com/en`
+
+### 4. 配套的 SQL（**待用户手动执行**）
+
+`SEO-Management/batch4-blog-links.sql` —— 用同一张纠错表生成，把库里的正文也改对，
+让数据层与页面一致（跑完后渲染期纠错表退化为无操作的安全网）。
+
+- 全部语句在一个 `DO` 块里，任意一条失败整体回滚
+- 每条语句同时匹配新旧 slug，**与第二批迁移的先后顺序无关**
+- 按「锚文本 + 当前 href」匹配，改完即匹配不到，**幂等**
+- 生成脚本 `scripts/batch4-generate-link-sql.py`，
+  正则语义由 `scripts/batch4-test-link-sql.py` 逐条验证（32/32 通过）
+
+### 5. 验证
+
+- `npx tsc --noEmit` 通过；`npm run build` 通过
+- 本地生产构建全站爬取：**198/198 返回 200**
+- 标题重复品牌 0 个、H1 不唯一 0 个、canonical 缺 `/en` 0 个
+- `scripts/batch3-check-blog-links.py`：17 篇文章全部满足
+  ≥3 条博客链接、≥2 条产品链接、同一目标最多 2 次、所有目标 200、所有链接带 `/en`
+- 32 条纠错逐条比对渲染结果：全部指向预期目标
+- 剩余的 description 长度偏差（103 产品页 + 14 博客 + 4 指南页）**全部落在待执行的 SQL 范围内**

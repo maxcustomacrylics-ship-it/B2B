@@ -92,6 +92,49 @@
   经由自己的 301 落到 404，sitemap 里也全是这些 404 URL
 - **执行**：2026-11-29 完成
 
+### A-013 ✅ 博客正文链接纠错 + 每篇补「相关文章 / 相关产品」模块（2026-11-29）
+
+用户在本轮对话中授权「全部由你来决定」，本项据此执行。
+
+- **来源页**：17 篇 `/en/blog/{slug}`
+- **改动 A（链接纠错）**：新增 `src/lib/blog-links.ts` 的 `BLOG_LINK_CORRECTIONS` 表，
+  在渲染时按（文章 slug + 锚文本）改正 href 与锚文本，共 **31 条**：
+
+  | 类型 | 条数 | 例子 |
+  |---|---|---|
+  | 死链 | 5 | `/en/products/precision-instruments` → `/en/products/machine-guard` |
+  | 锚文本↔目标错配 | 16 | 锚文本「jewelry stands」→ 落地页「Acrylic Jewelry Box」 |
+  | 产品词指向分类页 | 5 | 锚文本「acrylic display stand」→ 落地页「Acrylic Displays」分类 |
+  | 同目标重复链接 | 4 | 两处 FAQ 都指向 `/en/products/protective-products-2` |
+  | 指向即将改名的旧 slug | 4 | `/en/blog/maximizing-roi-custom-acrylic-displays` → 新 slug |
+  | 站内绝对 URL | 1 | `https://www.maxcustomacrylics.com/en` → `/en` |
+
+- **改动 B（相关模块）**：每篇文章正文下方新增「Related reading and products」区块 ——
+  3 篇同级博客 + 2-3 个产品页。相关博客按标题/摘要词元重合度 + 同分类加权排序；
+  相关产品优先取正文自己链到的产品，不足 2 个时按 `RELATED_PRODUCT_FALLBACKS` 补齐。
+- **理由**：SEO-RULES §2.5「每篇 ≥3 条链向同级博客 + ≥2 条链向产品」——
+  审计发现 5 篇内链不足、6 篇重复指向同一 URL、12 条锚文本↔目标错配、5 条死链；
+  §3.1「所有内部链接必须带 `/en` 前缀」「链接目标不得已 301」
+- **为什么不直接改库**：正文在 Supabase，改库要跑 SQL（本会话禁止执行 SQL），
+  所以做成渲染期纠错表 —— 线上立刻正确，且不依赖数据库迁移的先后顺序
+- **风险**：低。渲染期覆盖，不动库内正文；纠错表按（规范化 slug + 规范化锚文本）匹配，
+  第二批 SQL 只改 href 不改锚文本 → SQL 跑完后纠错表依然生效（且退化为无操作）
+- **配套 SQL**：`SEO-Management/batch4-blog-links.sql` —— 同一张纠错表生成，
+  把库里的正文也改对。与第二批迁移先后顺序无关，幂等。
+  生成脚本 `scripts/batch4-generate-link-sql.py`，
+  正则语义由 `scripts/batch4-test-link-sql.py` 逐条验证（32/32）
+- **执行**：2026-11-29 完成
+
+### A-014 ✅ `/en/about` 标题去重 + 面包屑 Home 项补 `/en`（2026-11-29）
+- **来源页**：`/en/about`（标题）、全站 198 页（面包屑 Home 项）
+- **改动 A**：`src/app/[locale]/about/page.tsx` 的 title 去掉自带的品牌名 ——
+  原来是 `About Us — Max Custom Acrylics`，locale layout 又加了一次
+  → `About Us — Max Custom Acrylics | Max Custom Acrylics`
+- **改动 B**：`src/lib/schema.ts` 的 `generateBreadcrumbSchema()` 把根路径输出为
+  `https://www.maxcustomacrylics.com/en`（首页 canonical）而不是裸域名
+- **理由**：SEO-RULES §5.2「页面不自带品牌后缀」「canonical 必须带 /en」
+- **执行**：2026-11-29 完成
+
 ### A-010 ✅ 剩余 8 处缺 `/en` 前缀的内链（Batch 1 漏项）
 - **文件**：`BlogSidebar` / `BlogPreview` / `CapabilitiesSection` / `CaseHighlights` /
   `CategoryShowcase` / `ProductCard` / `ProductRelated` / `SettingsProvider`

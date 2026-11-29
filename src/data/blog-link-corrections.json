@@ -1,0 +1,335 @@
+[
+  {
+    "post": "the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications",
+    "anchor": "precision parts",
+    "from": [
+      "/en/products/precision-instruments"
+    ],
+    "href": "/en/products/machine-guard",
+    "anchorText": "precision acrylic machine guards",
+    "reason": "目标 /en/products/precision-instruments 在库里不存在（死链）",
+    "also": []
+  },
+  {
+    "post": "the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications",
+    "anchor": "jewelry displays",
+    "from": [
+      "/en/products/suggestion-box"
+    ],
+    "href": "/en/products/acrylic-jewelry-tray",
+    "reason": "目标 /en/products/suggestion-box 在库里不存在（死链）",
+    "also": []
+  },
+  {
+    "post": "acrylic-vs-pvc-sheet-differences",
+    "anchor": "precision transparent instruments",
+    "from": [
+      "/en/products/precision-instruments"
+    ],
+    "href": "/en/products/machine-guard",
+    "anchorText": "precision transparent parts",
+    "reason": "目标 /en/products/precision-instruments 在库里不存在（死链）",
+    "also": []
+  },
+  {
+    "post": "uv-resistant-acrylic-board-buying-guide",
+    "anchor": "retail displays",
+    "from": [
+      "en/products/custom-acrylic-products"
+    ],
+    "href": "/en/products/acrylic-displays-2",
+    "reason": "缺前导斜杠 → 渲染成相对路径 → 404",
+    "also": []
+  },
+  {
+    "post": "uv-resistant-acrylic-board-buying-guide",
+    "anchor": "3.Can UV resistant acrylic board be custom fabricated?",
+    "from": [
+      "https://www.maxcustomacrylics.comc/"
+    ],
+    "href": "/en/custom-solutions/oem-odm",
+    "reason": "域名多一个字母 c → DNS 失败",
+    "also": []
+  },
+  {
+    "post": "acrylic-hot-bending-temperature-control-tips-for-smooth-bubble-free-bends",
+    "anchor": "cosmetic display",
+    "from": [
+      "/en/products/brochure-holder"
+    ],
+    "href": "/en/products/acrylic-cosmetic-display-rack",
+    "anchorText": "cosmetic display rack",
+    "reason": "锚文本说化妆品展示，目标却是宣传册夹 —— 三者互不相干",
+    "also": []
+  },
+  {
+    "post": "the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications",
+    "anchor": "jewelry stands",
+    "from": [
+      "/en/products/acrylic-jewelry-box"
+    ],
+    "href": "/en/products/acrylic-jewelry-box",
+    "anchorText": "acrylic jewelry box",
+    "reason": "锚文本说支架，落地页是首饰盒",
+    "also": []
+  },
+  {
+    "post": "the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications",
+    "anchor": "illuminated signage",
+    "from": [
+      "/en/products/acrylic-light-box"
+    ],
+    "href": "/en/products/acrylic-light-box",
+    "anchorText": "acrylic light box",
+    "reason": "锚文本说发光标识牌，落地页是灯箱",
+    "also": []
+  },
+  {
+    "post": "the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications",
+    "anchor": "luxury display",
+    "from": [
+      "/en/products/brochure-holder"
+    ],
+    "href": "/en/products/custom-acrylic-display",
+    "anchorText": "custom acrylic display",
+    "reason": "锚文本说奢华展示位，目标却是宣传册夹",
+    "also": []
+  },
+  {
+    "post": "everything-you-need-to-know-about-acrylic-display-boxes",
+    "anchor": "clear acrylic display box",
+    "from": [
+      "/en/products/colored-acrylic-box"
+    ],
+    "href": "/en/products/custom-acrylic-box",
+    "reason": "锚文本说 clear，落地页是有色亚克力盒",
+    "also": []
+  },
+  {
+    "post": "everything-you-need-to-know-about-acrylic-display-boxes",
+    "anchor": "custom acrylic display case",
+    "from": [
+      "/en/products/acrylic-jewelry-box"
+    ],
+    "href": "/en/products/display-box",
+    "reason": "锚文本说展示柜，落地页是首饰盒",
+    "also": []
+  },
+  {
+    "post": "everything-you-need-to-know-about-acrylic-display-boxes",
+    "anchor": "cast vs extruded acrylic for display boxes",
+    "from": [
+      "/en/blog/how-to-choose-acrylic-thickness-for-your-project"
+    ],
+    "href": "/en/blog/cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose",
+    "reason": "锚文本讲 cast vs extruded，目标却是厚度选购指南",
+    "also": []
+  },
+  {
+    "post": "uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project",
+    "anchor": "light boxes",
+    "from": [
+      "/en/products/custom-acrylic-products"
+    ],
+    "href": "/en/products/acrylic-light-box",
+    "reason": "指向的是分类页而不是具体产品页",
+    "also": []
+  },
+  {
+    "post": "uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project",
+    "anchor": "cosmetic display cases",
+    "from": [
+      "/en/products/display-stand"
+    ],
+    "href": "/en/products/acrylic-cosmetic-display-rack",
+    "reason": "锚文本说化妆品展示柜，落地页是通用展示架",
+    "also": []
+  },
+  {
+    "post": "uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project",
+    "anchor": "retail display shelves",
+    "from": [
+      "/en/products/acrylic-displays-2"
+    ],
+    "href": "/en/products/acrylic-retail-shelves",
+    "reason": "锚文本是产品词，目标却是分类页",
+    "also": []
+  },
+  {
+    "post": "cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose",
+    "anchor": "Display Racks",
+    "from": [
+      "/en/products/acrylic-displays-2"
+    ],
+    "href": "/en/products/acrylic-display-rack-for-electronic-products",
+    "reason": "锚文本是产品词，目标却是分类页",
+    "also": []
+  },
+  {
+    "post": "how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist",
+    "anchor": "acrylic display stand",
+    "from": [
+      "/en/products/acrylic-displays-2"
+    ],
+    "href": "/en/products/display-stand",
+    "reason": "锚文本是产品词，目标却是分类页",
+    "also": []
+  },
+  {
+    "post": "a-complete-guide-to-acrylic-cutting-methods",
+    "anchor": "Diamond cutting",
+    "from": [
+      "/en/services/diamond-polishing"
+    ],
+    "href": "/en/services/diamond-polishing",
+    "anchorText": "Diamond polishing",
+    "reason": "锚文本说切割，落地页是钻石抛光",
+    "also": []
+  },
+  {
+    "post": "acrylic-vs-glass-for-custom-displays",
+    "anchor": "display stands",
+    "from": [
+      "/en/products/custom-acrylic-box",
+      "/en/products/display-stand"
+    ],
+    "href": "/en/products/display-stand",
+    "reason": "锚文本说展示架，目标却是定制亚克力盒",
+    "also": [
+      "/en/products/display-stand"
+    ]
+  },
+  {
+    "post": "acrylic-vs-glass-for-custom-displays",
+    "anchor": "display stands",
+    "from": [
+      "/en/products/custom-acrylic-products",
+      "/en/products/acrylic-display-rack-for-electronic-products"
+    ],
+    "href": "/en/products/acrylic-display-rack-for-electronic-products",
+    "reason": "锚文本说展示架，目标却是分类页",
+    "also": [
+      "/en/products/acrylic-display-rack-for-electronic-products"
+    ]
+  },
+  {
+    "post": "acrylic-vs-polycarbonate-for-custom-displays",
+    "anchor": "display stands",
+    "from": [
+      "/en/products/custom-acrylic-products"
+    ],
+    "href": "/en/products/display-stand",
+    "reason": "锚文本说展示架，目标却是分类页",
+    "also": []
+  },
+  {
+    "post": "acrylic-vs-petg-differences",
+    "anchor": "display stands",
+    "from": [
+      "/en/products/custom-acrylic-products"
+    ],
+    "href": "/en/products/display-stand",
+    "reason": "锚文本说展示架，目标却是分类页",
+    "also": []
+  },
+  {
+    "post": "acrylic-vs-pvc-sheet-differences",
+    "anchor": "display stands",
+    "from": [
+      "/en/products/acrylic-displays-2"
+    ],
+    "href": "/en/products/display-stand",
+    "reason": "锚文本说展示架，目标却是分类页",
+    "also": []
+  },
+  {
+    "post": "anti-static-acrylic-board-for-electronics-and-cleanroom-applications",
+    "anchor": "1.Can anti-static acrylic be used for custom display cases?",
+    "from": [
+      "/en/products/protective-products-2"
+    ],
+    "href": "/en/products/display-box",
+    "reason": "问的是定制展示柜，目标是防护用品分类页",
+    "also": []
+  },
+  {
+    "post": "anti-static-acrylic-board-for-electronics-and-cleanroom-applications",
+    "anchor": "4.Can anti-static acrylic be fabricated into protective covers or machine guards?",
+    "from": [
+      "/en/products/protective-products-2"
+    ],
+    "href": "/en/products/protective-shield",
+    "reason": "问的是抗静电防护罩，目标是防护用品分类页",
+    "also": []
+  },
+  {
+    "post": "uv-resistant-acrylic-board-buying-guide",
+    "anchor": "4.Is UV resistant acrylic board suitable for retail displays?",
+    "from": [
+      "/en/services/laser-cutting"
+    ],
+    "href": "/en/products/acrylic-displays-2",
+    "reason": "问的是零售展示用途，目标是激光切割工艺页",
+    "also": []
+  },
+  {
+    "post": "uv-resistant-vs-standard-acrylic-difference",
+    "anchor": "4.Never use PVC for premium showcases?",
+    "from": [
+      "/en/materials"
+    ],
+    "href": "/en/blog/acrylic-vs-pvc-sheet-differences",
+    "reason": "同页已有 2 条链到 /en/materials，超出「同一目标最多 2 次」；这条问的正是 PVC",
+    "also": []
+  },
+  {
+    "post": "acrylic-vs-polycarbonate-for-custom-displays",
+    "anchor": "1.Acrylic vs Glass",
+    "from": [
+      "/en/blog/maximizing-roi-custom-acrylic-displays"
+    ],
+    "href": "/en/blog/acrylic-vs-glass-for-custom-displays",
+    "reason": "指向旧 slug，会先吃一次 301",
+    "also": []
+  },
+  {
+    "post": "acrylic-vs-polycarbonate-for-custom-displays",
+    "anchor": "2.Acrylic vs PETG",
+    "from": [
+      "/en/blog/why-acrylic-is-the-future-of-retail-displays"
+    ],
+    "href": "/en/blog/acrylic-vs-petg-differences",
+    "reason": "指向旧 slug，会先吃一次 301",
+    "also": []
+  },
+  {
+    "post": "acrylic-vs-polycarbonate-for-custom-displays",
+    "anchor": "3.Acrylic vs PVC",
+    "from": [
+      "/en/blog/choosing-the-right-acrylic-thickness"
+    ],
+    "href": "/en/blog/acrylic-vs-pvc-sheet-differences",
+    "reason": "指向旧 slug，会先吃一次 301",
+    "also": []
+  },
+  {
+    "post": "uv-resistant-vs-standard-acrylic-difference",
+    "anchor": "2.When to use industrial PC instead of display acrylic?",
+    "from": [
+      "/en/blog/he-complete-guide-to-custom-acrylic-products"
+    ],
+    "href": "/en/blog/acrylic-vs-polycarbonate-for-custom-displays",
+    "reason": "指向旧 slug，会先吃一次 301",
+    "also": []
+  },
+  {
+    "post": "developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype",
+    "anchor": "Max Custom Acrylics",
+    "from": [
+      "https://www.maxcustomacrylics.com/en"
+    ],
+    "href": "/en",
+    "reason": "站内绝对 URL 改成站内相对路径",
+    "also": []
+  }
+]

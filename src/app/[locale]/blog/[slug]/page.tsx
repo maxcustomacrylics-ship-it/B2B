@@ -13,9 +13,10 @@ import {
 } from "@/lib/schema";
 import { safeJsonLd } from "@/lib/jsonld";
 import { buildOpenGraph } from "@/lib/opengraph";
-import { getBlogBySlug } from "@/lib/data-store";
+import { getBlogBySlug, getBlogPosts, getProducts } from "@/lib/data-store";
+import { correctBlogLink, getRelatedPosts, getRelatedProducts } from "@/lib/blog-links";
 import { BLOG_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
-import { blogPath } from "@/lib/urls";
+import { blogPath, productPath } from "@/lib/urls";
 import { SITE_URL } from "@/lib/utils";
 import { ArrowLeft } from "lucide-react";
 
@@ -51,6 +52,16 @@ export default async function BlogPostPage({ params }: Props) {
   const t = await getTranslations("blog");
 
   const articleSchema = generateArticleSchema(post);
+
+  // SEO-RULES §2.5: every article links to at least three sibling articles
+  // and two product pages. The article bodies do not do that reliably, so the
+  // module below the article supplies them.
+  // The database keeps the old slug until the Batch 2 migration runs, and the
+  // new slug afterwards. Key the corrections on the canonical slug so they
+  // apply in either state.
+  const postSlug = canonicalSlug(post.slug, BLOG_SLUG_RENAMES);
+  const relatedPosts = getRelatedPosts(post, await getBlogPosts(), 3);
+  const relatedProducts = getRelatedProducts(post, await getProducts(), 3);
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: SITE_URL },
     { name: "Blog", url: `${SITE_URL}/en/blog` },
@@ -129,21 +140,24 @@ export default async function BlogPostPage({ params }: Props) {
                   if (part.startsWith("[")) {
                     const m = part.match(/^\[(.+?)\]\((.+?)\)$/);
                     if (m) {
+                      // Correct the links that point at the wrong target or
+                      // carry an anchor text that misdescribes it.
+                      const link = correctBlogLink(postSlug, m[1], m[2]);
                       // Internal links open in the same tab; only genuinely
                       // external links open a new one. Opening internal links
                       // in a new tab breaks the back button and splits the
                       // article → product → enquiry path across tabs.
                       const isExternal =
-                        /^https?:\/\//i.test(m[2]) &&
-                        !/^https?:\/\/(www\.)?maxcustomacrylics\.com/i.test(m[2]);
+                        /^https?:\/\//i.test(link.href) &&
+                        !/^https?:\/\/(www\.)?maxcustomacrylics\.com/i.test(link.href);
                       return (
                         <a
                           key={`${keyPrefix}-a-${j}`}
-                          href={m[2]}
+                          href={link.href}
                           {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                           className="text-primary-600 hover:underline font-medium"
                         >
-                          {renderInline(m[1], `${keyPrefix}-a-${j}`)}
+                          {renderInline(link.anchor, `${keyPrefix}-a-${j}`)}
                         </a>
                       );
                     }
@@ -356,6 +370,55 @@ export default async function BlogPostPage({ params }: Props) {
                 </details>
               ))}
             </div>
+          </section>
+        )}
+
+        {/* Related reading + products */}
+        {(relatedPosts.length > 0 || relatedProducts.length > 0) && (
+          <section className="mt-12 max-w-3xl mx-auto" aria-labelledby="related-heading">
+            <h2 id="related-heading" className="text-2xl font-bold text-[#0F2744] mb-6">
+              Related reading and products
+            </h2>
+
+            {relatedPosts.length > 0 && (
+              <div className="mb-8">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400 mb-3">
+                  More guides
+                </h3>
+                <ul className="space-y-2">
+                  {relatedPosts.map((rp) => (
+                    <li key={rp.slug}>
+                      <Link
+                        href={blogPath(rp.slug)}
+                        className="text-primary-600 hover:underline font-medium"
+                      >
+                        {rp.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {relatedProducts.length > 0 && (
+              <div>
+                <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-gray-400 mb-3">
+                  Products in this guide
+                </h3>
+                <ul className="space-y-2">
+                  {relatedProducts.map((rp) => (
+                    <li key={rp.slug}>
+                      <Link
+                        href={productPath(rp.slug)}
+                        className="text-primary-600 hover:underline font-medium"
+                      >
+                        {rp.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
         )}
 

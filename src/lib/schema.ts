@@ -64,7 +64,9 @@ export function generateBreadcrumbSchema(
   const withLocale = (url: string) => {
     if (!url.startsWith(SITE_URL)) return url;
     const path = url.slice(SITE_URL.length) || "/";
-    if (path === "/" || path.startsWith("/en")) return url;
+    // The homepage's canonical is /en, so the root of the site is /en too.
+    if (path === "/") return `${SITE_URL}/en`;
+    if (path.startsWith("/en")) return url;
     return `${SITE_URL}/en${path}`;
   };
 

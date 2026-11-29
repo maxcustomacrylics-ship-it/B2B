@@ -11,7 +11,9 @@ import { ArrowRight, Cog, Package, ShieldCheck, MessageCircle } from "lucide-rea
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About Us — Max Custom Acrylics",
+  // The locale layout appends " | Max Custom Acrylics", so the page must not
+  // carry the brand itself — otherwise the title shows it twice.
+  title: "About Us",
   description: "We help businesses develop custom acrylic products through engineering support, coordinated manufacturing and quality-focused project management.",
 };
 

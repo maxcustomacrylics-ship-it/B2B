@@ -1,9 +1,12 @@
 """
 Extract every link that each published blog post renders, from the live site.
 
-The blog bodies live in Supabase, and reading them needs the service-role key.
-The rendered pages are public, so the same link inventory comes out of the
-HTML — which is what actually matters, because that is what a crawler sees.
+The blog bodies live in Supabase and reading them needs the service-role key.
+The rendered pages are public, so the same inventory comes out of the HTML —
+which is what actually matters, because that is what a crawler sees.
+
+The surrounding sentence is captured too: a link can only be judged against
+the claim it is attached to.
 
 Output: audits/batch3-local/blog-links.json
 """
@@ -18,29 +21,30 @@ SLUGS = [
     "acrylic-hot-bending-temperature-control-tips-for-smooth-bubble-free-bends",
     "the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications",
     "everything-you-need-to-know-about-acrylic-display-boxes",
-    "maximizing-roi-custom-acrylic-displays",
-    "he-complete-guide-to-custom-acrylic-products",
-    "why-acrylic-is-the-future-of-retail-displays",
+    "acrylic-vs-glass-for-custom-displays",
+    "acrylic-vs-polycarbonate-for-custom-displays",
+    "acrylic-vs-petg-differences",
     "uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project",
-    "choosing-the-right-acrylic-thickness",
-    "acrylic-sustainability-recycling",
-    "cast-vs-extruded-acrylic",
+    "acrylic-vs-pvc-sheet-differences",
+    "uv-resistant-acrylic-board-buying-guide",
+    "uv-resistant-vs-standard-acrylic-difference",
     "anti-static-acrylic-board-for-electronics-and-cleanroom-applications",
     "cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose",
     "how-to-choose-acrylic-thickness-for-your-project",
     "acrylic-signs-types-benefits-applications-and-customization-guide",
     "developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype",
-    "acrylic-vs-polycarbonate-for-custom-displays",
-    "a-complete-guide-to-acrylic-cutting-methods-choosing-the-best-process-for-every-project-meta-description",
+    "a-complete-guide-to-acrylic-cutting-methods",
+    "how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist",
 ]
 
 ANCHOR = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S | re.I)
 HREF = re.compile(r'href="([^"]*)"', re.I)
 TAG = re.compile(r"<[^>]+>")
+WS = re.compile(r"\s+")
 
 
 def clean(text: str) -> str:
-    return re.sub(r"\s+", " ", TAG.sub("", text)).strip()
+    return WS.sub(" ", TAG.sub("", text)).strip()
 
 
 out = {}
@@ -55,10 +59,10 @@ for slug in SLUGS:
         print(f"{slug}: FAILED {exc}")
         continue
 
-    # The article body is the <article> block; skip nav and footer.
     start = html.find("<article")
     end = html.find("</article>", start)
     body = html[start:end] if start != -1 else html
+    flat = WS.sub(" ", body)
 
     links = []
     for attrs, inner in ANCHOR.findall(body):
@@ -67,11 +71,13 @@ for slug in SLUGS:
             continue
         href = m.group(1)
         anchor = clean(inner)
-        links.append({"anchor": anchor, "href": href})
+        pos = flat.find(anchor) if anchor else -1
+        context = flat[max(0, pos - 110): pos + len(anchor) + 110] if pos >= 0 else ""
+        links.append({"anchor": anchor, "href": href, "context": context})
 
     out[slug] = links
     internal = [l for l in links if "/en/" in l["href"] or l["href"].startswith("/en")]
-    print(f"{len(links):3d} links ({len(internal):2d} internal)  {slug[:66]}")
+    print(f"{len(links):3d} links ({len(internal):2d} internal)  {slug[:64]}")
 
 with io.open("audits/batch3-local/blog-links.json", "w", encoding="utf-8") as fh:
     json.dump(out, fh, ensure_ascii=False, indent=2)
