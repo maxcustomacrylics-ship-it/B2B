@@ -103,10 +103,11 @@
 
 ## 待上线（未完成）
 
-| 项 | 阻塞原因 |
-|---|---|
-| 上述全部 11 项的构建验证 | 工具服务降级，Bash 分类器不可用 |
-| `@tailwindcss/typography` 安装 | 同上 |
+| 项 | 阻塞原因 | 状态 |
+|---|---|---|
+| 第一批 11 项的构建验证 | 工具服务降级，Bash 分类器不可用 | ✅ 已于 2026-11-29 构建通过并部署 |
+| `@tailwindcss/typography` 安装 | 同上 | ✅ 已于 2026-11-29 安装并部署 |
+| 第二批 / 第三批的 Supabase 数据变更 | `.env.local` 的 `SUPABASE_SERVICE_ROLE_KEY` 是占位符 | ⏳ 待用户在 SQL Editor 手动执行三个脚本 |
 
 ---
 
@@ -192,7 +193,7 @@
 ## 2026-11-28 · 第二批 SEO 修复（Batch 2）
 
 > 执行依据：`SEO-Management/batch2-plan.md`（已获用户批准）
-> ⚠️ **代码已改并构建通过，但未推送 Git、未部署 Vercel、未改 Supabase 生产数据。**
+> ⚠️ **代码已改并构建通过，并于 2026-11-29 随第三批一起推送 Git + 部署 Vercel；Supabase 生产数据仍未改。**
 
 ### 1. 任务一：3 个坏链接（**数据在 Supabase，本次只出 SQL**）
 
@@ -288,7 +289,8 @@ npm run build             → 通过
 
 > 执行依据：`SEO-Management/batch3-title-optimization.md`、`batch3-meta-description.md`、
 > `batch3-blog-link-audit.md`、`batch3-project-content-audit.md`（均已获用户批准）
-> ⚠️ **代码已改并构建通过并已推送部署；Supabase 数据变更仍未执行（需用户手动跑 SQL）。**
+> ✅ **代码已改、构建通过、已于 2026-11-29 推送 Git 并部署 Vercel（线上已验证）。**
+> ⏳ **Supabase 数据变更仍未执行** —— 需用户手动跑 SQL（`.env.local` 的 service role key 是占位符）。
 
 ### 1. 首页 title 双重品牌（根因修复）
 
