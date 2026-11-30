@@ -3,7 +3,11 @@ import fs from "fs";
 import path from "path";
 import { randomUUID } from "crypto";
 import { getSupabaseAdmin } from "@/lib/supabase";
-import { createSignedUrl, uploadPrivateFile, ENQUIRY_BUCKET } from "@/lib/storage";
+import {
+  createSignedUrl,
+  uploadPrivateFile,
+  ENQUIRY_BUCKET,
+} from "@/lib/storage";
 
 /**
  * Durable enquiry store.
@@ -122,22 +126,65 @@ function appendLocal(enquiry: Enquiry): void {
   }
 }
 
+/**
+ * Record a deletion in the append-only local log.
+ *
+ * The local file is a log, not a table, so a delete cannot remove a line.
+ * Instead a tombstone is appended and the reader skips every row whose key
+ * has a tombstone.
+ */
+function appendTombstone(enquiry: Enquiry): void {
+  try {
+    ensureDir(DATA_DIR);
+    const line = JSON.stringify({
+      deleted: true,
+      localKey: enquiry.localKey,
+      id: enquiry.id,
+      deletedAt: new Date().toISOString(),
+    });
+    fs.appendFileSync(LOCAL_FILE, line + "\n", "utf-8");
+  } catch (e) {
+    console.error("[enquiries] could not append tombstone:", e);
+  }
+}
+
 function readLocal(): Enquiry[] {
   try {
     if (!fs.existsSync(LOCAL_FILE)) return [];
-    const rows = fs
+    const parsed = fs
       .readFileSync(LOCAL_FILE, "utf-8")
       .split("\n")
       .map((l) => l.trim())
       .filter(Boolean)
       .map((l) => {
         try {
-          return JSON.parse(l) as Enquiry;
+          return JSON.parse(l) as Enquiry & { deleted?: boolean };
         } catch {
           return null;
         }
       })
-      .filter(Boolean) as Enquiry[];
+      .filter(Boolean) as (Enquiry & { deleted?: boolean })[];
+
+    // Tombstones come last in the log, so collect them first and drop every
+    // row they cover.
+    const deleted = new Set<string>();
+    for (const row of parsed) {
+      if (!row.deleted) continue;
+      if (row.localKey) deleted.add(`local:${row.localKey}`);
+      else if (row.id !== null && row.id !== undefined)
+        deleted.add(`id:${row.id}`);
+    }
+
+    const rows = parsed.filter((r) => {
+      if (r.deleted) return false;
+      const key = r.localKey
+        ? `local:${r.localKey}`
+        : r.id !== null && r.id !== undefined
+          ? `id:${r.id}`
+          : `key:${r.createdAt}:${r.email}`;
+      return !deleted.has(key);
+    });
+
     // Rows written before local keys existed get a deterministic one derived
     // from their timestamp and email, so they stay addressable.
     return rows.map((r) => ({
@@ -384,7 +431,10 @@ export async function setEnquiryStatus(
     const sb = getSupabaseAdmin();
     if (sb) {
       try {
-        const { error } = await sb.from("enquiries").update({ status }).eq("id", id);
+        const { error } = await sb
+          .from("enquiries")
+          .update({ status })
+          .eq("id", id);
         if (!error) return true;
         console.error("[enquiries] could not update status:", error.message);
       } catch (e) {
@@ -400,6 +450,42 @@ export async function setEnquiryStatus(
     if (target) {
       target.status = status;
       appendLocal(target);
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Delete an enquiry.
+ *
+ * Supabase rows are removed from the table. Rows in the local JSONL fallback
+ * are append-only, so a deletion is recorded as a tombstone line and the
+ * reader skips tombstoned rows.
+ */
+export async function deleteEnquiry(
+  id: number | null,
+  localKey: string | null,
+): Promise<boolean> {
+  if (id !== null && id !== undefined) {
+    const sb = getSupabaseAdmin();
+    if (sb) {
+      try {
+        const { error } = await sb.from("enquiries").delete().eq("id", id);
+        if (!error) return true;
+        console.error("[enquiries] could not delete:", error.message);
+      } catch (e) {
+        console.error("[enquiries] could not delete:", e);
+      }
+    }
+  }
+
+  if (localKey) {
+    const local = readLocal();
+    const target = local.find((r) => r.localKey === localKey);
+    if (target) {
+      appendTombstone(target);
       return true;
     }
   }

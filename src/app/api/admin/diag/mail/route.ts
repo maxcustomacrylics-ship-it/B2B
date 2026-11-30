@@ -6,7 +6,17 @@ import { resolveNotifyEmails } from "@/lib/enquiry-notify";
 
 export const dynamic = "force-dynamic";
 
-type DomainRecord = { type: string; name?: string; status: string };
+type DomainRecord = {
+  /** Resend's label for the record: "SPF" | "DKIM" | "Receiving" | "Tracking". */
+  record?: string;
+  /** The DNS host the record is published on, e.g. "send" or "resend._domainkey". */
+  name?: string;
+  /** The raw DNS type: MX | TXT | CNAME. */
+  type: string;
+  /** The record's value — for an MX record, the mail exchanger hostname. */
+  value?: string;
+  status: string;
+};
 type DomainEntry = {
   id?: string;
   name: string;
@@ -92,18 +102,11 @@ export async function GET(request: Request) {
         status: d.status,
         createdAt: d.created_at,
         // `records` is only present on domains.get(), not on the list.
-        // Resend reports raw DNS types, so SPF/DKIM are identified by the
-        // record's host name, not by a friendly type label.
         hasSpf: (d.records ?? []).some(
-          (r) =>
-            r.type === "SPF" ||
-            (r.type === "TXT" && (r.name ?? "").toLowerCase().includes("spf")),
+          (r) => r.record === "SPF" && r.status === "verified",
         ),
         hasDkim: (d.records ?? []).some(
-          (r) =>
-            r.type === "DKIM" ||
-            (r.type === "TXT" &&
-              (r.name ?? "").toLowerCase().includes("_domainkey")),
+          (r) => r.record === "DKIM" && r.status === "verified",
         ),
       }));
       info.verifiedDomains = list
@@ -157,33 +160,30 @@ export async function GET(request: Request) {
       } else {
         const d = (res?.data ?? null) as unknown as DomainDetail | null;
         const records = (d?.records ?? []).map((r) => ({
+          record: r.record,
           type: r.type,
           name: r.name,
+          value: r.value,
           status: r.status,
         }));
-        // Resend returns raw DNS records, not friendly labels: DKIM shows up
-        // as a TXT on a "_domainkey" host, SPF as a TXT whose value starts
-        // with "v=spf1". Matching on the type string "SPF"/"DKIM" never
-        // matches anything and made both flags read false on a domain that
-        // is in fact fully verified.
-        const isVerified = (r: { status: string }) => r.status === "verified";
+        // Resend labels each record in `record` ("SPF", "DKIM", "Receiving",
+        // "Tracking"); `type` is the raw DNS type (MX/TXT/CNAME). Matching on
+        // `type` never matched anything and made both flags read false on a
+        // domain that is in fact fully verified.
+        const has = (label: string) =>
+          records.some((r) => r.record === label && r.status === "verified");
         info.fromDomain = {
           name: d?.name ?? target.name,
           status: d?.status ?? target.status,
           records,
-          hasSpf: records.some(
-            (r) =>
-              r.type === "SPF" ||
-              (r.type === "TXT" &&
-                (r.name ?? "").toLowerCase().includes("spf")),
-          ),
-          hasDkim: records.some(
-            (r) =>
-              r.type === "DKIM" ||
-              (r.type === "TXT" &&
-                (r.name ?? "").toLowerCase().includes("_domainkey")),
-          ),
-          recordsVerified: records.every(isVerified),
+          hasSpf: has("SPF"),
+          hasDkim: has("DKIM"),
+          recordsVerified: records.every((r) => r.status === "verified"),
+          // Resend's "Receiving" record IS the MX value the domain needs if
+          // inbound mail is routed through Resend. Surfacing it here saves a
+          // round trip through the dashboard.
+          receivingMx:
+            records.find((r) => r.record === "Receiving")?.value ?? null,
         };
       }
     }

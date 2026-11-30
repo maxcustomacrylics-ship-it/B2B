@@ -2,7 +2,17 @@
 
 import { useState, useEffect } from "react";
 import { showToast } from "@/components/admin/Toast";
-import { Inbox, Mail, MailWarning, Phone, Building2, Download, Check, CircleDot } from "lucide-react";
+import {
+  Inbox,
+  Mail,
+  MailWarning,
+  Phone,
+  Building2,
+  Download,
+  Check,
+  CircleDot,
+  Trash2,
+} from "lucide-react";
 
 type Enquiry = {
   id: number | null;
@@ -63,8 +73,10 @@ export default function AdminEnquiriesPage() {
       if (res.ok) {
         setRows((prev) =>
           prev.map((r) =>
-            r.id === row.id && r.localKey === row.localKey ? { ...r, status } : r
-          )
+            r.id === row.id && r.localKey === row.localKey
+              ? { ...r, status }
+              : r,
+          ),
         );
         showToast("Status updated");
       } else {
@@ -72,6 +84,34 @@ export default function AdminEnquiriesPage() {
       }
     } catch {
       showToast("Failed to update status", "error");
+    }
+  }
+
+  async function remove(row: Enquiry) {
+    const label = row.name || "this enquiry";
+    if (
+      !window.confirm(
+        `Delete the enquiry from ${label}? This cannot be undone.`,
+      )
+    ) {
+      return;
+    }
+    try {
+      const res = await fetch("/api/admin/enquiries", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: row.id, localKey: row.localKey }),
+      });
+      if (res.ok) {
+        setRows((prev) =>
+          prev.filter((r) => !(r.id === row.id && r.localKey === row.localKey)),
+        );
+        showToast("Enquiry deleted");
+      } else {
+        showToast("Failed to delete the enquiry", "error");
+      }
+    } catch {
+      showToast("Failed to delete the enquiry", "error");
     }
   }
 
@@ -129,10 +169,10 @@ export default function AdminEnquiriesPage() {
 
       {unnotifiedCount > 0 && (
         <div className="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-          <strong>{unnotifiedCount} enquiries could not be emailed.</strong> They
-          are saved and visible here — open each one and reply to the customer
-          directly. This usually means the notification address has no MX
-          record yet.
+          <strong>{unnotifiedCount} enquiries could not be emailed.</strong>{" "}
+          They are saved and visible here — open each one and reply to the
+          customer directly. This usually means the notification address has no
+          MX record yet.
         </div>
       )}
 
@@ -204,6 +244,13 @@ export default function AdminEnquiriesPage() {
                       <CircleDot className="h-3 w-3" /> Mark read
                     </button>
                   )}
+                  <button
+                    onClick={() => remove(row)}
+                    title="Delete this enquiry"
+                    className="inline-flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-500 hover:border-red-300 hover:bg-red-50 hover:text-red-700"
+                  >
+                    <Trash2 className="h-3 w-3" /> Delete
+                  </button>
                 </div>
               </div>
 
@@ -250,7 +297,9 @@ export default function AdminEnquiriesPage() {
                 <table className="mt-4 w-full text-sm">
                   <tbody>
                     {Object.entries(row.quote)
-                      .filter(([, v]) => v !== null && v !== undefined && v !== "")
+                      .filter(
+                        ([, v]) => v !== null && v !== undefined && v !== "",
+                      )
                       .map(([k, v]) => (
                         <tr key={k}>
                           <td className="w-40 py-1 pr-3 align-top text-gray-500">
@@ -281,7 +330,8 @@ export default function AdminEnquiriesPage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline"
                   >
-                    <Download className="h-3.5 w-3.5" /> Download {row.drawingName || "drawing"}
+                    <Download className="h-3.5 w-3.5" /> Download{" "}
+                    {row.drawingName || "drawing"}
                   </a>
                 ) : row.drawingName ? (
                   <span className="text-gray-500">
