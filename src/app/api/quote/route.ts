@@ -8,6 +8,8 @@ import { escapeHtml } from "@/lib/sanitize-html";
 
 export const dynamic = "force-dynamic";
 
+const EMAIL_TO = "info@maxcustomacrylics.com";
+
 const ALLOWED_ATTACHMENT_TYPES = [
   "application/pdf",
   "image/jpeg",
@@ -136,10 +138,26 @@ export async function POST(request: Request) {
     }
 
     const resendApiKey = process.env.RESEND_API_KEY;
-    if (resendApiKey) {
-      try {
-        const resend = new Resend(resendApiKey);
-        await resend.emails.send({
+    if (!resendApiKey) {
+      // Previously this fell through and answered "Quote request received."
+      // without sending anything - the quote was accepted and lost.
+      console.error("[quote] RESEND_API_KEY is not set - quote request not delivered");
+      return NextResponse.json(
+        {
+          error:
+            "Your quote request could not be sent. Please email us directly at " +
+            EMAIL_TO + ".",
+          delivered: false,
+          reason: "RESEND_API_KEY is not set",
+        },
+        { status: 502 }
+      );
+    }
+
+    let deliveryError: string | null = null;
+    try {
+      const resend = new Resend(resendApiKey);
+      const result = await resend.emails.send({
           from: "Max Custom Acrylics <noreply@maxcustomacrylics.com>",
           to: "info@maxcustomacrylics.com",
           replyTo: validated.email,
@@ -162,13 +180,34 @@ export async function POST(request: Request) {
             ${validated.estimate ? `<p><strong>Estimated Total:</strong> $${validated.estimate.total}</p>` : ""}
             ${drawingUrl ? `<p><strong>Drawing:</strong> <a href="https://www.maxcustomacrylics.com${drawingUrl}">Download file</a></p>` : ""}
           `,
-        });
-      } catch (emailError) {
-        console.error("Resend email failed:", emailError);
+      });
+      // Resend reports failures in the response body rather than by throwing.
+      if (result.error) {
+        deliveryError = result.error.message || JSON.stringify(result.error);
+        console.error("[quote] Resend rejected the quote request:", deliveryError);
       }
+    } catch (emailError) {
+      deliveryError = emailError instanceof Error ? emailError.message : String(emailError);
+      console.error("Resend email failed:", emailError);
     }
 
-    return NextResponse.json({ message: "Quote request received." }, { status: 200 });
+    if (deliveryError) {
+      return NextResponse.json(
+        {
+          error:
+            "Your quote request could not be sent. Please email us directly at " +
+            EMAIL_TO + ".",
+          delivered: false,
+          reason: deliveryError,
+        },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json(
+      { message: "Quote request received.", delivered: true },
+      { status: 200 }
+    );
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(

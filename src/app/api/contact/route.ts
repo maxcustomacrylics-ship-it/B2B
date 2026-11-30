@@ -135,10 +135,27 @@ export async function POST(request: Request) {
         : "";
 
     const resendApiKey = process.env.RESEND_API_KEY;
-    if (resendApiKey) {
-      try {
-        const resend = new Resend(resendApiKey);
-        await resend.emails.send({
+    if (!resendApiKey) {
+      // This used to fall through and answer "Inquiry received successfully"
+      // without sending anything, so every enquiry was accepted and silently
+      // dropped. Say so instead.
+      console.error("[contact] RESEND_API_KEY is not set - enquiry not delivered");
+      return NextResponse.json(
+        {
+          error:
+            "Your enquiry could not be sent. Please email us directly at " +
+            EMAIL_TO + ".",
+          delivered: false,
+          reason: "RESEND_API_KEY is not set",
+        },
+        { status: 502 }
+      );
+    }
+
+    let deliveryError: string | null = null;
+    try {
+      const resend = new Resend(resendApiKey);
+      const result = await resend.emails.send({
           from: "Max Custom Acrylics <noreply@maxcustomacrylics.com>",
           to: EMAIL_TO,
           replyTo: email,
@@ -161,11 +178,36 @@ export async function POST(request: Request) {
               <p style="color:#999;font-size:12px;margin-top:20px">Sent from maxcustomacrylics.com contact form</p>
             </div>
           `,
-        });
-      } catch (e) { console.error("Resend failed:", e); }
+      });
+      // Resend reports failures in the response body rather than by throwing.
+      if (result.error) {
+        deliveryError = result.error.message || JSON.stringify(result.error);
+        console.error("[contact] Resend rejected the enquiry:", deliveryError);
+      }
+    } catch (e) {
+      deliveryError = e instanceof Error ? e.message : String(e);
+      console.error("[contact] Resend failed:", e);
     }
 
-    return NextResponse.json({ message: "Inquiry received successfully", drawing: drawingUrl }, { status: 200 });
+    if (deliveryError) {
+      // 502: the visitor must know it did not arrive. Answering 200 here is
+      // how enquiries get lost without anyone noticing.
+      return NextResponse.json(
+        {
+          error:
+            "Your enquiry could not be sent. Please email us directly at " +
+            EMAIL_TO + ".",
+          delivered: false,
+          reason: deliveryError,
+        },
+        { status: 502 }
+      );
+    }
+
+    return NextResponse.json(
+      { message: "Inquiry received successfully", drawing: drawingUrl, delivered: true },
+      { status: 200 }
+    );
   } catch (error) {
     console.error("Contact form error:", error);
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
