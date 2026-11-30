@@ -25,10 +25,10 @@ export function useSettings(): Settings {
   if (!ctx) {
     return {
       companyName: "Max Custom Acrylics",
-      phone: "+86 138-0000-0000",
-      email: "info@acrylicb2b.com",
-      address: "No. 888, Industrial Avenue, Guangzhou, China",
-      whatsapp: "8613800000000",
+      phone: "+86 178-5692-9026",
+      email: "info@maxcustomacrylics.com",
+      address: "Room 403, Floor 4, Building 2, Phase 3 E-Commerce Industry Park, No. 1201 Wenshui Road, Shushan Economic Development Zone, Shushan District, Hefei, Anhui 230061, China",
+      whatsapp: "8617856929026",
       businessHours: "Mon-Fri: 8:00 AM - 6:00 PM (CST)",
       heroHeadline: "Custom Acrylic Products Manufacturer in China",
       heroSubheadline: "We help businesses develop custom acrylic products by connecting engineering expertise, qualified manufacturing partners and strict quality control into one reliable project workflow.",

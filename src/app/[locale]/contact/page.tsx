@@ -89,7 +89,7 @@ export default async function ContactPage() {
             <div className="mt-8 aspect-video rounded-xl bg-gray-100 flex items-center justify-center border border-border">
               <div className="text-center text-muted">
                 <MapPin className="h-8 w-8 mx-auto mb-2" />
-                <p className="text-sm">Guangzhou, China</p>
+                <p className="text-sm">Hefei, Anhui, China</p>
                 <p className="text-xs mt-1">Map placeholder</p>
               </div>
             </div>

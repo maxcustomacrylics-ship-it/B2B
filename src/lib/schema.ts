@@ -9,11 +9,35 @@ export function generateOrganizationSchema(settings?: Record<string, string>) {
   const email = settings?.email || "";
   const address = settings?.address || "";
 
-  // "No. 888, Industrial Avenue, Guangzhou, China" → street / city / country
+  // The address is one comma-separated string, e.g.
+  // "Room 403, Floor 4, Building 2, Phase 3 E-Commerce Industry Park,
+  //  No. 1201 Wenshui Road, Shushan Economic Development Zone,
+  //  Shushan District, Hefei, Anhui 230061, China"
+  // → street / city / region / postal code / country.
+  // The last part is the country. A trailing "<Region> <Postcode>" part
+  // carries the region and the postal code, and the part before it is the
+  // city. Without a postcode in the tail the older three-part layout
+  // ("street, street, city, country") still parses the way it always did.
   const addressParts = address.split(",").map((p) => p.trim()).filter(Boolean);
-  const streetAddress = addressParts.slice(0, -2).join(", ");
-  const addressLocality = addressParts.length >= 2 ? addressParts[addressParts.length - 2] : "";
   const addressCountry = addressParts.length >= 1 ? addressParts[addressParts.length - 1] : "";
+  const head = addressParts.slice(0, -1);
+  const tail = head.length ? head[head.length - 1] : "";
+  const tailMatch = tail.match(/^(.*?)\s*(\d{4,6})$/);
+  let streetParts = head;
+  let addressLocality = "";
+  let addressRegion = "";
+  let postalCode = "";
+  if (tailMatch) {
+    addressRegion = tailMatch[1].trim();
+    postalCode = tailMatch[2];
+    streetParts = head.slice(0, -1);
+    addressLocality = streetParts.length ? streetParts[streetParts.length - 1] : "";
+    streetParts = streetParts.slice(0, -1);
+  } else if (head.length) {
+    addressLocality = tail;
+    streetParts = head.slice(0, -1);
+  }
+  const streetAddress = streetParts.join(", ");
 
   return {
     "@context": "https://schema.org",
@@ -43,6 +67,8 @@ export function generateOrganizationSchema(settings?: Record<string, string>) {
             "@type": "PostalAddress",
             ...(streetAddress ? { streetAddress } : {}),
             ...(addressLocality ? { addressLocality } : {}),
+            ...(addressRegion ? { addressRegion } : {}),
+            ...(postalCode ? { postalCode } : {}),
             ...(addressCountry ? { addressCountry } : {}),
           },
         }

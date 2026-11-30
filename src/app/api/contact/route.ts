@@ -8,7 +8,7 @@ import { SPEC_FIELD_LABELS } from "@/lib/spec-options";
 
 export const dynamic = "force-dynamic";
 
-const EMAIL_TO = "maxcustomacrylics@gmail.com";
+const EMAIL_TO = "info@maxcustomacrylics.com";
 const ALLOWED_ATTACHMENT_TYPES = [
   "application/pdf",
   "image/jpeg",

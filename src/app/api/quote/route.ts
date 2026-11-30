@@ -141,7 +141,7 @@ export async function POST(request: Request) {
         const resend = new Resend(resendApiKey);
         await resend.emails.send({
           from: "Max Custom Acrylics <noreply@maxcustomacrylics.com>",
-          to: "maxcustomacrylics@gmail.com",
+          to: "info@maxcustomacrylics.com",
           replyTo: validated.email,
           subject: `New Quote Request from ${validated.name}`,
           // All user-supplied values are HTML-escaped.
