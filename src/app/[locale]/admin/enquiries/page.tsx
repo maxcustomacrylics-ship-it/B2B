@@ -6,6 +6,7 @@ import { Inbox, Mail, MailWarning, Phone, Building2, Download, Check, CircleDot 
 
 type Enquiry = {
   id: number | null;
+  localKey: string | null;
   source: "contact" | "quote";
   name: string;
   email: string;
@@ -52,15 +53,19 @@ export default function AdminEnquiriesPage() {
     }
   }
 
-  async function setStatus(id: number, status: Enquiry["status"]) {
+  async function setStatus(row: Enquiry, status: Enquiry["status"]) {
     try {
       const res = await fetch("/api/admin/enquiries", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, status }),
+        body: JSON.stringify({ id: row.id, localKey: row.localKey, status }),
       });
       if (res.ok) {
-        setRows((prev) => prev.map((r) => (r.id === id ? { ...r, status } : r)));
+        setRows((prev) =>
+          prev.map((r) =>
+            r.id === row.id && r.localKey === row.localKey ? { ...r, status } : r
+          )
+        );
         showToast("Status updated");
       } else {
         showToast("Failed to update status", "error");
@@ -138,7 +143,7 @@ export default function AdminEnquiriesPage() {
       ) : (
         <div className="mt-6 space-y-4">
           {visible.map((row, i) => (
-            <div key={row.id ?? `local-${i}`} className={card}>
+            <div key={row.id ?? row.localKey ?? `local-${i}`} className={card}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className="flex items-center gap-2">
@@ -183,17 +188,17 @@ export default function AdminEnquiriesPage() {
                 </div>
 
                 <div className="flex gap-2">
-                  {row.status !== "handled" && row.id !== null && (
+                  {row.status !== "handled" && (
                     <button
-                      onClick={() => setStatus(row.id!, "handled")}
+                      onClick={() => setStatus(row, "handled")}
                       className="inline-flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
                     >
                       <Check className="h-3 w-3" /> Mark handled
                     </button>
                   )}
-                  {row.status === "new" && row.id !== null && (
+                  {row.status === "new" && (
                     <button
-                      onClick={() => setStatus(row.id!, "read")}
+                      onClick={() => setStatus(row, "read")}
                       className="inline-flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
                     >
                       <CircleDot className="h-3 w-3" /> Mark read

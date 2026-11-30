@@ -1,6 +1,7 @@
 import "server-only";
 import fs from "fs";
 import path from "path";
+import { randomUUID } from "crypto";
 import { getSupabaseAdmin } from "@/lib/supabase";
 import { createSignedUrl, uploadPrivateFile, ENQUIRY_BUCKET } from "@/lib/storage";
 
@@ -46,6 +47,14 @@ export type EnquiryInput = {
 
 export type Enquiry = {
   id: number | null;
+  /**
+   * Stable identifier for rows that live in the local JSONL file (the
+   * fallback used before the `enquiries` table exists). Supabase rows are
+   * addressed by `id`; local rows have no database id, so they get a random
+   * key instead — without it the admin UI cannot address them at all and
+   * the "mark handled" action silently does nothing.
+   */
+  localKey: string | null;
   source: EnquirySource;
   name: string;
   email: string;
@@ -89,6 +98,7 @@ function appendLocal(enquiry: Enquiry): void {
     ensureDir(DATA_DIR);
     const line = JSON.stringify({
       id: enquiry.id,
+      localKey: enquiry.localKey,
       source: enquiry.source,
       name: enquiry.name,
       email: enquiry.email,
@@ -128,7 +138,15 @@ function readLocal(): Enquiry[] {
         }
       })
       .filter(Boolean) as Enquiry[];
-    return rows.map((r) => ({ ...r, storedIn: "file" as const }));
+    // Rows written before local keys existed get a deterministic one derived
+    // from their timestamp and email, so they stay addressable.
+    return rows.map((r) => ({
+      ...r,
+      localKey:
+        r.localKey ||
+        `legacy-${r.createdAt}-${r.email}`.replace(/[^a-zA-Z0-9._@-]/g, "_"),
+      storedIn: "file" as const,
+    }));
   } catch (e) {
     console.error("[enquiries] could not read local store:", e);
     return [];
@@ -140,6 +158,7 @@ function readLocal(): Enquiry[] {
 function fromRow(row: Record<string, unknown>): Enquiry {
   return {
     id: typeof row.id === "number" ? row.id : Number(row.id ?? 0) || null,
+    localKey: row.localKey ? String(row.localKey) : null,
     source: (row.source as EnquirySource) || "contact",
     name: String(row.name ?? ""),
     email: String(row.email ?? ""),
@@ -193,6 +212,7 @@ export async function saveEnquiry(input: EnquiryInput): Promise<Enquiry> {
 
   const enquiry: Enquiry = {
     id: null,
+    localKey: null,
     source: input.source,
     name: input.name,
     email: input.email,
@@ -254,7 +274,10 @@ export async function saveEnquiry(input: EnquiryInput): Promise<Enquiry> {
     }
   }
 
-  // Fallback: append to the local file.
+  // Fallback: append to the local file. The row has no database id, so give
+  // it a stable local key — that is the only handle the admin UI can use to
+  // address it until the table exists.
+  enquiry.localKey = randomUUID();
   appendLocal(enquiry);
   return enquiry;
 }
@@ -310,14 +333,18 @@ export async function listEnquiries(): Promise<Enquiry[]> {
   }
 
   // Local fallback rows. A local row that was later updated appears twice
-  // (append-only log); keep the last entry per id.
+  // (append-only log); keep the last entry per key.
   const local = readLocal();
-  const lastById = new Map<string, Enquiry>();
+  const lastByKey = new Map<string, Enquiry>();
   for (const row of local) {
-    const key = row.id !== null ? `id:${row.id}` : `key:${row.createdAt}:${row.email}`;
-    lastById.set(key, row);
+    const key = row.localKey
+      ? `local:${row.localKey}`
+      : row.id !== null
+        ? `id:${row.id}`
+        : `key:${row.createdAt}:${row.email}`;
+    lastByKey.set(key, row);
   }
-  const localRows = [...lastById.values()];
+  const localRows = [...lastByKey.values()];
 
   // Merge, de-duplicating by id where a row exists in both stores.
   const merged = [...rows];
@@ -342,29 +369,40 @@ export async function listEnquiries(): Promise<Enquiry[]> {
   return merged;
 }
 
-/** Change the working status of an enquiry. */
+/**
+ * Change the working status of an enquiry.
+ *
+ * `id` addresses a Supabase row; `localKey` addresses a row in the local
+ * JSONL fallback (which has no database id).
+ */
 export async function setEnquiryStatus(
-  id: number,
+  id: number | null,
+  localKey: string | null,
   status: Enquiry["status"],
 ): Promise<boolean> {
-  const sb = getSupabaseAdmin();
-  if (sb) {
-    try {
-      const { error } = await sb.from("enquiries").update({ status }).eq("id", id);
-      if (!error) return true;
-      console.error("[enquiries] could not update status:", error.message);
-    } catch (e) {
-      console.error("[enquiries] could not update status:", e);
+  if (id !== null && id !== undefined) {
+    const sb = getSupabaseAdmin();
+    if (sb) {
+      try {
+        const { error } = await sb.from("enquiries").update({ status }).eq("id", id);
+        if (!error) return true;
+        console.error("[enquiries] could not update status:", error.message);
+      } catch (e) {
+        console.error("[enquiries] could not update status:", e);
+      }
     }
   }
 
-  // Local store: append an updated copy.
-  const local = readLocal();
-  const target = local.find((r) => r.id === id);
-  if (target) {
-    target.status = status;
-    appendLocal(target);
-    return true;
+  // Local store: append an updated copy (the log is append-only).
+  if (localKey) {
+    const local = readLocal();
+    const target = local.find((r) => r.localKey === localKey);
+    if (target) {
+      target.status = status;
+      appendLocal(target);
+      return true;
+    }
   }
+
   return false;
 }
