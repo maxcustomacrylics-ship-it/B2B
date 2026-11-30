@@ -132,11 +132,21 @@ ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
 -- All access goes through server-side API routes using the service-role key.
 ALTER TABLE enquiries ENABLE ROW LEVEL SECURITY;
 
--- Allow all operations since we proxy through our API routes (which have auth checks)
-CREATE POLICY "Allow all" ON products FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow all" ON services FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow all" ON case_studies FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow all" ON blog_posts FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow all" ON testimonials FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow all" ON settings FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow all" ON messages FOR ALL USING (true) WITH CHECK (true);
+-- Public read-only. Writes go through the service-role key, which bypasses RLS.
+--
+-- ⚠️ 2026-11-30 security fix: these used to be
+--     CREATE POLICY "Allow all" ... FOR ALL USING (true) WITH CHECK (true)
+-- which ALSO applied to the `anon` role — and the anon key is public (it ships
+-- in the client bundle). Anyone could therefore read and rewrite the whole
+-- database directly via PostgREST, bypassing the /en/admin login check.
+-- The admin API routes use service_role, which bypasses RLS, so tightening
+-- these policies does NOT affect admin writes.
+--
+-- Applied to production on 2026-11-30 (see SEO-Management/fix-admin-writes.sql).
+CREATE POLICY "Public read" ON products FOR SELECT USING (true);
+CREATE POLICY "Public read" ON services FOR SELECT USING (true);
+CREATE POLICY "Public read" ON case_studies FOR SELECT USING (true);
+CREATE POLICY "Public read" ON blog_posts FOR SELECT USING (true);
+CREATE POLICY "Public read" ON testimonials FOR SELECT USING (true);
+CREATE POLICY "Public read" ON settings FOR SELECT USING (true);
+CREATE POLICY "Public read" ON messages FOR SELECT USING (true);

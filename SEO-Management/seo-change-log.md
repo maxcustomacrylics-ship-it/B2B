@@ -957,3 +957,54 @@ SEO-RULES §2.5 要求每篇 ≥3 条同级博客链接 + ≥2 条产品链接 �
   非 bug，本轮未扩大。
 
 ---
+
+## 2026-11-30 — 后台写入修复上线 + RLS 安全收紧（生产库）
+
+### 1. 部署
+
+- 提交 `f56d45b`（后台写入修复，19 个文件）+ `17bf74e`（标注 SQL 状态），
+  已推送 `maxcustomacrylics-ship-it/B2B.git` master，Vercel 生产环境约 60s 上线。
+- 线上验证：`/en/admin/cases`、`/en/admin/cases/new`、`/en/admin/products/new`、
+  `/en/admin/enquiries`、`/en/projects`、`/en/projects/{slug}` 均 200；
+  `GET /api/admin/cases` 返回 6 行，标题全部正确。
+
+### 2. SQL 执行结果
+
+| 脚本 | 部分 | 状态 |
+|---|---|---|
+| `fix-admin-writes.sql` | 第 1 部分：恢复演练误改的标题 | ✅ 已执行（PostgREST 等价 UPDATE，204；读回确认标题已恢复，仍 6 行） |
+| `fix-admin-writes.sql` | 第 2 部分：RLS 收紧 | ✅ 已执行（用户在 SQL Editor 手工跑） |
+| `enquiries-table.sql` | 建 `enquiries` 表 | ✅ 已执行（17 列；`enquiryNotifyEmails` 已写入 settings） |
+
+线上 `pg_policies` 复核：7 张表只剩 `Public read | SELECT`，`Allow all` 全部消失。
+
+### 3. RLS 收紧后对本站的影响（实测）
+
+- 前台读取（anon）：`products` / `services` / `case_studies` / `blog_posts` /
+  `testimonials` / `settings` 全部 200 —— 网站不受影响。
+- `enquiries`：anon 读到空数组（正确，RLS 无 anon 策略）。
+- 后台（service_role，绕过 RLS）：cases 6 / products 115 / blogs 17 —— 不受影响。
+
+### 4. ⚠️ 探测 RLS 权限的正确方法（踩坑记录）
+
+Postgres 的 RLS 拒绝是**静默过滤行**，不是报错。所以：
+
+- ❌ `PATCH ... WHERE 匹配 0 行` 探测权限**无效** —— 放行与否都返回 204。
+- ✅ 只能用 INSERT 探测：被拒时报 `new row violates row-level security policy`，
+  且**不写入任何数据**。
+
+（当时用 PATCH 探测得到「204 = 还能写」的假警报，实际 RLS 已收紧。）
+
+### 5. 仓库同步
+
+- `supabase/schema.sql`：7 条 `Allow all FOR ALL` 改为 `Public read FOR SELECT`，
+  并写明为什么不能改回去 —— 否则将来重建库会把安全洞带回来。
+- `CLAUDE.md`：待办 2 的 RLS 段落标记为已修；待办 3 的第 2、3 步标记为已完成；
+  补上 RLS 探测方法的坑。
+- `SEO-Management/fix-admin-writes.sql`：第 1、2 部分均标注为已执行。
+
+### 6. 边界
+
+- 未改任何公开页面正文、内链、元数据；未发邮件；未购买外链。
+- 未新增/删除任何公开 URL。
+

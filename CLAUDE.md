@@ -175,7 +175,19 @@ SERP 相关搜索、PAA、搜索量、KD、CPC、真实排名 —— 一律不�
   > 另见 `SEO-Management/fix-admin-writes.sql` —— 里面还修了一条我实测确认的安全问题：
   > `supabase/schema.sql` 的 RLS 策略 `Allow all FOR ALL` 对 **anon 角色同样生效**，
   > 而 anon key 是公开的（打进前端 bundle），所以任何人拿到它就能直接改线上数据库，
-> 绕过 `/en/admin` 登录校验。
+  > 绕过 `/en/admin` 登录校验。
+  >
+  > ✅ **2026-11-30 已修，线上已生效**：用户已在 Supabase SQL Editor 执行该脚本
+  > 第 2 部分，把 7 张表的策略从 `Allow all FOR ALL` 改成 `Public read FOR SELECT`。
+  > 线上 `pg_policies` 复核：只剩 7 条 `Public read | SELECT`，`Allow all` 已消失。
+  > `supabase/schema.sql` 已同步改掉，重建库不会再把洞带回来。
+  > 后台写入不受影响 —— 后台走 service_role，它绕过 RLS（实测各读取接口仍返回
+  > 全部数据：6 案例 / 115 产品 / 17 博客）。
+  >
+  > ⚠️ **踩过的坑**：RLS 拒绝在 Postgres 里是「静默过滤行」而不是报错，
+  > 所以拿 `PATCH ... WHERE 匹配 0 行` 探测权限毫无意义（放行与否都是 204）。
+  > 要测权限只能用 INSERT —— 被拒时报 `new row violates row-level security policy`，
+  > 且不写任何数据。**改完 RLS 别用 UPDATE/PATCH 探测。**
 
   （注：这只针对**本地** `.env.local`；生产环境 Vercel 上的 key 是有效的 219 字符 JWT。
   `src/lib/supabase.ts` 的 `getSupabaseAdmin()` 已加 JWT 形状校验，占位符会返回 null
@@ -184,10 +196,10 @@ SERP 相关搜索、PAA、搜索量、KD、CPC、真实排名 —— 一律不�
   → 任何发往 `info@maxcustomacrylics.com` 的邮件都会被丢弃，询盘邮件从来收不到。
   证据与修复步骤见 `SEO-Management/enquiry-delivery-dns-fix.md`：
   1. **Spaceship 加 MX 记录**（主机 `@`，指向邮箱服务商）+ apex SPF
-  2. **Supabase SQL Editor 跑 `SEO-Management/enquiries-table.sql`**（建 `enquiries` 表；
-     不跑的话询盘只落 `/tmp`，Vercel 冷启动即失）
-  3. `/en/admin/settings` → Contact → 通知地址设为
-     `info@maxcustomacrylics.com,maxcustomacrylics@gmail.com`
+  2. ~~**Supabase SQL Editor 跑 `SEO-Management/enquiries-table.sql`**~~ ✅ **2026-11-30 已执行**
+     （`enquiries` 表已建好，17 列；`enquiryNotifyEmails` 已设为
+     `info@maxcustomacrylics.com,maxcustomacrylics@gmail.com`）
+  3. ~~`/en/admin/settings` → Contact → 通知地址~~ ✅ 已随第 2 步的 SQL 写入 settings
   代码侧已修（提交 `5600ceb`）：询盘**先入库再发信**，新增后台 `/en/admin/enquiries`
   收件箱，图纸改存 Supabase Storage（原来写 `public/uploads`，Vercel 只读 → 全部丢失）。
 - 技术审计已完成（2026-11-28），11 项发现，见 `audits/technical-audit-2026-11-28/report.html`。
