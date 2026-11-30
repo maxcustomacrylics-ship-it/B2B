@@ -127,7 +127,7 @@ export default async function HomePage() {
       <section className="bg-white" aria-labelledby="why-heading">
         <Container className="py-[120px]">
           <div className="max-w-[520px] mb-12">
-            <h2 id="why-heading" className="text-3xl font-bold tracking-tight text-[#0F2744] sm:text-4xl">{s.whyTitle || "Why Choose Max Custom Acrylic"}</h2>
+            <h2 id="why-heading" className="text-3xl font-bold tracking-tight text-[#0F2744] sm:text-4xl">{s.whyTitle || "Why Choose Max Custom Acrylics"}</h2>
             <p className="mt-3 text-gray-500 leading-relaxed">{s.whySub || "Engineering-driven approach with quality management throughout your project."}</p>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
