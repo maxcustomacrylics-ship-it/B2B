@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-29",
+  "market": "us",
+  "country": "United States",
+  "total_keywords": 150,
+  "raw_pool_size": 33423,
+  "skipped_in_curation": {
+    "brand_token": 6360,
+    "numeric_artifact": 3790,
+    "low_relevance": 67,
+    "verb_initial": 292,
+    "no_head_noun": 10377,
+    "geo_token": 386,
+    "too_short": 3
+  },
+  "by_gap_status": {
+    "COVERED": 25,
+    "WEAK": 41,
+    "NA": 26,
+    "GAP": 58
+  },
+  "by_intent_match": {
+    "MATCH": 25,
+    "PARTIAL": 41,
+    "MISMATCH": 26,
+    "NO_PAGE": 58
+  },
+  "by_cannibalization": {
+    "HIGH": 19,
+    "NONE": 129,
+    "RISK": 2
+  },
+  "by_keyword_type": {
+    "structural": 40,
+    "long-tail": 90,
+    "core": 20
+  },
+  "by_competitor_strength": {
+    "Unknown": 30,
+    "Page-level": 71,
+    "Structural": 18,
+    "Core": 31
+  },
+  "by_priority": {
+    "P2": 29,
+    "P1": 61,
+    "P3": 54,
+    "P0": 6
+  },
+  "by_evidence_confidence": {
+    "Medium": 119,
+    "High": 31
+  },
+  "by_source_type": {
+    "bing-autocomplete": 30,
+    "competitor-page": 2,
+    "competitor-sitemap": 118
+  },
+  "by_procurement_intent": {
+    "BOFU": 108,
+    "TOFU": 8,
+    "MOFU": 34
+  },
+  "by_search_intent": {
+    "Transactional": 91,
+    "Commercial": 56,
+    "Informational": 3
+  },
+  "competitor_domains": [
+    "Unknown",
+    "bocegifts.com",
+    "chinovdisplays.com",
+    "makeup-display.com",
+    "mcpldisplay.com",
+    "wetopacrylic.com",
+    "www.display-stand-factory.com",
+    "www.jayiacrylic.com"
+  ],
+  "autocomplete_stats": {
+    "requests": 33,
+    "ok": 421,
+    "failed": 0,
+    "source": "bing",
+    "errors": [],
+    "probe_seconds": 6.0,
+    "google_available": false,
+    "source_endpoint": "https://api.bing.com/osjson.aspx"
+  },
+  "our_pages_indexed": 148
+}
