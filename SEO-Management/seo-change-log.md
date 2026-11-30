@@ -646,6 +646,25 @@ SEO-RULES §2.5 要求每篇 ≥3 条同级博客链接 + ≥2 条产品链接 �
 
 `npx tsc --noEmit` 与 `npm run build` 均通过。**未提交、未推送、未部署**。
 
+**2026-11-30 已执行数据库侧**（用户手动跑 `SEO-Management/contact-details-settings.sql`），
+线上实测（curl 渲染 `/en/contact`，90 KB HTML）：
+
+| 检查项 | 结果 |
+|---|---|
+| 地址 | ✅ `Room 403, Floor 4, Building 2, ... Hefei, Anhui 230061, China` |
+| 旧占位地址 `Industrial Avenue` | ✅ 0 次 |
+| 邮箱 | ✅ 12 处 `info@maxcustomacrylics.com`，无 gmail、无旧域名 |
+| 城市 | 首页/关于/产品/询盘 4 个页面均 0 次 Guangzhou |
+
+仍待处理（**都需要部署代码**才能生效）：
+
+| 项 | 现状 | 修法 |
+|---|---|---|
+| 页头品牌 `Max Custom Acrylic`（少 s） | 数据库 `companyName` 仍是旧值 | 跑 batch3 §3.1 那条 UPDATE（1 行），**无需部署** |
+| 联系页地图占位 `Guangzhou, China` | 代码已改成 `Hefei, Anhui, China`，未部署 | 部署 |
+| JSON-LD `addressLocality: "Anhui 230061"` | 旧的地址拆分逻辑 | 部署（`src/lib/schema.ts` 已改为识别尾段 `<Region> <Postcode>` → `Hefei` / `Anhui` / `230061`） |
+| 询盘投递地址 | 代码已改成 `info@maxcustomacrylics.com`，未部署 | 部署 |
+
 ### 6. ⏳ 仍待用户提供 / 仍需手动执行
 
 | 项 | 位置 | 说明 |
