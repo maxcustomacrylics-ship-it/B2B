@@ -656,14 +656,26 @@ SEO-RULES §2.5 要求每篇 ≥3 条同级博客链接 + ≥2 条产品链接 �
 | 邮箱 | ✅ 12 处 `info@maxcustomacrylics.com`，无 gmail、无旧域名 |
 | 城市 | 首页/关于/产品/询盘 4 个页面均 0 次 Guangzhou |
 
-仍待处理（**都需要部署代码**才能生效）：
+**代码已部署并复验**（提交 `b1ecb57`，推送后 Vercel 约 80 秒完成部署）。
+对 `/en`、`/en/contact`、`/en/about`、`/en/quote` 四个页面抓 HTML 实测：
 
-| 项 | 现状 | 修法 |
-|---|---|---|
-| 页头品牌 `Max Custom Acrylic`（少 s） | 数据库 `companyName` 仍是旧值 | 跑 batch3 §3.1 那条 UPDATE（1 行），**无需部署** |
-| 联系页地图占位 `Guangzhou, China` | 代码已改成 `Hefei, Anhui, China`，未部署 | 部署 |
-| JSON-LD `addressLocality: "Anhui 230061"` | 旧的地址拆分逻辑 | 部署（`src/lib/schema.ts` 已改为识别尾段 `<Region> <Postcode>` → `Hefei` / `Anhui` / `230061`） |
-| 询盘投递地址 | 代码已改成 `info@maxcustomacrylics.com`，未部署 | 部署 |
+| 检查项 | 结果 |
+|---|---|
+| `Guangzhou` 残留 | ✅ 4 个页面各 0 次 |
+| `Industrial Avenue`（旧占位地址） | ✅ 4 个页面各 0 次 |
+| 邮箱 | ✅ 全部 `info@maxcustomacrylics.com`（8/12 处），无 gmail、无旧域名 |
+| JSON-LD `PostalAddress` | ✅ 全站一致：`addressLocality:"Hefei"` / `addressRegion:"Anhui"` / `postalCode:"230061"` / `addressCountry:"China"` |
+| 联系页地图占位 | ✅ `Hefei, Anhui, China` |
+| `llms.txt` | ✅ `manufacturer in Hefei, Anhui, China` |
+
+**仍待处理（1 条 SQL，不需部署）**：页头品牌 `Max Custom Acrylic`（少个 s）——
+来自数据库 `companyName` 行（DB 覆盖代码默认值），跑 batch3 §3.1 那条 UPDATE 即可。
+
+> ⚠️ 部署顺序的坑（本次实测）：`cf4eb12` 提交把工作区里已改的 `.seo-context.md`、
+> `public/llms.txt`、`en.json` 等一并扫了进去，但 **7 个源文件没被提交**，
+> 因此那次部署只有「文案 + 数据库」生效，代码侧的三项（地图占位、JSON-LD 拆分、
+> 询盘投递地址）未上线。教训：部署前用 `git diff --stat HEAD` 确认工作区干净，
+> 或用 `git status --short` 确认没有漏提交的 M。
 
 ### 6. ⏳ 仍待用户提供 / 仍需手动执行
 
