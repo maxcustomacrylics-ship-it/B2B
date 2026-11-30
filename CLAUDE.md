@@ -27,27 +27,102 @@ Next.js 14 App Router + TypeScript + Tailwind + next-intl（`/en` 强制前缀�
 
 ⚠️ **两处都装的原因**：VSCode 扩展的工作区根目录曾是 `C:\Users\82169`（项目目录的上一级），
 而 Claude Code 的**项目级** skill 只从「会话启动时的 cwd」下的 `.claude/skills/` 读取 ——
-从父目录启动时 `project=[]`，5 个 skill 全部不加载。装到用户级后与 cwd 无关，任何位置都能用。
+从父目录启动时 `project=[]`，项目级 skill 全部不加载。装到用户级后与 cwd 无关，任何位置都能用。
 
+> **实测（2026-11-29）**：
+> - 从 `acrylic-b2b` 启动 → `Loaded 16 unique skills (user: 8, project: 8)`
+> - 从 `C:\Users\82169` 启动 → `Loaded 8 unique skills (user: 8, project: 0)`
+>
 > **副作用**：从 `acrylic-b2b` 目录启动时，同名 skill 会在斜杠菜单里出现两次
-> （debug 日志：`Loaded 10 unique skills … user: 5, project: 5` → `10 skill dir commands`）。
-> 内容完全一致，功能无影响。若要去重，删掉项目级那一份即可（需确认）。
+> （菜单里带 `acrylic-b2b:` 前缀的是项目级那一份，不带前缀的是用户级那一份）。
+> 内容一致，功能无影响。若要去重，删掉项目级那一份即可（需确认）。
 >
 > **改 Skill 时记得两边都改**，否则会出现版本漂移。
 > `docs/` 目录被各 SKILL.md 用 `../docs/credentials-and-tooling.md` 相对引用，
 > 必须与 skill 目录同级 —— 复制时别漏。
 
-| Skill | 安装位置 | 功能 | 触发场景 |
-|---|---|---|---|
-| `seo-context` | `.claude/skills/seo-context/` | 建立/更新 `.seo-context.md` 项目上下文 | 任何 SEO 任务开始前先跑一次 |
-| `technical-audit` | `.claude/skills/technical-audit/` | 技术 SEO 体检，产出优先级 HTML 报告 | "做技术 SEO 体检""审计网站""为什么没收录" |
-| `internal-linking` | `.claude/skills/internal-linking/` | 内链审计 + 执行已批准改动 | "检查内链""加内链""相关产品" |
-| `linking-opportunities` | `.claude/skills/linking-opportunities/` | 在外部站点找外链机会 | "还能加哪些内链""哪里缺链接" |
-| `backlink-outreach` | `.claude/skills/backlink-outreach/` | 找并起草外联邮件（**不发送**） | "找外链机会""外联邮件" |
 
 共享依赖在 `.claude/skills/docs/credentials-and-tooling.md`。
 
 **未安装（有意排除）**：`backlink-buying`（付费外链市场，违反「不得购买外链」边界）。
+
+### Skill 来源对照
+
+| Skill | 来源 | 许可 | 安装位置 | 功能 | 触发场景 |
+|---|---|---|---|---|---|
+| `seo-context` | **开源** — `github.com/younesbenallal/seo-skills` | MIT | 两处 | 建立/更新 `.seo-context.md` 项目上下文 | 任何 SEO 任务开始前先跑一次 |
+| `technical-audit` | **开源** — `github.com/younesbenallal/seo-skills` | MIT | 两处 | 技术 SEO 体检，产出优先级 HTML 报告 | "做技术 SEO 体检""为什么没收录" |
+| `internal-linking` | **开源** — `github.com/younesbenallal/seo-skills` | MIT | 两处 | 内链审计 + 执行已批准改动 | "检查内链""加内链""相关产品" |
+| `linking-opportunities` | **开源** — `github.com/younesbenallal/seo-skills` | MIT | 两处 | 在外部站点找外链机会 | "还能加哪些内链""哪里缺链接" |
+| `backlink-outreach` | **开源** — `github.com/younesbenallal/seo-skills` | MIT | 两处 | 找并起草外联邮件（**不发送**） | "找外链机会""外联邮件" |
+| `keyword-research` | **开源**（本项目**已本地适配**）— `github.com/aaron-he-zhu/aaron-marketing-skills` | Apache-2.0 | 两处 | 种子词深度研究：意图分类、难度分档、主题聚类、内容日历 | "挖词""搜什么词""研究关键词" |
+| `keyword-cluster` | **本项目自建** | — | 两处 | 把既有词表按意图/主题聚类、映射到页面、检测簇内重复 | "把词聚成簇""映射到页面" |
+| `acrylic-competitor-analysis` | **本项目自建** | — | 两处 | 竞品类型验证 + 站点结构抓取 + 四市场免费挖词 + URL 级意图匹配 + 蚕食检测 + 关键词缺口 + 优先布局清单 | "分析竞品""竞品词""关键词缺口""对标同行" |
+
+> ✅ 2026-11-29 起，**8 个 skill 全部装在用户级** `C:\Users\82169\.claude\skills\`，
+> 从任何目录启动都能加载。
+> 此前 `keyword-research` / `keyword-cluster` 只在项目级，从父目录
+> `C:\Users\82169` 启动时 `project=[]` → 斜杠菜单里看不到这两个（已修复）。
+>
+> ⚠️ `acrylic-competitor-analysis` 两份内容**目前不一致**：用户级是旧版（缺「标准执行管线」章节），
+> 项目级是新版。改这个 skill 时请同步两边。
+>
+> ✅ 2026-11-30 已就本轮 industries 下线的改动同步过两边
+> （`SKILL.md`、`scripts/build_reports.py`、`scripts/crawl_our_site.py`、
+> `references/output-templates.md` —— 逐字节一致）。
+> 但「标准执行管线」那一节的整体版本差**仍未消除**，下次改这个 skill 时一并处理。
+
+#### `keyword-research` 的本地适配（重要）
+
+上游原版随插件分发，**本项目没有插件根目录**，其全部脚本依赖（`${CLAUDE_PLUGIN_ROOT}/scripts/connectors/*`）
+都不存在，直接调用必然失败。因此：
+
+| 路径 | 状态 |
+|---|---|
+| `.claude/skills/_upstream/keyword-research/` | **上游原件，逐字节保留**（SKILL.md + 5 份 references），供对照溯源，**不直接调用** |
+| `.claude/skills/keyword-research/SKILL.md` | 本项目**适配版**（version `20.2.0-local.1`），顶部有完整《适配说明》表 |
+| `.claude/skills/keyword-research/scripts/connectors/suggest.py` | **自包含**重写的 autocomplete 连接器（Google 优先 / Bing 降级，自动探测） |
+| `.claude/skills/keyword-research/references/skill-contract.md` | 交接契约（Handoff Summary + 保存结果模板） |
+| `.claude/skills/keyword-research/references/connectors.md` | 各连接器的**真实可用状态**与硬约束 |
+
+适配要点：上游的 `Volume×Intent/Difficulty` 打分公式依赖搜索量，本项目无搜索量来源，
+故统一改用四维评分（采购价值/意图强度/业务相关性/竞争可切入度）。
+上游引用但本项目不存在的 skill（cannibalization / content-brief / internal-links / meta-optimizer）
+已在 `keyword-cluster/SKILL.md` 附录里映射到实际存在的 skill 或标注为「无」。
+
+**无法实现的功能已显式标注，不假装执行**：
+SERP 相关搜索、PAA、搜索量、KD、CPC、真实排名 —— 一律不可用，输出 `Unknown`。
+
+### 三个关键词 Skill 的职责边界（避免功能重复）
+
+| Skill | 层级 | 输入 | 输出 | 不做什么 |
+|---|---|---|---|---|
+| `keyword-research` | 横向 | 主题 / 种子词 | 意图分类、难度分档、机会分档、内容日历 | 不做竞品相对比对 |
+| `keyword-cluster` | 下游 | 既有词表（CSV/JSON/粘贴） | 主题簇、页面映射、簇内重复检测 | 不挖新词、不做竞品比对 |
+| `acrylic-competitor-analysis` | 竞品相对 | 竞品域名 | 竞品画像、词池、关键词缺口、优先布局清单 | 不做单主题深度研究、不做主题聚类 |
+
+调用顺序：`seo-context` → `acrylic-competitor-analysis` →（需要时）`keyword-research` / `keyword-cluster` → `internal-linking`。
+
+### `acrylic-competitor-analysis` 产出目录
+
+`SEO-Management/{competitor-analysis,keyword-research,keyword-gap,keyword-opportunities}/`
+
+该 skill **只产出文档与 CSV**：不改网站代码、不发布内容、不接付费 SEO API，搜索量/KD/CPC/排名一律标 `Unknown`。
+全部 CSV 字段规范见 `.claude/skills/acrylic-competitor-analysis/references/csv-schema.md`（Schema A/B/C/D，表头统一、可合并分析）。
+
+**配套脚本**（`.claude/skills/acrylic-competitor-analysis/scripts/`）：
+
+| 脚本 | 作用 |
+|---|---|
+| `crawl_competitor.py` | 竞品站点抓取（robots.txt 感知、≥1s 延迟、sitemap 递归） |
+| `analyze_crawl.py` | 抓取结果分类（去 hreflang 语言前缀，识别 EN 页面） |
+| `verify_type.py` | 竞品类型真实性验证（Manufacturer/Supplier/Distributor/Retailer/Marketplace） |
+| `harvest_keywords.py` | 词池采集（竞品站 slug/title/H1 + Bing autocomplete） |
+| `curate_keywords.py` | 词池策展与四维评分（意图分类、家族配额、证据置信度门槛） |
+| `crawl_our_site.py` | **我们自己的**页面抓取，实测 title/H1/正文词数 |
+| `build_reports.py` | 生成 Schema A/B/C/D 四套 CSV |
+| `build_profiles.py` | 生成竞品画像 + 缺口报告 + 机会清单三份 Markdown |
+| `validate_csv.py` | CSV 机械校验（表头逐字节、BOM/CRLF、枚举、Unknown 规则），**有 FAIL 不得交付** |
 
 **各 Skill 配套的本项目资料**（人工维护，非 Skill 的一部分）：
 

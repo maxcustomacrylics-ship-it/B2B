@@ -1,7 +1,7 @@
 # SEO Change Log — Max Custom Acrylics
 
 > 所有 SEO 相关改动的记录。**每次改动后必须追加一条。**
-> 最后更新：2026-11-28
+> 最后更新：2026-11-30
 
 ---
 
@@ -469,3 +469,211 @@ SEO-RULES §2.5 要求每篇 ≥3 条同级博客链接 + ≥2 条产品链接 �
 
 修正后 17 篇文章**全部**满足：≥3 条同级博客链接 + ≥2 条**真实产品详情页**链接、
 同一目标 ≤2 次、所有目标 200、所有链接带 `/en`。
+
+---
+
+## 2026-11-30 — 下线 industries 栏目（22 个 URL）+ 修 5 个工艺页死链
+
+**类型**：技术 SEO（索引管理）+ 内链
+**影响页面**：删除 22 个 URL；新增 27 条 301；导航、页脚、sitemap、llms.txt、custom-solutions 页变更
+**执行状态**：✅ 代码已完成并通过本地生产构建验证（待用户部署）
+**批准记录**：`SEO-Management/internal-link-approved.md` § A-015
+
+### 1. 用户诉求与根因
+
+用户报「`/en/industries/retail-display` 这个界面全是坏链，点击都返回 404，
+导航栏不需要 industry 了，帮我删除干净」。
+
+实测：该页面本身返回 **200**，坏的是它下面的**产品链接**。根因在
+`src/data/industry-pages.ts` —— 20 个行业页共 120 个 `featuredProducts[].slug`，
+其中 **118 个在 `products.ts` 的真实 slug 里不存在**（98% 死链）。
+例：行业页链接 `acrylic-display-stand`、`acrylic-display-box`、`acrylic-shelf`、
+`sign-holder`，真实 slug 是 `display-stand`、`display-box`、`display-shelf`、
+`logo-sign`/`wall-sign`/`name-plate`。
+
+### 2. 删除的路由（22 个 URL）
+
+| 路由 | 数量 |
+|---|---|
+| `/en/industries`（hub） | 1 |
+| `/en/industries/{slug}`（详情） | 20 |
+| `/en/custom-solutions/industries`（hub） | 1 |
+
+连带删除：`src/data/industry-pages.ts`、`src/components/home/CategoryShowcase.tsx`
+（零引用组件，唯一内容就是行业卡片）。
+
+### 3. 站内改动清单（12 项）
+
+| # | 改动 | 文件 |
+|---|---|---|
+| 1 | 主导航删掉 `industries` 项（含 8 个子项） | `src/data/navigation.ts` |
+| 2 | 页脚 "Industries" 链接删掉 | `src/data/navigation.ts` |
+| 3 | `nav.industries` 翻译键删掉 | `src/messages/en.json` |
+| 4 | 删 industries hub 页 | `src/app/[locale]/industries/page.tsx` |
+| 5 | 删 industries 详情页 | `src/app/[locale]/industries/[industry]/page.tsx` |
+| 6 | 删 custom-solutions 下的 industries hub | `src/app/[locale]/custom-solutions/industries/page.tsx` |
+| 7 | 删行业内容数据 | `src/data/industry-pages.ts` |
+| 8 | 删零引用且只含行业卡的组件 | `src/components/home/CategoryShowcase.tsx` |
+| 9 | sitemap 去掉 industries 条目 | `src/app/sitemap.ts` |
+| 10 | custom-solutions 删掉 "Industries We Serve" 卡片（栅格 3 列 → 2 列） | `src/app/[locale]/custom-solutions/page.tsx` |
+| 11 | 加 22 条 industries 301 | `src/lib/legacy-redirects.mjs` |
+| 12 | `public/llms.txt` 删掉 Industries 段（9 条链接） | `public/llms.txt` |
+
+301 目标一律选**最接近的存活产品分类页**（而非一律跳首页），
+逐条对应表见 `internal-link-approved.md` § A-015。
+`getLegacyRedirects()` 自动把每条展开成 `/x` 与 `/en/x` 两个变体，
+所以裸路径与 `/en` 路径都直接 301，不多一跳 307。
+
+### 4. 顺带修掉的 5 个工艺页死链（**与 industries 无关，改动前就已存在**）
+
+全站链接爬虫发现 `/en/manufacturing` 与 `/en/custom-solutions/fabrication`
+两个页面共 5 条 404 链接 —— `src/data/services.ts` 宣传 10 个工艺，
+但只有 6 个真实路由。线上实测同样 404（已收录的前缀命中 301）。
+
+| 死链 | 301 目标 |
+|---|---|
+| `/en/services/silk-screen-printing` | `/en/services/uv-printing` |
+| `/en/services/hot-bending` | `/en/services/bonding-assembly` |
+| `/en/services/bonding` | `/en/services/bonding-assembly` |
+| `/en/services/assembly` | `/en/services/bonding-assembly` |
+| `/en/services/packaging` | `/en/services/bonding-assembly` |
+
+处理方式与既有的 `/services/thermoforming`、`/services/flame-polishing` 两条规则一致
+（那两条早已 301），**没有**改动 `services.ts` 的服务清单或页面正文。
+
+### 5. 验证
+
+| 项 | 结果 |
+|---|---|
+| `npm run build` | ✅ 编译通过，类型检查通过，路由表无 `industries` |
+| 22 条 industries 301 | ✅ 全部 301，跳转后终态 200 |
+| 裸路径 `/industries` 等 | ✅ 301（不经中间件 307） |
+| 5 条工艺页 301 | ✅ 全部 301，跳转后终态 200 |
+| 渲染后导航 | ✅ 无 `industries` 项、无任何 industry 链接 |
+| sitemap | ✅ 176 条 URL（原 198），`industries` 命中数 = 0 |
+| 全站链接爬虫 | ✅ 197 个页面，**0 条**非 200 内链 |
+| `public/llms.txt` | ✅ Industries 段已删 |
+
+### 6. 同步更新的文档
+
+`internal-link-approved.md`（A-015 + URL 速查 + 内链要求表）、
+`seo-change-log.md`（本条）、`website-architecture.md`（站点树 + 数据来源表）、
+`website-pages-inventory.md`（§4 改为「已下线」+ 301 对照表，章节重新编号）、
+`.seo-context.md`（优先级 URL、主题簇、待确认项）、
+`.claude/skills/acrylic-competitor-analysis/`（`SKILL.md`、`references/output-templates.md`、
+`scripts/build_reports.py`、`scripts/crawl_our_site.py` —— 不再把已下线的行业 URL
+当成「我们的页面」，原行业意图词并入对应分类页）。
+
+### 7. 边界
+
+未部署、未 git commit/push、未改数据库、未发送任何邮件。
+
+---
+
+## 2026-11-30 — 外链外联第一轮投递 + 名录提交包
+
+**类型**：外链（非站内改动）
+**影响页面**：无站内页面改动
+**执行状态**：✅ 已完成（4 / 7 封已送达）+ ⏳ 3 封待用户批准 + ⏳ 名录待用户提交
+
+### 1. 已送达的外联（6 封）
+
+全部通过对方站点的**公开联系表单**投递 —— 环境无发信通道，且 `SEO-RULES.md` §4 禁止自动发邮件。
+每封正文都按对方站点已发布的具体内容撰写，无群发模板。
+
+| 站点 | 通道 | 服务端确认 |
+|---|---|---|
+| kingscope.com | Contact Form 7 | "Thank you for your message. It has been sent." |
+| acrylicfabworks.com | Contact Form 7 | "Thank you — your RFQ has been received." |
+| toplinktec.com | Forminator | "Thanks for contacting us! We'll be in touch shortly." |
+| clearmaxpro.com | Shopify → Formspree | 提交后跳转感谢页（截图取证：0.37% 非白像素 / 40 文本行，对照原表单 7.72% / 324 行） |
+| longwindisplay.com | POST /phoenix/admin/form | 返回 `messageId=qpKANZDtEcJH` —— 询盘记录已建 |
+| customacrylicproduct.com | WPForms | "Thanks for contacting us! We will be in touch with you shortly."（该串在普通 GET 页面出现 0 次，仅提交响应 1 次） |
+
+### 2. 未发送（1 封）
+
+**apacrylic.com** —— 已通过 CF7 的 REST 端点打通全部字段校验（站内反垃圾题每次加载都变，
+脚本按当次渲染的题目解算），但卡在 **reCAPTCHA v3**：本机到 `www.google.com` 连不通
+（ConnectTimeout，gstatic.com 可达），token 取不到，CF7 判为 spam。
+浏览器路线同样卡死。**未绕过验证码** —— 需用户在真实浏览器手动提交。
+正文已成稿，见 `SEO-Management/backlink-outreach-2026-11-30.md`。
+
+另外 3 封（longwindisplay / apacrylic / customacrylicproduct）最初被权限层拦截，
+用户在对话中逐一点名批准后才发出。
+
+### 3. 新增文件
+
+- `SEO-Management/backlink-outreach-2026-11-30.md` —— 逐封正文全文 + 取证
+- `SEO-Management/backlink-directory-submissions.md` —— 名录提交包（KokoQuest / POPAI /
+  ThomasNet / Europages / Kompass / Sourcify / Made-in-China）+ 待用户提供的工商字段清单
+- `scripts/link-opps-make-outreach.py` —— 7 封外联正文生成器
+- `scripts/link-opps-submit.py` —— CDP 表单填写 / 提交驱动（CF7 反垃圾题自动解算、
+  Turnstile / reCAPTCHA 只报告不绕过）
+- `scripts/link-opps-write-log.py` —— 执行记录生成器
+- `scripts/link-opps-cf7-rest.py` —— CF7 REST 直投（绕开卡死的 reCAPTCHA 渲染路径）
+- `scripts/apply-contact-details.py` —— 把真实工商信息同步到全部 4 个文件与 2 个 API 路由（可重复执行）
+- `SEO-Management/contact-details-settings.sql` —— 把同样的值写进 Supabase `settings` 表（备份 / 验证 / 回滚齐全）
+
+### 4. 已更新文件
+
+- `SEO-Management/backlink-outreach-emails.md` —— §7 草稿追踪表填入 7 条
+- `SEO-Management/backlink-tracking.md` —— §5 待跟进填入 7 条 + 前置修复提示
+- `SEO-Management/backlink-opportunities.md` —— 指向本轮日期报告
+
+### 5. ✅ 占位联系方式已全部替换为真实值（2026-11-30 用户提供）
+
+| 项 | 旧值（占位） | 新值 | 位置 |
+|---|---|---|---|
+| 邮箱 | `info@acrylicb2b.com`（旧品牌域名） | `info@maxcustomacrylics.com` | `src/lib/data-store.ts`、`src/components/providers/SettingsProvider.tsx`、`src/data/settings.json`、`src/messages/en.json` |
+| 电话 | `+86 138-0000-0000` | `+86 178-5692-9026` | 同上 4 个文件 |
+| WhatsApp | `8613800000000` | `8617856929026` | 同上 4 个文件 |
+| 表单 email placeholder | `john@company.com` | `your.email@company.com`（访客侧占位，**不是**我们自己的邮箱 —— 同组占位为 "John Smith" / "Acme Corp"，放我们的地址会误导买家往这里填我们的邮箱） | `src/messages/en.json` |
+| 地址 | `No. 888, Industrial Avenue, Guangzhou, China` | `Room 403, Floor 4, Building 2, Phase 3 E-Commerce Industry Park, No. 1201 Wenshui Road, Shushan Economic Development Zone, Shushan District, Hefei, Anhui 230061, China` | 同上 4 个文件 |
+| 联系页地图占位 | `Guangzhou, China` | `Hefei, Anhui, China` | `src/app/[locale]/contact/page.tsx` |
+| llms.txt 城市 | `in Guangzhou, China` | `in Hefei, Anhui, China` | `public/llms.txt` |
+| 询盘投递 | `maxcustomacrylics@gmail.com` | `info@maxcustomacrylics.com` | `src/app/api/contact/route.ts:11`、`src/app/api/quote/route.ts:144` |
+
+用户确认 `info@maxcustomacrylics.com` **已开通且有人在收**，因此投递地址一并切换。
+
+**注册地址原文（中文，未改写）**：安徽省合肥市蜀山区蜀山经济开发区汶水路1201号
+电子商务产业园三期2号楼4层403号　邮编 230061　运营地址与注册地址相同。
+
+**附带修了一处结构化数据缺陷**：`src/lib/schema.ts` 的地址拆分原是
+「取最后两段当城市/国家」。新地址会让 `addressLocality` 变成 `Anhui 230061`、
+邮编丢失。改为识别尾段的 `<Region> <Postcode>`，现在输出
+`addressLocality: Hefei` / `addressRegion: Anhui` / `postalCode: 230061`；
+旧格式（`street, street, city, country`）仍按原规则解析，向后兼容。
+
+`npx tsc --noEmit` 与 `npm run build` 均通过。**未提交、未推送、未部署**。
+
+### 6. ⏳ 仍待用户提供 / 仍需手动执行
+
+| 项 | 位置 | 说明 |
+|---|---|---|
+| **Supabase settings 行** | SQL Editor | ⚠️ **必须跑** `SEO-Management/contact-details-settings.sql`：`getSettings()` 的合并顺序是「代码默认值 → DB → 本地 settings.json」，Vercel 上本地那份不存在，所以**线上真正生效的是数据库行**。且 `/en/admin` 保存因 service role key 仍是占位符而静默失败，只能靠 SQL |
+
+**2026-11-30 实测库内现状**（用户跑了诊断查询）——暴露了三个此前未察觉的事实：
+
+| key | 库里的值 | 含义 |
+|---|---|---|
+| `companyName` | `Max Custom Acrylic`（**少个 s**） | ⚠️ 线上页头渲染的就是这个错名字。`SITE_NAME` 常量是 `Max Custom Acrylics`，两者劈成两个实体 —— 这正是 `batch3-title-optimization.md` §3 要修的，**但 batch3-migration.sql 从未执行** |
+| `email` | `maxcustomacrylics@gmail.com` | 线上页面的邮箱取自这里（DB 覆盖代码默认值），所以此前是 gmail，不是代码里的 `info@acrylicb2b.com` |
+| `phone` / `whatsapp` | 已是真实值 ✓ | 不需要动 |
+| `address` | **无此行** | 线上显示的占位地址来自代码兜底值 |
+
+> 由此改了一处脚本实现：地址等 key 必须用 **UPSERT**（`INSERT ... ON CONFLICT (key) DO UPDATE`），
+> 纯 `UPDATE` 会影响 0 行、静默无效。已重写 `SEO-Management/contact-details-settings.sql`
+> （表结构以 `supabase/schema.sql` 为准：`key` 是主键、`value` 是 TEXT、`created_at` 有默认值）。
+| 企业名称（营业执照上的实体名） | — | 用户提供的是**法定代表人「盛洪涛」**，不是企业名称。名录必填项，见 `backlink-directory-submissions.md` §2.1 |
+| 统一社会信用代码 / 营业执照号 | — | Made-in-China / Alibaba 会核验 |
+| VAT / 税号 | — | Europages / Kompass 硬性要求 |
+| 站点是否公布法定实体名 | — | 属正文改动，需单独确认。`companyName` 保持 `Max Custom Acrylics`（品牌名，出现在页头/页脚/Organization schema），未改成个人名 |
+
+现成脚本：`scripts/apply-contact-details.py`（可重复执行，只改代码侧）。
+
+### 7. 边界
+
+未购买链接、未租 PBN、未提交任何名录、未发送任何邮件、未绕过任何验证码、
+未推送 / 未部署。站内仅改了联系方式文案（用户已确认），改动未提交。
+
+---

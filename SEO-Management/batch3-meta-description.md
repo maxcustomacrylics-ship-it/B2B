@@ -233,3 +233,8 @@ Made from {Material}, {Thickness} thick, {Finish},
 | 改 `blog_posts.excerpt` 会影响博客列表页的摘要展示 | 低 | 需确认列表页是否展示 excerpt；如展示则同步检查视觉长度 |
 | `settings.guides_data` 是 JSON 字符串，SQL 替换易出错 | 中 | 改指南页 description 时用整段 `replace()`，并附校验查询 |
 | 批量替换导致 description 重复 | 中 | 执行前跑唯一性检测；§3 全部 54 条已人工校验无重复 |
+
+
+> ⚠️ **2026-11-30 更新**：本表中 `/en/industries/*` 的 description 改写方案**作废** ——
+> industries 栏目整段下线，这些 URL 已 301 到对应产品分类页，description 随页面一并失效。
+> 详见 `seo-change-log.md` 2026-11-30 条目。

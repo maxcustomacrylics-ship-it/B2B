@@ -115,11 +115,17 @@ OTHER = {
 
 JOBS = [
     ("src/data/industry-pages.ts", INDUSTRY),
+    # NOTE (2026-11-30): the industries section was retired, so
+    # src/data/industry-pages.ts and the custom-solutions/industries page
+    # no longer exist. Those two jobs are kept for provenance only —
+    # this script cannot be re-run as-is.
     ("src/data/service-pages.ts", SERVICES),
     ("src/data/guides.ts", GUIDES),
     ("src/app/[locale]/products/[slug]/page.tsx", CATEGORIES),
     ("src/app/[locale]/capabilities/page.tsx", OTHER),
-    ("src/app/[locale]/custom-solutions/industries/page.tsx", OTHER),
+    # NOTE (2026-11-30): the industries section was retired, so
+    # src/app/[locale]/custom-solutions/industries/page.tsx no longer exists.
+    # This job is kept for provenance only — the script cannot be re-run as-is.
     ("src/app/[locale]/quote/page.tsx", OTHER),
     ("src/app/[locale]/privacy/page.tsx", OTHER),
     ("src/app/[locale]/terms/page.tsx", OTHER),

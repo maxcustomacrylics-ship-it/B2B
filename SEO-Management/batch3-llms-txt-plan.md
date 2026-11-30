@@ -343,3 +343,8 @@ export const config = {
    llms.txt 里因此**只列了 8 个具体行业页、没有列 industries 总览页**。
    是否要**新增 `/en/industries` 聚合页**？这是本批附带发现的一个 IA 缺口，
    建议单独立项（它同时能修 sitemap 里 20 个行业页无父级的问题）。
+
+
+> ⚠️ **2026-11-30 更新**：本文档第 4 条提出的「新增 `/en/industries` 聚合页」建议**已被否决** ——
+> 用户要求整段下线 industries 栏目，20 个详情页 + 2 个 hub 已删除并全部 301 到产品分类页。
+> `public/llms.txt` 的 Industries 段同步删除。详见 `seo-change-log.md` 2026-11-30 条目。

@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { getProducts, getCaseStudies, getBlogPosts, getGuides } from "@/lib/data-store";
-import { industryPages } from "@/data/industry-pages";
 import { SITE_URL } from "@/lib/utils";
 import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
 
@@ -40,9 +39,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/${LOCALE}/products`, changeFrequency: "weekly" as const, priority: 0.9 },
     { url: `${BASE_URL}/${LOCALE}/projects`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/blog`, changeFrequency: "weekly" as const, priority: 0.8 },
-    // Hub pages that were missing entirely — /en/industries and /en/blog/guides
-    // both returned 404, leaving 20 industry pages and 4 guide pages orphaned.
-    { url: `${BASE_URL}/${LOCALE}/industries`, changeFrequency: "monthly" as const, priority: 0.8 },
+    // Hub pages that were missing entirely — /en/blog/guides returned 404,
+    // leaving 4 guide pages orphaned.
     { url: `${BASE_URL}/${LOCALE}/blog/guides`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/materials`, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${BASE_URL}/${LOCALE}/about`, changeFrequency: "monthly" as const, priority: 0.8 },
@@ -54,7 +52,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Custom solutions
     { url: `${BASE_URL}/${LOCALE}/custom-solutions`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/custom-solutions/fabrication`, changeFrequency: "monthly" as const, priority: 0.7 },
-    { url: `${BASE_URL}/${LOCALE}/custom-solutions/industries`, changeFrequency: "monthly" as const, priority: 0.7 },
     { url: `${BASE_URL}/${LOCALE}/custom-solutions/oem-odm`, changeFrequency: "monthly" as const, priority: 0.7 },
     // Product category landing pages
     { url: `${BASE_URL}/${LOCALE}/products/acrylic-displays-2`, changeFrequency: "weekly" as const, priority: 0.8 },
@@ -114,17 +111,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     }));
 
-  // Industry landing pages — 20 long-tail entry points that were missing
-  // from the sitemap entirely.
-  const industryRoutes = industryPages
-    .filter((i) => isUsableSlug(i.slug))
-    .map((i) => ({
-      url: toLoc(`${BASE_URL}/${LOCALE}/industries/${i.slug}`),
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    }));
-
   // Buying guides
   const guides = await getGuides();
   const guideRoutes = guides
@@ -141,7 +127,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...productRoutes,
     ...projectRoutes,
     ...blogRoutes,
-    ...industryRoutes,
     ...guideRoutes,
   ];
 }

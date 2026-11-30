@@ -153,6 +153,84 @@
 - **理由**：schema 给搜索引擎的是错地址；裸 `<img>` 无 width/height 违反 CLS
 - **执行**：2026-11-29 完成
 
+### A-015 ✅ 下线 industries 栏目（整段删除 + 22 条 301）（2026-11-30）
+
+用户在本轮对话中明确要求「导航栏不需要 industry 了，帮我删除干净」。
+
+- **来源页**：全站导航（`src/data/navigation.ts` 主导航 + 页脚）、`/en/custom-solutions`、
+  首页 `CategoryShowcase`（零引用组件）、`/en/industries`（hub）、
+  `/en/custom-solutions/industries`（hub）
+- **删除的路由**：`/en/industries`、`/en/industries/{20 个 slug}`、`/en/custom-solutions/industries`
+- **删除的数据文件**：`src/data/industry-pages.ts`（20 条行业内容）
+- **删除的组件**：`src/components/home/CategoryShowcase.tsx`（唯一内容就是行业卡片，且全站零引用）
+- **改动清单**：
+  | # | 改动 | 文件 |
+  |---|---|---|
+  | 1 | 主导航删掉 `industries` 一项（含 8 个子项） | `src/data/navigation.ts` |
+  | 2 | 页脚 "Industries" 链接删掉 | `src/data/navigation.ts` |
+  | 3 | `nav.industries` 翻译键删掉 | `src/messages/en.json` |
+  | 4 | 删 industries hub 页 | `src/app/[locale]/industries/page.tsx` |
+  | 5 | 删 industries 详情页 | `src/app/[locale]/industries/[industry]/page.tsx` |
+  | 6 | 删 custom-solutions 下的 industries hub | `src/app/[locale]/custom-solutions/industries/page.tsx` |
+  | 7 | 删行业内容数据 | `src/data/industry-pages.ts` |
+  | 8 | 删零引用且只含行业卡的组件 | `src/components/home/CategoryShowcase.tsx` |
+  | 9 | sitemap 去掉 industries 相关条目（hub 2 条 + 详情 20 条） | `src/app/sitemap.ts` |
+  | 10 | custom-solutions 删掉 "Industries We Serve" 卡片 | `src/app/[locale]/custom-solutions/page.tsx` |
+  | 11 | 加 22 条 301（hub 2 + 详情 20） | `src/lib/legacy-redirects.mjs` |
+  | 12 | `public/llms.txt` 删掉 Industries 段 | `public/llms.txt` |
+- **301 目标**（`getLegacyRedirects()` 自动展开成 `/x` 与 `/en/x` 两个变体）：
+  | 源 | 目标 | 理由 |
+  |---|---|---|
+  | `/industries` | `/products` | 栏目下线后最接近的商业总览页 |
+  | `/custom-solutions/industries` | `/custom-solutions` | 父级 hub |
+  | `/industries/retail-display` | `/products/acrylic-displays-2` | 展架类 |
+  | `/industries/cosmetics-display` | `/products/acrylic-displays-2` | 柜台陈列 |
+  | `/industries/luxury-retail` | `/products/acrylic-displays-2` | 高端陈列 |
+  | `/industries/jewelry-display` | `/products/acrylic-displays-2` | 首饰托/架 |
+  | `/industries/food-display` | `/products/acrylic-trays-shelves` | 蛋糕架/托盘/罩 |
+  | `/industries/restaurant-hospitality` | `/products/acrylic-signs-2` | 菜单夹/桌牌 |
+  | `/industries/hotel-hospitality` | `/products/acrylic-signs-2` | 客房标牌 |
+  | `/industries/medical-healthcare` | `/products/protective-products-2` | 防护屏/设备罩 |
+  | `/industries/pharmaceutical` | `/products/protective-products-2` | 洁净室罩/收纳 |
+  | `/industries/electronics-industry` | `/products/acrylic-displays-2` | 设备展架 |
+  | `/industries/industrial-equipment` | `/products/protective-products-2` | 机械护罩/观察窗 |
+  | `/industries/advertising-signage` | `/products/acrylic-signs-2` | 标牌 |
+  | `/industries/exhibition-trade-show` | `/products/acrylic-displays-2` | 可折叠展架 |
+  | `/industries/museum-art-gallery` | `/products/acrylic-displays-2` | 展柜/展台 |
+  | `/industries/education-schools` | `/products/acrylic-signs-2` | 教室标牌/导视 |
+  | `/industries/real-estate` | `/products/acrylic-signs-2` | 房源牌/窗贴 |
+  | `/industries/automotive` | `/products/acrylic-displays-2` | 展厅展架 |
+  | `/industries/packaging-branding` | `/products/acrylic-boxes-2` | 礼盒/包装盒 |
+  | `/industries/office-corporate` | `/products/acrylic-accessories` | 桌面收纳/铭牌 |
+  | `/industries/custom-gifts` | `/products/acrylic-trophies` | 奖杯/纪念品 |
+- **理由**：
+  1. 用户在 2026-11-30 明确要求删除导航栏 industries 并「删除干净」
+  2. 根因：`industry-pages.ts` 的 `featuredProducts[].slug` 与 `products.ts` 的真实 slug 对不上 ——
+     20 个行业页共 120 个产品链接，**118 个指向不存在的产品页**（98% 死链），
+     用户点进去全是 404
+  3. SEO-RULES §5.1「slug 改了必须配 301」—— 22 个 URL 已在 sitemap 与线上收录，
+     直接删会变成硬 404，故全部 301 到最接近的存活分类页
+- **风险**：低。删除的是内容已废弃且外链为死的栏目；301 保住已有收录与外链权重
+- **执行**：2026-11-30
+
+### A-016 ✅ 5 个工艺页死链配 301（2026-11-30）
+
+- **来源页**：`/en/manufacturing`、`/en/custom-solutions/fabrication`
+- **问题**：`src/data/services.ts` 宣传 10 个工艺，但只有 6 个真实路由 ——
+  两个页面渲染出的 5 条工艺链接在**线上实测也是 404**（改动前既已存在，
+  与 A-015 的 industries 下线无关）
+- **改动**：`src/lib/legacy-redirects.mjs` 加 5 条 301，不动服务清单、不动页面正文
+  | 死链 | 301 目标 |
+  |---|---|
+  | `/services/silk-screen-printing` | `/services/uv-printing` |
+  | `/services/hot-bending` | `/services/bonding-assembly` |
+  | `/services/bonding` | `/services/bonding-assembly` |
+  | `/services/assembly` | `/services/bonding-assembly` |
+  | `/services/packaging` | `/services/bonding-assembly` |
+- **理由**：与既有的 `/services/thermoforming`、`/services/flame-polishing` 两条规则同一处理方式；
+  用户本轮明确抱怨「点击都返回 404」，这类线上 404 属同一类问题
+- **执行**：2026-11-30
+
 ### A-012 ✅ 案例页主图改用仓库内压缩副本 + 尺寸写入 case-details.json
 - **来源页**：6 个 `/en/projects/{slug}`
 - **改动**：6 张主图压到 ≤200 KB（最大 4.3 MB → 194 KB），存 `public/images/cases/`；
@@ -212,15 +290,17 @@
 
 ### P-007 产品详情页加内链
 - **来源页**：105 个 `/en/products/{slug}`
-- **目标页**：所属分类页 1 + 相关行业页 1-2 + 对应工艺页 1-2
-- **建议锚文本**：分类名 / 行业应用名 / 工艺名
+- **目标页**：所属分类页 1 + 对应工艺页 1-2
+- **建议锚文本**：分类名 / 工艺名
 - **理由**：产品页是转化核心，也是内链枢纽
-- **风险**：中（需建立 category → industry / service 的映射表）
+- **风险**：中（需建立 category → service 的映射表）
 
-### P-008 修行业页 featuredProducts 死链
-- **前置**：先比对线上 105 个产品 slug，确认死链率
-- **做法**：在 `industry-pages.ts` 渲染时用真实产品库过滤不存在的 slug，或更新为线上真实 slug
-- **风险**：低
+### P-008 ~~修行业页 featuredProducts 死链~~ —— 已作废（2026-11-30）
+- **作废原因**：整个 industries 栏目已下线（见 A-015），20 个行业页与 `industry-pages.ts`
+  一并删除，118 个死链随之消失，无需再修。
+- 行业意图现在由 9 个产品分类页承接，若将来要重建行业覆盖，
+  建议直接按分类页内容规划（见 `.seo-context.md` 的
+  "Industry-specific acrylic solutions" 簇）。
 
 ### P-009 合并两篇 thickness 主题文章
 - **来源页**：`/en/blog/choosing-the-right-acrylic-thickness`
@@ -279,9 +359,8 @@
 /en/projects/{slug}              案例详情
 /en/services                     能力总纲
 /en/services/{slug}              工艺页（6）
-/en/industries/{slug}            行业页（20）
 /en/custom-solutions             定制方案 hub
-/en/custom-solutions/{oem-odm|fabrication|industries}
+/en/custom-solutions/{oem-odm|fabrication}
 /en/capabilities                  能力总览
 /en/manufacturing                 制造能力
 /en/materials                    材料兼容
@@ -294,6 +373,8 @@
 
 ⚠️ 分类页 slug 带 `-2` 后缀（`acrylic-boxes-2` 等）——历史遗留，新增链接用带 `-2` 的形式。
 ⚠️ `/en/cases/*` 已 301 到 `/en/projects/*`，**不要**再链 `/cases`。
+⚠️ `/en/industries/*` 与 `/en/custom-solutions/industries` 已 301 到分类页
+（2026-11-30 下线），**不要**再链行业页 —— 行业意图改由 9 个分类页承接。
 
 ## 审计流程
 
@@ -328,10 +409,9 @@ done
 
 | 页面类型 | 最少出链 | 应包含的目标 |
 |---|---|---|
-| 产品详情页 | 5+ | 分类页 1、相关产品 4、行业页 1-2、工艺页 1-2、案例 1 |
-| 分类页 | 3+ | 各产品、相关工艺页、相关行业页 |
+| 产品详情页 | 5+ | 分类页 1、相关产品 4、工艺页 1-2、案例 1 |
+| 分类页 | 3+ | 各产品、相关工艺页 |
 | 工艺页 | 3+ | 其他工艺页、材料页、定制方案、相关产品分类 |
-| 行业页 | 3+ | 分类页、featuredProducts、相关工艺页、案例页 |
 | 案例页 | 3-5 | 相关产品 3-5、工艺页 2-3、相关案例 2-3 |
 | 博客文章 | 5 | 相关博客 3+、相关产品 2+ |
 | 博客列表 | 3+ | 各文章、指南页 |

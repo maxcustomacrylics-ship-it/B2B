@@ -55,10 +55,8 @@
 │   ├── /en/services/uv-printing          UV 打印
 │   ├── /en/services/bonding-assembly     粘接组装
 │   └── /en/services/oem-project-support  品控与项目支持
-├── /en/industries/{slug}            行业解决方案（20 个）★ 长尾获客入口
 ├── /en/custom-solutions             定制方案枢纽
 │   ├── /en/custom-solutions/fabrication
-│   ├── /en/custom-solutions/industries
 │   └── /en/custom-solutions/oem-odm
 ├── /en/capabilities                 能力总览
 ├── /en/manufacturing                制造能力（等价于 /en/services）
@@ -99,7 +97,6 @@
 | 博客正文/摘要/FAQ | Supabase `blog_posts` 表 | ✅ |
 | 案例 client/industry/image | Supabase `case_studies` 表 | ✅ |
 | 案例 challenge/solution/results | 同一张表 | ❌ 后台无对应输入框 |
-| 行业页全部内容 | `src/data/industry-pages.ts`（代码文件） | ❌ 无后台界面 |
 | 服务页全部内容 | `src/app/[locale]/services/*/page.tsx`（硬编码） | ❌ |
 | 首页文案 | Supabase `settings` 表 | ✅ |
 | 法律页正文 | Supabase `settings` 表 | ✅ |

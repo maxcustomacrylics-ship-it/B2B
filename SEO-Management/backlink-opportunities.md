@@ -1,7 +1,18 @@
 # Backlink Opportunities — Max Custom Acrylics
 
 > 外链机会清单。**仅供研究与规划 —— 不得自动提交任何外链。**
-> 最后更新：2026-11-28
+> 最后更新：2026-11-30
+
+> 📌 **已验证的机会地图见 [`backlink-opportunities-2026-11-30.md`](backlink-opportunities-2026-11-30.md)** ——
+> 27 个候选页经 headless Edge 实测取证（标题 / 出链 / 原文段落），
+> 含 POPAI 会员名录、AcrylicFabWorks 选厂指南、KINGSCOPE 榜单、KokoQuest 目录等 Top 10，
+> 以及竞品外链反查结论（名录页的锚文本惯例是**品牌名** → 官网）。
+> 本文是策略层，那份是逐条带证据的执行清单。
+
+> 📌 **2026-11-30 已据此执行第一轮投递**：4 封已送达、3 封待批准 ——
+> 逐封正文与取证见 [`backlink-outreach-2026-11-30.md`](backlink-outreach-2026-11-30.md)，
+> 状态追踪见 [`backlink-tracking.md`](backlink-tracking.md) §5，
+> 名录收录准备见 [`backlink-directory-submissions.md`](backlink-directory-submissions.md)。
 
 ---
 
@@ -117,7 +128,7 @@
 | `/en/services/cnc-machining` | acrylic CNC machining service | CNC 公差、精密零件 |
 | `/en/services/diamond-polishing` | acrylic diamond edge polishing | 边缘抛光、划痕与雾度 |
 | `/en/services/bonding-assembly` | acrylic bonding and assembly service | 胶合、装配、气味/夹胶 |
-| `/en/industries/museum-exhibit` | museum acrylic vitrine | 博物馆展柜、UV 过滤、Oddy |
+| `/en/products/acrylic-displays-2` | museum acrylic vitrine | 博物馆展柜、UV 过滤、Oddy（原 `/en/industries/museum-exhibit` 目标页已于 2026-11-30 下线并 301 到该分类页） |
 | `/en/projects/{slug}` | 案例页 | 案例互链（需客户同意） |
 
 ---
@@ -172,7 +183,7 @@
 | https://www.glass-cabinets.com/knowledge-centre/article/museum-display-case | `site:glass-cabinets.com knowledge-centre article acrylic display case` | 买家指南（博物馆采购） | Museum display cases: the complete buyer's guide 2026 | "Acrylic has genuine advantages for touring or frequently reconfigured displays: it is far lighter, cheaper to fabricate, and more impact-resistant than most glass. Its drawbacks are real, though. It scratches readily, attracts dust through static electricity, and may yellow with age." ／ "Any credible museum-grade manufacturer should provide UV transmission data, a materials declaration, and documented air-exchange test results before you commit." ／ 已引外部源：wonderfulmuseums.com、museumsgalleriesscotland.org.uk、canada.ca（加拿大保护研究所） | 讲博物馆级供应商该拿什么证据出来；我们的案例页与工艺页可以承担"材料申报 + UV 数据"的角色 | `acrylic museum vitrine fabrication` | 说明我们能出的文件（材料申报、UV 透过率、导静电处理选型）与不能出的（不宣称博物馆认证），避免踩红线 | **3.8** |
 | https://www.scubefixtures.com/blog/quality-assurance-inspections | `site:scubefixtures.com "how to choose" OR "vetting" OR "selecting" supplier manufacturer display` | 买家指南（质检） | Quality Assurance Inspection: What You Need to Know | "Define your standards and choose the right partner: A successful rollout starts with clear, measurable quality objectives for your fixtures and selecting a provider with industry expertise and strong communication to bring your vision to life." ／ "This isn't just a final check before shipping. It's a series of systematic steps that build quality in from the start." | 主题是"质检要贯穿全程"，与我们的自检流程（来料→在制→成品→出货）一一对应 | `in-process quality control for acrylic fabrication` | 提供我们的四段式质检清单 + 出货检验报告样例（脱敏），作为他们 FAQ 的补充 | **3.5** |
 | https://digital-marketing-for-manufacturers.com/industries/museum-exhibit-fabrication-manufacturer-marketing | `site:scubefixtures.com OR site:glass-cabinets.com ... museum exhibit fabrication` | 第三方营销机构编辑页（非供应商） | Museum Exhibit Fabrication Marketing Get Specified Before the Brief Is Finalised | "Most marketing agencies approach museum exhibit fabrication like any other B2B category — they write about 'craftsmanship,' 'innovation,' and 'attention to detail.'" ／ "Fabricators who publish technical whitepapers on topics like 'UV filtration in museum vitrines: standards and specifications' demonstrate the depth of understanding that curators look for in a long-term partner." ／ "We tested 12 UV-filtering acrylics for fade protection. Here is what we found." | **非卖货方**，站在展陈行业营销视角；文里明确点名"UV 过滤亚克力白皮书"这种内容形态，正是我们可以产出的 | `UV filtration in acrylic museum vitrines` | 提供一份可引用的 UV 透过率数据说明或白皮书，作为它论证"技术内容才有引用"这个论点的实例 | **3.5** |
-| https://www.scubefixtures.com/blog/beauty-store-fixtures-design-guide | `site:scubefixtures.com "how to choose" OR "vetting" OR "selecting" supplier manufacturer display` | 买家指南（化妆品零售） | Beauty Store Fixtures: A Complete Design Guide for Cosmetics Retailers | "Acrylic: Clear, lightweight, and cost-effective. Keeps products visually open. Can be formed into risers, dividers, shelves, and protective covers. Scratches more easily than glass or metal." ／ "Acrylic is lightweight, durable, and highly clear, making it useful for organizing and showcasing cosmetics without visually blocking the products. It works well for countertop stands, risers, and smaller organizers." | 专讲化妆品台的亚克力台面架/分隔/陈列；对应 `/en/industries/cosmetics-display` 与化妆品展示架产品 | `custom acrylic cosmetics display stands` | 提供化妆品行业的实际应用图与常见规格（台面高度、灯箱与高显色集成），可直接进他们的选材段落 | **3.3** |
+| https://www.scubefixtures.com/blog/beauty-store-fixtures-design-guide | `site:scubefixtures.com "how to choose" OR "vetting" OR "selecting" supplier manufacturer display` | 买家指南（化妆品零售） | Beauty Store Fixtures: A Complete Design Guide for Cosmetics Retailers | "Acrylic: Clear, lightweight, and cost-effective. Keeps products visually open. Can be formed into risers, dividers, shelves, and protective covers. Scratches more easily than glass or metal." ／ "Acrylic is lightweight, durable, and highly clear, making it useful for organizing and showcasing cosmetics without visually blocking the products. It works well for countertop stands, risers, and smaller organizers." | 专讲化妆品台的亚克力台面架/分隔/陈列；对应 `/en/products/acrylic-displays-2` 与化妆品展示架产品（原行业页 `/en/industries/cosmetics-display` 已于 2026-11-30 下线并 301 到该分类页） | `custom acrylic cosmetics display stands` | 提供化妆品行业的实际应用图与常见规格（台面高度、灯箱与高显色集成），可直接进他们的选材段落 | **3.3** |
 | https://www.glass-cabinets.com/knowledge-centre/article/trophy-display-case | `site:glass-cabinets.com knowledge-centre article acrylic display case` | 买家指南（材料对比表） | Trophy display cases: the complete UK buyer's guide | "UV-filtering acrylic can block 97–99% of UV radiation, protecting ribbons and photographs" ／ "An acrylic display case is worth considering when impact safety is a real priority, in primary school corridors or sports club changing rooms where a shattering panel would be a serious hazard." ／ 已引外部源：fabit3d.com、thetrophystudio.com | 有明确的玻璃 vs 亚克力对照表，亚克力优势项（防撞、UV）我们能提供具体数据与实配件 | `impact resistant acrylic display cases` | 提供我们亚克力展柜的抗冲击/UV 实测口径与适用边界（不夸大），供表格引用 | **3.3** |
 | https://www.glass-cabinets.com/knowledge-centre/article/lockable-glass-display-case | `site:glass-cabinets.com knowledge-centre article acrylic display case` | 买家指南（安全与选型） | What to look for when buying a lockable glass display case | "Acrylic is roughly half the weight"（原文锚文本指向 theplasticsmart.com） ／ "Acrylic is ~half the weight of comparable glass and more impact-resistant, but scratches more easily and can yellow or warp near heat sources." | 已用锚文本"Acrylic is roughly half the weight"外链到一家资料站 —— 同样位置可以换成我们的重量对比 | `acrylic vs glass weight for display cabinets` | 提供同规格柜体的亚克力 vs 玻璃实测重量与热变形注意事项，供其替换/补充外链 | **3.3** |
 | https://www.longwindisplay.com/top-10-acrylic-display-stand-manufacturers-in-china.html | `site:wowpopdisplay.com OR site:packwins.com OR site:longwindisplay.com acrylic display manufacturer supplier roundup` | 名录 / roundup | Top 10 Acrylic Display Stand Manufacturers in China | 对比表列出 10 家（Long Win、Tinya Acrylic、Hicon POP、Giantmay Metal、Detron Display、Yageli Display、Feilong Acrylic、Jayi Acrylic、SK Display、WOW Packaging Display），并给出选厂标准（定义展示类型/材质 → 评估设计支持 → 查认证 → 确认包装运输） | 目标读者与我们重合（中国亚克力展架采购方），但榜单里都是同行，插入位次有限 | `custom acrylic display stand manufacturer` | 说明我们以北美/欧洲交付与图纸驱动小批量为差异点，申请列入并附可核验参数 | **3.3** |

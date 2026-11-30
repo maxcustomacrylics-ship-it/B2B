@@ -102,6 +102,10 @@ JOBS = [
     ("src/app/[locale]/products/page.tsx", list(PRODUCTS_INDEX.items())),
     ("src/messages/en.json", EN_JSON),
     ("src/data/industry-pages.ts", INDUSTRY_FIX),
+    # NOTE (2026-11-30): the industries section was retired, so
+    # src/data/industry-pages.ts and the custom-solutions/industries page
+    # no longer exist. Those two jobs are kept for provenance only —
+    # this script cannot be re-run as-is.
 ] + list(SERVICE_FILES.items())
 
 

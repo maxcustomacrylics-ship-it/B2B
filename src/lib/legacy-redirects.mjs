@@ -71,6 +71,18 @@ const LEGACY_REDIRECTS = [
   ["/manufacturing/hot-bending", "/services/bonding-assembly"],
   ["/manufacturing/assembly", "/services/bonding-assembly"],
 
+  // ── Service slugs that were listed on /en/manufacturing and
+  //    /en/custom-solutions/fabrication but never had a detail page.
+  //    src/data/services.ts advertises 10 services; only 6 routes exist, so
+  //    these five links were live 404s on two public pages (found by the
+  //    2026-11-30 link crawl). Same pattern as the two rules above —
+  //    each points at the closest surviving capability page.
+  ["/services/silk-screen-printing", "/services/uv-printing"],
+  ["/services/hot-bending", "/services/bonding-assembly"],
+  ["/services/bonding", "/services/bonding-assembly"],
+  ["/services/assembly", "/services/bonding-assembly"],
+  ["/services/packaging", "/services/bonding-assembly"],
+
   // ── Materials (now a single page) ──
   ["/materials/abs", "/materials"],
   ["/materials/cast-acrylic", "/materials"],
@@ -107,6 +119,35 @@ const LEGACY_REDIRECTS = [
 
   // ── Duplicate product: same name and category as acrylic-storage-box ──
   ["/products/lockable-box", "/products/acrylic-storage-box"],
+
+  // ── Industries section retired (2026-11-30) ──
+  // The /en/industries hub, its 20 detail pages and /en/custom-solutions/industries
+  // were removed from the site. Every one of those URLs was published in the
+  // sitemap and indexed, so each needs a permanent redirect to the closest
+  // surviving page — a hard 404 would throw away the ranking and any inbound
+  // links. See SEO-Management/internal-link-approved.md § A-015.
+  ["/industries", "/products"],
+  ["/custom-solutions/industries", "/custom-solutions"],
+  ["/industries/retail-display", "/products/acrylic-displays-2"],
+  ["/industries/cosmetics-display", "/products/acrylic-displays-2"],
+  ["/industries/luxury-retail", "/products/acrylic-displays-2"],
+  ["/industries/jewelry-display", "/products/acrylic-displays-2"],
+  ["/industries/food-display", "/products/acrylic-trays-shelves"],
+  ["/industries/restaurant-hospitality", "/products/acrylic-signs-2"],
+  ["/industries/hotel-hospitality", "/products/acrylic-signs-2"],
+  ["/industries/medical-healthcare", "/products/protective-products-2"],
+  ["/industries/pharmaceutical", "/products/protective-products-2"],
+  ["/industries/electronics-industry", "/products/acrylic-displays-2"],
+  ["/industries/industrial-equipment", "/products/protective-products-2"],
+  ["/industries/advertising-signage", "/products/acrylic-signs-2"],
+  ["/industries/exhibition-trade-show", "/products/acrylic-displays-2"],
+  ["/industries/museum-art-gallery", "/products/acrylic-displays-2"],
+  ["/industries/education-schools", "/products/acrylic-signs-2"],
+  ["/industries/real-estate", "/products/acrylic-signs-2"],
+  ["/industries/automotive", "/products/acrylic-displays-2"],
+  ["/industries/packaging-branding", "/products/acrylic-boxes-2"],
+  ["/industries/office-corporate", "/products/acrylic-accessories"],
+  ["/industries/custom-gifts", "/products/acrylic-trophies"],
 ];
 
 /**

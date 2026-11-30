@@ -7,17 +7,16 @@ import InquiryForm from "@/components/products/InquiryForm";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
-import { Cog, Wrench, Building2, ArrowRight } from "lucide-react";
+import { Cog, Wrench, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Custom Acrylic Solutions",
-  description: "OEM & ODM custom acrylic manufacturing — private label, custom fabrication, and industry-specific solutions. Low MOQ, global shipping.",
+  description: "OEM & ODM custom acrylic manufacturing — private label and custom fabrication, from prototype to production. Low MOQ, global shipping.",
 };
 
 const solutions = [
   { title: "OEM & ODM", href: "/en/custom-solutions/oem-odm", desc: "Private label manufacturing, custom design, prototyping, and mass production for brands worldwide.", icon: Cog },
   { title: "Custom Fabrication", href: "/en/custom-solutions/fabrication", desc: "Laser cutting, CNC machining, diamond polishing, UV printing — full in-house manufacturing capabilities.", icon: Wrench },
-  { title: "Industries We Serve", href: "/en/custom-solutions/industries", desc: "Tailored acrylic solutions for cosmetics, retail, jewelry, hospitality, medical, and more.", icon: Building2 },
 ];
 
 export default function CustomSolutionsPage() {
@@ -30,7 +29,7 @@ export default function CustomSolutionsPage() {
         <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Solutions" }]} />
         <SectionHeading as="h1" title="Custom Solutions" subtitle="We don't just sell acrylic products — we manufacture them. From concept to delivery, every project is built to your exact specifications." />
 
-        <div className="mt-12 grid gap-8 sm:grid-cols-3">
+        <div className="mt-12 grid gap-8 sm:grid-cols-2">
           {solutions.map((s) => (
             <Link key={s.href} href={s.href} className="group rounded-xl border border-border bg-white p-8 hover:shadow-lg hover:border-primary-200 transition-all">
               <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary-50 text-primary-600"><s.icon className="h-6 w-6" /></div>

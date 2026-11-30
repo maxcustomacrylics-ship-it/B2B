@@ -15,13 +15,12 @@
 | 产品详情页 | 105 | ✅（过滤后 104） | 1 个 slug 含 `&` 无法路由 |
 | 加工能力详情页 | 6 | ✅ | |
 | 加工能力总纲 | 1 | ✅ `/en/services` | |
-| 行业页 | 20 | ✅ | 2026-11-28 补入 |
 | 案例详情页 | 6 | ✅（`/en/projects/{slug}`） | |
 | 案例列表页 | 1 | ✅ | `/en/projects` |
 | 博客文章 | 17 | ✅（过滤后 15） | 2 个脏 slug |
 | 采购指南 | 4 | ✅（2026-11-28 补入） | `/en/blog/guides/{slug}` |
 | 博客列表 | 1 | ✅ | |
-| 定制方案页 | 4 | ✅（2026-11-28 补入） | 含 hub + 3 子页 |
+| 定制方案页 | 3 | ✅ | 含 hub + 2 子页（industries 子页已下线） |
 | 能力总览 | 1 | ✅（2026-11-28 补入） | |
 | 制造能力 | 1 | ✅（2026-11-28 补入） | |
 | 材料页 | 1 | ✅ | |
@@ -29,7 +28,7 @@
 | 联系页 | 1 | ✅ | |
 | 报价计算器 | 1 | ✅（2026-11-28 补入） | |
 | 法律页 | 4 | ✅ | |
-| **合计** | **约 190** | | |
+| **合计** | **约 168** | | 2026-11-30 下线 22 个行业相关 URL |
 
 ---
 
@@ -65,30 +64,27 @@
 
 ---
 
-## 4. 行业页（20 个）— 长尾获客主力
+## 4. 行业页（已下线 — 2026-11-30）
 
-| slug | 行业 | 主要产品 |
-|---|---|---|
-| `retail-display` | Retail Display | 展示架、陈列 |
-| `cosmetics-display` | Cosmetics Display | 化妆品展示 |
-| `luxury-retail` | Luxury Retail | 高端陈列 |
-| `jewelry-display` | Jewelry Display | 首饰盒 |
-| `food-display` | Food Display | 蛋糕架、餐罩 |
-| `restaurant-hospitality` | Restaurant & Hospitality | 菜单架、屏障 |
-| `hotel-hospitality` | Hotel Hospitality | 客房用品、指示牌 |
-| `medical-healthcare` | Medical & Healthcare | 防护屏、设备罩 |
-| `pharmaceutical` | Pharmaceutical | 药架、洁净室件 |
-| `electronics-industry` | Electronics Industry | 设备展示、防护罩 |
-| `industrial-equipment` | Industrial Equipment | 机械护罩、观察窗 |
-| `advertising-signage` | Advertising & Signage | 标识、导视 |
-| `exhibition-trade-show` | Exhibition & Trade Show | 展台、展架 |
-| `museum-art-gallery` | Museum & Art Gallery | 展柜、基座 |
-| `education-schools` | Education & Schools | 教室牌、屏障 |
-| `real-estate` | Real Estate | 售房牌、资料架 |
-| `automotive` | Automotive | 展厅展示 |
-| `packaging-branding` | Packaging & Branding | 礼盒、包装 |
-| `office-corporate` | Office & Corporate | 桌面收纳、铭牌 |
-| `custom-gifts` | Custom Gifts | 奖杯、纪念品 |
+原 20 个行业页（`/en/industries/{slug}`）与 `/en/industries`、`/en/custom-solutions/industries`
+两个 hub **已整段删除**（`internal-link-approved.md` § A-015）。
+
+删除原因：行业页 `featuredProducts[].slug` 与真实产品 slug 对不上，20 个页面共 120 个产品链接
+里 **118 个指向不存在的页面**（98% 死链），点击全是 404。
+
+已收录的 22 个 URL 全部配了 301，指向最接近的存活分类页（见 `src/lib/legacy-redirects.mjs`）：
+
+| 旧 URL | 301 目标 |
+|---|---|
+| `/en/industries` | `/en/products` |
+| `/en/custom-solutions/industries` | `/en/custom-solutions` |
+| `/en/industries/retail-display`、`cosmetics-display`、`luxury-retail`、`jewelry-display`、`electronics-industry`、`exhibition-trade-show`、`museum-art-gallery`、`automotive` | `/en/products/acrylic-displays-2` |
+| `/en/industries/food-display` | `/en/products/acrylic-trays-shelves` |
+| `/en/industries/restaurant-hospitality`、`hotel-hospitality`、`advertising-signage`、`education-schools`、`real-estate` | `/en/products/acrylic-signs-2` |
+| `/en/industries/medical-healthcare`、`pharmaceutical`、`industrial-equipment` | `/en/products/protective-products-2` |
+| `/en/industries/packaging-branding` | `/en/products/acrylic-boxes-2` |
+| `/en/industries/office-corporate` | `/en/products/acrylic-accessories` |
+| `/en/industries/custom-gifts` | `/en/products/acrylic-trophies` |
 
 ---
 
@@ -170,7 +166,7 @@
 |---|---|
 | 框架 | Next.js 14 App Router，`src/app/[locale]/` |
 | 语言 | next-intl，`localePrefix: "always"` → **所有链接必须带 `/en`** |
-| 路由 | `/en/products/{slug}`、`/en/projects/{slug}`、`/en/services/{slug}`、`/en/industries/{slug}`、`/en/blog/{slug}` |
+| 路由 | `/en/products/{slug}`、`/en/projects/{slug}`、`/en/services/{slug}`、`/en/blog/{slug}` |
 | 数据 | Supabase；页面读 `src/lib/data-store.ts` |
 | 部署 | Vercel（GitHub `maxcustomacrylics-ship-it/B2B` 自动部署） |
 | 业务 | 亚克力定制加工；小批量灵活（1 件起订）；市场 US/UK/CA/AU/EU |
