@@ -30,6 +30,14 @@ WS = re.compile(r"\s+")
 
 FAIL = []
 
+# The nine category pages are not product pages: SEO-RULES §2.5 asks for links
+# to product detail pages.
+CATEGORY_SLUGS = {
+    "acrylic-accessories", "acrylic-boxes-2", "acrylic-displays-2",
+    "acrylic-furniture", "acrylic-signs-2", "acrylic-trays-shelves",
+    "acrylic-trophies", "custom-acrylic-products", "protective-products-2",
+}
+
 
 def clean(text):
     return WS.sub(" ", unescape(TAG.sub("", text))).strip()
@@ -117,7 +125,9 @@ def main():
         blog_links = [l for l in internal if "/en/blog/" in l["href"]]
         product_links = [
             l for l in internal
-            if "/en/products/" in l["href"] and l["href"].count("/") == 3
+            if "/en/products/" in l["href"]
+            and l["href"].count("/") == 3
+            and l["href"].rsplit("/", 1)[-1] not in CATEGORY_SLUGS
         ]
         if len(blog_links) < 3:
             FAIL.append(f"{slug}: only {len(blog_links)} blog links (need 3)")

@@ -187,12 +187,12 @@ const RELATED_PRODUCT_FALLBACKS: Record<string, string[]> = {
   ],
   "how-to-choose-acrylic-thickness-for-your-project": [
     "acrylic-barrier",
-    "acrylic-tray",
+    "custom-acrylic-tray",
     "acrylic-sign",
   ],
   "uv-resistant-acrylic-board-buying-guide": [
     "acrylic-retail-shelves",
-    "acrylic-signs-2",
+    "acrylic-sign",
   ],
   "uv-resistant-vs-standard-acrylic-difference": [
     "acrylic-specimen-display-window",
