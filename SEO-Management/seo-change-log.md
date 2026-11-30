@@ -799,4 +799,161 @@ SEO-RULES §2.5 要求每篇 ≥3 条同级博客链接 + ≥2 条产品链接 �
 未删除任何现有网站文件、未在生产环境执行任何 SQL。
 提交 `5600ceb` 只含本轮自己的文件（与并行会话的工作树改动隔离）。
 
+### 8. 同批追加的两个修复（`c1bc502` / `760ea0f`）
+
+本地端到端复测时又发现两个真实 bug，都已修：
+
+**8.1 后台上传的图片全部丢失（`c1bc502`）**
+
+原实现用 **anon** 客户端往一个并不存在的 bucket 上传 → 必然失败 →
+落到本地文件兜底 → 而 Vercel 生产环境文件系统只读 → **返回的 URL 是空字符串**，
+图片等于没上传。
+
+- `src/lib/storage.ts` 新增 `uploadPublicFile()`：按需建 bucket，成功后返回 public URL
+- `/api/admin/upload` 改为先走 Supabase Storage；本地开发没有 service-role key 时
+  才回退到 `public/uploads`；Vercel 上彻底无法上传时返回 **500 + 明确原因**，
+  不再返回空 URL
+- **可见性策略改为保守**：绝不修改已存在 bucket 的可见性。用途不同的两个 bucket
+  由本代码库独占 —— `site-images`（公开，后台传的博客/产品图）与 `enquiries`
+  （私有，询盘图纸）。若目标 bucket 已存在且可见性不符，报错并说明原因，
+  而不是擅自翻转 —— 翻转可能把别人刻意设为私有的内容暴露出去
+
+**8.2 本地存储的询盘无法标记处理状态（`760ea0f`）**
+
+询盘表还没建时，询盘落在本地 JSONL 里，这些行**没有数据库 id**，
+于是后台页面把「Mark handled / Mark read」按钮直接隐藏了 ——
+处理状态永远改不了，看起来像是「处理过了」，其实什么都没发生。
+
+- `Enquiry` 增加 `localKey`：本地行用它作为稳定句柄
+- `setEnquiryStatus()` 同时接受 `id`（Supabase 行）与 `localKey`（本地行）
+- API 校验：`id` 与 `localKey` 都缺失、或状态非法 → 400
+- 读本地文件时为早期没有 `localKey` 的行合成一个确定性 key，保证它们仍可寻址
+- 去重改用 `localKey`（原来靠 `createdAt + email` 拼接）
+
+### 9. 本轮验证（`c1bc502` / `760ea0f` 之后）
+
+用**清空了 Supabase / Resend 凭据**的隔离构建实测（不可能产生任何外部写入）：
+
+| 用例 | 结果 |
+|---|---|
+| `POST /api/contact`（multipart，带图纸） | 200 `{stored:true, delivered:false}` |
+| `POST /api/contact`（JSON） | 500 —— 端点只收 multipart，**未注册**表单误用会失败，不是静默成功 |
+| `POST /api/contact`（缺 company） | 400 `Company is required` —— 校验生效 |
+| honeypot 命中 | 200 但**不落库** —— 静默接受、不存储 |
+| `POST /api/quote` | 200 `{stored:true, delivered:false}` |
+| `GET /api/admin/enquiries`（未登录） | 401 |
+| `GET /api/admin/enquiries`（已登录） | 200，两条询盘，`delivered=false`、`err=RESEND_API_KEY is not set` |
+| `PUT /api/admin/enquiries`（localKey → handled） | 200 → 再读回 `status=handled`，**条数不变**（3 行日志合并成 1 条） |
+| `PUT` 缺 id 与 localKey / 状态非法 | 400 |
+| `npx tsc --noEmit` | 通过 |
+| `npx next build` | 通过，`/api/admin/enquiries` 与 `/api/admin/upload` 均在路由表里 |
+
+> 提交 `5600ceb` 只含本轮自己的文件（与并行会话的工作树改动隔离）。
+
+---
+
+---
+
+## 2026-11-30 — 后台案例（projects）无法编辑/新增：修 3 个根因 + 新增入口
+
+**类型**：技术 SEO（后台可用性 / 内容生产流程）+ 后台功能
+**影响页面**：`/en/admin/cases`、`/en/admin/cases/new`（新增，noindex）、`/api/admin/*`
+**用户诉求**：「后台 pproject 里面的文章不能编辑也不能新增」
+**执行状态**：⏳ 代码已完成，**未提交、未部署、未推送**
+**执行边界**：未部署、未推送、未发邮件、未改任何公开页面正文/内链/元数据
+
+### 1. 三个独立根因
+
+| # | 根因 | 证据 | 修法 |
+|---|---|---|---|
+| ① | **写入静默失败**：所有 `save*` 把 Supabase 错误吞进 `console.error` 后照常返回，`PUT /api/admin/cases` 无条件回 `{success:true}` | 线上 `case_studies` 6 行的 `updated_at` 全是 `2026-07-16`（seed 时间），一次都没被后台改过 | 新增 `SupabaseWriteError` + `withAdminWrite()`（`src/lib/admin-api.ts`），失败返回 500 + 明确原因 |
+| ② | **PostgREST 整条拒绝**：`products` 表**没有 `sort` 列**；`case_studies` 表**没有** `client_type`/`sections`/`process_steps`/`spec_table`/`gallery`/`related_*`/`word_count`/`meta_description`/`image_width`/`image_height`（这些字段来自 `case-details.json`，经 `mergeCaseDetails` 叠加到行上） | 用 anon key 对线上发请求实测：旧 payload 返回 **400 PGRST204「Could not find the 'client_type' column of 'case_studies'」**；过滤后返回 **201** | 新增列白名单 `TABLE_COLUMNS`，逐表过滤后再发；**已对照线上 schema 逐表核验 5 张表全部通过** |
+| ③ | **没有「新增」入口**：`/admin/cases` 只有 Save All，没有新建按钮，也没有 `/admin/cases/new` 路由（`products` 有） | 对比 `admin/products/page.tsx:118` → `router.push("/admin/products/new")` | 新增 `POST /api/admin/cases` + `/en/admin/cases/new` 页面 + 列表页「New Case」按钮 |
+
+> ⚠️ 根因 ② 意味着：**即使 service_role key 配对了，案例保存本来也会整条失败**。
+> 这不是配置问题，是代码问题。
+
+### 1.1 线上实测：key 是好的，真正卡住的是根因 ②
+
+用项目自带的 `/api/admin/diag`（管理员鉴权，只报告配置**形态**，不回显密钥本身）
+对**线上**跑了一次：
+
+| 字段 | 线上值 | 含义 |
+|---|---|---|
+| `serviceKeySet` | `True` | 线上 Vercel **已配** service_role key |
+| `serviceKeyLen` | `219` | 完整长度 |
+| `serviceKeyFormat` | `legacy-jwt` | 形态正确 |
+| `serviceKeyLooksValid` | `True` | 是合法 JWT |
+| `writeOk` / `writeVisible` | `True` / `True` | **service_role 写入线上库成功** |
+
+> ⚠️ **修正此前的判断**：本轮一开始我推测「线上 key 大概也是占位符」——**这是错的**。
+> 线上 key 有效且能写库。占位符只存在于**本地** `.env.local`
+> （`你的service_role密钥`，16 字符中文）。
+
+因此线上**真正**的失败原因是根因 ②（请求体带了表里没有的列），
+根因 ① 造成的只是「明明失败却显示 Saved」。这条区分很重要：
+**换 key 解决不了线上的案例保存，列白名单才是解药**（本次已修）。
+
+### 1.2 修完后，后台每个模块在生产上的实际状态
+
+| 后台功能 | 修复前（线上实测） | 修复后 |
+|---|---|---|
+| 案例 / projects **编辑** | ❌ PGRST204（`client_type` 等 12 列） | ✅ |
+| 案例 / projects **新增** | ❌ 无 POST 路由 + PGRST204 | ✅（新增路由 + 空白名单） |
+| 产品 **编辑** | ✅ | ✅ |
+| 产品 **新增** | ❌ PGRST204（`sort` 列不存在，`products` 表无此列） | ✅（已过滤） |
+| 博客 / 服务 / 评价 / 设置 / guides 保存 | ✅ | ✅ |
+| 写入失败时的提示 | ❌ 假装「Saved」 | ✅ 500 + 明确原因 |
+
+> 产品「编辑」原本能用、只有「新增」坏掉，正是因为 `sort` 只在创建时由
+> `api/admin/products/route.ts` 塞进请求体；而案例的 12 个多余列是
+> `mergeCaseDetails` 在**每次读取**时叠加的，所以编辑和新增一起坏。
+
+### 2. 顺带修掉的两个隐患
+
+| 隐患 | 说明 | 修法 |
+|---|---|---|
+| 本地 JSON 镜像不回滚 | `save*` 先写本地文件再写库；库写失败时本地文件已改，两边数据漂移（实测：失败的 POST 会在 `src/data/cases.json` 留下 `e2e-verification-case` 残影） | `saveWithLocalMirror()`：库写失败则回滚本地文件。实测前后 md5 一致 |
+| 占位符 key 的报错不可读 | 16 字符中文占位符会让 `fetch` 抛「Cannot convert argument to a ByteString」，与原因无关 | `looksLikeServiceKey()` 校验 JWT 形态；`getSupabaseAdmin()` 同样校验。报错改为「SUPABASE_SERVICE_ROLE_KEY does not look like a valid service-role key (expected a JWT)」 |
+
+### 3. 实测验证（本地 production build + 真实 Supabase）
+
+| 检查 | 结果 |
+|---|---|
+| `tsc --noEmit` | ✅ 0 错误 |
+| `next build` | ✅ 通过，`/en/admin/cases/new` 路由已生成 |
+| 登录 → GET /api/admin/cases | ✅ 200，6 行 |
+| 未带 cookie 写入 | ✅ 401（鉴权未被削弱） |
+| PUT /api/admin/cases | ✅ 500 + 明确原因（**改动前是 200 `{success:true}` 的假成功**） |
+| POST /api/admin/cases | ✅ 500 + 明确原因（**改动前无此路由**） |
+| POST 缺 title | ✅ 400 |
+| 旧 payload 直接打线上 PostgREST | 400 PGRST204（证实根因 ② 真实存在） |
+| 过滤后 payload 打线上 PostgREST | ✅ 201（证明修法有效） |
+| 列白名单 vs 线上 schema | ✅ 5 张表逐列核验通过 |
+| 库写失败后本地 JSON | ✅ md5 不变，无漂移 |
+
+### 4. 边界与遗留
+
+- **未提交、未推送、未部署**。等用户决定后另行处理。
+- **⚠️ 需要用户跑一次 SQL**：`SEO-Management/fix-admin-writes.sql`
+  - 第 1 部分（必须）：恢复一条被演练误改的标题
+    `luxury-hotel-acrylic-feature-wall` 的 title 被我的 PATCH 演练临时改成
+    `Dry run title`，需恢复为 `Luxury Hotel Lobby Acrylic Feature Wall Installation`。
+    行数仍是 6，未多出/丢失案例（演练插入的那一行已删除）。
+  - 第 2 部分（建议）：**实测确认的安全问题** —— `supabase/schema.sql` 的
+    `CREATE POLICY "Allow all" ... FOR ALL USING (true) WITH CHECK (true)`
+    **对 anon 角色同样生效**，而 anon key 是公开的（打进前端 bundle）。
+    实测用 anon key 对线上 `case_studies` 发 INSERT 返回 201、PATCH 返回 204 ——
+    也就是说**任何人拿到 anon key 就能直接改线上数据库，绕过 `/en/admin` 登录校验**。
+    该脚本把 anon 降级为只读，写入全部交给 service_role（service_role 绕过 RLS，
+    后台写入不受影响）。
+- 新建案例只能改基础字段（标题/客户/客户类型/行业/挑战/方案/结果/图片/slug）。
+  **长内容（sections / spec_table / gallery / related_*）仍在 `src/data/case-details.json`**，
+  新案例需要额外往该文件加一条，否则页面只有基础字段。新建页面上有醒目提示。
+- 案例**无法从后台删除**（UI 无删除入口，`supabaseUpsert` 只按 slug 做 PATCH/POST）。
+  本轮未加，属已知缺口。
+- 案例后台仍**不能编辑** `challenge` / `solution` / `results` / `client_type` ——
+  列表页只暴露 Title / Client / Industry / Image 四个字段。这是原有的功能范围，
+  非 bug，本轮未扩大。
+
 ---
