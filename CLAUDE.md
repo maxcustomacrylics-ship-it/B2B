@@ -157,6 +157,19 @@ SERP 相关搜索、PAA、搜索量、KD、CPC、真实排名 —— 一律不�
   **占位符**（16 字符中文，不是 JWT）。后果是**所有后台写操作（products / blog_posts /
   case_studies / settings 的保存）都会静默失败** —— 请换成真实的 service role key。
   目前所有数据库变更只能靠手动跑 SQL 绕过。
+  （注：这只针对**本地** `.env.local`；生产环境 Vercel 上的 key 是有效的 219 字符 JWT。
+  `src/lib/supabase.ts` 的 `getSupabaseAdmin()` 已加 JWT 形状校验，占位符会返回 null
+  而不是创建出一个注定失败的客户端。）
+- ⏳ **待办 3（2026-11-30 新增，根因级）**：`maxcustomacrylics.com` **没有 MX 记录**
+  → 任何发往 `info@maxcustomacrylics.com` 的邮件都会被丢弃，询盘邮件从来收不到。
+  证据与修复步骤见 `SEO-Management/enquiry-delivery-dns-fix.md`：
+  1. **Spaceship 加 MX 记录**（主机 `@`，指向邮箱服务商）+ apex SPF
+  2. **Supabase SQL Editor 跑 `SEO-Management/enquiries-table.sql`**（建 `enquiries` 表；
+     不跑的话询盘只落 `/tmp`，Vercel 冷启动即失）
+  3. `/en/admin/settings` → Contact → 通知地址设为
+     `info@maxcustomacrylics.com,maxcustomacrylics@gmail.com`
+  代码侧已修（提交 `5600ceb`）：询盘**先入库再发信**，新增后台 `/en/admin/enquiries`
+  收件箱，图纸改存 Supabase Storage（原来写 `public/uploads`，Vercel 只读 → 全部丢失）。
 - 技术审计已完成（2026-11-28），11 项发现，见 `audits/technical-audit-2026-11-28/report.html`。
 - 第三批已执行完毕（2026-11-29），方案与交付物在 `SEO-Management/`：
   - `batch3-title-optimization.md` —— 首页双重品牌模板的**根因**（Next.js 的
