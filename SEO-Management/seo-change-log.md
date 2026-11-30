@@ -456,3 +456,16 @@ SEO-RULES §2.5 要求每篇 ≥3 条同级博客链接 + ≥2 条产品链接 �
   ≥3 条博客链接、≥2 条产品链接、同一目标最多 2 次、所有目标 200、所有链接带 `/en`
 - 32 条纠错逐条比对渲染结果：全部指向预期目标
 - 剩余的 description 长度偏差（103 产品页 + 14 博客 + 4 指南页）**全部落在待执行的 SQL 范围内**
+
+### 6. 上线后的复核修正（commit `48e7bab`）
+
+审计脚本一开始把**分类页**也当成产品页统计，所以「≥2 条产品链接」这条是假达标。
+收紧后重查，发现两个 fallback 条目写错了：
+
+| 条目 | 错误 | 修正 |
+|---|---|---|
+| `how-to-choose-acrylic-thickness-for-your-project` | `acrylic-tray`（库里不存在，404） | `custom-acrylic-tray` |
+| `uv-resistant-acrylic-board-buying-guide` | `acrylic-signs-2`（是分类页，不是产品页） | `acrylic-sign` |
+
+修正后 17 篇文章**全部**满足：≥3 条同级博客链接 + ≥2 条**真实产品详情页**链接、
+同一目标 ≤2 次、所有目标 200、所有链接带 `/en`。
