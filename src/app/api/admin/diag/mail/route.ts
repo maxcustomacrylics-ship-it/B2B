@@ -11,6 +11,20 @@ type DomainEntry = {
   created_at?: string;
   records: DomainRecord[];
 };
+type DomainDetail = {
+  name: string;
+  status: string;
+  records: DomainRecord[];
+};
+type EmailDetail = {
+  id: string;
+  to: string | string[];
+  from: string;
+  subject: string;
+  created_at: string;
+  last_event: string;
+  scheduled_at?: string;
+};
 type SentEmail = {
   id: string;
   to: string | string[];
@@ -66,19 +80,27 @@ export async function GET(request: Request) {
     info.domainsError = e instanceof Error ? e.message : String(e);
   }
 
-  // 2. What happened on the most recent sends?
+  // 2. Is the from-domain registered at all? A missing domain is the reason
+  //    Resend would refuse to deliver to anyone but the account owner.
   try {
-    const res = await resend.emails.list({ limit: 10 });
-    const list = (Array.isArray(res?.data) ? res.data : []) as unknown as SentEmail[];
-    info.recentSends = list.map((m) => ({
-      id: m.id,
-      to: Array.isArray(m.to) ? m.to : [m.to],
-      subject: m.subject,
-      createdAt: m.created_at,
-      lastEvent: m.last_event,
-    }));
+    const res = await resend.domains.get("maxcustomacrylics.com");
+    if (res?.error) {
+      info.fromDomain = {
+        name: "maxcustomacrylics.com",
+        status: "not found",
+        error: res.error.message ?? JSON.stringify(res.error),
+        records: [],
+      };
+    } else {
+      const d = (res?.data ?? null) as unknown as DomainDetail | null;
+      info.fromDomain = {
+        name: d?.name ?? "maxcustomacrylics.com",
+        status: d?.status ?? "not found",
+        records: (d?.records ?? []).map((r) => ({ type: r.type, status: r.status })),
+      };
+    }
   } catch (e) {
-    info.recentSendsError = e instanceof Error ? e.message : String(e);
+    info.fromDomainError = e instanceof Error ? e.message : String(e);
   }
 
   // 3. Send a real test to prove the pipeline end to end.
@@ -106,6 +128,47 @@ export async function GET(request: Request) {
     testSend.error = e instanceof Error ? e.message : String(e);
   }
   info.testSend = testSend;
+
+  // 4. The delivery outcome of that very email. Resend accepted it (ok:true),
+  //    so the question is what the receiving server did with it: delivered,
+  //    bounced, or silently dropped.
+  const testId = testSend.id as string | null;
+  if (testId) {
+    try {
+      const res = await resend.emails.get(testId);
+      if (res?.error) {
+        info.testSendDetail = { error: res.error.message ?? JSON.stringify(res.error) };
+      } else {
+        const e = (res?.data ?? null) as unknown as EmailDetail | null;
+        info.testSendDetail = {
+          id: e?.id,
+          to: e?.to,
+          from: e?.from,
+          subject: e?.subject,
+          lastEvent: e?.last_event,
+          createdAt: e?.created_at,
+          scheduledAt: e?.scheduled_at,
+        };
+      }
+    } catch (e) {
+      info.testSendDetailError = e instanceof Error ? e.message : String(e);
+    }
+  }
+
+  // 5. Recent send history, now including the test email.
+  try {
+    const res = await resend.emails.list({ limit: 10 });
+    const list = (Array.isArray(res?.data) ? res.data : []) as unknown as SentEmail[];
+    info.recentSends = list.map((m) => ({
+      id: m.id,
+      to: Array.isArray(m.to) ? m.to : [m.to],
+      subject: m.subject,
+      createdAt: m.created_at,
+      lastEvent: m.last_event,
+    }));
+  } catch (e) {
+    info.recentSendsError = e instanceof Error ? e.message : String(e);
+  }
 
   return NextResponse.json(info);
 }
