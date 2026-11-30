@@ -8,15 +8,22 @@ export const dynamic = "force-dynamic";
 
 type DomainRecord = { type: string; status: string };
 type DomainEntry = {
+  id?: string;
   name: string;
   status: string;
   created_at?: string;
-  records: DomainRecord[];
+  /**
+   * The list endpoint does NOT include per-record DNS details — only
+   * `domains.get()` returns them. Treat it as optional so the diagnostic
+   * does not crash when it is absent.
+   */
+  records?: DomainRecord[];
 };
 type DomainDetail = {
+  id?: string;
   name: string;
   status: string;
-  records: DomainRecord[];
+  records?: DomainRecord[];
 };
 type EmailDetail = {
   id: string;
@@ -76,13 +83,21 @@ export async function GET(request: Request) {
       info.domainsError = res.error.message ?? JSON.stringify(res.error);
       info.domains = [];
     } else {
-      const list = (Array.isArray(res?.data?.data) ? res.data.data : []) as unknown as DomainEntry[];
+      const list = (Array.isArray(res?.data?.data)
+        ? res.data.data
+        : []) as unknown as DomainEntry[];
       info.domains = list.map((d) => ({
+        id: d.id,
         name: d.name,
         status: d.status,
         createdAt: d.created_at,
-        hasSpf: d.records.some((r) => r.type === "SPF" && r.status === "verified"),
-        hasDkim: d.records.some((r) => r.type === "DKIM" && r.status === "verified"),
+        // `records` is only present on domains.get(), not on the list.
+        hasSpf: (d.records ?? []).some(
+          (r) => r.type === "SPF" && r.status === "verified",
+        ),
+        hasDkim: (d.records ?? []).some(
+          (r) => r.type === "DKIM" && r.status === "verified",
+        ),
       }));
       info.verifiedDomains = list
         .filter((d) => d.status === "verified")
@@ -94,96 +109,215 @@ export async function GET(request: Request) {
 
   // 2. Is the from-domain registered at all? A missing domain is the reason
   //    Resend would refuse to deliver to anyone but the account owner.
+  //
+  //    `domains.get()` takes the domain's UUID, not its name — passing the
+  //    name returns "The `id` must be a valid UUID". So look the id up in
+  //    the list first, then fetch the detail by id.
   try {
-    const res = await resend.domains.get("maxcustomacrylics.com");
-    if (res?.error) {
+    const listRes = await resend.domains.list();
+    const list = (Array.isArray(listRes?.data?.data)
+      ? listRes.data.data
+      : []) as unknown as DomainEntry[];
+    const target = list.find((d) => d.name === "maxcustomacrylics.com");
+
+    if (!target) {
       info.fromDomain = {
         name: "maxcustomacrylics.com",
         status: "not found",
-        error: res.error.message ?? JSON.stringify(res.error),
+        error:
+          list.length > 0
+            ? `Not in this Resend account. It contains: ${list.map((d) => d.name).join(", ")}`
+            : "This Resend account has no sending domains at all.",
+        records: [],
+      };
+    } else if (!target.id) {
+      info.fromDomain = {
+        name: target.name,
+        status: target.status,
+        error:
+          "The domain list did not include an id, so its DNS records could not be fetched.",
         records: [],
       };
     } else {
-      const d = (res?.data ?? null) as unknown as DomainDetail | null;
-      info.fromDomain = {
-        name: d?.name ?? "maxcustomacrylics.com",
-        status: d?.status ?? "not found",
-        records: (d?.records ?? []).map((r) => ({ type: r.type, status: r.status })),
-      };
+      const res = await resend.domains.get(target.id);
+      if (res?.error) {
+        info.fromDomain = {
+          name: target.name,
+          status: target.status,
+          error: res.error.message ?? JSON.stringify(res.error),
+          records: [],
+        };
+      } else {
+        const d = (res?.data ?? null) as unknown as DomainDetail | null;
+        const records = (d?.records ?? []).map((r) => ({
+          type: r.type,
+          status: r.status,
+        }));
+        info.fromDomain = {
+          name: d?.name ?? target.name,
+          status: d?.status ?? target.status,
+          records,
+          hasSpf: records.some(
+            (r) => r.type === "SPF" && r.status === "verified",
+          ),
+          hasDkim: records.some(
+            (r) => r.type === "DKIM" && r.status === "verified",
+          ),
+        };
+      }
     }
   } catch (e) {
     info.fromDomainError = e instanceof Error ? e.message : String(e);
   }
 
   // 3. Send a real test to prove the pipeline end to end.
+  //
+  //    The send only happens when `?send=` is present. A bare GET is a
+  //    read-only diagnostic — otherwise every refresh of this page sends
+  //    another email, which burns Resend quota and makes it impossible to
+  //    poll for a delivery outcome without sending more mail.
   const url = new URL(request.url);
+  const shouldSend = url.searchParams.has("send");
   const to = url.searchParams.get("to") || "info@maxcustomacrylics.com";
   const from =
-    process.env.RESEND_FROM || "Max Custom Acrylics <noreply@maxcustomacrylics.com>";
-  const testSend: Record<string, unknown> = { to, from };
+    process.env.RESEND_FROM ||
+    "Max Custom Acrylics <noreply@maxcustomacrylics.com>";
+  const testSend: Record<string, unknown> = { to, from, skipped: !shouldSend };
 
-  try {
-    const result = await resend.emails.send({
-      from,
-      to,
-      subject: "Max Custom Acrylics - mail pipeline test",
-      text:
-        "This is a test of the enquiry delivery pipeline for maxcustomacrylics.com.\n" +
-        "If you are reading it, the Resend configuration is working.\n" +
-        `Sent at ${new Date().toISOString()} from /api/admin/diag/mail.`,
-    });
-    testSend.id = result.data?.id ?? null;
-    testSend.error = result.error ?? null;
-    testSend.ok = !result.error;
-  } catch (e) {
-    testSend.ok = false;
-    testSend.error = e instanceof Error ? e.message : String(e);
+  if (!shouldSend) {
+    info.testSend = testSend;
+    info.testSendNote =
+      "No email was sent. Add ?send=1 (optionally &to=address) to send a test.";
   }
-  info.testSend = testSend;
+
+  if (shouldSend) {
+    try {
+      const result = await resend.emails.send({
+        from,
+        to,
+        subject: "Max Custom Acrylics - mail pipeline test",
+        text:
+          "This is a test of the enquiry delivery pipeline for maxcustomacrylics.com.\n" +
+          "If you are reading it, the Resend configuration is working.\n" +
+          `Sent at ${new Date().toISOString()} from /api/admin/diag/mail.`,
+      });
+      testSend.id = result.data?.id ?? null;
+      testSend.error = result.error ?? null;
+      testSend.ok = !result.error;
+    } catch (e) {
+      testSend.ok = false;
+      testSend.error = e instanceof Error ? e.message : String(e);
+    }
+    info.testSend = testSend;
+  }
 
   // 4. The delivery outcome of that very email. Resend accepted it (ok:true),
   //    so the question is what the receiving server did with it: delivered,
   //    bounced, or silently dropped.
+  //
+  //    A just-sent email is not immediately retrievable by id — the send and
+  //    the lookup race, and the lookup answers "Email not found" for the
+  //    first few seconds. Retry a few times before giving up, then fall back
+  //    to the send list, which always contains the new entry.
   const testId = testSend.id as string | null;
   if (testId) {
-    try {
-      const res = await resend.emails.get(testId);
-      if (res?.error) {
-        info.testSendDetail = { error: res.error.message ?? JSON.stringify(res.error) };
-      } else {
-        const e = (res?.data ?? null) as unknown as EmailDetail | null;
-        info.testSendDetail = {
-          id: e?.id,
-          to: e?.to,
-          from: e?.from,
-          subject: e?.subject,
-          lastEvent: e?.last_event,
-          createdAt: e?.created_at,
-          scheduledAt: e?.scheduled_at,
-        };
+    let detail: Record<string, unknown> | null = null;
+    let detailError = "";
+
+    for (let attempt = 0; attempt < 4 && !detail; attempt++) {
+      if (attempt > 0) {
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
       }
-    } catch (e) {
-      info.testSendDetailError = e instanceof Error ? e.message : String(e);
+      try {
+        const res = await resend.emails.get(testId);
+        if (res?.error) {
+          detailError = res.error.message ?? JSON.stringify(res.error);
+        } else {
+          const e = (res?.data ?? null) as unknown as EmailDetail | null;
+          if (e && e.id) {
+            detail = {
+              id: e.id,
+              to: e.to,
+              from: e.from,
+              subject: e.subject,
+              lastEvent: e.last_event,
+              createdAt: e.created_at,
+              scheduledAt: e.scheduled_at,
+            };
+          }
+        }
+      } catch (e) {
+        detailError = e instanceof Error ? e.message : String(e);
+      }
+    }
+
+    if (detail) {
+      info.testSendDetail = detail;
+    } else {
+      // Fall back to the send list, which does contain the new email.
+      try {
+        const res = await resend.emails.list({ limit: 10 });
+        const list = (Array.isArray(res?.data?.data)
+          ? res.data.data
+          : []) as unknown as SentEmail[];
+        const hit = list.find((m) => m.id === testId);
+        info.testSendDetail = hit
+          ? {
+              id: hit.id,
+              to: hit.to,
+              subject: hit.subject,
+              lastEvent: hit.last_event,
+              createdAt: hit.created_at,
+              note: "Read from the send list — the by-id lookup had not caught up yet.",
+            }
+          : { error: detailError || "Email not found" };
+      } catch (e) {
+        info.testSendDetailError = e instanceof Error ? e.message : String(e);
+      }
     }
   }
 
   // 5. Recent send history, now including the test email.
   //    Same Response<T> wrapping as domains.list(): the array is at
   //    res.data.data.
+  //
+  //    `last_event` is the only trustworthy delivery signal. "sent" means
+  //    Resend handed it to its relay; "delivery_delayed" means the receiving
+  //    server never confirmed it — which is exactly what happens when the
+  //    recipient domain has no MX record; "delivered" means it landed.
   try {
     const res = await resend.emails.list({ limit: 10 });
     if (res?.error) {
       info.recentSendsError = res.error.message ?? JSON.stringify(res.error);
       info.recentSends = [];
     } else {
-      const list = (Array.isArray(res?.data?.data) ? res.data.data : []) as unknown as SentEmail[];
+      const list = (Array.isArray(res?.data?.data)
+        ? res.data.data
+        : []) as unknown as SentEmail[];
       info.recentSends = list.map((m) => ({
         id: m.id,
         to: Array.isArray(m.to) ? m.to : [m.to],
         subject: m.subject,
         createdAt: m.created_at,
         lastEvent: m.last_event,
+        // Flag the states that mean "Resend accepted it but nobody received it".
+        undelivered: m.last_event !== "delivered",
       }));
+      const delayed = list.filter((m) => m.last_event !== "delivered");
+      if (delayed.length > 0) {
+        info.undeliveredSends = {
+          count: delayed.length,
+          of: list.length,
+          hint:
+            "Resend accepted these sends but the receiving server never confirmed delivery. " +
+            "The most common cause is a recipient domain with no MX record.",
+          addresses: [
+            ...new Set(
+              delayed.flatMap((m) => (Array.isArray(m.to) ? m.to : [m.to])),
+            ),
+          ],
+        };
+      }
     }
   } catch (e) {
     info.recentSendsError = e instanceof Error ? e.message : String(e);
