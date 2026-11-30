@@ -2,7 +2,7 @@ import "server-only";
 import fs from "fs";
 import path from "path";
 import { getSupabaseAdmin } from "@/lib/supabase";
-import { createSignedUrl, uploadPrivateFile } from "@/lib/storage";
+import { createSignedUrl, uploadPrivateFile, ENQUIRY_BUCKET } from "@/lib/storage";
 
 /**
  * Durable enquiry store.
@@ -25,7 +25,7 @@ import { createSignedUrl, uploadPrivateFile } from "@/lib/storage";
  *      still better than dropping the enquiry.
  */
 
-export const ENQUIRY_BUCKET = "enquiries";
+export { ENQUIRY_BUCKET };
 
 export type EnquirySource = "contact" | "quote";
 

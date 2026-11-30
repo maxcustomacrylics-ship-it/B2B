@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { writeFile, mkdir } from "fs/promises";
 import path from "path";
-import { getSupabase, hasSupabase } from "@/lib/supabase";
+import { uploadPublicFile, SITE_IMAGE_BUCKET } from "@/lib/storage";
 import { requireAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
@@ -76,27 +76,32 @@ export async function POST(request: Request) {
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
     const fileName = `${timestamp}-${safeName}`;
 
-    // Always save locally first
-    const isVercel = !!process.env.VERCEL;
-    const uploadsDir = isVercel ? "/tmp/uploads" : path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadsDir, { recursive: true });
-    const localPath = path.join(uploadsDir, fileName);
-    await writeFile(localPath, buffer);
-
-    // Try Supabase for public URL (works on Vercel)
-    if (hasSupabase()) {
-      try {
-        const sb = getSupabase()!;
-        const { error } = await sb.storage.from("images").upload(`uploads/${fileName}`, buffer, { contentType: detected, upsert: true });
-        if (!error) {
-          const { data: urlData } = sb.storage.from("images").getPublicUrl(`uploads/${fileName}`);
-          return NextResponse.json({ url: urlData.publicUrl });
-        }
-      } catch {}
+    // Primary path: Supabase Storage, public bucket.
+    //
+    // The previous code used the *anon* client against a bucket that did not
+    // exist, so every upload failed and fell through to a local URL. On Vercel
+    // the local write is useless — the filesystem is read-only in production
+    // and resets on every cold start — so the returned URL was an empty
+    // string and the image was simply lost.
+    const publicUrl = await uploadPublicFile(SITE_IMAGE_BUCKET, `uploads/${fileName}`, buffer, detected);
+    if (publicUrl) {
+      return NextResponse.json({ url: publicUrl });
     }
 
-    // Fallback: return local URL (works on dev, not Vercel)
-    return NextResponse.json({ url: isVercel ? "" : `/uploads/${fileName}` });
+    // Fallback for local development without a service-role key: write the
+    // file next to the app so `next dev` can serve it from /public.
+    const isVercel = !!process.env.VERCEL;
+    if (isVercel) {
+      return NextResponse.json(
+        { error: "Image storage is not configured. Check SUPABASE_SERVICE_ROLE_KEY on the server." },
+        { status: 500 },
+      );
+    }
+
+    const uploadsDir = path.join(process.cwd(), "public", "uploads");
+    await mkdir(uploadsDir, { recursive: true });
+    await writeFile(path.join(uploadsDir, fileName), buffer);
+    return NextResponse.json({ url: `/uploads/${fileName}` });
 
   } catch (err: any) {
     console.error("[upload] Error:", err);

@@ -3,8 +3,7 @@ import { Resend } from "resend";
 import { getSettings } from "@/lib/data-store";
 import { escapeHtml } from "@/lib/sanitize-html";
 import { SPEC_FIELD_LABELS } from "@/lib/spec-options";
-import { createSignedUrl } from "@/lib/storage";
-import { ENQUIRY_BUCKET } from "@/lib/enquiry-store";
+import { createSignedUrl, ENQUIRY_BUCKET } from "@/lib/storage";
 
 /**
  * Enquiry notification.
