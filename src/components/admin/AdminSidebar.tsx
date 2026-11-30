@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { LayoutDashboard, Package, Wrench, Briefcase, FileText, Settings, ArrowLeft, LogOut, Globe, Menu, Info, Scale, BookOpen } from "lucide-react";
+import { LayoutDashboard, Package, Wrench, Briefcase, FileText, Settings, ArrowLeft, LogOut, Globe, Menu, Info, Scale, BookOpen, Inbox } from "lucide-react";
 
 const navItems = [
   { href: "/en/admin", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/en/admin/enquiries", label: "Enquiries", icon: Inbox },
   { href: "/en/admin/settings", label: "Homepage", icon: Globe },
   { href: "/en/admin/products", label: "Products", icon: Package },
   { href: "/en/admin/services", label: "Capabilities", icon: Wrench },

@@ -1,14 +1,10 @@
 import { NextResponse } from "next/server";
-import { Resend } from "resend";
-import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import { checkRateLimit, isHoneypotTripped } from "@/lib/rate-limit";
-import { escapeHtml } from "@/lib/sanitize-html";
-import { SPEC_FIELD_LABELS } from "@/lib/spec-options";
+import { saveEnquiry, updateEnquiryDelivery } from "@/lib/enquiry-store";
+import { notifyEnquiry } from "@/lib/enquiry-notify";
 
 export const dynamic = "force-dynamic";
-
-const EMAIL_TO = "info@maxcustomacrylics.com";
 const ALLOWED_ATTACHMENT_TYPES = [
   "application/pdf",
   "image/jpeg",
@@ -89,8 +85,10 @@ export async function POST(request: Request) {
     if (!message || message.length < 5) return NextResponse.json({ error: "Message must be at least 5 characters" }, { status: 400 });
     if (message.length > 5000) return NextResponse.json({ error: "Message is too long" }, { status: 400 });
 
-    // Save uploaded drawing to local filesystem
-    let drawingUrl: string | null = null;
+    // Read the uploaded drawing into memory. It is stored by saveEnquiry() in
+    // Supabase Storage — writing it to public/uploads worked only on a local
+    // machine, because Vercel's filesystem is read-only in production.
+    let drawingBuffer: Buffer | null = null;
     if (drawing && drawing.size > 0) {
       if (drawing.size > MAX_ATTACHMENT_SIZE) {
         return NextResponse.json({ error: "File too large. Max 10MB." }, { status: 400 });
@@ -100,112 +98,67 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: `Unsupported file type. Allowed: ${ALLOWED_ATTACHMENT_EXTENSIONS.join(", ")}` }, { status: 400 });
       }
       try {
-        const buffer = Buffer.from(await drawing.arrayBuffer());
-        const safeName = drawing.name.replace(/[^a-zA-Z0-9._-]/g, "-");
-        const fileName = `${Date.now()}-${safeName}`;
-        const uploadsDir = path.join(process.cwd(), "public", "uploads", "drawings");
-        await mkdir(uploadsDir, { recursive: true });
-        await writeFile(path.join(uploadsDir, fileName), buffer);
-        drawingUrl = `/uploads/drawings/${fileName}`;
-      } catch (e) { console.error("File save failed:", e); }
+        drawingBuffer = Buffer.from(await drawing.arrayBuffer());
+      } catch (e) { console.error("File read failed:", e); }
     }
 
-    // Build email content — every user-supplied value is HTML-escaped so a
-    // crafted name/message cannot inject markup into the admin inbox.
-    const drawingSection = drawingUrl
-      ? `<p><b>Drawing:</b> <a href="https://www.maxcustomacrylics.com${drawingUrl}">Download File (${escapeHtml(drawing?.name || "drawing")})</a></p>`
-      : "<p><b>Drawing:</b> No file attached</p>";
+    // ── Persist first, then notify ──────────────────────────────────────
+    // The enquiry is written to the durable store BEFORE the mail attempt.
+    // Mail delivery is unreliable here (the domain has no MX record), so the
+    // database copy is what actually guarantees the lead is not lost.
+    const enquiry = await saveEnquiry({
+      source: "contact",
+      name,
+      email,
+      company,
+      phone,
+      message,
+      productInterest,
+      productSlug,
+      specs,
+      drawing: drawingBuffer
+        ? {
+            name: drawing!.name || "drawing",
+            type: drawing!.type || "application/octet-stream",
+            buffer: drawingBuffer,
+          }
+        : null,
+    });
 
-    // Requested specifications table — renders the values the buyer picked in
-    // the product-page selector so the quotation can be prepared in one pass.
-    const specEntries = Object.entries(specs);
-    const specSection =
-      specEntries.length > 0
-        ? `<h3 style="color:#0F2744;margin-top:20px">Requested Specifications</h3>
-           <table style="width:100%;border-collapse:collapse;background:#f8fafc;border-radius:8px">
-             ${specEntries
-               .map(
-                 ([key, value]) =>
-                   `<tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666;width:150px">${escapeHtml(
-                     SPEC_FIELD_LABELS[key] ?? key
-                   )}</td><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold">${escapeHtml(value)}</td></tr>`
-               )
-               .join("")}
-           </table>`
-        : "";
+    // Attempt the notification. A failure here no longer means the enquiry
+    // is lost — it is in the admin inbox and the delivery error is recorded
+    // on the row.
+    const notification = await notifyEnquiry({
+      source: "contact",
+      name,
+      email,
+      company,
+      phone,
+      message,
+      productInterest,
+      productSlug,
+      specs,
+      drawingName: enquiry.drawingName,
+      drawingPath: enquiry.drawingPath,
+    });
 
-    const resendApiKey = process.env.RESEND_API_KEY;
-    if (!resendApiKey) {
-      // This used to fall through and answer "Inquiry received successfully"
-      // without sending anything, so every enquiry was accepted and silently
-      // dropped. Say so instead.
-      console.error("[contact] RESEND_API_KEY is not set - enquiry not delivered");
-      return NextResponse.json(
-        {
-          error:
-            "Your enquiry could not be sent. Please email us directly at " +
-            EMAIL_TO + ".",
-          delivered: false,
-          reason: "RESEND_API_KEY is not set",
-        },
-        { status: 502 }
-      );
-    }
+    await updateEnquiryDelivery(
+      enquiry,
+      notification.delivered,
+      notification.error,
+    );
 
-    let deliveryError: string | null = null;
-    try {
-      const resend = new Resend(resendApiKey);
-      const result = await resend.emails.send({
-          from: "Max Custom Acrylics <noreply@maxcustomacrylics.com>",
-          to: EMAIL_TO,
-          replyTo: email,
-          subject: `${drawing ? "📐 " : ""}New Inquiry from ${name} — ${company}`,
-          html: `
-            <div style="font-family:Arial,sans-serif;max-width:600px;padding:20px">
-              <h2 style="color:#0F2744">New Project Inquiry</h2>
-              <table style="width:100%;border-collapse:collapse">
-                <tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666;width:120px">Name</td><td style="padding:8px;border-bottom:1px solid #eee;font-weight:bold">${escapeHtml(name)}</td></tr>
-                <tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666">Email</td><td style="padding:8px;border-bottom:1px solid #eee"><a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></td></tr>
-                <tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666">Company</td><td style="padding:8px;border-bottom:1px solid #eee">${escapeHtml(company)}</td></tr>
-                <tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666">Phone</td><td style="padding:8px;border-bottom:1px solid #eee">${escapeHtml(phone || "N/A")}</td></tr>
-                <tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666">Interest</td><td style="padding:8px;border-bottom:1px solid #eee">${escapeHtml(productInterest || "N/A")}</td></tr>
-                ${drawingUrl ? `<tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666">Drawing</td><td style="padding:8px;border-bottom:1px solid #eee"><a href="https://www.maxcustomacrylics.com${drawingUrl}" style="color:#0F2744;font-weight:bold">📎 Download ${escapeHtml(drawing?.name || "File")}</a></td></tr>` : ""}
-                ${productSlug ? `<tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666">Product Page</td><td style="padding:8px;border-bottom:1px solid #eee"><a href="https://www.maxcustomacrylics.com/en/products/${encodeURIComponent(productSlug)}" style="color:#0F2744">${escapeHtml(productSlug)}</a></td></tr>` : ""}
-              </table>
-              ${specSection}
-              <h3 style="color:#0F2744;margin-top:20px">Project Description</h3>
-              <p style="background:#f8fafc;padding:12px;border-radius:8px;line-height:1.6">${escapeHtml(message).replace(/\n/g, "<br>")}</p>
-              <p style="color:#999;font-size:12px;margin-top:20px">Sent from maxcustomacrylics.com contact form</p>
-            </div>
-          `,
-      });
-      // Resend reports failures in the response body rather than by throwing.
-      if (result.error) {
-        deliveryError = result.error.message || JSON.stringify(result.error);
-        console.error("[contact] Resend rejected the enquiry:", deliveryError);
-      }
-    } catch (e) {
-      deliveryError = e instanceof Error ? e.message : String(e);
-      console.error("[contact] Resend failed:", e);
-    }
-
-    if (deliveryError) {
-      // 502: the visitor must know it did not arrive. Answering 200 here is
-      // how enquiries get lost without anyone noticing.
-      return NextResponse.json(
-        {
-          error:
-            "Your enquiry could not be sent. Please email us directly at " +
-            EMAIL_TO + ".",
-          delivered: false,
-          reason: deliveryError,
-        },
-        { status: 502 }
-      );
+    if (!notification.delivered) {
+      console.error("[contact] enquiry stored but notification failed:", notification.error);
     }
 
     return NextResponse.json(
-      { message: "Inquiry received successfully", drawing: drawingUrl, delivered: true },
+      {
+        message: "Inquiry received successfully",
+        stored: true,
+        delivered: notification.delivered,
+        enquiryId: enquiry.id,
+      },
       { status: 200 }
     );
   } catch (error) {

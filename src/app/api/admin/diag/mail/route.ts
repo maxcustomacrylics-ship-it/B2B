@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { requireAdmin } from "@/lib/auth";
+import { listEnquiries } from "@/lib/enquiry-store";
+import { resolveNotifyEmails } from "@/lib/enquiry-notify";
 
 export const dynamic = "force-dynamic";
 
@@ -63,19 +65,29 @@ export async function GET(request: Request) {
 
   // 1. Which sending domains are verified? Resend refuses to send to anyone
   //    but the account owner until the from-domain is verified.
+  //
+  //    The SDK wraps every response in Response<T>, so a list endpoint's
+  //    payload lives at res.data.data — not res.data. Reading res.data here
+  //    silently produced an empty array and made it look as though no domain
+  //    existed.
   try {
     const res = await resend.domains.list();
-    const list = (Array.isArray(res?.data) ? res.data : []) as unknown as DomainEntry[];
-    info.domains = list.map((d) => ({
-      name: d.name,
-      status: d.status,
-      createdAt: d.created_at,
-      hasSpf: d.records.some((r) => r.type === "SPF" && r.status === "verified"),
-      hasDkim: d.records.some((r) => r.type === "DKIM" && r.status === "verified"),
-    }));
-    info.verifiedDomains = list
-      .filter((d) => d.status === "verified")
-      .map((d) => d.name);
+    if (res?.error) {
+      info.domainsError = res.error.message ?? JSON.stringify(res.error);
+      info.domains = [];
+    } else {
+      const list = (Array.isArray(res?.data?.data) ? res.data.data : []) as unknown as DomainEntry[];
+      info.domains = list.map((d) => ({
+        name: d.name,
+        status: d.status,
+        createdAt: d.created_at,
+        hasSpf: d.records.some((r) => r.type === "SPF" && r.status === "verified"),
+        hasDkim: d.records.some((r) => r.type === "DKIM" && r.status === "verified"),
+      }));
+      info.verifiedDomains = list
+        .filter((d) => d.status === "verified")
+        .map((d) => d.name);
+    }
   } catch (e) {
     info.domainsError = e instanceof Error ? e.message : String(e);
   }
@@ -156,18 +168,54 @@ export async function GET(request: Request) {
   }
 
   // 5. Recent send history, now including the test email.
+  //    Same Response<T> wrapping as domains.list(): the array is at
+  //    res.data.data.
   try {
     const res = await resend.emails.list({ limit: 10 });
-    const list = (Array.isArray(res?.data) ? res.data : []) as unknown as SentEmail[];
-    info.recentSends = list.map((m) => ({
-      id: m.id,
-      to: Array.isArray(m.to) ? m.to : [m.to],
-      subject: m.subject,
-      createdAt: m.created_at,
-      lastEvent: m.last_event,
-    }));
+    if (res?.error) {
+      info.recentSendsError = res.error.message ?? JSON.stringify(res.error);
+      info.recentSends = [];
+    } else {
+      const list = (Array.isArray(res?.data?.data) ? res.data.data : []) as unknown as SentEmail[];
+      info.recentSends = list.map((m) => ({
+        id: m.id,
+        to: Array.isArray(m.to) ? m.to : [m.to],
+        subject: m.subject,
+        createdAt: m.created_at,
+        lastEvent: m.last_event,
+      }));
+    }
   } catch (e) {
     info.recentSendsError = e instanceof Error ? e.message : String(e);
+  }
+
+  // 6. The enquiry store. Even with mail completely broken, submissions are
+  //    recorded here — this is what stops an enquiry from being lost.
+  try {
+    const enquiries = await listEnquiries();
+    info.enquiryStore = {
+      total: enquiries.length,
+      notEmailed: enquiries.filter((e) => !e.emailDelivered).length,
+      newest: enquiries[0]
+        ? {
+            id: enquiries[0].id,
+            source: enquiries[0].source,
+            name: enquiries[0].name,
+            createdAt: enquiries[0].createdAt,
+            emailDelivered: enquiries[0].emailDelivered,
+            storedIn: enquiries[0].storedIn,
+          }
+        : null,
+    };
+  } catch (e) {
+    info.enquiryStoreError = e instanceof Error ? e.message : String(e);
+  }
+
+  // 7. Where the notifications actually go.
+  try {
+    info.notifyEmails = await resolveNotifyEmails();
+  } catch (e) {
+    info.notifyEmailsError = e instanceof Error ? e.message : String(e);
   }
 
   return NextResponse.json(info);

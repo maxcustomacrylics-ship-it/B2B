@@ -76,6 +76,8 @@ export default function AdminSettingsPage() {
         materialsList: d.materialsList || "",
         // Contact
         companyName: d.companyName || "", email: d.email || "", phone: d.phone || "", whatsapp: d.whatsapp || "",
+        // Enquiry notification (which mailbox receives enquiry notifications)
+        enquiryNotifyEmails: d.enquiryNotifyEmails || "",
       });
       // Parse materials list
       try {
@@ -185,7 +187,24 @@ export default function AdminSettingsPage() {
       )}
 
       {tab === "contact" && (
-        <div className={sec}><h2 className="text-lg font-semibold text-gray-900 mb-4">Contact Info</h2><div className="grid gap-4 sm:grid-cols-2"><F label="Company" field="companyName" /><F label="Email" field="email" /><F label="Phone" field="phone" /><F label="WhatsApp" field="whatsapp" /></div></div>
+        <div className={sec}>
+          <h2 className="text-lg font-semibold text-gray-900 mb-4">Contact Info</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <F label="Company" field="companyName" />
+            <F label="Email" field="email" />
+            <F label="Phone" field="phone" />
+            <F label="WhatsApp" field="whatsapp" />
+          </div>
+          <div className="mt-6 border-t border-gray-100 pt-5">
+            <F label="Enquiry Notification Address" field="enquiryNotifyEmails" textarea />
+            <p className="mt-2 text-xs text-gray-500">
+              Where enquiry notifications are sent. Separate multiple addresses
+              with commas — each one receives its own copy. Every enquiry is
+              stored in the Enquiries inbox regardless of whether this email
+              arrives.
+            </p>
+          </div>
+        </div>
       )}
     </div>
   );

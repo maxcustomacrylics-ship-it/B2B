@@ -1,14 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { Resend } from "resend";
-import { writeFile, mkdir } from "fs/promises";
 import path from "path";
 import { checkRateLimit, isHoneypotTripped } from "@/lib/rate-limit";
-import { escapeHtml } from "@/lib/sanitize-html";
+import { saveEnquiry, updateEnquiryDelivery } from "@/lib/enquiry-store";
+import { notifyEnquiry } from "@/lib/enquiry-notify";
 
 export const dynamic = "force-dynamic";
-
-const EMAIL_TO = "info@maxcustomacrylics.com";
 
 const ALLOWED_ATTACHMENT_TYPES = [
   "application/pdf",
@@ -113,8 +110,10 @@ export async function POST(request: Request) {
     }
     console.log("=============================");
 
-    // Save an attached drawing the same way the contact form does.
-    let drawingUrl: string | null = null;
+    // Read an attached drawing into memory. It is stored by saveEnquiry() in
+    // Supabase Storage — writing it to public/uploads worked only locally,
+    // because Vercel's filesystem is read-only in production.
+    let drawingBuffer: Buffer | null = null;
     if (drawing) {
       if (drawing.size > MAX_ATTACHMENT_SIZE) {
         return NextResponse.json({ error: "File too large. Max 10MB." }, { status: 400 });
@@ -127,85 +126,81 @@ export async function POST(request: Request) {
         );
       }
       try {
-        const buffer = Buffer.from(await drawing.arrayBuffer());
-        const safeName = drawing.name.replace(/[^a-zA-Z0-9._-]/g, "-");
-        const fileName = `${Date.now()}-${safeName}`;
-        const uploadsDir = path.join(process.cwd(), "public", "uploads", "drawings");
-        await mkdir(uploadsDir, { recursive: true });
-        await writeFile(path.join(uploadsDir, fileName), buffer);
-        drawingUrl = `/uploads/drawings/${fileName}`;
-      } catch (e) { console.error("File save failed:", e); }
+        drawingBuffer = Buffer.from(await drawing.arrayBuffer());
+      } catch (e) { console.error("File read failed:", e); }
     }
 
-    const resendApiKey = process.env.RESEND_API_KEY;
-    if (!resendApiKey) {
-      // Previously this fell through and answered "Quote request received."
-      // without sending anything - the quote was accepted and lost.
-      console.error("[quote] RESEND_API_KEY is not set - quote request not delivered");
-      return NextResponse.json(
-        {
-          error:
-            "Your quote request could not be sent. Please email us directly at " +
-            EMAIL_TO + ".",
-          delivered: false,
-          reason: "RESEND_API_KEY is not set",
-        },
-        { status: 502 }
-      );
-    }
+    // ── Persist first, then notify ──────────────────────────────────────
+    // The quote is written to the durable store BEFORE the mail attempt, so
+    // it survives a failed notification.
+    const enquiry = await saveEnquiry({
+      source: "quote",
+      name: validated.name,
+      email: validated.email,
+      company: validated.company,
+      phone: validated.phone || "",
+      message: validated.message || "",
+      quote: {
+        materialType: validated.materialType,
+        width: validated.width,
+        height: validated.height,
+        thickness: validated.thickness,
+        quantity: validated.quantity,
+        complexity: validated.complexity,
+        edgeFinish: validated.edgeFinish,
+        surfaceFinish: validated.surfaceFinish,
+        leadTime: validated.leadTime,
+        estimate: validated.estimate ?? null,
+      },
+      drawing: drawingBuffer
+        ? {
+            name: drawing!.name || "drawing",
+            type: drawing!.type || "application/octet-stream",
+            buffer: drawingBuffer,
+          }
+        : null,
+    });
 
-    let deliveryError: string | null = null;
-    try {
-      const resend = new Resend(resendApiKey);
-      const result = await resend.emails.send({
-          from: "Max Custom Acrylics <noreply@maxcustomacrylics.com>",
-          to: "info@maxcustomacrylics.com",
-          replyTo: validated.email,
-          subject: `New Quote Request from ${validated.name}`,
-          // All user-supplied values are HTML-escaped.
-          html: `
-            <h2>New Quote Request</h2>
-            <p><strong>Name:</strong> ${escapeHtml(validated.name)}</p>
-            <p><strong>Email:</strong> ${escapeHtml(validated.email)}</p>
-            <p><strong>Company:</strong> ${escapeHtml(validated.company)}</p>
-            <p><strong>Phone:</strong> ${escapeHtml(validated.phone || "N/A")}</p>
-            <p><strong>Material:</strong> ${escapeHtml(validated.materialType)}</p>
-            <p><strong>Dimensions:</strong> ${validated.width} x ${validated.height} x ${validated.thickness} mm</p>
-            <p><strong>Quantity:</strong> ${validated.quantity}</p>
-            <p><strong>Complexity:</strong> ${escapeHtml(validated.complexity)}</p>
-            <p><strong>Edge Finish:</strong> ${escapeHtml(validated.edgeFinish)}</p>
-            <p><strong>Surface Finish:</strong> ${escapeHtml(validated.surfaceFinish)}</p>
-            <p><strong>Lead Time:</strong> ${escapeHtml(validated.leadTime)}</p>
-            <p><strong>Message:</strong><br/>${escapeHtml(validated.message || "N/A").replace(/\n/g, "<br/>")}</p>
-            ${validated.estimate ? `<p><strong>Estimated Total:</strong> $${validated.estimate.total}</p>` : ""}
-            ${drawingUrl ? `<p><strong>Drawing:</strong> <a href="https://www.maxcustomacrylics.com${drawingUrl}">Download file</a></p>` : ""}
-          `,
-      });
-      // Resend reports failures in the response body rather than by throwing.
-      if (result.error) {
-        deliveryError = result.error.message || JSON.stringify(result.error);
-        console.error("[quote] Resend rejected the quote request:", deliveryError);
-      }
-    } catch (emailError) {
-      deliveryError = emailError instanceof Error ? emailError.message : String(emailError);
-      console.error("Resend email failed:", emailError);
-    }
+    const notification = await notifyEnquiry({
+      source: "quote",
+      name: validated.name,
+      email: validated.email,
+      company: validated.company,
+      phone: validated.phone || "",
+      message: validated.message || "",
+      quote: {
+        materialType: validated.materialType,
+        width: validated.width,
+        height: validated.height,
+        thickness: validated.thickness,
+        quantity: validated.quantity,
+        complexity: validated.complexity,
+        edgeFinish: validated.edgeFinish,
+        surfaceFinish: validated.surfaceFinish,
+        leadTime: validated.leadTime,
+        estimate: validated.estimate ?? null,
+      },
+      drawingName: enquiry.drawingName,
+      drawingPath: enquiry.drawingPath,
+    });
 
-    if (deliveryError) {
-      return NextResponse.json(
-        {
-          error:
-            "Your quote request could not be sent. Please email us directly at " +
-            EMAIL_TO + ".",
-          delivered: false,
-          reason: deliveryError,
-        },
-        { status: 502 }
-      );
+    await updateEnquiryDelivery(
+      enquiry,
+      notification.delivered,
+      notification.error,
+    );
+
+    if (!notification.delivered) {
+      console.error("[quote] quote stored but notification failed:", notification.error);
     }
 
     return NextResponse.json(
-      { message: "Quote request received.", delivered: true },
+      {
+        message: "Quote request received.",
+        stored: true,
+        delivered: notification.delivered,
+        enquiryId: enquiry.id,
+      },
       { status: 200 }
     );
   } catch (error) {

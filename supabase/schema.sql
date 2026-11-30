@@ -90,6 +90,35 @@ CREATE TABLE IF NOT EXISTS messages (
   updated_at TIMESTAMPTZ DEFAULT now()
 );
 
+-- 8. Enquiries (durable store for contact/quote submissions)
+-- The site's only copy of an enquiry used to be an email. The domain has no
+-- MX record, so nothing could be delivered to info@maxcustomacrylics.com and
+-- every enquiry was lost. Enquiries are now written here first; the email
+-- notification is a copy of the record, not the record itself.
+CREATE TABLE IF NOT EXISTS enquiries (
+  id                BIGSERIAL PRIMARY KEY,
+  source            TEXT NOT NULL DEFAULT 'contact',   -- 'contact' | 'quote'
+  name              TEXT NOT NULL DEFAULT '',
+  email             TEXT NOT NULL DEFAULT '',
+  company           TEXT NOT NULL DEFAULT '',
+  phone             TEXT NOT NULL DEFAULT '',
+  message           TEXT NOT NULL DEFAULT '',
+  product_interest  TEXT NOT NULL DEFAULT '',
+  product_slug      TEXT NOT NULL DEFAULT '',
+  specs             JSONB NOT NULL DEFAULT '{}'::jsonb,
+  quote             JSONB NOT NULL DEFAULT '{}'::jsonb,
+  drawing_name      TEXT NOT NULL DEFAULT '',
+  drawing_path      TEXT NOT NULL DEFAULT '',
+  email_delivered   BOOLEAN NOT NULL DEFAULT false,
+  email_error       TEXT NOT NULL DEFAULT '',
+  status            TEXT NOT NULL DEFAULT 'new',       -- 'new' | 'read' | 'handled'
+  created_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at        TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS enquiries_created_at_idx ON enquiries (created_at DESC);
+CREATE INDEX IF NOT EXISTS enquiries_status_idx ON enquiries (status);
+
 -- Enable Row Level Security (safe: all operations are server-side via API routes)
 ALTER TABLE products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE services ENABLE ROW LEVEL SECURITY;
@@ -98,6 +127,10 @@ ALTER TABLE blog_posts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
 ALTER TABLE settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+
+-- Enquiries hold customer contact details, so no public read/write policy.
+-- All access goes through server-side API routes using the service-role key.
+ALTER TABLE enquiries ENABLE ROW LEVEL SECURITY;
 
 -- Allow all operations since we proxy through our API routes (which have auth checks)
 CREATE POLICY "Allow all" ON products FOR ALL USING (true) WITH CHECK (true);
