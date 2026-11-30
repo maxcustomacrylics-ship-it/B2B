@@ -154,9 +154,29 @@ SERP 相关搜索、PAA、搜索量、KD、CPC、真实排名 —— 一律不�
   前三个脚本都自带备份表、验证查询与回滚语句。**顺序不能反** —— 后两个脚本按第二批改完之后的 slug 定位行。
   第四个脚本与顺序无关（同时匹配新旧 slug，幂等）。
 - ⏳ **待办 2（真实 bug，非本批范围）**：`.env.local` 里的 `SUPABASE_SERVICE_ROLE_KEY` 是
-  **占位符**（16 字符中文，不是 JWT）。后果是**所有后台写操作（products / blog_posts /
-  case_studies / settings 的保存）都会静默失败** —— 请换成真实的 service role key。
-  目前所有数据库变更只能靠手动跑 SQL 绕过。
+  **占位符**（16 字符中文，不是 JWT）。后果是**本地**所有后台写操作（products /
+  blog_posts / case_studies / settings 的保存）都会失败 —— 换成本地真 key 即可。
+  **线上不受影响**（线上 key 有效，见下）。
+
+  > ✅ 2026-11-30 已修「静默失败」：写入不再吞错，后台保存失败会返回 500 + 明确原因
+  > （`SUPABASE_SERVICE_ROLE_KEY does not look like a valid service-role key`），
+  > 而不是假装「Saved」。同时修掉了两个更深的 bug：
+  > ① PostgREST 拒绝带未知列的请求 —— `products` 没有 `sort` 列、`case_studies` 没有
+  >    `client_type`/`sections`/`spec_table` 等 `case-details.json` 字段，
+  >    即使 key 正确也会整条写入失败（现已用列白名单 `TABLE_COLUMNS` 过滤，
+  >    并已对照线上 schema 逐表核验）；
+  > ② 写入失败时本地 JSON 镜像不会回滚，导致两边数据漂移（现已回滚）。
+  >
+  > ⚠️ **线上不用换 key**：已用 `/api/admin/diag` 实测，线上 Vercel 的 key 是
+  > 有效的 219 字符 JWT，`writeOk = True` —— **service_role 写线上库是通的**。
+  > 线上案例保存失败的真实原因是 ①（请求体带未知列 → PGRST204），
+  > **不换 key 也修不好，只有列白名单能修**（已修）。占位符只卡本地开发。
+  >
+  > 另见 `SEO-Management/fix-admin-writes.sql` —— 里面还修了一条我实测确认的安全问题：
+  > `supabase/schema.sql` 的 RLS 策略 `Allow all FOR ALL` 对 **anon 角色同样生效**，
+  > 而 anon key 是公开的（打进前端 bundle），所以任何人拿到它就能直接改线上数据库，
+> 绕过 `/en/admin` 登录校验。
+
   （注：这只针对**本地** `.env.local`；生产环境 Vercel 上的 key 是有效的 219 字符 JWT。
   `src/lib/supabase.ts` 的 `getSupabaseAdmin()` 已加 JWT 形状校验，占位符会返回 null
   而不是创建出一个注定失败的客户端。）

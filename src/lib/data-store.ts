@@ -223,46 +223,13 @@ export async function getProductBySlug(slug: string): Promise<Product | undefine
 }
 
 export async function saveProducts(products: Product[]): Promise<void> {
-  // Always save to local JSON
-  ensureDir(DATA_DIR);
-  fs.writeFileSync(path.join(DATA_DIR, "products.json"), JSON.stringify(products, null, 2), "utf-8");
-
   // Sync to Supabase: PATCH existing (by slug) → if not found, POST new
-  const supabaseUrl = SUPABASE_URL;
-  const supabaseKey = getSupabaseWriteKey();
-  if (supabaseUrl && supabaseKey) {
-    try {
-      for (const p of products) {
-        const row = { ...camelToSnake(p as unknown as Record<string, unknown>), updated_at: new Date().toISOString() };
-        // PATCH by slug — returns 204 even if no rows matched, so check with GET first
-        const check = await fetch(`${supabaseUrl}/rest/v1/products?slug=eq.${eqFilter(p.slug)}&select=slug`, {
-          headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
-        });
-        const exists = await check.json();
-        if (exists && Array.isArray(exists) && exists.length > 0) {
-          // Update existing
-          const upd = await fetch(`${supabaseUrl}/rest/v1/products?slug=eq.${eqFilter(p.slug)}`, {
-            method: "PATCH",
-            headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-            body: JSON.stringify(row),
-          });
-          if (!upd.ok) {
-            console.error("[supabase] product PATCH failed:", upd.status, (await upd.text()).slice(0, 300));
-          }
-        } else {
-          // Insert new
-          const ins = await fetch(`${supabaseUrl}/rest/v1/products`, {
-            method: "POST",
-            headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-            body: JSON.stringify(row),
-          });
-          if (!ins.ok) {
-            console.error("[supabase] product insert failed:", ins.status, (await ins.text()).slice(0, 300));
-          }
-        }
-      }
-    } catch (e) { console.error("[supabase] saveProducts failed:", e); }
-  }
+  await saveWithLocalMirror("products.json", products, () =>
+    supabaseUpsert(
+      "products",
+      products.map((p) => camelToSnake(p as unknown as Record<string, unknown>)),
+      "slug",
+    ));
 }
 
 /**
@@ -274,58 +241,21 @@ export async function saveProducts(products: Product[]): Promise<void> {
  */
 export async function saveProduct(product: Product): Promise<void> {
   ensureDir(DATA_DIR);
+  const fp = path.join(DATA_DIR, "products.json");
+  let all: Product[] = [];
   try {
-    const fp = path.join(DATA_DIR, "products.json");
-    const all = fs.existsSync(fp)
-      ? JSON.parse(fs.readFileSync(fp, "utf-8"))
-      : [];
-    const idx = all.findIndex((p: Product) => p.slug === product.slug);
-    if (idx >= 0) all[idx] = product;
-    else all.push(product);
-    fs.writeFileSync(fp, JSON.stringify(all, null, 2), "utf-8");
-  } catch (e) { console.error("[products] Local save failed:", e); }
+    all = fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, "utf-8")) : [];
+  } catch (e) { console.error("[products] Local read failed:", e); }
+  const idx = all.findIndex((p: Product) => p.slug === product.slug);
+  if (idx >= 0) all[idx] = product;
+  else all.push(product);
 
-  const supabaseUrl = SUPABASE_URL;
-  const supabaseKey = getSupabaseWriteKey();
-  if (!supabaseUrl || !supabaseKey) {
-    console.error("[supabase] SUPABASE_SERVICE_ROLE_KEY not set — skipping write sync");
-    return;
-  }
-
-  try {
-    const row = {
-      ...camelToSnake(product as unknown as Record<string, unknown>),
-      updated_at: new Date().toISOString(),
-    };
-    const url = `${supabaseUrl}/rest/v1/products?slug=eq.${eqFilter(product.slug)}`;
-    const headers = {
-      apikey: supabaseKey,
-      Authorization: `Bearer ${supabaseKey}`,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal",
-    };
-
-    const check = await fetch(`${url}&select=slug`, { headers });
-    const exists = await check.json();
-    const res =
-      exists && Array.isArray(exists) && exists.length > 0
-        ? await fetch(url, { method: "PATCH", headers, body: JSON.stringify(row) })
-        : await fetch(`${supabaseUrl}/rest/v1/products`, {
-            method: "POST",
-            headers,
-            body: JSON.stringify(row),
-          });
-
-    if (!res.ok) {
-      console.error(
-        "[supabase] product write failed:",
-        res.status,
-        (await res.text()).slice(0, 300)
-      );
-    }
-  } catch (e) {
-    console.error("[supabase] saveProduct failed:", e);
-  }
+  await saveWithLocalMirror("products.json", all, () =>
+    supabaseUpsert(
+      "products",
+      [camelToSnake(product as unknown as Record<string, unknown>)],
+      "slug",
+    ));
 }
 
 // ═══════════════════════════════════════════
@@ -345,6 +275,16 @@ const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
  */
 function getSupabaseWriteKey(): string | null {
   return process.env.SUPABASE_SERVICE_ROLE_KEY || null;
+}
+
+/**
+ * A Supabase service-role key is a JWT: three dot-separated base64url
+ * segments. The header segment decodes to a JSON object starting with
+ * {"alg":...,"typ":"JWT"}, so it always begins with "eyJ".
+ */
+function looksLikeServiceKey(key: string): boolean {
+  if (!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(key)) return false;
+  return key.startsWith("eyJ");
 }
 
 /** Encode a value for safe use in a PostgREST query filter. */
@@ -369,39 +309,178 @@ async function supabaseGet(table: string): Promise<any[] | null> {
   return null;
 }
 
-async function supabaseUpsert(table: string, rows: Record<string, unknown>[], conflictKey: string): Promise<void> {
+/**
+ * The columns each table actually has, per supabase/schema.sql.
+ *
+ * PostgREST rejects an entire request if it names a column the table does
+ * not have ("Could not find the 'sort' column of 'products'"). Several
+ * records carry fields the table has no column for:
+ *
+ *   - `products` rows have `sort` (display order, used by the admin list)
+ *   - `case_studies` rows pick up `client_type`, `sections`,
+ *     `process_steps`, `spec_table`, `gallery`, `related_products`,
+ *     `related_services`, `related_cases`, `word_count`, `meta_description`,
+ *     `image_width` and `image_height` from src/data/case-details.json
+ *
+ * Those are deliberately kept in the repository (see mergeCaseDetails), so
+ * the write path has to drop them rather than send them to the database.
+ */
+const TABLE_COLUMNS: Record<string, string[]> = {
+  products: [
+    "slug", "name", "category", "description", "long_description",
+    "specs", "applications", "images", "featured",
+  ],
+  services: ["slug", "title", "icon", "description", "long_description", "features"],
+  case_studies: [
+    "slug", "title", "client", "industry", "challenge", "solution",
+    "results", "image", "featured",
+  ],
+  blog_posts: [
+    "slug", "title", "excerpt", "content", "category", "author", "date", "image",
+  ],
+  testimonials: ["id", "name", "company", "role", "content", "rating"],
+};
+
+/**
+ * Keep only the columns the table has, and drop undefined values.
+ *
+ * `id` and `created_at` are server-managed: the slug-keyed tables assign
+ * `id` on insert, and `created_at` keeps its original value on update.
+ */
+function toTableRow(
+  table: string,
+  row: Record<string, unknown>,
+): Record<string, unknown> {
+  const allowed = TABLE_COLUMNS[table];
+  if (!allowed) return row;
+  const out: Record<string, unknown> = {};
+  for (const col of allowed) {
+    if (row[col] !== undefined) out[col] = row[col];
+  }
+  return out;
+}
+
+/**
+ * Write the local JSON mirror and the database as one unit.
+ *
+ * The local file is written first so that a machine with no database
+ * configured still works. If the database write then fails, the local file
+ * is rolled back: otherwise the two copies drift apart, and the next read
+ * (which prefers the database) shows content that was never saved.
+ */
+async function saveWithLocalMirror(
+  fileName: string,
+  data: unknown,
+  writeDb: () => Promise<void>,
+): Promise<void> {
+  ensureDir(DATA_DIR);
+  const fp = path.join(DATA_DIR, fileName);
+  const previous = fs.existsSync(fp) ? fs.readFileSync(fp, "utf-8") : null;
+  fs.writeFileSync(fp, JSON.stringify(data, null, 2), "utf-8");
+  try {
+    await writeDb();
+  } catch (err) {
+    try {
+      if (previous === null) fs.rmSync(fp, { force: true });
+      else fs.writeFileSync(fp, previous, "utf-8");
+    } catch (e) {
+      console.error(`[data-store] could not roll back ${fileName}:`, e);
+    }
+    throw err;
+  }
+}
+
+/**
+ * Thrown when a write to Supabase did not actually reach the database.
+ *
+ * The admin UI has to be able to tell the difference between "saved" and
+ * "the request was accepted but nothing was written". Every write path
+ * therefore fails loudly instead of logging to the server console and
+ * returning success.
+ */
+export class SupabaseWriteError extends Error {
+  readonly table: string;
+  readonly status?: number;
+  readonly detail?: string;
+
+  constructor(table: string, message: string, status?: number, detail?: string) {
+    super(message);
+    this.name = "SupabaseWriteError";
+    this.table = table;
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+async function supabaseUpsert(
+  table: string,
+  rows: Record<string, unknown>[],
+  conflictKey: string,
+): Promise<void> {
   const url = SUPABASE_URL;
   const key = getSupabaseWriteKey();
   if (!key) {
-    console.error("[supabase] SUPABASE_SERVICE_ROLE_KEY not set — skipping write sync");
-    return;
+    throw new SupabaseWriteError(
+      table,
+      "SUPABASE_SERVICE_ROLE_KEY is not set — the database was not written.",
+    );
   }
-  try {
-    for (const row of rows) {
-      const r = { ...row, updated_at: new Date().toISOString() };
-      const val = (r as any)[conflictKey];
-      // Check if exists
-      const check = await fetch(`${url}/rest/v1/${table}?${conflictKey}=eq.${eqFilter(val)}&select=${conflictKey}`, {
-        headers: { apikey: key, Authorization: `Bearer ${key}` },
-      });
-      const data = await check.json();
-      if (data && Array.isArray(data) && data.length > 0) {
-        // Update
-        await fetch(`${url}/rest/v1/${table}?${conflictKey}=eq.${eqFilter(val)}`, {
-          method: "PATCH",
-          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify(r),
-        });
-      } else {
-        // Insert
-        await fetch(`${url}/rest/v1/${table}`, {
-          method: "POST",
-          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
-          body: JSON.stringify(r),
-        });
-      }
+  if (!looksLikeServiceKey(key)) {
+    // The placeholder that shipped in .env.local is a 16-character Chinese
+    // string. It is truthy, so it used to sail past the check above and then
+    // blow up inside fetch() with "Cannot convert argument to a ByteString",
+    // which says nothing about the cause. A service-role key is a JWT: three
+    // dot-separated base64url segments.
+    throw new SupabaseWriteError(
+      table,
+      "SUPABASE_SERVICE_ROLE_KEY does not look like a valid service-role key " +
+        "(expected a JWT) — the database was not written. Set it in .env.local " +
+        "and in the Vercel environment variables.",
+    );
+  }
+  if (!url) {
+    throw new SupabaseWriteError(table, "SUPABASE_URL is not set — the database was not written.");
+  }
+
+  for (const row of rows) {
+    const r = { ...toTableRow(table, row), updated_at: new Date().toISOString() };
+    const val = (r as any)[conflictKey];
+    // Check if exists
+    const check = await fetch(`${url}/rest/v1/${table}?${conflictKey}=eq.${eqFilter(val)}&select=${conflictKey}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+    });
+    if (!check.ok) {
+      const detail = (await check.text()).slice(0, 300);
+      throw new SupabaseWriteError(
+        table,
+        `Could not look up "${val}" in ${table}.`,
+        check.status,
+        detail,
+      );
     }
-  } catch (e) { console.error(`[supabase] ${table} upsert failed:`, e); }
+    const data = await check.json();
+    const method = data && Array.isArray(data) && data.length > 0 ? "PATCH" : "POST";
+    const url_ =
+      method === "PATCH"
+        ? `${url}/rest/v1/${table}?${conflictKey}=eq.${eqFilter(val)}`
+        : `${url}/rest/v1/${table}`;
+    const res = await fetch(url_, {
+      method,
+      headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(r),
+    });
+    if (!res.ok) {
+      const detail = (await res.text()).slice(0, 300);
+      throw new SupabaseWriteError(
+        table,
+        method === "PATCH"
+          ? `Could not update "${val}" in ${table}.`
+          : `Could not insert "${val}" into ${table}.`,
+        res.status,
+        detail,
+      );
+    }
+  }
 }
 
 // ═══════════════════════════════════════════
@@ -417,9 +496,8 @@ export async function getServices(): Promise<Service[]> {
 }
 
 export async function saveServices(services: Service[]): Promise<void> {
-  ensureDir(DATA_DIR);
-  fs.writeFileSync(path.join(DATA_DIR, "services.json"), JSON.stringify(services, null, 2), "utf-8");
-  await supabaseUpsert("services", services.map((s) => camelToSnake(s as unknown as Record<string, unknown>)), "slug");
+  await saveWithLocalMirror("services.json", services, () =>
+    supabaseUpsert("services", services.map((s) => camelToSnake(s as unknown as Record<string, unknown>)), "slug"));
 }
 
 // ═══════════════════════════════════════════
@@ -479,9 +557,8 @@ export async function getCaseBySlug(slug: string): Promise<CaseStudy | undefined
 }
 
 export async function saveCaseStudies(cases: CaseStudy[]): Promise<void> {
-  ensureDir(DATA_DIR);
-  fs.writeFileSync(path.join(DATA_DIR, "cases.json"), JSON.stringify(cases, null, 2), "utf-8");
-  await supabaseUpsert("case_studies", cases.map((c) => camelToSnake(c as unknown as Record<string, unknown>)), "slug");
+  await saveWithLocalMirror("cases.json", cases, () =>
+    supabaseUpsert("case_studies", cases.map((c) => camelToSnake(c as unknown as Record<string, unknown>)), "slug"));
 }
 
 // ═══════════════════════════════════════════
@@ -508,9 +585,8 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined>
 }
 
 export async function saveBlogPosts(posts: BlogPost[]): Promise<void> {
-  ensureDir(DATA_DIR);
-  fs.writeFileSync(path.join(DATA_DIR, "blogs.json"), JSON.stringify(posts, null, 2), "utf-8");
-  await supabaseUpsert("blog_posts", posts.map((p) => blogImagesToSnake(p as unknown as Record<string, unknown>)), "slug");
+  await saveWithLocalMirror("blogs.json", posts, () =>
+    supabaseUpsert("blog_posts", posts.map((p) => blogImagesToSnake(p as unknown as Record<string, unknown>)), "slug"));
 }
 
 // ═══════════════════════════════════════════
@@ -557,14 +633,24 @@ export async function saveGuides(guides: Guide[]): Promise<void> {
   // Sync to Supabase settings (shared storage across Vercel instances)
   const supabaseUrl = SUPABASE_URL;
   const supabaseKey = getSupabaseWriteKey();
-  if (supabaseUrl && supabaseKey) {
-    try {
-      await fetch(`${supabaseUrl}/rest/v1/settings`, {
-        method: "POST",
-        headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
-        body: JSON.stringify({ key: "guides_data", value: JSON.stringify(guides), updated_at: new Date().toISOString() }),
-      });
-    } catch (e) { console.error("[supabase] saveGuides failed:", e); }
+  if (!supabaseUrl || !supabaseKey) {
+    throw new SupabaseWriteError(
+      "settings",
+      "SUPABASE_SERVICE_ROLE_KEY is not set — the guides were not written to the database.",
+    );
+  }
+  const res = await fetch(`${supabaseUrl}/rest/v1/settings`, {
+    method: "POST",
+    headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify({ key: "guides_data", value: JSON.stringify(guides), updated_at: new Date().toISOString() }),
+  });
+  if (!res.ok) {
+    throw new SupabaseWriteError(
+      "settings",
+      "Could not save the featured guides.",
+      res.status,
+      (await res.text()).slice(0, 300),
+    );
   }
 }
 
@@ -581,9 +667,8 @@ export async function getTestimonials(): Promise<Testimonial[]> {
 }
 
 export async function saveTestimonials(testimonials: Testimonial[]): Promise<void> {
-  ensureDir(DATA_DIR);
-  fs.writeFileSync(path.join(DATA_DIR, "testimonials.json"), JSON.stringify(testimonials, null, 2), "utf-8");
-  await supabaseUpsert("testimonials", testimonials.map((t) => camelToSnake(t as unknown as Record<string, unknown>)), "id");
+  await saveWithLocalMirror("testimonials.json", testimonials, () =>
+    supabaseUpsert("testimonials", testimonials.map((t) => camelToSnake(t as unknown as Record<string, unknown>)), "id"));
 }
 
 // ═══════════════════════════════════════════
@@ -627,21 +712,31 @@ export async function saveSettings(settings: Settings): Promise<void> {
   // Sync to Supabase using direct REST API with UPSERT
   const supabaseUrl = SUPABASE_URL;
   const supabaseKey = getSupabaseWriteKey();
-  if (supabaseUrl && supabaseKey) {
-    try {
-      const entries = Object.entries(settings);
-      for (let i = 0; i < entries.length; i += 50) {
-        const batch = entries.slice(i, i + 50).map(([key, value]) => ({
-          key, value, updated_at: new Date().toISOString(),
-        }));
-        // UPSERT: update if exists, insert if not
-        await fetch(`${supabaseUrl}/rest/v1/settings`, {
-          method: "POST",
-          headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
-          body: JSON.stringify(batch),
-        });
-      }
-    } catch (e) { console.error("[settings] Supabase sync failed:", e); }
+  if (!supabaseUrl || !supabaseKey) {
+    throw new SupabaseWriteError(
+      "settings",
+      "SUPABASE_SERVICE_ROLE_KEY is not set — the settings were not written to the database.",
+    );
+  }
+  const entries = Object.entries(settings);
+  for (let i = 0; i < entries.length; i += 50) {
+    const batch = entries.slice(i, i + 50).map(([key, value]) => ({
+      key, value, updated_at: new Date().toISOString(),
+    }));
+    // UPSERT: update if exists, insert if not
+    const res = await fetch(`${supabaseUrl}/rest/v1/settings`, {
+      method: "POST",
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}`, "Content-Type": "application/json", Prefer: "resolution=merge-duplicates" },
+      body: JSON.stringify(batch),
+    });
+    if (!res.ok) {
+      throw new SupabaseWriteError(
+        "settings",
+        "Could not save the site settings.",
+        res.status,
+        (await res.text()).slice(0, 300),
+      );
+    }
   }
 }
 
@@ -668,17 +763,21 @@ export async function getPricingConfig(): Promise<PricingConfig> {
 export async function savePricingConfig(config: PricingConfig): Promise<void> {
   // Writes must use the service-role client — the anon client must never write.
   const admin = getSupabaseAdmin();
-  if (admin) {
-    const row = camelToSnake(config as unknown as Record<string, unknown>);
-    row.id = "default";
-    row.updated_at = new Date().toISOString();
-    const { error } = await admin
-      .from("pricing_config")
-      .upsert(row, { onConflict: "id" });
-    if (error) console.error("[supabase] savePricingConfig:", error);
-    return;
+  if (!admin) {
+    throw new SupabaseWriteError(
+      "pricing_config",
+      "SUPABASE_SERVICE_ROLE_KEY is not set — the pricing config was not written.",
+    );
   }
-  console.error("[supabase] SUPABASE_SERVICE_ROLE_KEY not set — skipping pricing config save");
+  const row = camelToSnake(config as unknown as Record<string, unknown>);
+  row.id = "default";
+  row.updated_at = new Date().toISOString();
+  const { error } = await admin
+    .from("pricing_config")
+    .upsert(row, { onConflict: "id" });
+  if (error) {
+    throw new SupabaseWriteError("pricing_config", `Could not save the pricing config: ${error.message}`);
+  }
 }
 
 // ═══════════════════════════════════════════
@@ -705,13 +804,20 @@ export async function getMessagesData(locale = "en"): Promise<Messages> {
 export async function saveMessagesData(messages: Messages, locale = "en"): Promise<void> {
   // Writes must use the service-role client — the anon client must never write.
   const admin = getSupabaseAdmin();
-  if (admin) {
-    const key = `messages_${locale}`;
-    const { error } = await admin.from("messages").upsert({ key, value: messages, updated_at: new Date().toISOString() }, { onConflict: "key" });
-    if (error) console.error("[supabase] saveMessagesData:", error);
-    return;
+  if (!admin) {
+    // No service-role key: fall back to the local file so a developer machine
+    // still works, but say so — on Vercel this path is the silent-failure
+    // case that made the admin look like it saved when it had not.
+    ensureDir(MSG_DIR);
+    fs.writeFileSync(path.join(MSG_DIR, `${locale}.json`), JSON.stringify(messages, null, 2), "utf-8");
+    throw new SupabaseWriteError(
+      "messages",
+      "SUPABASE_SERVICE_ROLE_KEY is not set — the translations were written to the local file only, not to the database.",
+    );
   }
-
-  ensureDir(MSG_DIR);
-  fs.writeFileSync(path.join(MSG_DIR, `${locale}.json`), JSON.stringify(messages, null, 2), "utf-8");
+  const key = `messages_${locale}`;
+  const { error } = await admin.from("messages").upsert({ key, value: messages, updated_at: new Date().toISOString() }, { onConflict: "key" });
+  if (error) {
+    throw new SupabaseWriteError("messages", `Could not save the translations: ${error.message}`);
+  }
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPricingConfig, savePricingConfig } from "@/lib/data-store";
+import { withAdminWrite } from "@/lib/admin-api";
 import { requireAdmin } from "@/lib/auth";
 import type { PricingConfig } from "@/lib/types";
 
@@ -21,21 +22,18 @@ export async function PUT(request: Request) {
   const unauth = await requireAdmin();
   if (unauth) return unauth;
 
-  try {
-    const body = await request.json();
-    const config: PricingConfig = {
-      materialRates: body.materialRates || {},
-      complexityRates: body.complexityRates || {},
-      edgeTreatmentRates: body.edgeTreatmentRates || {},
-      surfaceFinishRates: body.surfaceFinishRates || {},
-      leadTimeMultipliers: body.leadTimeMultipliers || {},
-      quantityDiscounts: body.quantityDiscounts || [],
-    };
+  const body = await request.json();
+  const config: PricingConfig = {
+    materialRates: body.materialRates || {},
+    complexityRates: body.complexityRates || {},
+    edgeTreatmentRates: body.edgeTreatmentRates || {},
+    surfaceFinishRates: body.surfaceFinishRates || {},
+    leadTimeMultipliers: body.leadTimeMultipliers || {},
+    quantityDiscounts: body.quantityDiscounts || [],
+  };
 
+  return withAdminWrite(async () => {
     await savePricingConfig(config);
-    return NextResponse.json({ message: "Pricing updated successfully", config });
-  } catch (error) {
-    console.error("[api] PUT /admin/pricing:", error);
-    return NextResponse.json({ error: "Failed to update pricing" }, { status: 500 });
-  }
+    return { message: "Pricing updated successfully", config };
+  });
 }

@@ -26,7 +26,11 @@ export default function Toast() {
 
   useEffect(() => {
     if (toast) {
-      const timer = setTimeout(() => setToast(null), 3000);
+      // Errors carry a diagnostic message (e.g. "SUPABASE_SERVICE_ROLE_KEY is
+      // not set — the database was not written"), which the admin needs time
+      // to read. Success messages can go quickly.
+      const duration = toast.type === "error" ? 9000 : 3000;
+      const timer = setTimeout(() => setToast(null), duration);
       return () => clearTimeout(timer);
     }
   }, [toast]);

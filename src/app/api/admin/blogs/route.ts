@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { getBlogPosts, saveBlogPosts } from "@/lib/data-store";
+import { withAdminWrite } from "@/lib/admin-api";
 import { requireAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
 export async function GET() {
   const posts = await getBlogPosts();
   return NextResponse.json(posts);
@@ -36,8 +38,13 @@ export async function POST(request: Request) {
   };
 
   posts.unshift(newPost);
-  await saveBlogPosts(posts);
-  return NextResponse.json(newPost, { status: 201 });
+  return withAdminWrite(
+    async () => {
+      await saveBlogPosts(posts);
+      return newPost;
+    },
+    201,
+  );
 }
 
 export async function PUT(request: Request) {
@@ -45,6 +52,8 @@ export async function PUT(request: Request) {
   if (unauth) return unauth;
 
   const body = await request.json();
-  await saveBlogPosts(body);
-  return NextResponse.json({ success: true });
+  return withAdminWrite(async () => {
+    await saveBlogPosts(body);
+    return { success: true };
+  });
 }

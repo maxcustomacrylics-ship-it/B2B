@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { getMessagesData, saveMessagesData } from "@/lib/data-store";
+import { withAdminWrite } from "@/lib/admin-api";
 import { requireAdmin } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
+
 export async function GET() {
   const data = await getMessagesData("en");
   return NextResponse.json(data);
@@ -13,6 +15,8 @@ export async function PUT(request: Request) {
   if (unauth) return unauth;
 
   const body = await request.json();
-  await saveMessagesData(body, "en");
-  return NextResponse.json({ success: true });
+  return withAdminWrite(async () => {
+    await saveMessagesData(body, "en");
+    return { success: true };
+  });
 }

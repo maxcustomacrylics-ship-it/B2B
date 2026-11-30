@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { showToast } from "@/components/admin/Toast";
 import SettingsImageField from "@/components/admin/SettingsImageField";
-import { Briefcase, Save } from "lucide-react";
+import { adminErrorMessage, adminPut } from "@/lib/admin-client";
+import { Briefcase, Plus, Save } from "lucide-react";
 import type { CaseStudy } from "@/lib/types";
 
 export default function AdminCasesPage() {
@@ -42,19 +43,13 @@ export default function AdminCasesPage() {
   async function handleSave() {
     setSaving(true);
     try {
-      const res = await fetch("/api/admin/cases", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(cases),
-      });
-      if (res.ok) {
-        showToast("Case studies saved");
-        setDirty(false);
-      } else {
-        showToast("Failed to save case studies", "error");
-      }
-    } catch {
-      showToast("Failed to save case studies", "error");
+      await adminPut("/api/admin/cases", cases);
+      showToast("Case studies saved");
+      setDirty(false);
+    } catch (err) {
+      // The API now returns why the write failed (e.g. the service-role key
+      // is not configured) — show that instead of a generic message.
+      showToast(adminErrorMessage(err), "error");
     } finally {
       setSaving(false);
     }
@@ -73,16 +68,27 @@ export default function AdminCasesPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Case Studies</h1>
-          <p className="mt-1 text-sm text-gray-500">Edit case study details inline</p>
+          <p className="mt-1 text-sm text-gray-500">
+            Edit case study details inline. Long-form body content lives in
+            src/data/case-details.json and is overlaid on save.
+          </p>
         </div>
-        <button
-          onClick={handleSave}
-          disabled={saving || !dirty}
-          className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          <Save className="h-4 w-4" />
-          {saving ? "Saving..." : "Save All"}
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => router.push("/admin/cases/new")}
+            className="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+          >
+            <Plus className="h-4 w-4" /> New Case
+          </button>
+          <button
+            onClick={handleSave}
+            disabled={saving || !dirty}
+            className="inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <Save className="h-4 w-4" />
+            {saving ? "Saving..." : "Save All"}
+          </button>
+        </div>
       </div>
 
       {cases.length === 0 ? (
@@ -90,6 +96,12 @@ export default function AdminCasesPage() {
           <Briefcase className="mx-auto h-12 w-12 text-gray-400" />
           <h3 className="mt-3 text-sm font-semibold text-gray-900">No case studies</h3>
           <p className="mt-1 text-sm text-gray-500">No case studies have been added yet.</p>
+          <button
+            onClick={() => router.push("/admin/cases/new")}
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 transition-colors"
+          >
+            <Plus className="h-4 w-4" /> Add the first one
+          </button>
         </div>
       ) : (
         <div className="mt-8 space-y-4">

@@ -19,6 +19,13 @@ export function getSupabaseAdmin(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return null;
+  // A service-role key is a JWT. The placeholder that shipped in .env.local
+  // is a 16-character Chinese string — truthy, so it used to create a client
+  // that failed later with an opaque error. Refuse it here so the caller can
+  // report the real cause.
+  if (!/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(key) || !key.startsWith("eyJ")) {
+    return null;
+  }
   _supabaseAdmin = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
   return _supabaseAdmin;
 }

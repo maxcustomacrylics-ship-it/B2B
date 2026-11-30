@@ -57,3 +57,6 @@ __pycache__/
 
 # acrylic-competitor-analysis 的中间工作数据（可重跑生成，不入库）
 /.work/
+
+# 本地询盘兜底存储（enquiries 表还没建时写入，含客户联系方式，不入库）
+/src/data/enquiries.jsonl
