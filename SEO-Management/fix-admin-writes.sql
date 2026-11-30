@@ -4,13 +4,15 @@
 --
 -- 在 Supabase SQL Editor 里运行：https://supabase.com/dashboard/project/xwchzipgujhughzngolj/sql
 --
--- 本脚本分两部分，第 1 部分**必须跑**，第 2 部分**建议跑**。
--- 两部分互不依赖，可以分开跑。
+-- ✅ 第 1 部分**已于 2026-11-30 执行完毕**（通过 PostgREST 的等价 UPDATE，
+--    结果已验证：标题已恢复，仍是 6 行）。下面保留记录，不必重跑。
+-- ⏳ 第 2 部分**仍需手工执行** —— 它是 DDL（DROP/CREATE POLICY），
+--    PostgREST 做不了，必须在 SQL Editor 里跑。
 -- ============================================================================
 
 
 -- ============================================================================
--- 第 1 部分（必须）：恢复一条被测试误改的标题
+-- 第 1 部分（✅ 已执行）：恢复一条被测试误改的标题
 -- ============================================================================
 --
 -- 背景：我在验证后台写入路径时，向 case_studies 发过一次 PATCH 演练，
@@ -20,12 +22,18 @@
 --
 --       只影响 title 一个字段，slug / client / industry / 正文均未改动。
 --       行数仍是 6 行，没有多出或丢失任何案例。
+--
+-- ✅ 已于 2026-11-30 通过 PostgREST 执行（等价于下面的 UPDATE）：
+--       PATCH /rest/v1/case_studies?slug=eq.luxury-hotel-acrylic-feature-wall
+--       → 204，之后读回确认标题为
+--         "Luxury Hotel Lobby Acrylic Feature Wall Installation"，
+--         行数 6。下面的语句留着备查，重跑是幂等的（WHERE 已限定旧值）。
 
-UPDATE case_studies
-SET title = 'Luxury Hotel Lobby Acrylic Feature Wall Installation',
-    updated_at = now()
-WHERE slug = 'luxury-hotel-acrylic-feature-wall'
-  AND title = 'Dry run title';
+-- UPDATE case_studies
+-- SET title = 'Luxury Hotel Lobby Acrylic Feature Wall Installation',
+--     updated_at = now()
+-- WHERE slug = 'luxury-hotel-acrylic-feature-wall'
+--   AND title = 'Dry run title';
 
 -- ── 验证 1：应该是 6 行，标题已恢复 ──
 SELECT count(*) AS 案例总数 FROM case_studies;
