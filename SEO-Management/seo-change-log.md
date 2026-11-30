@@ -708,3 +708,95 @@ SEO-RULES §2.5 要求每篇 ≥3 条同级博客链接 + ≥2 条产品链接 �
 未推送 / 未部署。站内仅改了联系方式文案（用户已确认），改动未提交。
 
 ---
+
+---
+
+## 2026-11-30 — 询盘邮件投递根因定位 + 询盘持久化存储（不丢线索）
+
+**类型**：技术 SEO（转化路径 / 表单可用性）+ 后台功能
+**影响页面**：`/en/contact`、`/en/quote`、`/en/products/*`（询盘表单）、`/en/admin/*`（后台）
+**执行状态**：✅ 代码已完成（提交 `5600ceb`），本地 typecheck + 生产构建通过
+**执行边界**：未推送、未部署、未发任何邮件、未改任何公开页面正文或内链
+
+### 1. 用户诉求与根因
+
+用户报「询盘邮件从来收不到」「你全部帮我搞」。
+
+**根因：`maxcustomacrylics.com` 没有任何 MX 记录**，因此任何发往
+`info@maxcustomacrylics.com` 的邮件都会被接收端丢弃 —— 与 Resend 无关。
+
+六种方式独立验证（详见 `SEO-Management/enquiry-delivery-dns-fix.md`）：
+
+| # | 检查方式 | 结果 |
+|---|---|---|
+| 1 | 1.1.1.1 / 8.8.8.8 / 223.5.5.5 查 apex MX | 0 answer，rcode=0（NODATA） |
+| 2 | `dns.alidns.com` / `doh.pub` DoH | 同上 |
+| 3 | **直连权威 NS** `162.159.26.38` / `162.159.27.32` | NOERROR + 0 answers + authority 段 SOA → **权威 NODATA** |
+| 4 | 随机子域 `zzq7x3k9probe.` 查 MX | NXDOMAIN → 排除通配符 |
+| 5 | `mail.` / `mx1.` 子域 | NXDOMAIN |
+| 6 | 对比 gmail / zoho MX 连 25 端口 | banner 正常 → 出网无问题 |
+
+第 3 条决定性：域名存在但 MX RRset 不存在。按 RFC 5321 §5.1 退回 A 记录
+（Vercel `76.76.21.21`），该地址不监听 25 端口 → 投递超时被丢弃。
+**发送侧完全正常**：Resend 标准三件套（DKIM / `send.` MX / `send.` SPF）
+与 `_dmarc` 全部已发布，域名的**发信**已验证，无需改动。
+
+### 2. 顺带纠正的自身误判
+
+诊断接口此前输出的 `domains: []` / `recentSends: []` **不是 Resend 报错**，
+是诊断代码的解析 bug：Resend SDK 的 `Response<T>` 包装层把数组放在
+`res.data.data`，原代码读的是 `res.data`，所以永远得到空数组。
+此前「被掩盖的错误」「Vercel 的 key 属于另一个 Resend 账号」两个假设均**不成立**。已修。
+
+### 3. 改动内容
+
+| 文件 | 改动 |
+|---|---|
+| `src/lib/enquiry-store.ts`（新增） | 询盘持久化：Supabase `enquiries` 表优先，表不存在时退回本地 JSONL；投递结果回写同一行 |
+| `src/lib/enquiry-notify.ts`（新增） | 通知发送；接收地址可配置（`settings.enquiryNotifyEmails`），多地址各发一封互不影响 |
+| `src/lib/storage.ts`（新增） | Supabase Storage 辅助：按需建 bucket、私有对象签名 URL |
+| `src/app/api/contact/route.ts` | 改为 write-through：先落库 → 再发信 → 回写投递状态。邮件失败不再返回 502 丢线索 |
+| `src/app/api/quote/route.ts` | 同上 |
+| `src/app/api/admin/enquiries/route.ts`（新增） | 后台列表 + 状态更新 |
+| `src/app/[locale]/admin/enquiries/page.tsx`（新增） | 询盘收件箱：筛选「全部 / 未读 / 未发出邮件」，下载图纸，标记已处理 |
+| `src/app/[locale]/admin/page.tsx` | 后台首页加 Enquiries 卡片（未读数红标） |
+| `src/components/admin/AdminSidebar.tsx` | 侧边栏加「Enquiries」入口 |
+| `src/app/[locale]/admin/settings/page.tsx` | Contact 页加「Enquiry Notification Address」字段 |
+| `src/app/api/admin/diag/mail/route.ts` | 修 Resend 列表解析 bug；新增 `enquiryStore` / `notifyEmails` |
+| `supabase/schema.sql` | 补 `enquiries` 表定义（RLS 开启，**不开公开读写策略**） |
+| `SEO-Management/enquiries-table.sql`（新增） | 需在 Supabase SQL Editor 执行的建表 + 设置脚本（含备份/验证/回滚） |
+| `SEO-Management/enquiry-delivery-dns-fix.md`（新增） | 根因与 DNS 修复指南（含各家企业邮箱 MX 对照表） |
+
+### 4. 顺带修掉的真实 bug
+
+- **图纸附件在生产环境全部丢失**：原来写入 `public/uploads/drawings`，
+  而 Vercel 生产文件系统只读，写入失败被 `catch` 吞掉。
+  现在存 Supabase Storage 私有 bucket，邮件与后台都用签名 URL。
+- **`images` storage bucket 不存在**：`/api/admin/upload` 静默退回本地 URL，
+  在 Vercel 上是空字符串 → 后台上传的产品图实际没保存。
+
+### 5. 验证
+
+- `npx tsc --noEmit` 通过
+- `npm run build` 通过（`/[locale]/admin/enquiries` 与 `/api/admin/enquiries` 均已编译进产物）
+- 本地起服务实测：`/api/contact` → HTTP 200 `{stored:true, delivered:false, enquiryId:null}`
+  → 询盘写入本地存储 → 登录后台 `/api/admin/enquiries` 读到 2 条，
+  `emailDelivered=false`、`emailError="RESEND_API_KEY is not set"`（本地无 key，符合预期）
+- `/api/admin/enquiries` 未登录返回 401（鉴权生效）
+
+### 6. 仍需用户手动执行
+
+| 项 | 位置 | 说明 |
+|---|---|---|
+| **加 MX 记录** | Spaceship DNS | **根因修复**。主机 `@`，指向邮箱服务商的 MX（对照表见 `enquiry-delivery-dns-fix.md` §2.2） |
+| **加 apex SPF** | Spaceship DNS | `v=spf1 include:<服务商> ~all`（与 Resend 的 `send.` SPF 并存不冲突） |
+| **跑建表 SQL** | Supabase SQL Editor | `SEO-Management/enquiries-table.sql`。**不跑的话**询盘只落 `/tmp`，Vercel 冷启动即失（后台页面会明确标注） |
+| **确认通知地址** | `/en/admin/settings` → Contact | 建议设为 `info@maxcustomacrylics.com,maxcustomacrylics@gmail.com`（gmail 有 MX，立刻可收；MX 补好后 info@ 自动生效） |
+
+### 7. 边界
+
+未推送、未部署、未发送任何邮件、未改任何公开页面正文或内链、
+未删除任何现有网站文件、未在生产环境执行任何 SQL。
+提交 `5600ceb` 只含本轮自己的文件（与并行会话的工作树改动隔离）。
+
+---
