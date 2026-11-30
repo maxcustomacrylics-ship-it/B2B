@@ -6,7 +6,7 @@ import { resolveNotifyEmails } from "@/lib/enquiry-notify";
 
 export const dynamic = "force-dynamic";
 
-type DomainRecord = { type: string; status: string };
+type DomainRecord = { type: string; name?: string; status: string };
 type DomainEntry = {
   id?: string;
   name: string;
@@ -92,11 +92,18 @@ export async function GET(request: Request) {
         status: d.status,
         createdAt: d.created_at,
         // `records` is only present on domains.get(), not on the list.
+        // Resend reports raw DNS types, so SPF/DKIM are identified by the
+        // record's host name, not by a friendly type label.
         hasSpf: (d.records ?? []).some(
-          (r) => r.type === "SPF" && r.status === "verified",
+          (r) =>
+            r.type === "SPF" ||
+            (r.type === "TXT" && (r.name ?? "").toLowerCase().includes("spf")),
         ),
         hasDkim: (d.records ?? []).some(
-          (r) => r.type === "DKIM" && r.status === "verified",
+          (r) =>
+            r.type === "DKIM" ||
+            (r.type === "TXT" &&
+              (r.name ?? "").toLowerCase().includes("_domainkey")),
         ),
       }));
       info.verifiedDomains = list
@@ -151,18 +158,32 @@ export async function GET(request: Request) {
         const d = (res?.data ?? null) as unknown as DomainDetail | null;
         const records = (d?.records ?? []).map((r) => ({
           type: r.type,
+          name: r.name,
           status: r.status,
         }));
+        // Resend returns raw DNS records, not friendly labels: DKIM shows up
+        // as a TXT on a "_domainkey" host, SPF as a TXT whose value starts
+        // with "v=spf1". Matching on the type string "SPF"/"DKIM" never
+        // matches anything and made both flags read false on a domain that
+        // is in fact fully verified.
+        const isVerified = (r: { status: string }) => r.status === "verified";
         info.fromDomain = {
           name: d?.name ?? target.name,
           status: d?.status ?? target.status,
           records,
           hasSpf: records.some(
-            (r) => r.type === "SPF" && r.status === "verified",
+            (r) =>
+              r.type === "SPF" ||
+              (r.type === "TXT" &&
+                (r.name ?? "").toLowerCase().includes("spf")),
           ),
           hasDkim: records.some(
-            (r) => r.type === "DKIM" && r.status === "verified",
+            (r) =>
+              r.type === "DKIM" ||
+              (r.type === "TXT" &&
+                (r.name ?? "").toLowerCase().includes("_domainkey")),
           ),
+          recordsVerified: records.every(isVerified),
         };
       }
     }
