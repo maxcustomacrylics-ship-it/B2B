@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import InquiryForm from "@/components/products/InquiryForm";
@@ -93,6 +94,27 @@ export default async function ContactPage() {
                 <p className="text-xs mt-1">Map placeholder</p>
               </div>
             </div>
+
+            {/* Outbound links — the contact page must not be a one-way sink */}
+            <nav aria-label="Browse our content" className="mt-8 border-t border-border pt-6">
+              <h2 className="text-sm font-semibold text-foreground">While you wait for a reply</h2>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {[
+                  { href: "/en/products", anchor: "custom acrylic products", note: "Displays, boxes, signs, trays and protective parts" },
+                  { href: "/en/services", anchor: "acrylic fabrication services", note: "Six in-house processes and what each one holds" },
+                  { href: "/en/materials", anchor: "acrylic material compatibility", note: "Grades, limits and food-contact rules" },
+                  { href: "/en/projects", anchor: "custom acrylic projects", note: "Retail rollout, museum vitrines and exhibition work" },
+                  { href: "/en/blog", anchor: "acrylic insights", note: "Material and process guides, written by our engineers" },
+                ].map((item) => (
+                  <li key={item.href} className="rounded-lg border border-border p-4">
+                    <Link href={item.href} className="text-sm font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
+                      {item.anchor}
+                    </Link>
+                    <p className="mt-1 text-xs leading-relaxed text-muted">{item.note}</p>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </div>
         </div>
       </Container>

@@ -286,6 +286,112 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 | 内链规则 | 不变：三组链接仍只列真实存在的产品 / 6 个可路由工艺页 / 排除自身 |
 | **对现有页面的影响** | **无** —— 现有 6 个案例的正文与内链不变；未编辑的案例仍以 `src/data/case-details.json` 为准 |
 
+### A-018 ✅ 外链前置优化：`/en/manufacturing` 改造成真正的「公司能力页」+ 首次补外部权威引用（2026-12-01）
+
+用户在本轮对话中明确要求：「那你按照你的想法先优化再挂外链」。
+本条与 A-019 ~ A-024 同属 **外链前置优化批次**（为 9 个可挂位准备落地页），
+批准依据：用户本轮明确授权「先优化」。
+
+- **来源页**：`/en/manufacturing`
+- **改动内容**：
+  - 正文从 313 词扩写到 **1,300+ 词**，新增：工艺→能力→公差对照表、
+    板材与厚度选型表、MOQ / 打样 / 量产交期表、质检流程（来料→在制→成品→出货）、
+    交付区域表、**厂内自做 vs 外发的明确声明**
+  - **首次在全站加入外部权威引用**（此前 176 个 URL 的编辑性出站外链 = 0）：
+    ASTM D788-14、ASTM D638-22、ASTM D883-24、ISO 9001:2015、
+    21 CFR Part 170（FDA 食品接触物）、21 CFR Part 172（FDA 着色剂）、
+    Plexiglas 材料物性页 —— **7 个链接全部实测 HTTP 200**
+  - 工艺卡片**只给 6 个真实可路由的工艺页加链接**；
+    `flame-polishing` / `silk-screen-printing` / `hot-bending` / `bonding` /
+    `assembly` / `packaging` 6 个 slug 在 `legacy-redirects.mjs` 里是 **301 目标**，
+    按 SEO-RULES §3.1 第 5 条「链接目标不得已 301」**改为纯文本、不给链接**
+    （现状：这 6 个 301 目标正被本页链接，是违规）
+- **新增内链**（来源页 → 目标页 / 锚文本）：
+  - → `/en/services/laser-cutting` / `acrylic laser cutting`
+  - → `/en/services/cnc-machining` / `acrylic CNC machining`
+  - → `/en/services/diamond-polishing` / `diamond edge polishing`
+  - → `/en/services/uv-printing` / `UV printing on acrylic`
+  - → `/en/services/bonding-assembly` / `acrylic bonding and assembly`
+  - → `/en/services/oem-project-support` / `quality control for acrylic parts`
+  - → `/en/materials` / `acrylic material compatibility`
+  - → `/en/products/custom-acrylic-products` / `fully custom acrylic products`
+  - → `/en/projects/retail-chain-display-system` / `retail display system rollout`
+  - → `/en/blog/cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose` /
+    `cast vs extruded acrylic`
+- **理由**：leadmachinery.net 的 3 个「供应商名录位」需要一个「公司 + 能力」落地页，
+  而我们的公司页是全站最薄的几页（`/en/capabilities` 57 词）。扩写同时解锁 3 个链接位，
+  且**不需要先联系任何编辑**。
+- **风险**：低。新增内容全部来自仓库内既有事实（`src/data/services.ts`、`src/lib/supply-policy.ts`），
+  **未编造任何规格**；公差 / 厚度 / 交期 / MOQ 全部引用既有单一事实源。
+
+### A-019 ✅ `/en/materials` 扩写为材料参考页 + 补外部引用（2026-12-01）
+
+- **来源页**：`/en/materials`
+- **改动内容**：正文从 239 词扩写到 **900+ 词**，新增：
+  - 6 种材料的对照表（密度 / 透光率 / 冲击 / UV / 耐热 / 耐化学 / 食品接触 / 可用厚度）
+  - **RIC 树脂识别码 #7 = PMMA** 的说明（与 21 CFR 170/172 联动）
+  - 亚克力的**禁用边界**（酒精 / 清洁剂致雾、不可长期接触化学品、非食品级板不可食品接触）
+  - 外部引用：ASTM D788-14、21 CFR Part 170、21 CFR Part 172、Plexiglas 材料物性页
+- **新增内链**（同时落地 P-001）：
+  - → `/en/services/laser-cutting` / `acrylic laser cutting`
+  - → `/en/services/cnc-machining` / `acrylic CNC machining`
+  - → `/en/services/diamond-polishing` / `diamond edge polishing`
+  - → `/en/services/uv-printing` / `UV printing on acrylic`
+  - → `/en/services/bonding-assembly` / `acrylic bonding and assembly`
+  - → `/en/services/oem-project-support` / `quality control for acrylic parts`
+  - → `/en/manufacturing` / `how we manufacture acrylic`
+- **理由**：SEO-RULES §2.1 要求分类页有正文、§3.1 要求每页 ≥3 条出链；
+  材料页原本是孤岛（只链 `/contact`）。P-001 早已登记为「待批准」，本次一并落地。
+
+### A-020 ✅ 9 个产品分类页补正文（2026-12-01）
+
+- **来源页**：`/en/products/{9 个分类 slug}`
+- **改动内容**：`catMap` 每项增加 `body`（分类级正文，150–250 词），
+  在「Product Collection」网格**之前**渲染为「What this collection covers /
+  How we make it / Where it ships」三段式正文 + 相关工艺页内链。
+- **新增内链**：每个分类页 → 2 个相关工艺页（按品类相关）+ 1 个 `/en/materials`
+- **理由**：SEO-RULES §2.1「禁止只放产品网格无正文（薄内容页难收录）」；
+  实测分类页仅 294–412 词，且 `acrylic-displays-2`（412 词）是 S9 链接位的落地页之一。
+
+### A-021 ✅ `/en/capabilities` 补 6 个工艺页出链（落地 P-003）
+
+- **来源页**：`/en/capabilities`
+- **目标页**：6 个可路由工艺页
+- **锚文本**：`laser cutting for acrylic parts` / `CNC machining for acrylic parts` /
+  `diamond edge polishing` / `UV printing on acrylic` /
+  `acrylic bonding and assembly` / `quality control for acrylic parts`
+- **理由**：该页 57 词且 0 出链，是内容孤岛；页面标题却是「Our Capabilities」
+
+### A-022 ✅ `/en/contact` 补出链（落地 P-010）
+
+- **来源页**：`/en/contact`
+- **目标页**：`/en/products`、`/en/materials`、`/en/services`、`/en/projects`、`/en/blog`
+- **锚文本**：`custom acrylic products` / `acrylic material compatibility` /
+  `acrylic fabrication services` / `custom acrylic projects` / `acrylic insights`
+- **理由**：SEO-RULES §2.6「`/en/contact` 不能是单向 sink」
+
+### A-023 ✅ 5 篇核心博客补外部权威引用（2026-12-01）
+
+- **来源页**（生产库 `blogs` 表正文）：
+  `a-complete-guide-to-acrylic-cutting-methods`、
+  `cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose`、
+  `uv-resistant-acrylic-board-buying-guide`、
+  `how-to-choose-acrylic-thickness-for-your-project`、
+  `the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications`
+- **改动内容**：每篇文末追加 **「References」小节**，含 1–3 条已实测 200 的外部权威链接
+  （ASTM D788-14 / ASTM D638-22 / ASTM D883-24 / 21 CFR 170 / 21 CFR 172 /
+  Plexiglas 物性页 / ISO 9001:2015），并在正文相关段落把裸标准号改成可点击引用。
+- **理由**：SEO-RULES §2.5 / §6.2 要求博客引用外部权威来源；
+  这 5 篇正好是 S3（gdmrfoundation）、S4（west-af.net）、S9（globetv）
+  外联时要引用的目标内容。
+
+### A-024 ✅ `/en/manufacturing` 与 `/en/materials` 加结构化数据（2026-12-01）
+
+- **来源页**：`/en/manufacturing`、`/en/materials`
+- **改动内容**：补 `Service` schema（`generateServiceSchema`）+ `BreadcrumbList`
+- **理由**：SEO-RULES §5.3「材料/能力/定制方案页 → BreadcrumbList」；
+  `/en/manufacturing` 作为能力总览页应声明 Service
+
 ---
 
 ## 待批准（Pending Approval）

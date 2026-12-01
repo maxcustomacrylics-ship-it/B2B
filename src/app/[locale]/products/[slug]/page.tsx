@@ -47,16 +47,143 @@ const customizationOptions = [
 ];
 
 // ── Category slug mapping ──
-const catMap: Record<string, { title: string; desc: string; oldCats: string[] }> = {
-  "acrylic-displays-2": { title: "Acrylic Displays", desc: "Custom acrylic displays for retail, exhibitions and merchandising — counters, risers, showcases and branded fixtures in any size, with short lead time.", oldCats: ["acrylic-displays"] },
-  "acrylic-boxes-2": { title: "Acrylic Boxes", desc: "Custom acrylic boxes for display, storage and packaging — jewelry boxes, gift boxes, display cases and bespoke enclosures cut to your drawings.", oldCats: ["acrylic-boxes"] },
-  "acrylic-signs-2": { title: "Acrylic Signs", desc: "Custom acrylic signs for branding, offices, retail and hospitality — logo panels, wayfinding, room numbers and directional signage.", oldCats: ["acrylic-signage"] },
-  "acrylic-trays-shelves": { title: "Acrylic Trays & Shelves", desc: "Custom acrylic trays and shelving for retail, office and commercial use — cut-to-size trays, risers and wall shelves in clear, frosted or color.", oldCats: ["acrylic-home-office"] },
-  "protective-products-2": { title: "Protective Products", desc: "Protective acrylic panels and safety products for commercial and industrial use — machine guards, equipment covers, inspection windows and barriers.", oldCats: ["acrylic-awards-gifts"] },
-  "acrylic-furniture": { title: "Acrylic Furniture", desc: "Modern acrylic furniture for residential and commercial spaces — tables, chairs, shelves and decorative pieces made to your dimensions.", oldCats: ["acrylic-furniture"] },
-  "acrylic-trophies": { title: "Acrylic Trophies", desc: "Custom acrylic trophies, plaques and recognition awards for corporate events, competitions and celebrations — engraved, printed or metal-edged.", oldCats: ["acrylic-trophies"] },
-  "acrylic-accessories": { title: "Acrylic Accessories", desc: "Acrylic stands, holders, organizers and decorative accessories for retail counters, offices and homes — custom sizes, colors and branding.", oldCats: ["acrylic-accessories"] },
-  "custom-acrylic-products": { title: "Fully Custom Acrylic Products", desc: "Fully custom acrylic manufacturing — from your drawings or idea to a finished product, with material selection, prototyping, tooling and QC.", oldCats: ["custom-acrylic"] },
+// `body` is the category-level copy SEO-RULES §2.1 requires ("禁止只放产品网格无正文").
+// `services` links each category to the two process pages that actually produce it.
+type CategoryCopy = {
+  title: string;
+  desc: string;
+  oldCats: string[];
+  body: string[];
+  services: { href: string; anchor: string }[];
+};
+
+const catMap: Record<string, CategoryCopy> = {
+  "acrylic-displays-2": {
+    title: "Acrylic Displays",
+    desc: "Custom acrylic displays for retail, exhibitions and merchandising — counters, risers, showcases and branded fixtures in any size, with short lead time.",
+    oldCats: ["acrylic-displays"],
+    body: [
+      "Acrylic displays cover everything from a single countertop riser to a full retail rollout: tiered stands, product trays, illuminated light boxes, boxed display cases and window systems. The material is the same across the range — PMMA, either cell-cast for optical work or extruded for general retail — and what changes is thickness, edge finish, and how the parts are joined.",
+      "We cut these in-house. Flat profiles and simple outlines go to the laser; stepped risers, pockets and radii go to the CNC router so the tier heights stay consistent across a run. Edges are flame polished as standard, or diamond polished where the part is seen close up and the edge has to disappear against the sheet.",
+      "For multi-store programs we work from a master drawing and hold one specification across every location, so a fixture swapped between stores in a different country still fits. Retail display system rollouts are covered in our case studies, and the material choices are set out under material compatibility.",
+    ],
+    services: [
+      { href: "/en/services/laser-cutting", anchor: "acrylic laser cutting" },
+      { href: "/en/services/diamond-polishing", anchor: "diamond edge polishing" },
+    ],
+  },
+  "acrylic-boxes-2": {
+    title: "Acrylic Boxes",
+    desc: "Custom acrylic boxes for display, storage and packaging — jewelry boxes, gift boxes, display cases and bespoke enclosures cut to your drawings.",
+    oldCats: ["acrylic-boxes"],
+    body: [
+      "Acrylic boxes are cut, polished and then bonded — a four-panel tray and a hinged presentation case are very different jobs. Hinged boxes need a machined hinge recess or a piano hinge fitted to a drilled boss; simple lid-and-base boxes are solvent bonded with a flood joint that gives a cleaner edge than a butt joint.",
+      "Wall thickness drives everything. Above about 8 mm, solvent bonding a large flat panel becomes slow and the joint can bow as the solvent cures; below 3 mm the panels flex and a flooded joint is the only reliable way to get a flat base. We will tell you which side of those thresholds your drawing falls on, and we can machine a thicker base and bond thinner walls if the design allows it.",
+      "For boxes that ship in retail packaging, we also produce the foam insert or tray that holds the item in place — a box that arrives with the product rattling inside is a return, not a purchase. Bonding is done in-house, and the process is described under acrylic bonding and assembly.",
+    ],
+    services: [
+      { href: "/en/services/bonding-assembly", anchor: "acrylic bonding and assembly" },
+      { href: "/en/services/diamond-polishing", anchor: "diamond edge polishing" },
+    ],
+  },
+  "acrylic-signs-2": {
+    title: "Acrylic Signs",
+    desc: "Custom acrylic signs for branding, offices, retail and hospitality — logo panels, wayfinding, room numbers and directional signage.",
+    oldCats: ["acrylic-signage"],
+    body: [
+      "Acrylic signage covers three quite different jobs. Logo panels and dimensional letters are a graphic problem, solved by UV printing onto the face or by engraving into it. Wayfinding and room numbers are a fabrication problem, where the finish of the edge matters more than the print. Wayfinding signage needs to be read at a distance and at an angle, which is where a frosted or tinted panel behaves very differently from a clear one.",
+      "For outdoor signage the material grade is the decision that matters. Standard PMMA yellows under prolonged sun exposure — the sign does not fall off, it simply discolours unevenly while the print stays crisp, which is the worst-looking failure mode. We specify UV-stabilised grades for anything that sees daylight, and the comparison is covered in our UV resistant acrylic board buying guide.",
+      "Fixing is a separate decision from fabrication. Standoff fixings leave a shadow gap and are the usual choice for a logo wall; adhesive fixings suit flat panels; through-bolted fixings suit safety signage and machine guards. Tell us the substrate — drywall, timber, steel, glass — because it changes both the fixing and the edge detail.",
+    ],
+    services: [
+      { href: "/en/services/uv-printing", anchor: "UV printing on acrylic" },
+      { href: "/en/services/laser-cutting", anchor: "acrylic laser cutting" },
+    ],
+  },
+  "acrylic-trays-shelves": {
+    title: "Acrylic Trays & Shelves",
+    desc: "Custom acrylic trays and shelving for retail, office and commercial use — cut-to-size trays, risers and wall shelves in clear, frosted or color.",
+    oldCats: ["acrylic-home-office"],
+    body: [
+      "Trays and shelves are the workhorses of a display programme. A tray is a flat sheet with a turned-up edge; a riser is the same part stepped; a shelf is a flat panel that has to carry load and resist deflection. That last constraint is what separates a shelf from a piece of sheet: over a 600 mm span, a 5 mm panel sags visibly under load and a 10 mm panel does not.",
+      "Edge treatment is a cost decision as much as an aesthetic one. Flame polishing is fast and gives a clean glossy edge; diamond polishing takes longer and gives an edge that reads as glass. Neither changes the structural behaviour of the panel — only thickness does — so it is worth deciding the load case first and the finish second.",
+      "Wall-mounted shelves need a fixing detail as much as a panel. We machine the holes to suit your substrate and hardware rather than shipping you a sheet with a printed drill template. Standard retail shelf sizes are usually available off the shelf; anything with a custom cut-out, a cable slot or a logo cut-out goes through the CNC router.",
+    ],
+    services: [
+      { href: "/en/services/laser-cutting", anchor: "acrylic laser cutting" },
+      { href: "/en/services/cnc-machining", anchor: "acrylic CNC machining" },
+    ],
+  },
+  "protective-products-2": {
+    title: "Protective Products",
+    desc: "Protective acrylic panels and safety products for commercial and industrial use — machine guards, equipment covers, inspection windows and barriers.",
+    oldCats: ["acrylic-awards-gifts"],
+    body: [
+      "Protective acrylic is specified for visibility, impact and compliance rather than appearance, and the material choice follows from that. A machine guard needs impact resistance and a standoff distance; a viewing window needs optical clarity and easy cleaning; a sneeze guard needs a cleanable surface and a specified gap. In each case the drawing has to state the load case, because acrylic is not a structural material and will not do the job steel does.",
+      "Acrylic blocks most UV, which is why it is specified for museum and archive vitrines where glass would filter more of the spectrum. It is also lighter than glass by roughly half for the same panel area, which matters where a cover has to be lifted by hand for routine access. The trade-offs are the same in both cases: acrylic scratches more easily, attracts dust through static, and can yellow over time.",
+      "Where a panel has to resist impact rather than just contain a splash, polycarbonate is usually the correct material and acrylic is not — it has a much higher impact strength but a lower surface hardness and a higher cost. Tell us what the panel has to survive and we will specify accordingly. Machining detail for cut-outs, hinges and fixings is handled on the CNC router.",
+    ],
+    services: [
+      { href: "/en/services/cnc-machining", anchor: "acrylic CNC machining" },
+      { href: "/en/services/laser-cutting", anchor: "acrylic laser cutting" },
+    ],
+  },
+  "acrylic-furniture": {
+    title: "Acrylic Furniture",
+    desc: "Modern acrylic furniture for residential and commercial spaces — tables, chairs, shelves and decorative pieces made to your dimensions.",
+    oldCats: ["acrylic-furniture"],
+    body: [
+      "Acrylic furniture sits between a display fixture and a structural product, and the two pull in opposite directions. A table top has to carry load and resist creep over years; a display riser only has to hold a product. Full acrylic furniture is normally specified in 10–25 mm panels and either bonded or mechanically fixed, because a bonded joint on a large panel is subject to the same stress as the panel itself.",
+      "The honest limitation is that acrylic is not as stiff as wood or steel at the same thickness, so spans have to be shorter or the section deeper. In practice that means a 1200 mm table top needs a thicker panel or a supporting frame. We would rather tell you that at quotation stage than have a top bow after it is installed.",
+      "Fixing and bonding detail is where most acrylic furniture problems actually originate: a screw hole drilled without a counterbore shows a crack ring under load, and a bonded joint on a panel that flexes will eventually let go at the corner. Both are solved in the drawing, not on the bench. See how we handle joints in acrylic bonding and assembly.",
+    ],
+    services: [
+      { href: "/en/services/bonding-assembly", anchor: "acrylic bonding and assembly" },
+      { href: "/en/services/cnc-machining", anchor: "acrylic CNC machining" },
+    ],
+  },
+  "acrylic-trophies": {
+    title: "Acrylic Trophies",
+    desc: "Custom acrylic trophies, plaques and recognition awards for corporate events, competitions and celebrations — engraved, printed or metal-edged.",
+    oldCats: ["acrylic-trophies"],
+    body: [
+      "Acrylic awards work because the material takes a very clean edge and takes engraving better than almost anything else in the same price band. A laser-engraved mark on polished PMMA reads as a frosted version of the surface itself rather than an applied graphic, which is why it stays legible when a trophy is handled a lot.",
+      "Trophies are usually a stack of components — a base, a body, an engraved plate, and often a metal edge or a wood insert. The metal edge is a separate part and a separate supplier; the acrylic parts are ours, and we can either assemble the finished piece or ship you the acrylic components flat-packed with the fixings. Edges on a trophy are the part that gets looked at most closely, so this is the case where diamond polishing earns its cost.",
+      "We work from a template or a reference image, and we can reproduce a previous award exactly if the dimensions and material grade are specified — useful for a series where the recipients change but the trophy does not. For engraving artwork, vector files give the cleanest result; a photograph of a logo can usually be traced but the reproduction will be softer.",
+    ],
+    services: [
+      { href: "/en/services/diamond-polishing", anchor: "diamond edge polishing" },
+      { href: "/en/services/uv-printing", anchor: "UV printing on acrylic" },
+    ],
+  },
+  "acrylic-accessories": {
+    title: "Acrylic Accessories",
+    desc: "Acrylic stands, holders, organizers and decorative accessories for retail counters, offices and homes — custom sizes, colors and branding.",
+    oldCats: ["acrylic-accessories"],
+    body: [
+      "Accessories are the smallest and most numerous items in a range, and the ones most often ordered on repeat. A card holder, a pen stand, a brochure pocket, a tiered riser — each is a simple profile, but the economics live in the batch: nesting the parts tightly on the sheet, keeping the setup to one operation and finishing the edges once.",
+      "For retail accessories the decisive detail is usually the branding method. UV printing allows full colour and photographs but adds a white underbase on clear sheet, which slightly changes the tone; laser engraving gives a monochrome frosted mark that reads as premium and needs no ink. Screen printing is the cheapest per unit above a few hundred pieces, and we can set that up for a volume run.",
+      "Because these are usually bought in colour-matched sets, we can hold a specific tint across a batch rather than accepting whatever is in stock. Tinted and mirrored sheet is available in cast and extruded forms; the difference is in the depth of colour and the optical quality, which matters most on large flat pieces. Thickness and finish guidance is in how to choose acrylic thickness for your project.",
+    ],
+    services: [
+      { href: "/en/services/laser-cutting", anchor: "acrylic laser cutting" },
+      { href: "/en/services/uv-printing", anchor: "UV printing on acrylic" },
+    ],
+  },
+  "custom-acrylic-products": {
+    title: "Fully Custom Acrylic Products",
+    desc: "Fully custom acrylic manufacturing — from your drawings or idea to a finished product, with material selection, prototyping, tooling and QC.",
+    oldCats: ["custom-acrylic"],
+    body: [
+      "This is the route for anything that does not fit a standard catalogue item: a new product for a launch, a component for a machine, a bespoke enclosure, a one-off prototype that has to prove a design before tooling. We start from your drawing or from a sketch plus the dimensions you can supply, and the first deliverable is usually a prototype.",
+      "Prototypes are where the real engineering happens. A design that works on screen often fails at the joint, at the fixings, or at the point where two machined features have to line up — and finding that out on a prototype costs a fraction of finding it out on a production run. We build the prototype, you test it, and the changes are folded into the production drawing.",
+      "Everything downstream is in-house: cutting, machining, polishing, printing, bonding, assembly and export packaging. That matters most for custom work, where a part that has to be machined, then bonded to another part, then printed, crosses four suppliers in a conventional supply chain and arrives with four opportunities to go wrong. Tooling and repeat orders are handled under OEM project support, and the process is set out under our manufacturing capabilities.",
+    ],
+    services: [
+      { href: "/en/services/oem-project-support", anchor: "quality control for acrylic parts" },
+      { href: "/en/services/cnc-machining", anchor: "acrylic CNC machining" },
+    ],
+  },
 };
 
 type Props = { params: Promise<{ slug: string }> };
@@ -135,6 +262,38 @@ export default async function ProductPage({ params }: Props) {
             <div className="mt-6 max-w-3xl">
               <h1 id="cat-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{cat.title}</h1>
               <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{cat.desc}</p>
+            </div>
+          </Container>
+        </section>
+        <section className="bg-gray-50" aria-labelledby="cat-body">
+          <Container className="py-14 lg:py-16">
+            <div className="max-w-3xl">
+              <h2 id="cat-body" className="sr-only">About {cat.title}</h2>
+              {cat.body.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-relaxed text-gray-600 first:mt-0">
+                  {paragraph}
+                </p>
+              ))}
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {cat.services.map((s) => (
+                  <li key={s.href}>
+                    <Link
+                      href={s.href}
+                      className="inline-block rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-[#0F2744] transition-colors hover:border-[#0F2744] hover:bg-white"
+                    >
+                      {s.anchor}
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link
+                    href="/en/materials"
+                    className="inline-block rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-[#0F2744] transition-colors hover:border-[#0F2744] hover:bg-white"
+                  >
+                    acrylic material compatibility
+                  </Link>
+                </li>
+              </ul>
             </div>
           </Container>
         </section>

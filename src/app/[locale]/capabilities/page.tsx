@@ -27,6 +27,45 @@ export default function CapabilitiesPage() {
           </span>
         ))}
       </div>
+
+      <section aria-labelledby="capability-processes" className="mt-12">
+        <h2 id="capability-processes" className="text-2xl font-bold tracking-tight text-[#0F2744] sm:text-3xl">
+          What each process covers
+        </h2>
+        <p className="mt-3 max-w-3xl leading-relaxed text-gray-500">
+          All six of these run in our own factory rather than being sub-contracted, so a
+          change to your drawing does not have to be passed between suppliers. Each page
+          states the tolerance the process holds and where it stops being the right choice.
+        </p>
+        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { href: "/en/services/laser-cutting", anchor: "laser cutting for acrylic parts", note: "CO2 laser, 1–25 mm, ±0.1 mm, flame-polished edge" },
+            { href: "/en/services/cnc-machining", anchor: "CNC machining for acrylic parts", note: "Routing and milling to 50 mm, 3D contours and V-grooves" },
+            { href: "/en/services/diamond-polishing", anchor: "diamond edge polishing", note: "Optical-grade edges, progressively finer abrasives" },
+            { href: "/en/services/uv-printing", anchor: "UV printing on acrylic", note: "CMYK plus white, 1440 dpi, no lamination needed" },
+            { href: "/en/services/bonding-assembly", anchor: "acrylic bonding and assembly", note: "Solvent bonding, hardware fitting, kitting, retail packaging" },
+            { href: "/en/services/oem-project-support", anchor: "quality control for acrylic parts", note: "Four inspection gates from sheet to carton" },
+          ].map((item) => (
+            <li key={item.href} className="rounded-xl border border-border bg-white p-5">
+              <Link href={item.href} className="font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
+                {item.anchor}
+              </Link>
+              <p className="mt-1.5 text-sm leading-relaxed text-gray-500">{item.note}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-gray-500">
+          Material selection, tolerances and order terms are set out in full under our{" "}
+          <Link href="/en/manufacturing" className="font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
+            manufacturing capabilities
+          </Link>{" "}
+          and in the{" "}
+          <Link href="/en/materials" className="font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
+            acrylic material compatibility
+          </Link>{" "}
+          reference.
+        </p>
+      </section>
       <div className="mt-16 rounded-2xl bg-[#0F2744] p-8 text-center text-white">
         <h2 className="text-2xl font-bold">Need a Custom Solution?</h2>
         <p className="mt-2 text-blue-200 max-w-xl mx-auto">
