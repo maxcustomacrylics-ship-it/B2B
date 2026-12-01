@@ -84,3 +84,143 @@
 | — | 待补充 | | | |
 
 > 遇到恶意/垃圾外链时，优先用 `Google Search Console → 链接 → 人工操作 → 拒绝链接` 申请移除，而不是主动联系对方。
+
+---
+
+## 6. 实测盘点（2026-12-01）
+
+> 用户要求「验证网站挂了多少条外链」。以下全部为**实测**，非推测。
+> 方法：直接抓取目标页 HTML 找指向本站的 `href`；全量走 sitemap；
+> 自有 blogspot 走 Blogger 公开 feed API 逐篇检查。
+
+### 6.1 汇总
+
+| 指标 | 实测值 | 说明 |
+|---|---|---|
+| **指向本站的外链总数** | **46** | 全部来自自有 blogspot |
+| **引用域（独立站点）** | **1** | 仅 `maxcustomacrylics.blogspot.com` |
+| **有外链的页面数** | 14 | blogspot 全部 14 篇，每篇都链了 |
+| 第三方站点给的外链 | **0** | 17 个候选页 + 8 个站首页/sitemap 全查，零命中 |
+| DoFollow 比例 | **100%** | blogspot 的 `<a>` 无 `rel=nofollow` |
+| 锚文本分布 | — | 全部为**裸 URL**（无锚文本），不是描述性锚文本 |
+
+### 6.2 唯一的引用源：自有 blogspot
+
+`https://maxcustomacrylics.blogspot.com` —— 14 篇文章，**每篇都链回主站**，
+共 46 条链接（平均每篇 3.3 条）。
+
+**这是自建的、跨域的、自有资产**。它不是第三方给的外链，但确实是有效的跨域链接。
+
+⚠️ **但有重复内容风险**：blogspot 的 14 篇与主站 `/en/blog` 的文章**一一对应**（同主题）。
+例：
+
+| blogspot | 主站 |
+|---|---|
+| `/2026/08/how-to-choose-acrylic-display.html` | `/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist` |
+| `/2026/08/acrylic-vs-extruded-acrylic-whats.html` | `/en/blog/cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose` |
+| `/2026/08/printing-vs.html` | `/en/blog/uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project` |
+| `/2026/07/acrylic-vs-pvc-sheet-key-differences.html` | `/en/blog/acrylic-vs-pvc-sheet-differences` |
+| `/2026/07/acrylic-vs-polycarbonate-which-material.html` | `/en/blog/acrylic-vs-polycarbonate-for-custom-displays` |
+| `/2026/08/acrylic-signs-types-benefits.html` | `/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide` |
+| `/2026/08/acrylic-hot-bending-temperature-control.html` | `/en/blog/acrylic-hot-bending-temperature-control-tips-for-smooth-bubble-free-bends` |
+| `/2026/08/everything-you-need-to-know-about.html` | `/en/blog/everything-you-need-to-know-about-acrylic-display-boxes` |
+| `/2026/08/how-to-choose-acrylic-thickness-for.html` | `/en/blog/how-to-choose-acrylic-thickness-for-your-project` |
+| `/2026/07/anti-static-acrylic-board-for.html` | `/en/blog/anti-static-acrylic-board-for-electronics-and-cleanroom-applications` |
+| `/2026/07/the-difference-between-uv-resistant.html` | `/en/blog/uv-resistant-vs-standard-acrylic-difference` |
+| `/2026/07/acrylic-vs-glass-which-material-is.html` | `/en/blog/acrylic-vs-glass-for-custom-displays` |
+| `/2026/07/httpswww.maxcustomacrylics.comenblogwhy-acrylic-is-the-future-of-retail-displays.html` | `/en/blog/acrylic-vs-petg-differences` |
+| `/2026/07/complete-guide-to-acrylic-cutting.html` | `/en/blog/a-complete-guide-to-acrylic-cutting-methods` |
+
+→ **处置建议（待用户决策）**：要么给 blogspot 各篇加 `canonical` 指向主站对应文章，
+要么把 blogspot 全站 `noindex`。前者保留跨域外链价值，后者消除重复内容风险。
+**两者不冲突，可同时做。**
+
+### 6.3 第三方站点：**零外链**
+
+17 个候选页逐页抓取，**没有任何一个页面存在指向 `maxcustomacrylics.com` 的链接**：
+
+| 站点 | 页面 | 结果 |
+|---|---|---|
+| acrylicfabworks.com | /blog/acrylic-manufacturers-china/ | 无 |
+| kingscope.com | 2 个页面 | 无（且**站点从本机网络不可达**，见下） |
+| toplinktec.com | 4 个 /resources/ 页面 | 无 |
+| customacrylicproduct.com | 工程师指南 | 无 |
+| clearmaxpro.com | 采购指南 | 无 |
+| apacrylic.com | Top 5 榜单 | 无 |
+| longwindisplay.com | Top 10 榜单 | 无 |
+| kokoquest.com | 分类页 | 无 |
+| popai.co.uk | /members | 无 |
+| cnplasacrylic.com | 榜单 | 无 |
+| sourcifychina.com | 采购指南 | 无 |
+| newstardisplay.com | 技术指南 | 无 |
+| midlandplastics.com | 技术指南 | 无 |
+
+另外把 8 个已联系站点的**首页 + sitemap.xml + robots.txt** 也扫了一遍 —— 零命中
+（链接没落在我们指定的 URL 上，是真的没有）。
+
+**这与外联记录一致**：6/7 封外联都是**联系表单**，对方收到后是否愿意收录不由我们决定，
+至今没有一篇被采纳。**11-30 发出的 6 封，至今 0 转化。**
+
+### 6.4 网络可达性限制（影响取证完整性）
+
+以下域名从本机网络**连不通**，无法直接抓取：
+
+| 域名 | 现象 |
+|---|---|
+| `kingscope.com` / `www.kingscope.com` | curl 与 fetch 均超时，`http=000`；连首页和 robots.txt 都取不到 |
+| `maxcustomacrylics.blogspot.com` | 直连超时（ConnectTimeout） |
+
+**替代取证**：
+- kingscope → 用 `.work/link-opps/` 里 **11-30 的缓存快照**（4 个页面）查，
+  命中 0 次；另经 WebSearch 确认该页现存的英国厂商名单里没有我们。
+- blogspot → 用 **Blogger 公开 feed API**（`/feeds/posts/default?alt=json`）
+  经第三方渲染代理取回，逐篇解析正文链接，结果如 6.2。
+
+⚠️ **诚实说明**：kingscope 的现状只能证明「11-30 时没有」。若对方在这之后加上了链接，
+本次抓不到。**该站点需要用能访问的网络再核一次。**
+
+### 6.5 出站外链（站点自己链出去的）
+
+全量走 sitemap **176 个 URL**，**176 个全部抓取成功**：
+
+| 项 | 数量 |
+|---|---|
+| 站内链接 | 6,805+ |
+| 外部链接 | **177** |
+| 外部独立域名 | **1**（`wa.me`） |
+| **编辑性外链（引用外部来源）** | **0** |
+
+**177 条外部链接全部是 WhatsApp 点击链接**（`wa.me/8617856929026?text=...`）——
+那是转化 CTA，不是内容引用。
+
+⚠️ **这与 `batch3-blog-link-audit.md` 的旧结论一致并更严重**：
+「70 条链接全部 `target=_blank`（站内其实一条真外链都没有）」—— 现在全站实测是
+**0 条编辑性出站外链**。
+
+按 `SEO-RULES.md` §2.5 与 §6.2，博客/技术页应引用权威来源
+（如 ACRYLITE / PLEXIGLAS 官方技术文档、ASTM D788、ISO 9001、IAPD 等）。
+**当前一条都没有。** 这既损失了主题权威信号，也让页面缺少佐证内容。
+中途可用 `midlandplastics.com` 那类已引 IAPD / Advanced Extrusions 的页面做参照。
+
+### 6.6 社交与其他渠道
+
+| 渠道 | 状态 |
+|---|---|
+| Reddit / Quora / LinkedIn / Pinterest | **查无账号**（WebSearch 无任何提及） |
+| Organization schema `sameAs` | **未设置**（首页 JSON-LD 无外部引用） |
+| 社交账号关联 | 无 |
+
+即：目前**没有任何一个社交身份与主站关联**，搜索引擎也查不到站外的品牌提及。
+
+---
+
+## 7. 结论
+
+1. **站上挂着的外链 = 46 条，但引用域只有 1 个，且是自己拥有的 blogspot。**
+2. **真正的第三方外链 = 0。** 追踪表 §3 至今是空的，与实测一致 —— 不是漏记，是确实没有。
+3. **出站编辑性外链 = 0**，177 条外链全是 WhatsApp CTA。
+4. 下一步优先级：
+   - a. 处置 blogspot 重复内容（canonical 或 noindex）—— **需用户决策**
+   - b. 补 2–3 条真实第三方外链（走名录提交，**需用户本人操作**）
+   - c. 给博客/技术页补权威出站引用（站内改动，可自主执行但需登记）
+   - d. 建立社交账号 + `sameAs` 关联
