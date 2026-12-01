@@ -5,7 +5,7 @@
 --
 -- 覆盖内容：
 --   阶段 0  备份（必跑）
---   阶段 1  建表 + RLS + 索引 + 触发器
+--   阶段 1  建表 + RLS + 触发器
 --   阶段 2  验证查询
 --   回滚    见文件末尾
 --
@@ -58,7 +58,7 @@ SELECT count(*) AS case_studies_rows_before FROM case_studies;
 
 
 -- ═══════════════════════════════════════════════════════════════════════════
--- 阶段 1：建表 + RLS + 索引
+-- 阶段 1：建表 + RLS + 触发器
 -- ═══════════════════════════════════════════════════════════════════════════
 
 CREATE TABLE IF NOT EXISTS case_documents (
@@ -83,7 +83,7 @@ ALTER TABLE case_documents ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Public read" ON case_documents;
 CREATE POLICY "Public read" ON case_documents FOR SELECT USING (true);
 
--- 1.4 updated_at 自动刷新
+-- 1.3 updated_at 自动刷新
 CREATE OR REPLACE FUNCTION touch_case_documents_updated_at()
 RETURNS TRIGGER AS $$
 BEGIN
