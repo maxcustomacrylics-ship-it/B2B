@@ -1058,3 +1058,15 @@ Resend webhook (email.received)
 - 未改任何公开页面正文、内链、元数据；未新增/删除任何公开 URL。
 - 未发邮件；未购买外链。
 - 未改 `settings.email`（用户自己在后台改）。
+
+### 2026-12-01 补充：settings.email 已改为 info@
+
+- DB `settings.email`：`maxcustomacrylics@gmail.com` → **`info@maxcustomacrylics.com`**
+  （显示地址。MX 已生效 + 转发已上线，这个地址现在真的能收信。）
+- DB `settings.enquiryNotifyEmails`：保持 **`maxcustomacrylics@gmail.com`**（投递地址，不变）。
+  两者分工是刻意的：显示地址是品牌域名，投递地址是唯一那个真会被人看的信箱。
+- 写入路径：走线上 `PUT /api/admin/settings`（server 端用真 service_role key）。
+  本地 `.env.local` 的 key 是占位符，且 RLS 已收紧到只读，anon key 写不了。
+  新脚本 `scripts/set-contact-email.mjs`（只读密码、不打印、不落盘）。
+- 线上复核：`/en/contact` 与 `/en` 页脚可见的 mailto 均已是 `info@maxcustomacrylics.com`。
+- 本次提交已推生产（`2286d11..9a340a1`）。
