@@ -1089,3 +1089,22 @@ text/plain 附件，内容含 marker `attachment-check-7f3a9c`）。
 耗时：发信 03:33:19 → Resend 收信 03:33:51（约 32 秒）→ 转发 03:33:58（约 7 秒）。
 
 结论：MX → Resend 收信 → 验签 → 取正文 → 附件重挂 → 转 Gmail 整条链路打通。
+
+### 2026-12-01 补充：key 泄露处置 + apex SPF 手册
+
+- 新增 `SEO-Management/resend-key-and-spf-runbook.md` —— 完整的操作手册（含实测证据）。
+- **重要更正**：此前说「apex 缺 SPF 会影响发信、Gmail 可能判垃圾邮件」是**错的**。
+  实测邮件头显示 SPF/ DKIM / DMARC **全部 pass** —— 因为 SPF 判定的是 envelope-from
+  域名 `send.maxcustomacrylics.com`，而该子域本就有 verified 的 SPF；
+  DMARC 靠 DKIM 对齐（`header.d=maxcustomacrylics.com`）通过。
+  apex SPF **不是必需品**，加它的真正理由是**当前 From 域可被伪造**
+  （apex 无 SPF → 冒名发信返回 none → 多被当作 pass）。
+- **实测发现**：贴进对话的 key 是 `896578`（2026-12-01 02:15 创建），
+  **不是生产在用的那个**。生产用的是 `111`（2026-06-23 创建）。
+  判定方法：`GET /api-keys` 返回每个 key 的 `last_used_at`，分别用两个 key
+  打一次 API 即可区分。→ **删 `896578` 不影响线上**。
+- 泄露 key 权限 = `full_access`（能调 `GET/DELETE /api-keys`，文档确认这两个
+  仅 full_access 可用）→ 可被用来改域名配置、增删 key（能锁死账号）、读全部入站邮件。
+- ⚠️ 换 key 的坑：**新 key 必须 `full_access`**。`sending_access` 读不了入站正文
+  和附件（`emails.receiving.get` / `attachments.get` 会 401 `restricted_api_key`），
+  降级会让入站转发静默死掉。
