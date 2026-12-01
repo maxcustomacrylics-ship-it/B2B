@@ -108,9 +108,52 @@ export type CaseStudy = {
   /** Optimised hero image shipped with the repo (replaces the bucket URL). */
   image_width?: number;
   image_height?: number;
+  /**
+   * Ids of the sections that are switched off on this page.
+   *
+   * The section list lives in `src/lib/case-sections.ts`; a case that has no
+   * entry here shows every section, so existing pages are unaffected.
+   */
+  hidden_sections?: string[];
   /** Present on records read from Supabase (snake_case columns → camelCase). */
   createdAt?: string;
   updatedAt?: string;
+};
+
+/**
+ * The editable long-form document of a project page.
+ *
+ * Stored as JSONB in the `case_documents` table and edited from
+ * /en/admin/cases/[slug]. The same shape is shipped in the repo as
+ * src/data/case-details.json, which acts as the fallback until a case has
+ * been saved from the admin area.
+ */
+export type CaseDocument = {
+  /** Anonymised description of the buyer type. */
+  client_type?: string;
+  /** The seven narrative sections, matched to the page by heading. */
+  sections?: { heading: string; body: string }[];
+  /** The real process route for this project — not a shared constant. */
+  process_steps?: string[];
+  /** Manufacturing parameters shown as a spec table. */
+  spec_table?: { label: string; value: string }[];
+  /** Additional project photos. */
+  gallery?: string[];
+  /** Slugs of products this project produced (rendered as internal links). */
+  related_products?: string[];
+  /** Slugs of the service pages involved (rendered as internal links). */
+  related_services?: string[];
+  /** Slugs of other case studies in the same family (internal links). */
+  related_cases?: string[];
+  /** Ids of the sections that are switched off. */
+  hidden_sections?: string[];
+  /** Word count of the rendered body, kept for the content audit. */
+  word_count?: number;
+  /** Hand-written meta description (110-160 chars) for the page header. */
+  meta_description?: string;
+  /** Intrinsic size of the hero image, so next/image can reserve the space. */
+  image_width?: number;
+  image_height?: number;
 };
 
 export type BlogPost = {

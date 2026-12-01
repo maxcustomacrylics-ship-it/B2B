@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCaseStudies, saveCaseStudies } from "@/lib/data-store";
+import { getCaseStudies, saveCaseStudies, saveCaseStudy } from "@/lib/data-store";
 import { withAdminWrite } from "@/lib/admin-api";
 import { requireAdmin } from "@/lib/auth";
 
@@ -18,6 +18,14 @@ export async function GET() {
   return NextResponse.json(cases);
 }
 
+/**
+ * Save every project row at once.
+ *
+ * Kept for backwards compatibility — the admin list page no longer uses it.
+ * Editing one project goes through PUT /api/admin/cases/[slug], which writes
+ * the row and the long-form document together. This endpoint only touches the
+ * nine `case_studies` columns and rewrites every row it is given.
+ */
 export async function PUT(request: Request) {
   const unauth = await requireAdmin();
   if (unauth) return unauth;
@@ -35,10 +43,10 @@ export async function PUT(request: Request) {
  * The public route for a case is /en/projects/{slug}, so the slug decides
  * the URL. It is derived from the title unless one is supplied.
  *
- * Note: the long-form body (sections / spec table / gallery) is not part of
- * this row — it lives in src/data/case-details.json and is overlaid onto
- * the database row by mergeCaseDetails(). A case created here will render
- * without a long-form body until an entry is added to that file.
+ * Only the row is created here. The long-form body (the page sections, the
+ * manufacturing parameter table, the gallery and the internal links) is
+ * written to the `case_documents` table by the per-project editor at
+ * /en/admin/cases/[slug], which opens right after this form is submitted.
  */
 export async function POST(request: Request) {
   const unauth = await requireAdmin();
@@ -77,7 +85,7 @@ export async function POST(request: Request) {
 
   return withAdminWrite(
     async () => {
-      await saveCaseStudies([...existing, newCase]);
+      await saveCaseStudy(newCase);
       return newCase;
     },
     201,

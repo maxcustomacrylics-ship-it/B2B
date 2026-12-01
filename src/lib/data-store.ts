@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import { getSupabase, getSupabaseAdmin, hasSupabase } from "@/lib/supabase";
 import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, pendingSlug } from "@/lib/slug-renames";
-import type { Product, Service, CaseStudy, BlogPost, Guide, Testimonial, PricingConfig } from "@/lib/types";
+import type { Product, Service, CaseStudy, CaseDocument, BlogPost, Guide, Testimonial, PricingConfig } from "@/lib/types";
 
 // ─── Seed data ───
 import { products as seedProducts } from "@/data/products";
@@ -31,22 +31,18 @@ const MSG_DIR = process.env.VERCEL ? "/tmp/messages" : path.join(process.cwd(), 
 export type Settings = Record<string, string>;
 
 /** Structured case content, keyed by case slug. See src/data/case-details.json. */
-type CaseDetails = {
-  client_type?: string;
-  sections?: { heading: string; body: string }[];
-  process_steps?: string[];
-  spec_table?: { label: string; value: string }[];
-  gallery?: string[];
-  related_products?: string[];
-  related_services?: string[];
-  related_cases?: string[];
-  word_count?: number;
-  meta_description?: string;
-  image?: string;
-  image_width?: number;
-  image_height?: number;
-};
+type CaseDetails = CaseDocument & { image?: string };
 const caseDetails = caseDetailsJson as Record<string, CaseDetails>;
+
+/**
+ * A row of the `case_documents` table — the editable long-form content of
+ * one project page, plus an optional uploaded hero image.
+ */
+type CaseDocRow = {
+  slug: string;
+  content: CaseDocument | null;
+  image: string | null;
+};
 
 const defaultSettings: Settings = {
   companyName: "Max Custom Acrylics",
@@ -339,6 +335,7 @@ const TABLE_COLUMNS: Record<string, string[]> = {
     "slug", "title", "excerpt", "content", "category", "author", "date", "image",
   ],
   testimonials: ["id", "name", "company", "role", "content", "rating"],
+  case_documents: ["slug", "content", "image"],
 };
 
 /**
@@ -515,22 +512,116 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
   const list: CaseStudy[] = supabase
     ? supabase.map((r) => snakeToCamel(r) as unknown as CaseStudy)
     : readSeedCaseStudies();
-  return list.map(mergeCaseDetails);
+  // Only the image is needed here: the listing pages show the hero, the full
+  // document is fetched for the one page that is actually being rendered.
+  const docImages = await getCaseDocImages();
+  return list.map((c) => mergeCaseDetails(c, { slug: c.slug, content: null, image: docImages.get(c.slug) ?? null }));
+}
+
+/**
+ * Read rows from the `case_documents` table.
+ *
+ * Returns null when the table does not exist yet (the migration in
+ * SEO-Management/case-documents-table.sql has not been run) so that callers
+ * can fall back to the repository copy of the content.
+ *
+ * Until the table exists, every read is a 404 — one wasted round trip per
+ * page that lists the projects. The "missing" state is therefore remembered
+ * for a minute, so the site pays for one probe instead of one per page.
+ * The window is short so that running the migration takes effect without a
+ * redeploy.
+ */
+let caseDocsMissingUntil = 0;
+const CASE_DOCS_PROBE_MS = 60_000;
+
+async function supabaseGetCaseDocs(query: string): Promise<CaseDocRow[] | null> {
+  const h = getSupabaseHeaders();
+  if (!h) return null;
+  if (Date.now() < caseDocsMissingUntil) return null;
+  try {
+    const res = await fetch(`${h.url}/rest/v1/case_documents?${query}`, {
+      headers: { apikey: h.key, Authorization: `Bearer ${h.key}` },
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      if (/PGRST205|does not exist/i.test(text)) {
+        caseDocsMissingUntil = Date.now() + CASE_DOCS_PROBE_MS;
+      }
+      return null;
+    }
+    const rows = await res.json();
+    return Array.isArray(rows) ? (rows as CaseDocRow[]) : [];
+  } catch {
+    return null;
+  }
+}
+
+/** slug → uploaded hero image, for the pages that only show the image. */
+async function getCaseDocImages(): Promise<Map<string, string>> {
+  const rows = await supabaseGetCaseDocs("select=slug,image");
+  const map = new Map<string, string>();
+  for (const row of rows ?? []) {
+    if (row?.image) map.set(row.slug, row.image);
+  }
+  return map;
+}
+
+/** The editable document of one project, or null when there is none yet. */
+export async function getCaseDocument(slug: string): Promise<CaseDocRow | null> {
+  const rows = await supabaseGetCaseDocs(`slug=eq.${eqFilter(slug)}&select=slug,content,image`);
+  return rows?.[0] ?? null;
+}
+
+/**
+ * Write the long-form document of one project.
+ *
+ * The table is created by SEO-Management/case-documents-table.sql. Until that
+ * migration has been run this throws with a message that says so — a silent
+ * no-op would look like a successful save while the content stayed in the
+ * repository copy.
+ */
+export async function saveCaseDocument(
+  slug: string,
+  content: CaseDocument,
+  image?: string | null,
+): Promise<void> {
+  const row: Record<string, unknown> = { slug, content };
+  if (image !== undefined) row.image = image;
+  try {
+    await supabaseUpsert("case_documents", [row], "slug");
+  } catch (e) {
+    const detail = e instanceof SupabaseWriteError ? (e.detail ?? "") : "";
+    const missingTable =
+      e instanceof SupabaseWriteError &&
+      /does not exist|not found|PGRST205|42P01/i.test(detail);
+    if (missingTable) {
+      throw new SupabaseWriteError(
+        "case_documents",
+        "The case_documents table does not exist yet — the project body was NOT saved. " +
+          "Run SEO-Management/case-documents-table.sql in the Supabase SQL Editor, then save again.",
+        e.status,
+        detail,
+      );
+    }
+    throw e;
+  }
 }
 
 /**
  * Structured case content (long-form sections, the real process route, the
- * spec table, related links) lives in `src/data/case-details.json` rather
- * than in the `case_studies` table.
+ * spec table, related links) comes from two places:
  *
- * The table only ever held a fixed set of columns, and adding new ones would
- * need a migration that has to be run by hand in the Supabase SQL editor.
- * Keeping the structured part in the repository means it ships with the
- * deployment and cannot drift out of sync with the template that renders it.
+ *   1. `src/data/case-details.json` — the copy that ships with the repo.
+ *   2. The `case_documents` table — what the admin area writes.
+ *
+ * The database wins, field by field, so a case that has never been edited
+ * renders exactly as it did before and a case that has been edited renders
+ * what the editor saved.
  */
-function mergeCaseDetails(c: CaseStudy): CaseStudy {
-  const details = caseDetails[c.slug];
-  if (!details) return c;
+function mergeCaseDetails(c: CaseStudy, doc?: CaseDocRow | null): CaseStudy {
+  const repo = caseDetails[c.slug];
+  const details: CaseDetails = { ...(repo ?? {}), ...(doc?.content ?? {}) };
   return {
     ...c,
     client_type: details.client_type ?? c.client_type,
@@ -541,19 +632,44 @@ function mergeCaseDetails(c: CaseStudy): CaseStudy {
     related_products: details.related_products ?? c.related_products,
     related_services: details.related_services ?? c.related_services,
     related_cases: details.related_cases ?? c.related_cases,
+    hidden_sections: details.hidden_sections ?? c.hidden_sections,
     word_count: details.word_count ?? c.word_count,
     meta_description: details.meta_description ?? c.meta_description,
     // The repo ships a compressed copy of the hero image. Using it here means
-    // the page no longer pulls a 4 MB file out of the storage bucket.
-    image: details.image ?? c.image,
+    // the page no longer pulls a 4 MB file out of the storage bucket. An
+    // image uploaded from the admin area takes precedence over both.
+    image: doc?.image || details.image || c.image,
     image_width: details.image_width ?? c.image_width,
     image_height: details.image_height ?? c.image_height,
   };
 }
 
 export async function getCaseBySlug(slug: string): Promise<CaseStudy | undefined> {
-  const all = await getCaseStudies();
-  return all.find((c) => c.slug === slug);
+  // The single project is fetched without the image lookup that
+  // getCaseStudies() does for the listing pages — the document of this one
+  // slug carries the image anyway.
+  const supabase = await supabaseGet("case_studies");
+  const list: CaseStudy[] = supabase
+    ? supabase.map((r) => snakeToCamel(r) as unknown as CaseStudy)
+    : readSeedCaseStudies();
+  const found = list.find((c) => c.slug === slug);
+  if (!found) return undefined;
+  const doc = await getCaseDocument(slug);
+  return mergeCaseDetails(found, doc);
+}
+
+/**
+ * Save one project row.
+ *
+ * Only the nine columns of `case_studies` are written; the long-form body
+ * lives in `case_documents` and is written by saveCaseDocument().
+ */
+export async function saveCaseStudy(c: CaseStudy): Promise<void> {
+  await supabaseUpsert(
+    "case_studies",
+    [camelToSnake(c as unknown as Record<string, unknown>)],
+    "slug",
+  );
 }
 
 export async function saveCaseStudies(cases: CaseStudy[]): Promise<void> {

@@ -34,9 +34,14 @@ export async function withAdminWrite<T>(
           error: err.message,
           table: err.table,
           hint:
-            "The database was not written. If SUPABASE_SERVICE_ROLE_KEY is not " +
-            "configured (or is a placeholder), every admin save is a no-op — " +
-            "check the environment variables.",
+            err.table === "case_documents"
+              ? "The project body lives in the case_documents table, which has " +
+                "to exist before it can be written. Run " +
+                "SEO-Management/case-documents-table.sql in the Supabase SQL " +
+                "Editor, then save again."
+              : "The database was not written. If SUPABASE_SERVICE_ROLE_KEY is not " +
+                "configured (or is a placeholder), every admin save is a no-op — " +
+                "check the environment variables.",
         },
         { status: 500 },
       );

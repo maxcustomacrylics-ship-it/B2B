@@ -9,6 +9,7 @@ import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 import { getCaseBySlug, getCaseStudies, getProductBySlug } from "@/lib/data-store";
+import { LINKABLE_SERVICES, sectionIdByHeading } from "@/lib/case-sections";
 import { ArrowRight, Check, ArrowLeft } from "lucide-react";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -87,14 +88,12 @@ export default async function ProjectDetail({ params }: Props) {
   );
   const validProducts = productNames.filter(Boolean) as { slug: string; name: string }[];
 
-  const serviceLabels: Record<string, string> = {
-    "laser-cutting": "Laser Cutting",
-    "cnc-machining": "CNC Machining",
-    "diamond-polishing": "Diamond Edge Polishing",
-    "uv-printing": "UV Printing",
-    "bonding-assembly": "Bonding and Assembly",
-    "oem-project-support": "Quality Control and OEM Support",
-  };
+  // Only services with a routable page are linkable — the list lives in
+  // src/lib/case-sections.ts so that the admin picker and this renderer
+  // cannot drift apart.
+  const serviceLabels: Record<string, string> = Object.fromEntries(
+    LINKABLE_SERVICES.map((s) => [s.slug, s.label]),
+  );
   const validServices = (p.related_services || [])
     .filter((s) => serviceLabels[s])
     .map((s) => ({ slug: s, label: serviceLabels[s] }));
@@ -105,6 +104,15 @@ export default async function ProjectDetail({ params }: Props) {
     .filter(Boolean) as { slug: string; title: string }[];
 
   const gallery = [p.image, ...(p.gallery || [])].filter(Boolean);
+
+  // Sections switched off in the admin area. A case that has never been
+  // edited carries no flags, so it renders exactly as it did before.
+  const hidden = new Set(p.hidden_sections || []);
+  const shownSections = (p.sections || []).filter((s) => {
+    if (!s.body?.trim()) return false;
+    const id = sectionIdByHeading(s.heading);
+    return !(id && hidden.has(id));
+  });
 
   return (
     <>
@@ -158,26 +166,33 @@ export default async function ProjectDetail({ params }: Props) {
         {/* Overview + Solution */}
         <div className="mt-12 grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-10">
-            <div>
-              <h2 className="text-2xl font-bold text-[#0F2744]">Project Overview</h2>
-              <div className="mt-4 space-y-4 text-gray-500 leading-relaxed">
-                <p><strong className="text-gray-700">Client type:</strong> {p.client_type || p.client}</p>
-                <p><strong className="text-gray-700">Industry:</strong> {p.industry}</p>
-                <p><strong className="text-gray-700">Challenge:</strong> {p.challenge}</p>
+            {!hidden.has("project-overview") &&
+              (p.client_type || p.client || p.industry || p.challenge) && (
+              <div>
+                <h2 className="text-2xl font-bold text-[#0F2744]">Project Overview</h2>
+                <div className="mt-4 space-y-4 text-gray-500 leading-relaxed">
+                  <p><strong className="text-gray-700">Client type:</strong> {p.client_type || p.client}</p>
+                  <p><strong className="text-gray-700">Industry:</strong> {p.industry}</p>
+                  <p><strong className="text-gray-700">Challenge:</strong> {p.challenge}</p>
+                </div>
               </div>
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold text-[#0F2744]">Solution</h2>
-              <p className="mt-4 text-gray-500 leading-relaxed">{p.solution}</p>
-            </div>
-            <div>
-              <h2 className="text-2xl font-bold text-[#0F2744]">Results</h2>
-              <p className="mt-4 text-gray-500 leading-relaxed">{p.results}</p>
-            </div>
+            )}
+            {!hidden.has("solution") && p.solution && (
+              <div>
+                <h2 className="text-2xl font-bold text-[#0F2744]">Solution</h2>
+                <p className="mt-4 text-gray-500 leading-relaxed">{p.solution}</p>
+              </div>
+            )}
+            {!hidden.has("results") && p.results && (
+              <div>
+                <h2 className="text-2xl font-bold text-[#0F2744]">Results</h2>
+                <p className="mt-4 text-gray-500 leading-relaxed">{p.results}</p>
+              </div>
+            )}
 
-            {p.sections && p.sections.length > 0 && (
+            {shownSections.length > 0 && (
               <div className="space-y-8">
-                {p.sections.map((s) => (
+                {shownSections.map((s) => (
                   <div key={s.heading}>
                     <h2 className="text-2xl font-bold text-[#0F2744]">{s.heading}</h2>
                     {s.body
@@ -192,7 +207,7 @@ export default async function ProjectDetail({ params }: Props) {
               </div>
             )}
 
-            {p.spec_table && p.spec_table.length > 0 && (
+            {!hidden.has("manufacturing-parameters") && p.spec_table && p.spec_table.length > 0 && (
               <div>
                 <h2 className="text-2xl font-bold text-[#0F2744]">Manufacturing Parameters</h2>
                 <div className="mt-4 overflow-x-auto">
@@ -210,7 +225,7 @@ export default async function ProjectDetail({ params }: Props) {
               </div>
             )}
 
-            {validProducts.length > 0 && (
+            {!hidden.has("products-used") && validProducts.length > 0 && (
               <div>
                 <h2 className="text-2xl font-bold text-[#0F2744]">Products Used</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
@@ -225,7 +240,7 @@ export default async function ProjectDetail({ params }: Props) {
               </div>
             )}
 
-            {validServices.length > 0 && (
+            {!hidden.has("processes-applied") && validServices.length > 0 && (
               <div>
                 <h2 className="text-2xl font-bold text-[#0F2744]">Processes Applied</h2>
                 <ul className="mt-4 flex flex-wrap gap-2">
@@ -240,7 +255,7 @@ export default async function ProjectDetail({ params }: Props) {
               </div>
             )}
 
-            {validCases.length > 0 && (
+            {!hidden.has("related-projects") && validCases.length > 0 && (
               <div>
                 <h2 className="text-2xl font-bold text-[#0F2744]">Related Projects</h2>
                 <ul className="mt-4 space-y-3">

@@ -24,7 +24,6 @@ export default function AdminNewCasePage() {
     title: "",
     slug: "",
     client: "",
-    client_type: "",
     industry: "",
     challenge: "",
     solution: "",
@@ -53,9 +52,11 @@ export default function AdminNewCasePage() {
 
     setSaving(true);
     try {
-      await adminPost("/api/admin/cases", form);
+      const created = await adminPost<{ slug: string }>("/api/admin/cases", form);
       showToast("Case study created");
-      router.push("/admin/cases");
+      // Straight to the editor: the body sections, the show/hide switches and
+      // the internal links are all set there.
+      router.push(`/admin/cases/${created?.slug || form.slug}`);
     } catch (err) {
       showToast(adminErrorMessage(err), "error");
     } finally {
@@ -116,16 +117,6 @@ export default function AdminNewCasePage() {
                 onChange={(e) => updateField("client", e.target.value)}
                 className="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
                 placeholder="e.g. National Heritage Museum"
-              />
-            </FormField>
-
-            <FormField label="Client Type (anonymised)">
-              <input
-                type="text"
-                value={form.client_type}
-                onChange={(e) => updateField("client_type", e.target.value)}
-                className="block w-full rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-                placeholder="e.g. National museum"
               />
             </FormField>
 
@@ -195,13 +186,13 @@ export default function AdminNewCasePage() {
         </div>
 
         <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <p className="font-medium">Long-form content is not part of this form.</p>
+          <p className="font-medium">The body of the page is set on the editor.</p>
           <p className="mt-1">
-            The detailed body (project sections, spec table, gallery, related
-            links) lives in <code className="font-mono">src/data/case-details.json</code>
-            and is overlaid on the database row at render time. Until an entry is
-            added there for this slug, the page renders with only the fields
-            above.
+            The detailed body (the fourteen page sections, the manufacturing
+            parameter table, the gallery and the internal links to products,
+            processes and other projects) is edited on the project editor page,
+            which opens right after this form is submitted. The client type is
+            set there too, under “Project Overview”.
           </p>
         </div>
 

@@ -239,6 +239,38 @@
 - **理由**：SEO-RULES §5.6「主图 <200 KB」；原图宽高与模板声明的 1680×720 不符 → CLS
 - **执行**：2026-11-29 完成
 
+### A-017 ✅ 项目页后台编辑器：14 个可开关的段落 + 三组内链选择器（2026-12-01）
+
+用户在本轮对话中明确要求：「后台 project 里面文章编辑需要有 Project Overview、Solution、
+Results、Client Background、Design Constraints、Material and Process Selection、
+Dimensions and Tolerances、Quality Control、Delivery、Client Outcomes、
+Manufacturing Parameters、Products Used、Processes Applied、Related Projects，
+每个部分可以选择要或者不要，Products Used、Processes Applied、Related Projects
+参照前台需要添加内链」。
+
+- **范围**：`/en/admin/cases`（列表）、`/en/admin/cases/[slug]`（编辑器）、
+  `/api/admin/cases/[slug]`、渲染端 `src/app/[locale]/projects/[slug]/page.tsx`
+- **改动 A（段落清单单一来源）**：新增 `src/lib/case-sections.ts` ——
+  14 个段落的 id / 标题 / 类型 / 正文存放位置，与 6 个**可路由**工艺页
+  （`LINKABLE_SERVICES`）集中在同一处。后台选择器与前台渲染都读它，避免两边漂移。
+- **改动 B（每段可开关）**：段落显示状态存进文档的 `hidden_sections`；
+  渲染端按 id 判断是否输出。**未编辑过的案例没有这个字段，14 段全部照旧渲染**
+  （已用脚本核对 6 个案例：改动前后渲染的段落数都是 14/14）。
+- **改动 C（三组内链）**：
+  - Products Used → `/en/products/{slug}`（选择器只列真实存在的产品）
+  - Processes Applied → `/en/services/{slug}`（只列 6 个可路由的工艺页；
+    `flame-polishing` / `thermoforming` 是 301 目标，按 SEO-RULES §3.1 第 5 条
+    不给链接，后台与接口都会拦掉）
+  - Related Projects → `/en/projects/{slug}`（排除自身，避免自引用内链）
+- **理由**：SEO-RULES §2.4「案例页内链 → 3-5 个相关产品 + 2-3 个工艺页 + 2-3 个相关案例」
+  此前无法在后台维护（正文只存在于仓库文件 `src/data/case-details.json`，
+  Vercel 文件系统只读，后台根本存不进去）。
+- **对现有页面的影响**：**无**。改动只是把「能不能改」这件事打开，
+  现有 6 个案例的正文与内链一个字节都没动。
+- **配套 SQL**：`SEO-Management/case-documents-table.sql`（新建 `case_documents` 表）
+  —— **待用户在 Supabase SQL Editor 执行**，不执行后台只能读不能存正文。
+- **执行**：2026-12-01 代码完成，待部署
+
 ---
 
 ## 待批准（Pending Approval）

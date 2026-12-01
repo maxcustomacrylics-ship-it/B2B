@@ -216,6 +216,17 @@ SERP 相关搜索、PAA、搜索量、KD、CPC、真实排名 —— 一律不�
   - ⏳ **待部署**：`git push origin master`（提交 `73f510a` + `90cb9e6`）。
   - ⚠️ **安全**：Resend API key 曾在对话里明文出现过，配置完请在 Resend 后台
     rotate 一次（API keys → revoke 旧的 → 建新的 → 更新 Vercel 的 `RESEND_API_KEY`）。
+- ⏳ **待办 5（2026-12-01）**：**项目页后台编辑器上线**（用户要求：后台能编辑 14 个段落、
+  每段可开关、Products Used / Processes Applied / Related Projects 要有内链）。
+  - 代码已完成：`src/lib/case-sections.ts`（14 段清单 + 6 个可路由工艺页的单一来源）、
+    `src/app/api/admin/cases/[slug]/route.ts`、`src/app/[locale]/admin/cases/[slug]/page.tsx`；
+    `mergeCaseDetails()` 改为「库里的文档优先于仓库里的 `case-details.json`」。
+  - ⏳ **待用户做**：在 Supabase SQL Editor 跑 **`SEO-Management/case-documents-table.sql`**
+    （新建 `case_documents` 表）。**不跑的话后台能打开、能看，但存正文会明确报错** ——
+    表不存在时不会静默丢数据。
+  - 现有 6 个案例的正文与内链**一个字都没改**（未编辑过的案例仍读 `case-details.json`）。
+  - 登记见 `SEO-Management/internal-link-approved.md` A-017，
+    变更记录见 `SEO-Management/seo-change-log.md`「2026-12-01」条目。
 - 技术审计已完成（2026-11-28），11 项发现，见 `audits/technical-audit-2026-11-28/report.html`。
 - 第三批已执行完毕（2026-11-29），方案与交付物在 `SEO-Management/`：
   - `batch3-title-optimization.md` —— 首页双重品牌模板的**根因**（Next.js 的

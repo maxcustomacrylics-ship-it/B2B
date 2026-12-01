@@ -6,6 +6,16 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
+    // Images uploaded from the admin area live in the public Supabase
+    // Storage bucket `site-images`. Without this the optimizer refuses them
+    // with "hostname not configured" and the page shows a broken image.
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "xwchzipgujhughzngolj.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
   },
   typescript: {
     ignoreBuildErrors: false,

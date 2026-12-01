@@ -46,7 +46,26 @@ CREATE TABLE IF NOT EXISTS case_studies (
   updated_at TIMESTAMPTZ DEFAULT now()
 );
 
--- 4. Blog Posts
+-- 4. Project page documents
+--
+-- The long-form body of a project page (the narrative sections, the
+-- manufacturing parameter table, the internal-link lists and the show/hide
+-- switch of every section) used to live only in src/data/case-details.json.
+-- That file ships with the repository and the server filesystem is read-only
+-- in production, so the admin area could not save it.
+--
+-- The image is a separate column so that the listing pages can fetch it
+-- without pulling the whole document.
+CREATE TABLE IF NOT EXISTS case_documents (
+  slug       TEXT PRIMARY KEY,
+  content    JSONB NOT NULL DEFAULT '{}'::jsonb,
+  image      TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+
+-- 5. Blog Posts
 CREATE TABLE IF NOT EXISTS blog_posts (
   id BIGSERIAL PRIMARY KEY,
   slug TEXT NOT NULL UNIQUE,
@@ -127,6 +146,7 @@ ALTER TABLE blog_posts ENABLE ROW LEVEL SECURITY;
 ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
 ALTER TABLE settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE case_documents ENABLE ROW LEVEL SECURITY;
 
 -- Enquiries hold customer contact details, so no public read/write policy.
 -- All access goes through server-side API routes using the service-role key.
@@ -150,3 +170,4 @@ CREATE POLICY "Public read" ON blog_posts FOR SELECT USING (true);
 CREATE POLICY "Public read" ON testimonials FOR SELECT USING (true);
 CREATE POLICY "Public read" ON settings FOR SELECT USING (true);
 CREATE POLICY "Public read" ON messages FOR SELECT USING (true);
+CREATE POLICY "Public read" ON case_documents FOR SELECT USING (true);

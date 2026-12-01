@@ -1156,3 +1156,65 @@ RCPT <dmarc@maxcustomacrylics.com>:   250 OK
 `info@` 一个 inbox。注意：SMTP 层 250 接受**不等于**邮件会被存下来 ——
 `info@` 之外的地址没有对应 inbox，实际行为需实测（发一封到 sales@ 才知道）。
 如需让别的地址也进站，要在 Resend 后台**再建 inbox**（每个地址一条）。
+
+---
+
+## 2026-12-01 — 项目页后台编辑器：14 个可开关段落 + 三组内链选择器
+
+**类型**：内链 + 内容（后台工具）
+**影响页面**：`/en/admin/cases`、`/en/admin/cases/[slug]`、
+`/en/projects/{slug}`（渲染逻辑，输出不变）
+**执行状态**：⏳ 代码完成，待部署；**正文存储待用户跑 SQL**
+**登记**：`SEO-Management/internal-link-approved.md` A-017
+
+### 用户需求
+「后台 project 里面文章编辑需要有 Project Overview、Solution、Results、Client Background、
+Design Constraints、Material and Process Selection、Dimensions and Tolerances、
+Quality Control、Delivery、Client Outcomes、Manufacturing Parameters、Products Used、
+Processes Applied、Related Projects，每个部分可以选择要或者不要，Products Used、
+Processes Applied、Related Projects 参照前台需要添加内链」
+
+### 根因
+案例页正文（段落、参数表、画廊、内链列表）只存在于仓库文件
+`src/data/case-details.json`，由 `mergeCaseDetails()` 覆盖到数据库行上。
+Vercel 的文件系统是只读的，后台保存写不回这个文件 —— 后台此前只能改 9 个数据库字段，
+正文一个字都改不了，「编辑案例」实际是残废的。
+
+### 改动
+| # | 内容 | 文件 |
+|---|---|---|
+| 1 | **段落清单单一来源**：14 段的 id/标题/类型 + 6 个可路由工艺页常量 | 新增 `src/lib/case-sections.ts` |
+| 2 | **每段可开关**：显示状态存文档 `hidden_sections`，渲染端按 id 判断 | `src/app/[locale]/projects/[slug]/page.tsx` |
+| 3 | **正文入库**：新表 `case_documents`（slug + content JSONB + image） | `src/lib/data-store.ts`、`SEO-Management/case-documents-table.sql` |
+| 4 | **单案例接口**：GET/PUT `/api/admin/cases/[slug]` | 新增 `src/app/api/admin/cases/[slug]/route.ts` |
+| 5 | **编辑器页面**：14 段逐个开关 + 三组内链选择器（显示目标 URL） | 新增 `src/app/[locale]/admin/cases/[slug]/page.tsx` |
+| 6 | **列表页**：改为「查看 / 编辑」入口，不再做行内编辑 | `src/app/[locale]/admin/cases/page.tsx` |
+| 7 | **新建页**：创建后直接进编辑器；client type 移到编辑器 | `src/app/[locale]/admin/cases/new/page.tsx` |
+| 8 | **图片优化器**：允许 Supabase Storage 主机 | `next.config.mjs` |
+
+### 内链处理（本次改动唯一触及链接的地方）
+- **Products Used** → `/en/products/{slug}`，只列真实存在的产品
+- **Processes Applied** → `/en/services/{slug}`，只列 6 个**可路由**的工艺页
+  （`flame-polishing`、`thermoforming` 是 301 目标 → 按 §3.1「链接目标不得已 301」拦掉）
+- **Related Projects** → `/en/projects/{slug}`，排除自身（不产生自引用内链）
+- 三组链接的**锚文本与目标**沿用前台现有写法，线上一个字没改
+
+### 对现有页面的影响：无
+用脚本核对 `src/data/case-details.json` 全部 6 个案例：改动前后渲染的段落都是 **14/14**，
+段落顺序一致，`related_services` 全部落在 6 个可路由 slug 内，
+内链目标与锚文本零变化。已编辑过的案例才会开始受 `hidden_sections` 影响。
+
+### 已知遗留（未改，需用户决定）
+- `corporate-office-acrylic-partitions` 的 `related_cases` 里有**它自己**（自引用内链）。
+  编辑器与接口都会拦掉自引用，但**线上页面在有人编辑该案例之前保持原样**
+  （按 §0「未经用户确认不改现有页面内链」）。
+- 线上 `/en/services` 索引页仍链向 `flame-polishing` / `thermoforming`（两个 301 目标），
+  本次未动。
+
+### 验证
+1. `SEO-Management/case-documents-table.sql` 在 Supabase SQL Editor 执行成功
+2. `/en/admin/cases` → 任一案例「编辑」→ 14 个段落各自有 Include/Exclude 开关
+3. 关闭某段 → 保存 → 打开 `/en/projects/{slug}` 该段消失
+4. 三个链接段选中的条目在页面上渲染为真链接（`<a href="/en/products/...">`）
+5. 不执行 SQL 时，后台保存正文会明确报错「case_documents 表不存在」，
+   **不会静默丢数据**
