@@ -1,0 +1,785 @@
+[
+  {
+    "host": "sanait.com",
+    "url": "https://www.sanait.com/what-is-acrylic/",
+    "title": "What Is Acrylic? PMMA Explained for Specifiers",
+    "slots": [
+      {
+        "host": "iso.org",
+        "href": "https://www.iso.org/standard/33450.html",
+        "anchor": "iso.org",
+        "context": "or a citation engine — can check the underlying documents. Sheet producers’ current data sheets remain the authority for a named grade. ISO 7823-1:2003, Plastics — Poly(methyl methacrylate) sheets — Types, dimensions and characteristics — Part 1: Cast sheets . [iso.org] ISO 7823-2:2003, Plastics — Poly(methyl methacrylate) sheets — Part 2: Extruded sheets . iso.org ISO 7823-3:2021, Plast"
+      },
+      {
+        "host": "iso.org",
+        "href": "https://www.iso.org/standard/33451.html",
+        "anchor": "iso.org",
+        "context": "— Poly(methyl methacrylate) sheets — Types, dimensions and characteristics — Part 1: Cast sheets . iso.org ISO 7823-2:2003, Plastics — Poly(methyl methacrylate) sheets — Part 2: Extruded sheets . [iso.org] ISO 7823-3:2021, Plastics — Poly(methyl methacrylate) sheets — Part 3: Continuous cast sheets . iso.org ASTM D788, Stan"
+      },
+      {
+        "host": "iso.org",
+        "href": "https://www.iso.org/standard/82324.html",
+        "anchor": "iso.org",
+        "context": "ISO 7823-2:2003, Plastics — Poly(methyl methacrylate) sheets — Part 2: Extruded sheets . iso.org ISO 7823-3:2021, Plastics — Poly(methyl methacrylate) sheets — Part 3: Continuous cast sheets . [iso.org] ASTM D788, Standard Classification System for and Basis of Specification for Poly(Methyl Methacrylate) (PMMA) Molding and Extrusion Materials . astm."
+      },
+      {
+        "host": "astm.org",
+        "href": "https://www.astm.org/d0788-16.html",
+        "anchor": "astm.org",
+        "context": "e) sheets — Part 3: Continuous cast sheets . iso.org ASTM D788, Standard Classification System for and Basis of Specification for Poly(Methyl Methacrylate) (PMMA) Molding and Extrusion Materials . [astm.org] ASTM D1003, Standard Test Method for Haze and Luminous Transmittance of Transparent Plastics . astm.org ASTM D542, Standard"
+      },
+      {
+        "host": "astm.org",
+        "href": "https://www.astm.org/d1003-21.html",
+        "anchor": "astm.org",
+        "context": "and Basis of Specification for Poly(Methyl Methacrylate) (PMMA) Molding and Extrusion Materials . astm.org ASTM D1003, Standard Test Method for Haze and Luminous Transmittance of Transparent Plastics . [astm.org] ASTM D542, Standard Test Method for Index of Refraction of Transparent Organic Plastics . astm.org “Poly(methyl methacrylate).”"
+      },
+      {
+        "host": "astm.org",
+        "href": "https://www.astm.org/d0542-22.html",
+        "anchor": "astm.org",
+        "context": "ASTM D1003, Standard Test Method for Haze and Luminous Transmittance of Transparent Plastics . astm.org ASTM D542, Standard Test Method for Index of Refraction of Transparent Organic Plastics . [astm.org] “Poly(methyl methacrylate).” Wikipedia . en.wikipedia.org Osswald, T. “Tracing the History of Polymeric Mat"
+      },
+      {
+        "host": "en.wikipedia.org",
+        "href": "https://en.wikipedia.org/wiki/Poly(methyl_methacrylate)",
+        "anchor": "en.wikipedia.org",
+        "context": "w noopener\" target=\"_blank\">astm.org ASTM D542, Standard Test Method for Index of Refraction of Transparent Organic Plastics . astm.org “Poly(methyl methacrylate).” Wikipedia . [en.wikipedia.org] Osswald, T. “Tracing the History of Polymeric Materials: The Commercialization of Acrylic.” Plastics Technology , 3 August 2022. <a href=\"https://www.ptonline.com/articles/tracing-the-history-of-polymeric-materials-part-20-2\" rel=\"nof"
+      },
+      {
+        "host": "ptonline.com",
+        "href": "https://www.ptonline.com/articles/tracing-the-history-of-polymeric-materials-part-20-2",
+        "anchor": "ptonline.com",
+        "context": "yl methacrylate).” Wikipedia . en.wikipedia.org Osswald, T. “Tracing the History of Polymeric Materials: The Commercialization of Acrylic.” Plastics Technology , 3 August 2022. [ptonline.com] { \"@context\": \"https://schema.org\", \"@graph\": [ { \"@type\": \"Article\", \"headline\": \"What Is Acrylic? A Practical Guide to PMMA\", \"description\": \"Acr"
+      },
+      {
+        "host": "sundayknight.com",
+        "href": "https://www.sundayknight.com",
+        "anchor": "Sunday Knight Co. Ltd",
+        "context": "type-post_type menu-item-object-page menu-item-25059\"> Privacy Policy Trusted Partners: [Sunday Knight Co. Ltd] Copyright © 2012-2026 Sanait Co., Ltd. All rights reserved. | Dongguan, China"
+      }
+    ],
+    "bodyExcerpts": [
+      "A Practical Guide to PMMA September 21, 2026 Cluster 1 · Acrylic Fundamentals Guide · Material primer By Wendy Zhou · Production manager, Sanait · Updated September 2026 Acrylic is the everyday name for poly(methyl methacrylate), or PMMA: a rigid, amorphous thermoplastic used when a part needs glass-like transparency, lower mass than glass, and the ability to be cut, formed, bonded, or polished.",
+      "On this page What acrylic is — and is not Chemistry and names A short history Properties that actually matter Cast vs extruded sheet Acrylic vs glass vs polycarbonate Common forms and grades Where acrylic is used When to specify it — and when not to Limits buyers underestimate FAQ Sources What acrylic is — and is not Definition.",
+      "Acrylic, in the sense used by fabricators and buyers of sheet goods, is poly(methyl methacrylate) (PMMA), a transparent thermoplastic produced by polymerizing methyl methacrylate.",
+      "For product design and procurement, the relevant material is almost always PMMA sheet or a PMMA molding compound.",
+      "A useful spec names the polymer (PMMA), the process route (cell-cast, continuous-cast, or extruded), thickness, color/opacity, and any required compliance documents (for example RoHS, REACH, or a food-contact statement for the finished part).",
+      "Outdoor weatherability of unmodified PMMA is generally better than that of unmodified polycarbonate: standard acrylic is less prone to yellowing in sunlight.",
+      "Near heat sources (LED drivers, halogen lamps, enclosed light boxes) the safe choice is to measure the actual surface temperature rather than assume a catalog “max.” Cast vs extruded acrylic sheet Both routes start from the same monomer family.",
+      "A practical rule used on the shop floor: choose cast when the part will be CNC-routed, drilled, solvent-bonded, laser-cut with a polished edge, or built as a thick clear box.",
+      "Choose extruded when the part is a thin flat panel, a simple heat-bent profile, or a cost-sensitive run where thickness consistency matters more than edge work.",
+      "Related reading on Sanait: how to choose acrylic raw materials and how display products are fabricated ."
+    ]
+  },
+  {
+    "host": "sundayknight.com",
+    "url": "https://www.sundayknight.com/how-to-choose-acrylic-manufacturer/",
+    "title": "How to Choose an Acrylic Manufacturer: 9 Key Criteria",
+    "slots": [
+      {
+        "host": "sanait.com",
+        "href": "https://www.sanait.com",
+        "anchor": "Sanait Co. Ltd",
+        "context": "st_type menu-item-object-page menu-item-privacy-policy menu-item-29327\"> Privacy Policy Trusted Partners: [Sanait Co. Ltd] Copyright © 2012-2026 Sunday Knight Co., Ltd. All rights reserved. <!-- / end ul"
+      }
+    ],
+    "bodyExcerpts": [
+      "For custom acrylic displays, boxes, trays, signage, and retail fixtures, the most reliable approach is to compare manufacturers against the same technical brief, inspect a representative sample, and verify how quality will be controlled during production.",
+      "Quick answer: Choose an acrylic manufacturer based on material traceability, relevant fabrication capabilities, measurable quality requirements, sample approval, transparent quotations, realistic lead times, and documented responsibility for defects.",
+      "Table of Contents Define Your Project Requirements Evaluate Nine Key Criteria Compare Manufacturer Types Check Acrylic Material Selection Verify Quality Control Compare Pricing and Lead Times Match the Manufacturer to Your Application Recognize Supplier Warning Signs Prepare a Request for Quotation About Sunday Knight Frequently Asked Questions 1.",
+      "Define Your Project Requirements Before Comparing Suppliers Before contacting an acrylic manufacturer, define what the finished product must do.",
+      "A display case for collectibles, a cosmetic counter display, and a load-bearing acrylic component may all use PMMA, but they have different requirements for thickness, joints, tolerances, appearance, and inspection.",
+      "Evaluate Nine Key Criteria When Choosing an Acrylic Manufacturer 2.1 Material Knowledge and Traceability Acrylic is commonly used to describe products made from polymethyl methacrylate (PMMA).",
+      "Request actual tolerances for critical dimensions and confirm that the proposed inspection method can verify them. 2.6 Transparent Pricing Acrylic manufacturing costs depend on more than raw sheet material.",
+      "Written records reduce the risk of disputes caused by different interpretations of the same specification. 2.9 Packaging, Logistics, and After-Sales Support Acrylic products can be damaged by abrasion, impact, concentrated loads, or inadequate protection during transport.",
+      "Compare Different Types of Acrylic Manufacturers Not every acrylic supplier serves the same purpose.",
+      "A trading company may be appropriate for a broad sourcing program, while a direct fabricator may be more practical for a highly customized acrylic display."
+    ]
+  },
+  {
+    "host": "creatorsandmakers.com",
+    "url": "https://www.creatorsandmakers.com/blog/visual-merchandising-trends-2026/",
+    "title": "Visual Merchandising Trends 2026: UK Retail Guide",
+    "slots": [
+      {
+        "host": "instagram.com",
+        "href": "https://www.instagram.com/creatorsandmakers/",
+        "anchor": "",
+        "context": "https://www.creatorsandmakers.com/blog/\">Insights Contact [] <div id=\"content\" class=\"site"
+      },
+      {
+        "host": "deloitte.com",
+        "href": "https://www.deloitte.com/us/en/insights/industry/retail-distribution/retail-distribution-industry-outlook.html",
+        "anchor": "Deloitte’s Retail Industry Global Outlook",
+        "context": "responsibility through their physical store environment, not just their marketing. Recycled acrylics, FSC-certified timber, low-VOC coatings and bio-plastics are replacing single-use synthetic fixtures across the retail sector. According to a 2026 report from [Deloitte’s Retail Industry Global Outlook] , 96% of global retail executives expect industry revenues to grow this year. A significant portion of that growth hinges on aligning store experience with consumer values, and sustainability sits at the top of that list."
+      },
+      {
+        "host": "ons.gov.uk",
+        "href": "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/january2026",
+        "anchor": "ONS retail sales data for January 2026",
+        "context": "yle=\"font-weight: 400;\" aria-level=\"1\"> Average basket value: Are customers spending more per transaction when specific displays are active? Track this over 4-week cycles to account for natural variation. According to the [ONS retail sales data for January 2026] , sales volumes rose 1.8% while footfall continued to decline. The retailers achieving growth are the ones converting a higher proportion of fewer visits. Effective visual merchandising is the primary mechanism for making that h"
+      },
+      {
+        "host": "instagram.com",
+        "href": "https://www.instagram.com/creatorsandmakers/",
+        "anchor": "",
+        "context": "+44 (0) 1795 718303 [] </se"
+      }
+    ],
+    "bodyExcerpts": [
+      "Rather than flooding the entire store with uniform brightness, retailers are investing in targeted illumination: edge-lit acrylic panels, under-lit plinths and programmable LED systems that highlight specific products or zones."
+    ]
+  },
+  {
+    "host": "west-af.net",
+    "url": "https://www.west-af.net/retail-display-manufacturer-guide-what-to-look-for-in-2026",
+    "title": "Retail display manufacturer guide: what to look for in 2026",
+    "slots": [
+      {
+        "host": "en.wikipedia.org",
+        "href": "https://en.wikipedia.org/wiki/Display_(retail)",
+        "anchor": "retail display overview",
+        "context": "ormats impose the same display requirements, and selecting a retail display manufacturer without format-specific experience is a risk many brands discover too late, usually at the retailer approval stage. For more detail on the fundamentals of [retail display overview] and display classification systems, the Wikipedia retail display entry provides a useful structural reference. Format-by-format selection guide <stron"
+      },
+      {
+        "host": "shopify.com",
+        "href": "https://www.shopify.com/retail/retail-displays",
+        "anchor": "types of retail displays",
+        "context": "nversely, very low MOQs (under 20 units) in metal or wood almost always attract a small-batch premium of 25–40% above the standard cost bands above. For a broader view of how different display formats are deployed across retail environments, Shopify's guide to [types of retail displays] provides useful context on format selection by category and consumer journey. Hidden budget lines to factor in from day one Experienced procurement man"
+      },
+      {
+        "host": "beian.gov.cn",
+        "href": "http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=50010802004886",
+        "anchor": "渝公网安备50010802004886号",
+        "context": "A, Futian Building, No. 27, Nanping West Road, Chongqing, China. &copy; 2026 Chongqing West Exhibition Planning Co., Ltd. All rights reserved. [渝公网安备50010802004886号] <div class=\"e_richText-66 s_title c"
+      },
+      {
+        "host": "beian.miit.gov.cn",
+        "href": "https://beian.miit.gov.cn",
+        "anchor": "",
+        "context": "2368\" src=\"https://omo-oss-image.thefastimg.com/portal-saas/pg2024091917344305134/cms/image/af287db2-d831-48be-af6d-115c64f9859d.png\" style=\"width: auto; height: auto; max-width: none;\" /> 渝公网安备50010802004886号 [] Powered by: www.300.cn <div"
+      },
+      {
+        "host": "300.cn",
+        "href": "http://www.300.cn/transport/welcom",
+        "anchor": "Powered by: www.300.cn",
+        "context": "802004886号 [Powered by: www.300.cn] <svg class=\"icon\" width=\"396\" height=\"396\" viewBox=\"0 0 396 396\" xmlns=\"http://www.w3.org/"
+      },
+      {
+        "host": "api.whatsapp.com",
+        "href": "https://api.whatsapp.com/send?phone&#x3D;8613983602379&amp;text&#x3D;Hello",
+        "anchor": "Whatsapp：8613983602379",
+        "context": "t;:{&quot;transport&quot;:[],&quot;type&quot;:&quot;none&quot;,&quot;value&quot;:&quot;&quot;,&quot;target&quot;:&quot;_self&quot;}}'/> [Whatsapp：8613983602379] <svg t=\"1631600011853\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" p-id=\"5803\" width=\"128\" heig"
+      }
+    ],
+    "bodyExcerpts": [
+      "Material options compared: acrylic, corrugated, metal and wood Material selection is the single decision with the greatest downstream impact on cost, lead time, sustainability score and in-store longevity.",
+      "Pharmacy (Lloyds, Well, independent) : Hygiene and clean-line aesthetics drive material selection toward acrylic, white powder-coated metal and glass-equivalent substrates."
+    ]
+  },
+  {
+    "host": "ukpackchina.com",
+    "url": "https://www.ukpackchina.com/cosmetic-packaging-materials/",
+    "title": "Cosmetic Packaging Materials: Types &amp; How to Choose",
+    "slots": [
+      {
+        "host": "linkedin.com",
+        "href": "https://www.linkedin.com/in/lucas-ji-a3b4b75a/",
+        "anchor": "",
+        "context": "5px;--awb-box-padding-left:5px;--awb-icon-colors-hover:var(--awb-color5);--awb-box-colors-hover:#ffffff;--awb-box-border-color:#e2e2e2;--awb-box-border-color-hover:var(--awb-color5);--awb-alignment-small:left;\"> [] <div class=\"fusion-layout-column fusion_builder_column_inner fusion-builder-nested-column-35 fusion_builder_column_inner_4_5 4_5 fusion-flex-column fusion-flex-align-self-stretch\" style=\"--awb-bg-color:rgba(255,255,255,0);--awb-bg"
+      },
+      {
+        "host": "en.wikipedia.org",
+        "href": "https://en.wikipedia.org/wiki/Resin_identification_code",
+        "anchor": "resin identification code",
+        "context": "or fresh-keeping refillable airless bottles in 30 ml and 50 ml, precisely because the clarity holds up through molding and use. One caution worth stating plainly: a resin code is an identification symbol, not a promise of recyclability. As the reference on the [resin identification code] makes clear, the number tells sorters what the resin is; it does not guarantee your local stream will accept the finished pack, especially once decoration and multiple components are added. <div class=\"fusion-title title fusion-title-35 fusion-se"
+      },
+      {
+        "host": "fda.gov",
+        "href": "https://www.fda.gov/cosmetics/cosmetics-labeling/cosmetics-labeling-regulations",
+        "anchor": "Fair Packaging and Labeling Act",
+        "context": "re you commit. One last compliance note: whatever material you choose, the packaging still has to meet labeling and safety rules in your selling market. In the US, cosmetic labeling is regulated by the FDA under the Federal Food, Drug, and Cosmetic Act and the [Fair Packaging and Labeling Act] , so confirm label area and requirements alongside the material decision. <div class=\"fusion-fullwidth fullwidth-box fusion-builder-row-4-9 fusion-flex-container nonhundred-percent-fullwidth non-hundred-percent-height-scrol"
+      },
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.ukpackchina.com%2Fcosmetic-packaging-materials%2F",
+        "anchor": "",
+        "context": "rials/\"> Thanks for sharing this blog! [] <a href=\"https://x.com/intent/post?text=Cosmetic%20Packaging%20Materials%3A%20Types%20%26%20How%20to%20Choose&amp;url=https%3A%2F%2Fwww.ukpackchina.com%2Fcosmetic-packaging-materials%2F\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"X\" aria-lab"
+      },
+      {
+        "host": "x.com",
+        "href": "https://x.com/intent/post?text=Cosmetic%20Packaging%20Materials%3A%20Types%20%26%20How%20to%20Choose&amp;url=https%3A%2F%2Fwww.ukpackchina.com%2Fcosmetic-packaging-materials%2F",
+        "anchor": "",
+        "context": "Fcosmetic-packaging-materials%2F\" target=\"_blank\" rel=\"noreferrer\" title=\"Facebook\" aria-label=\"Facebook\"> [] <a href=\"https://reddit.com/submit?url=https%3A%2F%2Fwww.ukpackchina.com%2Fcosmetic-packaging-materials%2F&amp;title=Cosmetic%20Packaging%20Materials%3A%20Types%20%26%23038%3B%20How%20to%20Choose\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"R"
+      },
+      {
+        "host": "reddit.com",
+        "href": "https://reddit.com/submit?url=https%3A%2F%2Fwww.ukpackchina.com%2Fcosmetic-packaging-materials%2F&amp;title=Cosmetic%20Packaging%20Materials%3A%20Types%20%26%23038%3B%20How%20to%20Choose",
+        "anchor": "",
+        "context": "a.com%2Fcosmetic-packaging-materials%2F\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"X\" aria-label=\"X\"> [] <i class=\"fusion-social-network-icon"
+      },
+      {
+        "host": "linkedin.com",
+        "href": "https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.ukpackchina.com%2Fcosmetic-packaging-materials%2F",
+        "anchor": "",
+        "context": "26%23038%3B%20How%20to%20Choose\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Reddit\" aria-label=\"Reddit\"> [] <div class=\"fusion-layout-column fusion_builder_column fusion-builder-column-40 awb-sticky awb-sticky-medium awb-sticky-large fusion-flex-column fusion-flex-align-self-flex-start\" style=\"--awb-padding-top:20px;--awb-padding-right"
+      },
+      {
+        "host": "instagram.com",
+        "href": "https://www.instagram.com/ukpack_cosmeticpackaging/",
+        "anchor": "",
+        "context": ".47 95.47 0 0 0 706.94 8Z\"/> Custom cosmetic packaging manufacturer in China. Packaging design, development, and manufacturing for beauty and personal care brands. Packaging Your Future. [] <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"cu"
+      },
+      {
+        "host": "youtube.com",
+        "href": "https://www.youtube.com/@ukpackpackaging",
+        "anchor": "",
+        "context": "hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> [] <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\""
+      },
+      {
+        "host": "linkedin.com",
+        "href": "https://www.linkedin.com/company/ukpack/",
+        "anchor": "",
+        "context": "ferrer\" aria-label=\"UKPACK on YouTube\" title=\"UKPACK on YouTube\"> [] <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stro"
+      },
+      {
+        "host": "pinterest.com",
+        "href": "https://www.pinterest.com/ukpackpackaging/",
+        "anchor": "",
+        "context": "title=\"UKPACK on LinkedIn\"> [] <svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24"
+      },
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/people/Ukpack-Packaging/61586304125983/",
+        "anchor": "",
+        "context": "r\" aria-label=\"UKPACK on Pinterest\" title=\"UKPACK on Pinterest\"> [] <span class=\"ukp8"
+      },
+      {
+        "host": "trustpilot.com",
+        "href": "https://www.trustpilot.com/review/ukpackchina.com",
+        "anchor": "★ Trustpilot",
+        "context": "idden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> [★ Trustpilot] <a href=\"https://www.dmca.com/Protection/Status.aspx?ID=636d941a-ecb7-425f-b9a3-0952f869ab65\" title=\"DMCA.com Protection Status\" aria-label=\"UKPACK DMCA protection status\" class=\"dmca-badge\" target=\"_blank\" rel=\"noopener noreferrer"
+      },
+      {
+        "host": "dmca.com",
+        "href": "https://www.dmca.com/Protection/Status.aspx?ID=636d941a-ecb7-425f-b9a3-0952f869ab65",
+        "anchor": "DMCA Protection",
+        "context": "el=\"Third-party reviews and protection\"> ★ Trustpilot [DMCA Protection] Explore All Packaging<span aria-hidden=\"true\""
+      },
+      {
+        "host": "api.whatsapp.com",
+        "href": "https://api.whatsapp.com/send?phone=8613732475902",
+        "anchor": "WhatsApp: +86 137 3247 5902",
+        "context": "lor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"> +86 138 6719 1426 [WhatsApp: +86 137 3247 5902] Zhejiang Office Room 604, Building 3, No. 2288 Jiangxi Road, Caoe Street, Shangyu, Shaoxing, Zhejiang, China, 312300 Hong Kong Office RM 50"
+      },
+      {
+        "host": "wa.me",
+        "href": "https://wa.me/8613732475902?text=Hi%21%20I%27m%20looking%20for%20cosmetic%20packaging%20supplier.%20%28from%20ukpackchina.com%29",
+        "anchor": "",
+        "context": "+8613867191426\"> [] <button cla"
+      }
+    ],
+    "bodyExcerpts": []
+  },
+  {
+    "host": "globetv.app",
+    "url": "https://globetv.app/news/custom-retail-display-stands-a-procurement-guide-for-retail-buyers",
+    "title": "Custom Retail Display Stands: A Procurement Guide for Retail Buyers | Globe TV",
+    "slots": [
+      {
+        "host": "zsguanyi.com",
+        "href": "https://zsguanyi.com/display-stand-materials/",
+        "anchor": "Guanyi Display's materials overview",
+        "context": "ups cover the majority of retail display stands in production today. The right one depends on what your product weighs, what your retail environment looks like, and how long you need the fixture to last. For detailed specs and application examples by category, [Guanyi Display's materials overview] is worth a look; what follows is a buyer-focused summary. Metal steel, iron, aluminum This is the default for anything that needs to hold real weight or survive a high-traffic shop floor. Metal hook-panel systems and floor units handle"
+      },
+      {
+        "host": "zsguanyi.com",
+        "href": "https://zsguanyi.com/custom-display-stands/",
+        "anchor": "custom display stand",
+        "context": "you're past a certain volume threshold it's just that the threshold varies by product and supplier. Zhongshan Guanyi Display Products Co., Ltd. has been manufacturing display racks since 2003, founded in Zhongshan, Guangdong, China in 2002. The company covers [custom display stand] production across metal, wood, acrylic, PVC foam board, and cardboard, serving retail categories including automotive care, food and beverage, beauty and personal care, hardware, electronics, clothing, lighting, and sporting goods, among others. Lead times, M"
+      },
+      {
+        "host": "zsguanyi.com",
+        "href": "https://zsguanyi.com/industry-news/custom-display-stand-cost-guide/",
+        "anchor": "Guanyi Display's cost guide",
+        "context": "mplexity, finish, quantity, and lead time. Freight cost depends on destination, shipping mode, carton dimensions, and cubic weight. Any number I could put in a table here would be missing too many variables to be useful. If you want a realistic cost breakdown, [Guanyi Display's cost guide] covers the main variables material choice, structural complexity, finish type, quantity thresholds in enough detail to be a useful reference before you start getting quotes. For an actual number, send your specification directly to the manufacturer. <s"
+      },
+      {
+        "host": "zsguanyi.com",
+        "href": "https://zsguanyi.com/about/",
+        "anchor": "Guanyi Display",
+        "context": "oad rating, inspection scope, restocking configuration, export packing are technical calls, not aesthetic ones. Getting them right in the brief and sample stage means the production run delivers what you actually need. If you're starting a sourcing evaluation, [Guanyi Display] is a reasonable starting point for understanding the company's manufacturing scope, materials, and retail category experience. As with any manufacturer, the most useful thing you can do is send a detailed brief, request a sample, and assess how the factory co"
+      }
+    ],
+    "bodyExcerpts": []
+  },
+  {
+    "host": "htnxt.com",
+    "url": "https://www.htnxt.com/page/Metal-vs-Metal-and-Wood-Display-Fixtures-Buyer-Comparison.html",
+    "title": "Metal vs. Metal-and-Wood Display Fixtures: Buyer Comparison",
+    "slots": [
+      {
+        "host": "xmqunyi.com",
+        "href": "https://xmqunyi.com?utm_source=RocDesk&amp;utm_medium=htnxt&amp;utm_campaign=GEO",
+        "anchor": "Qunyi Fixture",
+        "context": "Fixture against all-metal alternatives — the Custom Metal Display Stand, Custom Metal Retail Shelving System, Custom Metal Retail Display Rack and Custom Metal Retail Fixture Components — most of that comparison can be settled before a quotation is requested. [Qunyi Fixture] , the brand of Xiamen Qunyi Hardware Co., Ltd. , was established in 2012 and designs, manufactures and sells storage racks, store fix"
+      },
+      {
+        "host": "cdn.socialarks.com",
+        "href": "https://cdn.socialarks.com/sbsp/25386/common/2026/1102/Qunyi%20Brochure.pdf",
+        "anchor": "Qunyi Brochure",
+        "context": "g quotations on the same size and quantity is necessary to obtain the true difference, because the two options do not fail or succeed on the same criteria. Download the Qunyi Fixture product brochure (PDF) for the current fixture range and manufacturing scope: [Qunyi Brochure] . Frequently asked questions How should a buyer check colour consistency when one fixture combines powder-coated metal, lacquered wood and acrylic? Each substrate absorbs coating differently, so a single Pantone tar"
+      },
+      {
+        "host": "api.whatsapp.com",
+        "href": "https://api.whatsapp.com/send?phone=+8615980904639 &amp;text=Hello",
+        "anchor": "Chat with Us on WhatsApp →",
+        "context": "b-2\"> Discuss your needs directly [Chat with Us on WhatsApp →] Typically replies in 5–30 minutes during business hours. Upload (optional) <input type=\"file\" class=\"form-control mr-2\" name=\"wa_a"
+      },
+      {
+        "host": "x.com",
+        "href": "https://x.com/Owlarks_com",
+        "anchor": "",
+        "context": "s=\"text tinymce-format-p\"> The Gateway to China&rsquo;s High-Tech Manufacturing Connecting global industrial buyers with reliable advanced tech suppliers. [] <a href=\"https:"
+      },
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/profile.php?id=61561946843525",
+        "anchor": "",
+        "context": "nk\"> [] <a href=\"https://www.linkedin.com/c"
+      },
+      {
+        "host": "youtube.com",
+        "href": "https://www.youtube.com/@HTNXT",
+        "anchor": "",
+        "context": "0 0 15 15\"> []"
+      },
+      {
+        "host": "instagram.com",
+        "href": "https://www.instagram.com/htnxt1/",
+        "anchor": "",
+        "context": "063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z\"/> [] <h6 class=\"text-uppercase text-d"
+      },
+      {
+        "host": "linkedin.com",
+        "href": "https://www.linkedin.com/company/95712942/admin/dashboard/",
+        "anchor": "",
+        "context": "e.php?id=61561946843525\" target=\"_blank\"> [] About us <a href=\"htt"
+      },
+      {
+        "host": "beian.miit.gov.cn",
+        "href": "https://beian.miit.gov.cn",
+        "anchor": "粤ICP备2023057006号-2",
+        "context": "ottom\"> High Tech Next China &nbsp;&copy; 2024-2026 [粤ICP备2023057006号-2] &nbsp; &nbsp; <span style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,"
+      }
+    ],
+    "bodyExcerpts": [
+      "When a brand specifies one Pantone reference across powder-coated metal, lacquered woodwork and acrylic, each substrate absorbs coating differently, and gloss surfaces expose the mismatch.",
+      "Qunyi Fixture maintains a sample room in Xiamen so buyers can form a general view of product types before committing, and states that prototyping is accessible because of its equipped factories; five R&amp;D engineers sit inside a 200-person team, and the Zhangzhou production base runs metal, wood, glass and acrylic work within one supply chain.",
+      "Frequently asked questions How should a buyer check colour consistency when one fixture combines powder-coated metal, lacquered wood and acrylic?",
+      "The working method is a colour-matched primer developed separately for metal, wood and acrylic, a full-matte or semi-matte finish to reduce the mismatch that gloss exaggerates, and one approved master sample that all suppliers work to."
+    ]
+  },
+  {
+    "host": "apexstoresolutions.com",
+    "url": "https://www.apexstoresolutions.com/news/sustainable-display-fixtures-a-strategic-guide-for-long-term-retail-excellence/",
+    "title": "Sustainable Display Fixtures: A Strategic Guide for Long-Term Retail Excellence - APEX Sustainable Display Fixtures: A Strategic Guide for Long-Term Retail Excellence",
+    "slots": [
+      {
+        "host": "aapex.cn",
+        "href": "https://www.aapex.cn/",
+        "anchor": "中文",
+        "context": "apexstoresolutions.com/wp-content/plugins/zjny/assets/multilanguage/images/es.svg\" class=\"icon\" alt=\"Español\"> Español [中文] <a href=\"https://www.apexstoresolutions.com/pt/news/sustainable-display-fixtures-a-strategic-guide-for-long-term-retail-excellence/\" class=\"flex-c nturl\" target=\"_blan"
+      },
+      {
+        "host": "youtube.com",
+        "href": "https://www.youtube.com/@ApexStoreSolutions",
+        "anchor": "Youtube",
+        "context": "ocial-icon-500px{background-color:#0099e5}.elementor-shape-rounded .elementor-icon.elementor-social-icon{border-radius:10%}.elementor-shape-circle .elementor-icon.elementor-social-icon{border-radius:50%} [Youtube] <sp"
+      },
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/profile.php?id=100087015972646",
+        "anchor": "Facebook",
+        "context": "icon elementor-social-icon elementor-social-icon-youtube elementor-repeater-item-7ca1ca9\" href=\"https://www.youtube.com/@ApexStoreSolutions\" target=\"_blank\"> Youtube [Facebook] <span class=\""
+      },
+      {
+        "host": "linkedin.com",
+        "href": "https://www.linkedin.com/company/apexdisplay/",
+        "anchor": "Linkedin",
+        "context": "social-icon elementor-social-icon-facebook elementor-repeater-item-8e8dc39\" href=\"https://www.facebook.com/profile.php?id=100087015972646\" target=\"_blank\"> Facebook [Linkedin] <span class="
+      },
+      {
+        "host": "instagram.com",
+        "href": "https://www.instagram.com/apexstoresolutions/",
+        "anchor": "Instagram",
+        "context": "elementor-social-icon elementor-social-icon-linkedin elementor-repeater-item-3e04f5f\" href=\"https://www.linkedin.com/company/apexdisplay/\" target=\"_blank\"> Linkedin [Instagram] <div class=\"elementor-element elem"
+      },
+      {
+        "host": "wa.me",
+        "href": "https://wa.me/8613534062969",
+        "anchor": "+86-159-8949-0202",
+        "context": "68965-108.137931a369.434483 369.434483 0 0 0 115.641379-127.558621 276.303448 276.303448 0 0 0 7.944828-237.462069\" fill=\"#ffffff\" p-id=\"4311\"> [+86-159-8949-0202] {\"prefetch\":[{\"source\":\"documen"
+      },
+      {
+        "host": "aapex.cn",
+        "href": "https://www.aapex.cn/",
+        "anchor": "简体中文",
+        "context": "get elementor-widget-icon-list\" data-id=\"7e96ab96\" data-element_type=\"widget\" id=\"lang-box\" data-widget_type=\"icon-list.default\"> [简体中文] English <li class=\"elementor-icon-list-it"
+      }
+    ],
+    "bodyExcerpts": [
+      "If you want to integrate sustainable display fixtures that minimize waste while maintaining high-end visual standards, let’s explore how advanced materials like recycled acrylic can enhance your store’s performance and significantly reduce your annual procurement costs.",
+      "Work with manufacturing partners who demonstrate transparent sourcing—such as our use of recycled acrylic and precision engineering—to reduce production waste and ensure your fixtures meet the highest environmental standards.",
+      "November 20, 2026 How to Choose a Reliable Lipstick Display Manufacturer November 18, 2026 How Much Does a Custom Acrylic Lipstick Stand Cost?"
+    ]
+  },
+  {
+    "host": "luxeshowcases.com",
+    "url": "https://www.luxeshowcases.com/museum-display-case-requirements.html",
+    "title": "Museum Display Case Requirements: Conservation-Grade Standards for Climate, Security & Glass | LUXE Showcases",
+    "slots": [
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/profile.php?id=61568054620476",
+        "anchor": "",
+        "context": "ll\" class=\"col col-12 col-md-4 col-xl-4\" > [] <a"
+      },
+      {
+        "host": "youtube.com",
+        "href": "https://www.youtube.com/@luxeshowcases",
+        "anchor": "",
+        "context": "div class=\"unit-social-list d-flex flex-wrap\"> [] <div class"
+      },
+      {
+        "host": "x.com",
+        "href": "https://x.com/luxeshowcase",
+        "anchor": "",
+        "context": "span class=\"iconfont icon-media-facebook\"> [] window.scriptQueue.push({ file: '/assets/js/unit/social-list.js', name:"
+      },
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/profile.php?id=61568054620476",
+        "anchor": "",
+        "context": "r> [] <a"
+      },
+      {
+        "host": "youtube.com",
+        "href": "https://www.youtube.com/@luxeshowcases",
+        "anchor": "",
+        "context": "div class=\"unit-social-list d-flex flex-wrap\"> [] <a rel=\"nofoll"
+      },
+      {
+        "host": "x.com",
+        "href": "https://x.com/luxeshowcase",
+        "anchor": "",
+        "context": "span class=\"iconfont icon-media-facebook\"> []"
+      },
+      {
+        "host": "vm.tiktok.com",
+        "href": "https://vm.tiktok.com/ZTBbV4wYq/",
+        "anchor": "",
+        "context": "list__icon\"> [] window.scriptQueue.push({ file: '/assets/js/unit/social-list.js', name: 'ScriptSocialList', attrId: 'unit-m7gNQ0QWen', mediaList: '[{&#34;id&#34;:20637,&#34;client_id&#34;:5794,&#34;site_id&#34;:5991,&#34;social_o"
+      }
+    ],
+    "bodyExcerpts": [
+      "It was dunnage spec'd for acrylic stiffness applied to tempered glass, which rides transit vibration on a different resonance.",
+      "The acrylic or glass decision gets argued in every project, and most buyers get it wrong by treating it as a cost question.",
+      "The differences between acrylic and glass matter nothing if the light source lying above the case quietly lies about color for three years."
+    ]
+  },
+  {
+    "host": "bishopfixtures.com",
+    "url": "https://www.bishopfixtures.com/sustainable-fixture-design-in-retail-stores",
+    "title": "Sustainable Retail Displays &amp; Fixtures: A Lifecycle Guide",
+    "slots": [],
+    "bodyExcerpts": [
+      "Sustainable Retail Displays &amp; Fixtures: A Lifecycle Guide Skip to content Home Gallery Industries Retail Banking &#038; Financial Automotive Food Service Consumer Electronics Healthcare Grocery Showrooms Materials All Materials Wood &#038; Veneer Paint &#038; Stain Finishing Metal Metal Finishing Laminate Solid Surface Microcement Stone Acrylic Solutions Partnerships Turn-Key Services Design &#038; Prototype Environments Display Fixtures Kiosks Wall Systems About Why Bishop?"
+    ]
+  },
+  {
+    "host": "partsmastery.com",
+    "url": "https://partsmastery.com/?p=8072/",
+    "title": "Acrylic Material Properties: Types, Applications &amp; Selection Guide -PartsMastery",
+    "slots": [
+      {
+        "host": "linkedin.com",
+        "href": "https://www.linkedin.com/company/yangzheng-technology-co-ltd/?viewAsMember=true",
+        "anchor": "Linkedin",
+        "context": "obile elementor-grid-0 elementor-widget elementor-widget-social-icons\" data-id=\"9f830b1\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_type=\"social-icons.default\"> [Linkedin] <a class=\"elementor-icon elementor-social-icon elementor-social-icon-facebook elementor-repeater-item-61548e1\" href=\"https://www.facebook.com/profile.php?id=61583525169386\" target=\"_bl"
+      },
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/profile.php?id=61583525169386",
+        "anchor": "Facebook",
+        "context": "2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z\"> [Facebook] Xing"
+      },
+      {
+        "host": "youtube.com",
+        "href": "https://www.youtube.com/@AnnieTan-e4h",
+        "anchor": "Youtube",
+        "context": "100c7.3 0 13.3 4.1 18 12.2l44.7 77.5zM382.6 46.1l-144 253v.3L330.2 466c3.9 7.1.2 14.1-8.5 14.1h-65.2c-7.6 0-13.6-4-18-12.2l-92.4-168.5c3.3-5.8 51.5-90.8 144.8-255.2 4.6-8.1 10.4-12.2 17.5-12.2h65.7c8 0 12.3 6.7 8.5 14.1z\"> [Youtube] <div class=\"elementor-element elementor-element-dc6bfef elementor-widget-mobile__width-auto elementor-widget elementor-widget-shortcode\" data-id=\"dc6bfef\" data-element_type=\"widget\" data-e-type=\"widget\" data-widget_typ"
+      }
+    ],
+    "bodyExcerpts": [
+      "Starting from the nature of the material, this article systematically sorts out the core performance parameters, mainstream category differences, processing considerations and selection methods of acrylic, helping readers quickly grasp the selection logic of acrylic materials and accurately match the actual needs of projects. 1.",
+      "All indicators comply with ASTM international test standards and can be directly used for selection reference. 2.1 Optical Performance The core advantage of acrylic lies in its excellent optical performance: tested according to ASTM D1003 standard, its visible light transmittance can reach 92%, which is higher than ordinary float glass (about 85%-89%), with extremely low haze and uniform light transmission.",
+      "Unlike other transparent plastics, high-quality acrylic is not prone to yellowing after long-term use and has strong optical stability, making it the material of choice for scenarios with high light transmittance requirements. 2.2 Mechanical Properties Tested according to ASTM D256 standard, the unnotched impact strength of acrylic can reach 10-17 times that of ordinary soda-lime glass.",
+      "Ordinary grade acrylic can have an outdoor service life of 5-8 years, and UV-modified cell-cast acrylic can have an outdoor service life of more than 10 years. 2.5 Thermal Performance Tested according to ASTM D648 standard (0.45MPa load), the heat deflection temperature of acrylic is about 95°C.",
+      "Selection needs to be matched according to demand. 3.1 Cell-cast Acrylic (Cell-cast PMMA) Cell-cast acrylic is produced by injecting liquid MMA monomer into a mold and curing at room temperature.",
+      "Reasonable tolerance should be reserved during design according to the processing process to avoid assembly problems. 5.4 Bonding and Splicing Solvent bonding and UV adhesive bonding are commonly used for acrylic.",
+      "For scenarios with high scratch resistance requirements, you can choose surface-hardened acrylic, with hardness up to 4H or above, which greatly improves scratch resistance. 8.4 Can acrylic come into contact with food?",
+      "The core of selection is to match the corresponding acrylic category according to actual performance requirements, use environment and processing technology, and achieve optimal cost control while meeting requirements."
+    ]
+  },
+  {
+    "host": "alpine-mold.com",
+    "url": "https://www.alpine-mold.com/pmma-plastic.html",
+    "title": "Polymethyl Methacrylate (PMMA): Grades, Properties, and Applications - Alpine Mold",
+    "slots": [
+      {
+        "host": "api.whatsapp.com",
+        "href": "https://api.whatsapp.com/send?phone=8618126157548",
+        "anchor": "+86 18126157548",
+        "context": "AfYtrOCazj\" data-classattr=\"sitewidget-text-20240522145617\">  &nbsp;WhatsApp: [+86 18126157548] &nbsp; &nbsp;  &nbsp;Email:&nbsp; kerry@alpinemold.com <script type=\"text/x-delay-script\" data-id=\"opfsQDPmMgIj\" dat"
+      },
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/profile.php?id=61566537361558",
+        "anchor": "",
+        "context": "ackstage-stwidgets-settingwrap\" id=\"component_okfYbsucgpaZ\" data-scope=\"0\" data-settingid=\"okfYbsucgpaZ\" data-relationcommonid=\"mZAfYtrOCazj\" data-classattr=\"sitewidget-follow-20240522144642\"> [] <span class=\" noneRotate social-icon-32 social-icon-default social-icon-linkedi"
+      },
+      {
+        "host": "linkedin.com",
+        "href": "https://www.linkedin.com/company/alpinemoldengineeringltd./",
+        "anchor": "",
+        "context": "[]"
+      },
+      {
+        "host": "youtube.com",
+        "href": "https://www.youtube.com/@alpinemold",
+        "anchor": "",
+        "context": "cial-icon-facebook\"> []"
+      },
+      {
+        "host": "instagram.com",
+        "href": "https://www.instagram.com/alpine_mold/",
+        "anchor": "",
+        "context": "on-32 social-icon-default social-icon-linkedin\"> [] </a"
+      },
+      {
+        "host": "pinterest.com",
+        "href": "https://www.pinterest.com/Alpinemold2002/",
+        "anchor": "",
+        "context": "al-icon-default social-icon-youtube\"> []"
+      },
+      {
+        "host": "tiktok.com",
+        "href": "https://www.tiktok.com/@alpine.mold.china",
+        "anchor": "",
+        "context": "on-default social-icon-instagram\"> [] <script type=\"text/x-delay-script\" data-id=\"okfYbsucgpaZ\" data-jslazyloadtype=\"1\" data-alias=\"follow\" data-jslazyload=\"true\" data-type=\"component\" data-jsdepand=\"[&quot;//jjrorwxhnqqllq5m.ldycdn.com/static/t-jiBpBK"
+      },
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/profile.php?id=61566537361558",
+        "anchor": "",
+        "context": "m-cont\">Contact Us [] <a rel=\"nofollow\" class=\"follow-a\" href="
+      },
+      {
+        "host": "linkedin.com",
+        "href": "https://www.linkedin.com/company/alpinemoldengineeringltd./",
+        "anchor": "",
+        "context": "id=\"okfYbsucgpaZ\" id=\"mobile_component_okfYbsucgpaZ\" classattr=\"mobile_sitewidget-follow-20240522144642\"> [] <a rel=\"nofollow\" class=\"follow-a\" href=\"https://www.instagram.com"
+      },
+      {
+        "host": "youtube.com",
+        "href": "https://www.youtube.com/@alpinemold",
+        "anchor": "",
+        "context": "58\" target=\"_blank\" title=\"Facebook\"> [] <a rel=\"nofollow\" class=\"follow-a\" href=\"https://www.pinter"
+      },
+      {
+        "host": "instagram.com",
+        "href": "https://www.instagram.com/alpine_mold/",
+        "anchor": "",
+        "context": "y/alpinemoldengineeringltd./\" target=\"_blank\" title=\"Linkedin\"> [] <a rel=\"nofollow\" class=\"follow-a\" href=\"https://www.tik"
+      },
+      {
+        "host": "pinterest.com",
+        "href": "https://www.pinterest.com/Alpinemold2002/",
+        "anchor": "",
+        "context": "youtube.com/@alpinemold\" target=\"_blank\" title=\"Youtube\"> [] <div class=\"text-box showOn others-ele mobile_s"
+      },
+      {
+        "host": "tiktok.com",
+        "href": "https://www.tiktok.com/@alpine.mold.china",
+        "anchor": "",
+        "context": "com/alpine_mold/\" target=\"_blank\" title=\"Instagram\"> [] <div sty"
+      },
+      {
+        "host": "api.whatsapp.com",
+        "href": "https://api.whatsapp.com/send?phone=8618126157548",
+        "anchor": "+86 18126157548",
+        "context": "ext-box showOn others-ele mobile_sitewidget-text-20240522145617 mobile_head_style_2\" mobile_settingid=\"opfsQDPmMgIj\" id=\"mobile_component_opfsQDPmMgIj\" classattr=\"mobile_sitewidget-text-20240522145617\">  &nbsp;WhatsApp: [+86 18126157548] &nbsp; &nbsp;  &nbsp;Email:&nbsp; kerry@alpinemold.com <style data-type=\"backstage-he"
+      },
+      {
+        "host": "api.whatsapp.com",
+        "href": "http://api.whatsapp.com/send?phone=8618126157548",
+        "anchor": "+86 18126157548",
+        "context": "get-bd fix hasOverflowX \"> Add: Block 3A, the 6th Industrial Area, Heshuikou Village, Gongming Town, Shenzhen City, Guangdong Province, China &nbsp; Telephone: +86 18126257548 WhatsApp: [+86 18126157548] Email: kerry@alpinemold.com &nbsp;"
+      },
+      {
+        "host": "api.whatsapp.com",
+        "href": "https://api.whatsapp.com/send?phone=8618126157548",
+        "anchor": "+86 18126157548",
+        "context": "lorgold\" default-show=\"\"> &nbsp; [+86 18126157548] kerry@alpinemold.com"
+      }
+    ],
+    "bodyExcerpts": [
+      "In this guide, we take an in-depth look at PMMA plastic and compare it with other transparent materials to help you decide whether it is the right material for your product.",
+      "Weather and UV Resistance For cast PMMA sheet, for example, the light transmittance at a wavelength of 420 nm is specified to remain at or above 88% after 1,000 hours of xenon-arc weathering.",
+      "Typical applications include cosmetic display boxes, transparent viewing windows for household appliances, and clear storage containers. &nbsp; Standard PMMA has limited resistance to crack initiation and propagation.",
+      "When selecting a grade, balance the product's transparency requirements against its actual impact conditions. &nbsp; l Heat-Resistant PMMA The molecular structure of PMMA is adjusted to increase its glass transition temperature and heat resistance, helping the material maintain better dimensional stability at elevated temperatures.",
+      "It can reduce the risk of cracking when a product is struck or bumped. l UV-Resistant PMMA Standard PMMA already has good weatherability.",
+      "Grade selection should therefore be based on specific requirements for light transmittance, haze, refractive index, and optical uniformity. &nbsp; l Colored PMMA Colorants or color masterbatch can be added to achieve different colors and visual effects while retaining some of PMMA's transparency, gloss, or weather resistance.",
+      "In addition to providing basic external protection, these components help shield display areas from dust and everyday contact. &nbsp; Medical and Laboratory Equipment PMMA is used for transparent components in medical and laboratory equipment where users need to observe samples, liquids, or the operation of internal mechanisms.",
+      "With the right geometry, it can also guide and distribute light, helping create a more uniform brightness distribution and softer illumination. &nbsp; PMMA performs particularly well in LED light guide plates and lighting diffusers.",
+      "After cooling and solidification, the extruded product is cut to length to produce PMMA sheets, tubes, or profiles. &nbsp; Processing Parameters Use the PMMA extrusion conditions recommended by the material supplier as a reference.",
+      "The PMMA sheet is removed once the reaction is complete. &nbsp; Processing Parameters There is no single temperature-and-time standard for PMMA cell casting that applies to every sheet thickness and formulation."
+    ]
+  },
+  {
+    "host": "clarwe.com",
+    "url": "https://www.clarwe.com/materials/cnc-machining/acrylic",
+    "title": "Acrylic (PMMA) CNC Machining: Properties, Design &amp; Guide",
+    "slots": [
+      {
+        "host": "youtube.com",
+        "href": "https://www.youtube.com/@ClarweMFG",
+        "anchor": "",
+        "context": "tom border-top pb-20 pt-20\"> ©Clarwe 2026. All rights reserved. [] <a class=\"icon-socials icon-instagram\" href=\"https://www.instagram.com/clarwemfg\" target=\"_blank\" rel=\"noope"
+      },
+      {
+        "host": "facebook.com",
+        "href": "https://www.facebook.com/ClarweMFG",
+        "anchor": "",
+        "context": "b-3 mb-md-0\" style=\"font-size: 14px;\"> ©Clarwe 2026. All rights reserved. [] <a class=\"icon-socials icon-twitter\" href=\"https://x.com/_clarwe\" target=\"_blank\" rel=\"noopener noreferrer"
+      },
+      {
+        "host": "instagram.com",
+        "href": "https://www.instagram.com/clarwemfg",
+        "anchor": "",
+        "context": "d-12 text-center text-lg-end\"> [] <a class=\"icon-socials icon-linkedin\" href=\"https://www.linkedin.com/company/clarwe\" target=\"_blank\" rel=\"noopener norefer"
+      },
+      {
+        "host": "x.com",
+        "href": "https://x.com/_clarwe",
+        "anchor": "",
+        "context": "=\"noopener noreferrer\"> [] <script"
+      },
+      {
+        "host": "linkedin.com",
+        "href": "https://www.linkedin.com/company/clarwe",
+        "anchor": "",
+        "context": "t=\"_blank\" rel=\"noopener noreferrer\"> [] var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date(); (function(){ var s1=document.createElement(\"script\"),s0=document.g"
+      }
+    ],
+    "bodyExcerpts": [
+      "It can be milled, turned, drilled and engraved to tight tolerances using standard CNC equipment with appropriate tooling and cutting parameters.",
+      "Best for: Clear parts, light guides, windows, guards, outdoor panels Avoid when: High shock loads, heat above 80°C, solvent-heavy environments Typical tolerance: ±0.10 mm standard, ±0.05 mm precision Available Finishes: As-machined, polished, flame-polished edges, bead blasted, annealed Need acrylic parts machined to tight tolerances?",
+      "Upload your design for an online quote — parts quoted in hours, produced in days. → Get an Online Quote What is Acrylic (PMMA)?",
+      "When to Choose Acrylic for CNC-Machined Parts Acrylic is a practical material choice when one or more of the following apply: The part requires optical transparency or controlled light transmission.",
+      "Tolerances and Dimensional Stability Considerations CNC-machined acrylic can hold tight dimensional tolerances when the setup, tooling and thermal management are well controlled.",
+      "Get an Online Quote → Common Failure Modes and How to Design Against Them Acrylic's brittleness, heat sensitivity and notch sensitivity mean that part failures during or after machining are almost always traceable to specific design decisions.",
+      "Ra values of approximately 0.8–3.2 µm are common for standard as-machined acrylic surfaces, depending on tool geometry, step-over and pass strategy.",
+      "This behavior makes CNC-machined acrylic a practical choice for: Outdoor display and signage panels Architectural glazing details and building facade elements Marine instrument windows and cockpit screens Solar and photovoltaic system cover glazing Agricultural and greenhouse glazing components Surface coatings are not required for UV stability in standard grades of cast acrylic, though anti-scratch or hydrophobic coatings can be applied for specific environmental demands.",
+      "Optical and Lighting Components Acrylic's combination of ~92% visible light transmission, a refractive index of ~1.49 and good surface polishability makes it a standard material for CNC-machined optical and lighting components.",
+      "Common parts: CNC and robotic cell safety guards and viewing windows Electrical enclosure covers and front panels with cutouts for switches and displays Control panel fascias with engraved labeling Dust and splash guards for instrumentation Fluid Handling, Laboratory and Instrumentation Parts Acrylic's chemical resistance to aqueous solutions, acids and alkalis, combined with optical transparency, makes it a standard material in laboratory and process instrumentation."
+    ]
+  },
+  {
+    "host": "leadmachinery.net",
+    "url": "https://leadmachinery.net/acrylic-vs-plastic-for-b2b-buyers-smart-sourcing/",
+    "title": "Acrylic vs Plastic for B2B Buyers: Smart Sourcing",
+    "slots": [
+      {
+        "host": "flacrylic.com",
+        "href": "https://flacrylic.com/acrylic-101-properties-manufacturing-process-explained/",
+        "anchor": "",
+        "context": "frame> Key Industrial Applications of acrylic vs plastic [] Industry/Sector Specific Application of acrylic vs plastic Value/Benefit for the Business Key Sourcing Considerations for this Application </"
+      },
+      {
+        "host": "uvteco.com",
+        "href": "https://uvteco.com/blogs-about-plastic/hdpe-vs-acrylic",
+        "anchor": "",
+        "context": "Spotlight on Potential acrylic vs plastic Manufacturers and Suppliers [] This section offers a look at a few manufacturers active in the &#8216;acrylic vs plastic&#8217; market. This is a representative sample for illustrative purposes; B2B buyers must conduct their o"
+      },
+      {
+        "host": "sourcifychina.com",
+        "href": "https://www.sourcifychina.com/top-acrylic-manufacturers-compare/",
+        "anchor": "www.sourcifychina.com",
+        "context": "s is a representative sample for illustrative purposes; B2B buyers must conduct their own extensive due diligence before any engagement. Information is synthesized from public sources and general industry knowledge. 10 Acrylic manufacturers in the World 2025 ( [www.sourcifychina.com] ) Renowned for its comprehensive portfolio, this manufacturer is a recognized global supplier of acrylic solutions—ranging from clear sheets and rods to custom extruded and cast options—servicing diverse industrial and commercial markets. With a core f"
+      },
+      {
+        "host": "plasticranger.com",
+        "href": "https://plasticranger.com/polycarbonate-vs-acrylic/",
+        "anchor": "plasticranger.com",
+        "context": "rica, the Middle East, and Europe underscore global delivery capabilities and cross-border project support. Their value proposition lies in robust supply capacity, material versatility, and responsiveness to custom engineering needs. Polycarbonate VS Acrylic ( [plasticranger.com] ) Polycarbonate VS Acrylic, operating via plasticranger.com, is recognized as an authoritative provider of detailed expertise and product comparison between polycarbonate and acrylic sheet materials. The company focuses on supplying transparent plastic"
+      },
+      {
+        "host": "plasticranger.com",
+        "href": "https://plasticranger.com/polycarbonate-vs-acrylic/",
+        "anchor": "",
+        "context": "urcing requirements in Africa, South America, the Middle East, and Europe. [] Acrylic vs Plastic: What Is The Difference? ( www.shoppopdispla"
+      },
+      {
+        "host": "shoppopdisplays.com",
+        "href": "https://www.shoppopdisplays.com/blog/2024/01/29/acrylic-vs-plastic-what-is-the-difference/",
+        "anchor": "www.shoppopdisplays.com",
+        "context": "ustrating acrylic vs plastic concepts from Website screenshot for Polycarbonate VS Acrylic - acrylic vs plastic manufacturer\" style=\"max-width: 100%; height: auto; display: block;\" /> Acrylic vs Plastic: What Is The Difference? ( [www.shoppopdisplays.com] ) shopPOPdisplays is a leading manufacturer and supplier specializing in both stock and custom display solutions utilizing acrylic and a range of plastics. The company is recognized for its expertise in creating display boxes, pedestals, retail fixture"
+      },
+      {
+        "host": "sourcifychina.com",
+        "href": "https://www.sourcifychina.com/top-acrylic-manufacturers-compare/",
+        "anchor": "Sourcify",
+        "context": "ility, making them a strategic partner for purchasers in diverse regions, including Africa, South America, the Middle East, and Europe. Quick Comparison of Profiled Manufacturers Manufacturer Brief Focus Summary Website Domain [Sourcify] Global custom acrylic sheet and rod solutions. sourcifychina.com Plastic Ranger Transparent polymers for safety and"
+      },
+      {
+        "host": "plasticranger.com",
+        "href": "https://plasticranger.com/polycarbonate-vs-acrylic/",
+        "anchor": "Plastic Ranger",
+        "context": "acturer Brief Focus Summary Website Domain Sourcify Global custom acrylic sheet and rod solutions. sourcifychina.com [Plastic Ranger] Transparent polymers for safety and display. plasticranger.com Shop Pop Displays"
+      },
+      {
+        "host": "shoppopdisplays.com",
+        "href": "https://www.shoppopdisplays.com/blog/2024/01/29/acrylic-vs-plastic-what-is-the-difference/",
+        "anchor": "Shop Pop Displays",
+        "context": "/a> Global custom acrylic sheet and rod solutions. sourcifychina.com Plastic Ranger Transparent polymers for safety and display. plasticranger.com [Shop Pop Displays] Custom and stock acrylic/plastic display solutions. shoppopdisplays.com Essential Technical Properties and Trade Terminology for acrylic vs plastic Key Technical Properties: Acrylic vs. Plastic"
+      },
+      {
+        "host": "plasticranger.com",
+        "href": "https://plasticranger.com/what-is-acrylic-plastic/",
+        "anchor": "",
+        "context": "ics, Sourcing Trends, and Sustainability in the acrylic vs plastic Sector [] Market Overview &amp; Key Trends The acrylic versus plastic sector is characterized by dynamic and geographically varied market conditions. Global demand is driven by the versatility and"
+      },
+      {
+        "host": "wa.me",
+        "href": "https://wa.me/8615951276160",
+        "anchor": "Whatsapp",
+        "context": "r-item-9d50688\" href=\"/cdn-cgi/l/email-protection#384b4d4848574a4c786b574d4a5b515e417b50515659165b5755\" target=\"_blank\"> Envelope [Whatsapp] <div class=\"elementor-element elementor-element-1a70f6f elementor-widget elementor-widget-html\" data-id=\"1a70f6f\" data-element_type=\"widget\" data-e-type=\"widget\" data-settings=\"{&quot;"
+      }
+    ],
+    "bodyExcerpts": [
+      "Name Email Message Get Free Quote Acrylic vs Plastic for B2B Buyers: Smart Sourcing Introduction: Navigating the Global Market for acrylic vs plastic In today&#8217;s competitive global marketplace, the distinction between acrylic and other types of plastic is more than a technical detail—it is an essential consideration that shapes the performance, aesthetics, and cost-efficiency of countless B2B products across industries.",
+      "Understanding acrylic vs plastic Types and Variations Type Name Key Distinguishing Features Primary B2B Applications Brief Pros &amp; Cons for Buyers Acrylic (PMMA) Rigid, glass-like transparency, good UV resistance Displays, signage, premium packaging Pros: Excellent clarity, easy fabrication.",
+      "For buyers in regions with high sunlight exposure, such as Africa or the Middle East, sourcing UV-resistant acrylic is critical to prevent yellowing.",
+      "Medical &amp; Laboratory In medical facilities and laboratories, acrylic is commonly used for equipment guards, sample containers, and cleanroom partitions, thanks to its high transparency, chemical resistance, and ease of sterilization.",
+      "Automotive &amp; Transportation Acrylic and specialized plastics are integral to interior panels, light covers, and instrument clusters in vehicles.",
+      "Related Video: What is Acrylic Plastic? | Is it the same as Polycarbonate? | Acrylic Uses Strategic Material Selection Guide for acrylic vs plastic Analysis of Common Materials: Acrylic vs.",
+      "International Considerations: &#8211; Must comply with European standards like EN 16240 and flammability ratings such as UL94. &#8211; UV-stabilized grades are crucial for outdoor use in equatorial or desert climates. &#8211; In regions like South America, where security applications are a priority, polycarbonate&#8217;s strength can justify its higher cost. 3.",
+      "ASTM/EN Standards: Define performance testing methods (impact strength, optical clarity, etc.) for both acrylic and broader plastics.",
+      "In-Process Quality Control (IPQC): Inspects for defects during forming and assembly (e.g., bubbles in acrylic, warping in plastics).",
+      "Common Testing and Verification Methods Optical Clarity Tests: For acrylic, haze and transparency are measured with specialized tools."
+    ]
+  }
+]

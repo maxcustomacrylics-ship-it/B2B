@@ -1242,3 +1242,42 @@ Vercel 的文件系统是只读的，后台保存写不回这个文件 —— �
    （ACRYLITE / PLEXIGLAS 官方文档、ASTM D788、ISO 9001、IAPD 等）——违反 `SEO-RULES.md` §2.5 / §6.2。
 
 完整记录见 `SEO-Management/backlink-tracking.md` §6–§7。
+
+---
+
+### 2026-12-01：第二轮外链机会调研（只读，未改动网站）
+
+用户要求：**只找全新的站**（11-28 批次未联系过），**优先"买家指南里的正文引用"**。
+
+**类型**：内容策略 / 外链调研（无页面改动）
+**影响页面**：无 —— 全程只读
+**执行状态**：✅ 调研完成，未做任何提交/发送/改动
+
+| 项 | 结果 |
+|---|---|
+| 检查候选 | ~70 个域名，三轮过滤（出链引用习惯分类） |
+| 有效机会 | **13 条**（Tier A 6 / Tier B 4 / Tier C 3） |
+| 已提交外链 / 已发邮件 / 已付费 | **0 / 0 / 0** |
+| 已修改网站源码 | **0** |
+
+**核心结论**：主题匹配不能预测链接位，**能预测的是编辑的引用习惯**。本轮三条实证：
+1. `gdmrfoundation.com` 的买家指南**正文点名引用同行** `brandsignages.com` → 同行能给链接位，我们也能；
+2. `creatorsandmakers.com`（英国 POS 设计公司，买家非同行）只引权威源（Deloitte / ONS）→ 我们要包装成"数据源"而非"又一家厂"；
+3. `leadmachinery.net` 的买家指南有**"Spotlight on Potential … Manufacturers and Suppliers"** 节
+   + "10 Acrylic manufacturers in the World 2025" 名单，每条带描述性锚文本 → **最贴近目标形态的原型**，
+   且该站 6,574 篇文章中 221 篇相关，多篇带现成收录位。
+
+**显式剔除**：`sanait.com` / `sundayknight.com`（raw 分最高，ISO/ASTM 各 ×3，但**直接同行**，按 11-28 规则剔除）；
+`gmsindustries.com`（引用密度第一但渲染后 DOM 中 "acrylic" 出现 **0 次**）；
+`htnxt.com`（312 条外链全是自家多语言子域）；以及 11 个 403/520/522 无法取证的站（不编造证据）。
+
+**13 个候选页已逐一核验：当前无一条指向 maxcustomacrylics.com。**
+
+完整清单、证据原文、锚文本与外联角度见 `SEO-Management/backlink-opportunities.md` **§6-C**。
+原始证据快照：`audits/linking-opportunities/{new-prospects,link-slots,round3}-2026-12-01.json`。
+
+**建议的下一步（需你确认后才执行）**：
+1. 先补「可引用的具体内容」——公差表、板材等级对照、承重值、体积重报价拆解 —— 现在一个都没有；
+2. 锚文本统一走品牌名（`Max Custom Acrylics`），不用纯关键词锚；
+3. 只对 Tier A 前 3 条做低投入尝试，**不围绕 leadmachinery.net 批量投递、不付费**（SEO-RULES §4）；
+4. 之后用 `/acrylic-b2b:backlink-outreach` 出草稿（只存草稿，不发送）。

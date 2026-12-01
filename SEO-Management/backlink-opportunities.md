@@ -234,6 +234,160 @@
 
 ---
 
+# 6-C. 第二轮外链机会调研（2026-12-01）
+
+> 用户要求：**只找全新的站**（11-28 批次 11-28 未联系过的），**优先"买家指南里的正文引用"**。
+> 本轮核心发现：**主题匹配不能预测链接位 —— 能预测的是"编辑的引用习惯"。**
+> 判定方法：不数 `<a>` 总数（被导航/页脚自链淹没），而是数**指向其他域名**的链接，
+> 并区分**权威引用**（iso.org / astm.org / fda.gov / ons.gov.uk / deloitte.com / wikipedia）
+> 与社交噪音。截图存 `.work/linking-2026-12-01/shots/`。
+
+## 6-C.0 本轮工具链与局限
+
+| 项 | 情况 |
+|---|---|
+| SERP 来源 | WebSearch（默认后端）。**Bing 在本机被地理路由到中国**，`site:` 被忽略；DuckDuckGo 不可达 → 全部改用 WebSearch |
+| 页面取证 | Node 原生 fetch + headless Edge（`msedge --headless=new --screenshot`，**路径必须绝对**） |
+| 特殊通道 | `maxcustomacrylics.blogspot.com` 与 `kingscope.com` 本机直连不可达 → blogspot 走 `api.microlink.io` 代理取 Blogger 公开 feed |
+| 已检查候选 | 约 70 个域名（三轮），逐页抓取并分类出链 |
+| 有效机会 | **13 条**（Tier A 6 条 / Tier B 4 条 / Tier C 3 条），见下表 |
+| **已提交外链** | **0** |
+| **已发送邮件** | **0** |
+| **已修改网站源码** | **0** |
+
+---
+
+## 6-C.1 核心洞察：链接位由「引用习惯」决定，不是由「主题相关」决定
+
+三条实证（全部来自本轮实际抓取）：
+
+1. **会引用同行的买家指南 → 也会引用我们。**
+   `gdmrfoundation.com` 的 "How to choose the best sign fabrication provider in Kerala"
+   在正文里点名引用了 **brandsignages.com**（一家同行招牌厂，锚文本 `shop sign fabricators in Kochi`），
+   同时引用 Kerala 政府的许可流程页。**同行都给了链接位，我们也能要到。**
+
+2. **只引用权威机构 → 不会引用供应商，但我们可以「补位」。**
+   `creatorsandmakers.com`（英国 Kent 的 POS 设计公司，**买家不是同行**）的两条正文外链
+   全部是权威源：`deloitte.com`（锚文本 "Deloitte's Retail Industry Global Outlook"）、
+   `ons.gov.uk`（锚文本 "ONS retail sales data for January 2026"）。
+   它引用的是**数据**，不是厂商 —— 我们要把自己包装成"数据/材料来源"而不是"供应商"。
+
+3. **名录型榜单 = 明确的收录位（最好要的一种）。**
+   `leadmachinery.net` 的 "Acrylic vs Plastic for B2B Buyers" 一文有一节
+   **"Spotlight on Potential acrylic vs plastic Manufacturers and Suppliers"**，
+   正文列出 **"10 Acrylic manufacturers in the World 2025"**，每条 = 品牌名链接 + 100 字说明。
+   它的姊妹篇 "Top 10 Acrylic manufacturing China Products Compare 2025" 同样结构：
+   每条 = 品牌名链接 + **Product Details / Pros / Cons**。
+   **这就是我们要找的"买家指南里的正文引用"的原型。**
+
+> ⚠️ **反向验证同样重要**：raw `<a>` 计数会误导。
+> `htnxt.com` 的 312 条外链 **全部是自家多语言子域**；`clarwe.com` 的 4 条全是 `customerportal.clarwe.com`；
+> `pom-material.com` 的 2 条是 `livechat.com`。这些站**没有链接位**，主题再对口也没用。
+
+---
+
+## 6-C.2 Top 10 优先清单
+
+| # | 站点 / 页面 | 类型 | 分数 | 为什么排这里 |
+|---|---|---|---|---|
+| 1 | **leadmachinery.net** — "Acrylic vs Plastic for B2B Buyers: Smart Sourcing" | 买家指南 + 供应商点名节 | **4.8** | 正文有 "Spotlight on Potential acrylic vs plastic **Manufacturers and Suppliers**" 节 + "**10 Acrylic manufacturers in the World 2025**" 名单，每条带**描述性锚文本**（"Sourcify" / "Plastic Ranger" / "Shop Pop Displays"）。**未链接到我们** |
+| 2 | **leadmachinery.net** — "Top 10 Acrylic manufacturing China Products Compare 2025" | 买家指南 / 供应商名录 | **4.6** | 每条 = 品牌名链接 + **Product Details / Pros / Cons**，8 个亚克力厂已占位。结构 = 现成的收录位 |
+| 3 | **leadmachinery.net** — "Top Acrylic Manufacturers: Best Companies & Products" | 买家指南 / 名录 | **4.4** | 已列 iqsdirectory、metoree、custommadebetter、uvacrylic、tapplastics、acrilex —— 欧美厂与目录站都在里面，说明**非中国厂也能进** |
+| 4 | **leadmachinery.net** — "Top 10 Acrylic CNC Service Compare for buyer" | 买家指南 / 服务榜 | **4.2** | 10 个供应商位，已列 fictiv、rapiddone、rpproto、machiningtoday 等 CNC 服务商 |
+| 5 | **leadmachinery.net** — "Top 10 Acrylic machining Service Compare for buyer" | 买家指南 / 服务榜 | **4.2** | 同上，10 个位，已列 at-machining、cncfirst、etcnmachining、chinalasercuttingservice |
+| 6 | **gdmrfoundation.com** — "How to choose the best sign fabrication provider in Kerala" | 买家指南（引用同行） | **4.0** | **实证同行能被引用**：正文点名 brandsignages.com（锚文本 "shop sign fabricators in Kochi"）+ Kerala 政府 + ACP 供应商 + casemine |
+| 7 | **leadmachinery.net** — "4x8 Acrylic Sheet Price Guide: Costs, Factors & Buying Tips" | 买家指南（板材价格） | **3.8** | 只挂 1 个供应商（fastacrylic），空位明显；板材价格+厚度+UV 是我们的强项 |
+| 8 | **creatorsandmakers.com** — "Visual Merchandising Trends 2026: UK Retail Guide" | 买家指南（引用权威数据） | **3.6** | 英国 POS 设计公司（买家），2 条外链全是 Deloitte / ONS。引用习惯 = 引数据源。**我们要做数据源** |
+| 9 | **west-af.net** — "Retail display manufacturer guide: what to look for in 2026" | 买家指南（词条型引用） | **3.4** | 引用 en.wikipedia.org（锚文本 "retail display overview"）与 shopify.com（锚文本 "types of retail displays"）—— **用通俗词条做链接**，槽位宽松 |
+| 10 | **globetv.app** — "Custom Retail Display Stands: A Procurement Guide for Retail Buyers" | 买家指南（供应商引用） | **3.4** | "Globe TV Editorial Desk" 署名的采购指南，正文 **4 次引用供应商 zsguanyi.com**，锚文本全是描述性的（"Guanyi Display's cost guide" / "Guanyi Display's materials overview"）。**无赞助披露** |
+
+---
+
+## 6-C.3 完整机会表
+
+> `score` = 四维平均（相关性 / 语境契合 / 编辑上说得通 / 外联价值），1–5 分。
+> `evidence_snippet` = **实际抓到的页面原文**；`suggested_anchor` 与 `outreach_angle` = **我方提议**，两者严格分开。
+> **全部 13 个页面均已核验：当前没有一条指向 maxcustomacrylics.com。**
+
+| prospect_url | query_used | type | page_title | evidence_snippet | why_link_fits | suggested_anchor | outreach_angle | score |
+|---|---|---|---|---|---|---|---|---|
+| https://leadmachinery.net/acrylic-vs-plastic-for-b2b-buyers-smart-sourcing/ | `"acrylic vs plastic" buyer guide sourcing manufacturers suppliers compare` | 买家指南 + 供应商点名节 | Acrylic vs Plastic for B2B Buyers: Smart Sourcing | 正文小节标题 **"Spotlight on Potential acrylic vs plastic Manufacturers and Suppliers"**，说明文字："This section offers a look at a few manufacturers active in the 'acrylic vs plastic' market. This is a representative sample for illustrative purposes; B2B buyers must conduct their own extensive due diligence before any engagement." 随后条目 **"10 Acrylic manufacturers in the World 2025"**，已挂 `sourcifychina.com`（锚文本 "Sourcify"）、`plasticranger.com`（"Plastic Ranger"）、`shoppopdisplays.com`（"Shop Pop Displays"）；另引 `flacrylic.com`、`uvteco.com`。文中还写 "For buyers in regions with high sunlight exposure, such as Africa or the Middle East, sourcing UV-resistant acrylic is critical to prevent yellowing." | 这就是"买家指南里的正文引用"的原型：一节**点名的供应商名单**，每条带描述性锚文本 + 100 字能力说明。我们做的事（板材 + 定制加工 + 面向欧美交付 + 小批量起步）与已入榜的 3 家（板材商 / 透明聚合物商 / 现货展架商）**不重合** | `Max Custom Acrylics`（该名单的锚文本惯例是**品牌名**；若编辑倾向描述性则用 `custom acrylic fabrication for B2B buyers`） | 直接给一段可粘贴的英文条目草稿：**Product Details**（PMMA 板材 + CNC/激光/钻石抛光 + OEM/ODM，小批量起订）+ **Pros**（北美/欧洲交付、图纸驱动、可出公差与检验报告）+ **Cons**（小批量非现货、模具类不接）。**主动写好 Cons** —— 该名单每条都有 Cons，照格式填反而更容易过审 | **4.8** |
+| https://leadmachinery.net/top-acrylic-manufacturing-compare/ | `site:leadmachinery.net acrylic manufacturing compare top 10` | 买家指南 / 供应商名录 | Top 10 Acrylic manufacturing China Products Compare 2025 | 开头："Are you curious about where the best acrylic products come from? In this article, we'll explore the top acrylic manufacturing factories in China, highlighting their strengths, innovations, and what sets them apart." 之后逐条结构为 **"Product Details: … / Pros: … / Cons: …"**，已挂 UVACRYLIC™、Weacrylic、AP Acrylic（`apacrylic.com`）、Feilong Acrylic、`leimei.com.cn`、`immould.com`、`cplmaterial.com`、`ksacrylic.com` | 结构是现成的收录位：每家 = 品牌名链接 + 优缺点。我们以**英文市场 + 小批量 + OEM/ODM** 差异化，且它已经收了欧美与亚洲多家 | `Max Custom Acrylics` | 按它的 Pros/Cons 模板写好一整条（含 Cons：小批量起订、无现货库存、报价随图纸），一次成型 | **4.6** |
+| https://leadmachinery.net/top-10-acrylic-manufacturers/ | `site:leadmachinery.net top 10 acrylic manufacturers` | 买家指南 / 名录 | Top Acrylic Manufacturers: Best Companies & Product | 已挂 `iqsdirectory.com`（×2）、`us.metoree.com`、`custommadebetter.com`、`uvacrylic.com`、`tapplastics.com`、`acrilex.com` —— 锚文本为**裸域名**（"www.tapplastics.com"） | 该页列的是**欧美厂与工业目录站**（tapplastics、acrilex），说明收录标准不限于中国供应商 | `www.maxcustomacrylics.com` | 说明我们是面向美国/英国/加拿大/澳洲交付的定制亚克力加工方，并给出可核验的工厂参数申请收录 | **4.4** |
+| https://leadmachinery.net/top-acrylic-cnc-china-factory-products-compare/ | `site:leadmachinery.net acrylic cnc service compare` | 买家指南 / 服务榜 | Top 10 Acrylic CNC Service Compare for buyer | 10 个供应商位，已挂 `uvacrylic.com`、`at-machining.com`、`china-machining.com`、`cncfirst.com`、`weacrylic.com`、`rapiddone.com`、`boyiprototyping.com`、`machiningtoday.com`、`fictiv.com`、`rpproto.com` | 主题**就是亚克力 CNC 服务**，与我们的 `/en/services/cnc-machining` 完全同题 | `acrylic CNC machining service` | 提供亚克力 CNC 的**公差区间 + 刀具/装夹限制 + 适用场景**，以及与激光切割的取舍对照，作为该榜的技术依据 | **4.2** |
+| https://leadmachinery.net/top-acrylic-machining-china-factory-products-compare/ | `site:leadmachinery.net acrylic machining service compare` | 买家指南 / 服务榜 | Top 10 Acrylic machining Service Compare for buyer | 10 个供应商位，已挂 `at-machining.com`、`uvacrylic.com`、`cncfirst.com`、`etcnmachining.com`、`weacrylic.com`、`china-machining.com`、`chinalasercuttingservice.com`、`machiningtoday.com`、`fictiv.com`、`rpproto.com` | 同上；且该站**同时**收了 `chinalasercuttingservice.com` 与多家 CNC 厂，说明工艺分类的收录位是分开计的 | `acrylic CNC and laser cutting services` | 说明我们两种工艺**都在厂内自做**（不做外发），可省掉一道物流与验货环节 | **4.2** |
+| https://www.gdmrfoundation.com/how-to-choose-the-best-sign-fabrication-provider-in-kerala | `site:signage blog "how to choose" fabrication provider supplier guide` | 买家指南（引用同行） | How to choose the best sign fabrication provider in kerala | "Ask specifically whether CNC routing, laser cutting, and contour cutting are done in-house." ／ "Avoid untreated mild steel or thin acrylic bodies as the primary structure for outdoor signs; vendors sometimes push these for cost reasons, and they degrade quickly in Kerala's conditions." ／ "Standard acrylic yellows and hazes under prolonged sun exposure; UV-stabilised grades maintain clarity significantly longer." ／ "If vendor A quotes PVDF-coated ACP with IP65-rated modules and vendor B quotes a generic acrylic board with unrated LEDs, the price difference reflects a real quality difference, not vendor efficiency." ／ 正文外链：`brandsignages.com`（锚文本 "shop sign fabricators in Kochi"）、`lsgkerala.gov.in`、`vivaacp.com`、`casemine.com` | **关键实证**：这是一篇"怎么选供应商"的买家指南，**正文里点名引用了同行厂**（brandsignages.com）。说明这类"选择供应商"文章确实给供应商留链接位。文中反复问"哪些工艺在厂内自做""亚克力等级""UV 稳定"——正是我们的内容 | `acrylic display stand manufacturer` | 用一份"工艺是否厂内自做 + 板材等级 + UV 稳定剂"的对照表回应它的三处提问；不推销，只提供可直接引用的答案 | **4.0** |
+| https://leadmachinery.net/how-much-is-a-4x8-sheet-of-acrylic-guide/ | `site:leadmachinery.net acrylic sheet price guide 4x8` | 买家指南（板材价格） | 4x8 Acrylic Sheet Price Guide: Costs, Factors & Buying Tips | 全页仅 2 条外链：`fastacrylic.com`（1 条）+ wa.me（WhatsApp CTA）。空位明显 | 该文讲板材价格与影响因素，而**板材价 + 加工价的口径**我们能提供实数（我们同时做板材与加工）；当前只挂 1 家，空位充裕 | `acrylic sheet supplier` | 提供一个"板材价 = 板材 + 加工 + 边缘处理 + 运输"的报价拆解示例，说明为什么不能只比板材单价 | **3.8** |
+| https://www.creatorsandmakers.com/blog/visual-merchandising-trends-2026/ | `site:uk retail blog visual merchandising acrylic display trends 2026` | 买家指南（引用权威数据） | Visual Merchandising Trends 2026: UK Retail Guide | "Rather than flooding the entire store with uniform brightness, retailers are investing in targeted illumination: edge-lit acrylic panels, under-lit plinths and programmable LED systems that highlight specific products or zones." ／ 两条正文外链均为权威源：`deloitte.com`（锚文本 **"Deloitte's Retail Industry Global Outlook"**）、`ons.gov.uk`（锚文本 **"ONS retail sales data for January 2026"**） | 英国 POS 设计公司（**买家/服务商，非同行**），市场与我们重合。它引用的是**数据**，不是厂商 —— 我们要作为"数据/材料来源"出现，而不是"又一家厂" | `acrylic retail display fabrication` | 提供一份"边缘发光亚克力面板 vs 普通灯箱"的成本与照度对照数据，以及零售转化相关的可引用数字，供其延续"用数据说话"的写法 | **3.6** |
+| https://www.west-af.net/retail-display-manufacturer-guide-what-to-look-for-in-2026 | `"retail display manufacturer guide" what to look for 2026` | 买家指南（词条型引用） | Retail display manufacturer guide: what to look for in 2026 | 正文："…selecting a retail display manufacturer without format-specific experience is a risk many brands discover too late…" ／ "very low MOQs (under 20 units) in metal or wood almost always attract a small-batch premium of 25–40% above the standard cost bands above" ／ 外链：`en.wikipedia.org`（锚文本 **"retail display overview"**）、`shopify.com`（锚文本 **"types of retail displays"**） | 它用**通俗词条**做链接（维基 + Shopify 的"零售陈列类型"）—— 槽位宽松，不需要高门槛的权威背书。文章本身在讲"怎么选零售陈列厂"，与我们的目标页同题 | `custom acrylic retail display manufacturer` | 指出"亚克力小批量（<20 件）加价幅度低于金属/木"，用我们的实际报价区间回应它已经提出的论断 | **3.4** |
+| https://globetv.app/news/custom-retail-display-stands-a-procurement-guide-for-retail-buyers | `"custom retail display stands" procurement guide retail buyers` | 买家指南（供应商引用） | Custom Retail Display Stands: A Procurement Guide for Retail Buyers \| Globe TV | 正文引用 **4 次**供应商 `zsguanyi.com`，锚文本全为描述性："Guanyi Display's materials overview"、"custom display stand"、"Guanyi Display's cost guide"、"Guanyi Display"；文中写 "Before approving any acrylic design, confirm the fabrication approach and get the load rating in writing." ／ "Freight cost depends on destination, shipping mode, carton dimensions, and cubic weight. Any number I could put in a table here would be [an estimate]" ／ 页面**无赞助/付费披露**，署名 "Globe TV Editorial Desk" | 这是本轮**最贴近目标形态**的一条：媒体编辑部的采购指南，正文反复引用供应商且用描述性锚文本、不披露付费 | `custom acrylic display stand manufacturer` | 主动给出**承重值书面确认 + 按体积重报价**两样它明确说"想要但不敢写"的东西（体积重 vs 实际重），作为可引用的实操补充 | **3.4** |
+| https://www.ukpackchina.com/cosmetic-packaging-materials/ | `cosmetic packaging materials guide how to choose manufacturer` | 买家指南（引用权威） | Cosmetic Packaging Materials: Types & How to Choose | 正文："One caution worth stating plainly: a resin code is [not enough]" — 外链 `en.wikipedia.org`（锚文本 **"resin identification code"**）；"One last compliance note: whatever material you choose, the packaging still has to meet labeling and safety rules in your selling market. In the US, cosmetic labeling…" — 外链 `fda.gov`（锚文本 **"Fair Packaging and Labeling Act"**） | **该站自身是化妆品包装制造商（同行）**，但它引用的是权威法规与维基，不是同行 —— 说明它的编辑习惯是引规范。我们的 `/en/blog/acrylic-vs-petg-differences`、`/en/materials` 可作为"材料选择 + 合规"引用源 | `cast vs extruded acrylic for cosmetic packaging` | 提供树脂标识码（RIC #7 PMMA）在美国化妆品包装下的适用边界，以及亚克力在接触化妆品时的限制（酒精/清洁剂致雾、不可长期接触），避免我们踩合规红线 | **3.2** |
+| https://www.apexstoresolutions.com/news/sustainable-display-fixtures-a-strategic-guide-for-long-term-retail-excellence/ | `sustainable display fixtures strategic guide retail excellence` | 买家指南（可持续角度） | Sustainable Display Fixtures: A Strategic Guide for Long-Term Retail Excellence | "If you want to integrate sustainable display fixtures that minimize waste while maintaining high-end visual standards, let's explore how advanced materials like **recycled acrylic** can enhance your store's performance…" ／ "Work with manufacturing partners who demonstrate transparent sourcing—such as our use of **recycled acrylic** and precision engineering—to reduce production waste…" ／ 同站另有两篇买家指南：《How to Choose a Reliable Lipstick Display Manufacturer》《How Much Does a Custom Acrylic Lipstick Stand Cost?》 | 该站**正文外链为 0**（仅社交图标 + 多语言切换 + wa.me）→ **没有链接位**，但主题与我们的化妆品展架线完全吻合，且它在做"口红展示架"的采购/成本内容 | `custom acrylic lipstick display stands` | 只在它明确讨论再生亚克力来源时跟进，提供**可核验的再生料比例与文件**；本条优先级低，原因是该页无引用先例 | **2.8** |
+| https://mufeedpack.com/?p=5239 | `packaging blog 2026 guide UAE e-commerce packaging` | 买家指南（弱外链） | E-Commerce Packaging UAE: Complete 2026 Guide | 全页仅 2 条非社交外链：`maps.app.goo.gl`、`dividigital.ae` | 唯一非社交外链是一条**地图**链接 → 编辑几乎不引外部资料。主题（包装 vs 亚克力展架）也只是擦边 | — | 不建议 | **2.2** |
+| https://gmsindustries.com/feeds/blog/design-custom-product-inserts-packaging | `packaging inserts guide product insert design` | 买家指南（引用密度高但主题不符） | How to Design Custom Product Inserts for Packaging: Complete… | 7 条编辑引用：`pmc.ncbi.nlm.nih.gov`、`futuremarketinsights.com`、`fibrebox.org`、`ecoenclose.com`、`amcor.com`、`twosidesna.org` | **引用密度极高（比本轮任何一条都高），但主题是纸板/纸浆/泡沫内托，不是亚克力**。Edge 渲染后 DOM 共 381,951 字节，**"acrylic" 出现 0 次** → 无可贡献内容 | — | 不建议（**已剔除**，非低优先） | **2.0** |
+
+---
+
+## 6-C.4 显式剔除（附理由，避免以后重复踩）
+
+| 站点 | 剔除理由 |
+|---|---|
+| **sanait.com** | raw 分最高（9 条编辑外链，其中 **iso.org ×3、astm.org ×3**、wikipedia、ptonline）—— 但它是**直接同行**（定制亚克力展架与盒子制造商），按 11-28 规则剔除。**主页实测确认**：它与 sundayknight.com 互链的是页脚 "Trusted Partners" 区块，不是正文引用 |
+| **sundayknight.com** | 同上（"How to Choose an Acrylic Manufacturer: 9 Key Criteria"，唯一外链是 sanait.com） |
+| **gmsindustries.com** | 引用密度第一但 **acrylic 提及 0 次**，无可贡献内容 |
+| `htnxt.com` | 312 条外链 **全是自家多语言子域**（es./pt./ru./ar.），实际编辑外链 0 |
+| `clarwe.com` | 4 条外链全是 `customerportal.clarwe.com`（子域），编辑外链 0 |
+| `pom-material.com` | 2 条外链全是 `livechat.com` |
+| `apexstoresolutions.com` | 保留在表中但降级 —— 正文外链 0（社交 + 多语言切换） |
+| `acrylicedge.com`(520)、`glcncmachining.com`(403)、`lsrpf.com`(403)、`le-creator.com`(403)、`exlongplastics.com`(403)、`arxdisplay.com`(403)、`winpackprinting.com`(403)、`bioplasticsgroup.com`(522)、`rapid-protos.com` / `bayleaffm.com` / `hdcmfg.com` / `vdshowcase.com` / `crispsign.com` | HTTP 403/520/522 或连接失败 → **无法取证，按 skill 规则剔除，不编造证据** |
+| `luxeshowcases.com`、`bishopfixtures.com`、`partsmastery.com`、`alpine-mold.com`、`cherubox.com`、`packccp.com` | 抓取成功但**正文编辑外链 = 0**（全是导航/社交）→ 无链接位 |
+| `globetv.app` 整站 | 该篇采购指南是**孤例**：news-sitemap 111 个 URL 里只有这 1 篇与陈列相关，其余是泛新闻 → 只能作为**单次机会**，不是可复用的内容集群 |
+
+---
+
+## 6-C.5 结论与下一步（需你确认后才执行）
+
+1. **本轮最有价值的发现是一个站不是一个页**：`leadmachinery.net` 有 **6,574 篇文章**，
+   其中 221 篇与亚克力/塑料/CNC/展具相关，且**多篇带现成的供应商收录位**。
+   这类"批量买家指南 + 名录位"的模式，比 11-30 已投的 6 家更接近目标形态。
+
+2. **锚文本惯例是品牌名**：11-30 批次实测的名录页锚文本就是品牌名（`AcrylicFabWorks`），
+   本轮 leadmachinery 的榜单同样是裸域名或品牌名。
+   → 建议锚文本统一走 `Max Custom Acrylics` 或 `Max Custom Acrylics (acrylic display manufacturer)`，
+   **不要用** `acrylic display stand manufacturer` 这类纯关键词锚 —— 会显得像 SEO 投放。
+
+3. **必须先补的资产（与 11-30 的结论一致）**：这批机会要的不是"你好我们是厂家"，而是
+   **可引用的具体内容**——公差表、板材等级对照、承重值、体积重报价拆解、RIC 与美国化妆品合规边界。
+   我们现在**一个都没有**。建议顺序：先扩写工艺页与案例页 → 再做外联。
+
+4. **不推荐的方向**：`leadmachinery.net` 本身是工厂（无锡精 mach，6574 篇疑似批量生成的内容），
+   其榜单锚文本是裸域名，收录位可能是付费/互换性质。**链接本身真实存在**，但权重与稳定性存疑。
+   建议只做 1–2 个高质量条目的低投入尝试，**不要围绕它做批量投递**，
+   更不要付费（SEO-RULES §4 禁止购买外链）。
+
+5. **下一步 skill**：用 `/acrylic-b2b:backlink-outreach` 生成邮件草稿（**只存草稿，不发送**）。
+   建议先做 Tier A 的 3 条（leadmachinery 两篇 + gdmrfoundation）。
+
+---
+
+## 6-C.6 本轮执行记录
+
+| 项 | 值 |
+|---|---|
+| 执行日期 | 2026-12-01 |
+| 执行 skill | `linking-opportunities`（acrylic-b2b 限定版） |
+| 用户约束 | ① 优先"买家指南里的正文引用" ② 11-28 批次只找**全新的站** |
+| SERP 工具 | WebSearch（默认后端；Bing 不可用，DDG 不可达） |
+| 页面取证 | Node fetch + headless Edge 截图（`.work/linking-2026-12-01/shots/`） |
+| 检查候选 | ~70 个域名，三轮过滤 |
+| 有效机会 | 13 条（Tier A 6 / Tier B 4 / Tier C 3） |
+| **已提交外链** | **0** |
+| **已发送邮件** | **0** |
+| **已付费链接** | **0** |
+| **已修改网站源码** | **0** |
+
+---
+
 ## 7. 关联文件
 
 - `backlink-outreach-emails.md` —— 邮件草稿（不自动发送）
