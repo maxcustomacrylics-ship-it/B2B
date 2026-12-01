@@ -1359,3 +1359,72 @@ Vercel 的文件系统是只读的，后台保存写不回这个文件 —— �
 这一步**不需要先联系任何编辑**，且同时解锁 3 个链接位。
 
 完整清单见 `SEO-Management/backlink-slots-2026-12-01.md`。
+
+---
+
+### 2026-12-01：外链前置优化 —— 公司能力页 / 材料参考页 / 分类页正文 + 首次外部权威引用
+
+用户要求「那你按照你的想法先优化再挂外链」→ 先把落点页做厚，再去挂外链。
+登记见 `SEO-Management/internal-link-approved.md` **A-018 ~ A-024**。
+
+**类型**：内容扩写 + 内链增补 + 首次引入编辑性出站外链
+**执行状态**：✅ 源码已改并本地提交 `404f4e3` · ⏳ **未推送、未部署**
+**已发邮件 / 已提交外链**：**0 / 0**
+
+#### 为什么先改这三类页
+
+外链挂位的真正卡点不是对方，是我们自己的页面。上一轮体检（`backlink-slots-2026-12-01.md` §1）发现：
+leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"落地页，
+而 `/en/capabilities` 只有 **57 词**、`/en/manufacturing` **313 词**、`/en/materials` **239 词**、
+9 个分类页 **294–412 词**。同时**全站 176 个 URL 的编辑性出站外链为 0** ——
+编辑点进来看到一篇不引用任何外部来源的厂商页，最容易被判定为内容农场。
+
+#### 改动清单
+
+| # | 页面 | 词数 | 编辑性出站外链 | 新增 schema |
+|---|---|---|---|---|
+| 1 | `/en/manufacturing` | 313 → **1,232** | **4**（ASTM D788 / D638 / D883 / ISO 9001） | Service + BreadcrumbList |
+| 2 | `/en/materials` | 239 → **902** | **4**（ASTM D788 / eCFR 21 CFR 170 / 21 CFR 172 / Plexiglas） | Service + BreadcrumbList |
+| 3 | `/en/products/acrylic-displays-2` | 412 → **590** | — | — |
+| 4 | `/en/products/custom-acrylic-products` | 294 → **510** | — | — |
+| 5 | `/en/capabilities` | 57 → **197** | — | — |
+| 6 | `/en/contact` | — | — | — |
+| 7 | 9 个分类页 | 294–412 → +150~250 词正文 | — | — |
+
+**新增内容要点**
+
+- `/en/manufacturing`：6 道核心工艺（每道标注是否可路由到独立工艺页）、**5 行公差对照表**
+  （每道工艺的公差随链接指向对应工艺页）、3 行板材等级表、4 张 MOQ / 交期 / 报价卡片
+  （数值取自 `SUPPLY_POLICY`）、4 段质检流程、4 条标准引用（全部实测 HTTP 200）。
+- `/en/materials`：6 行 × 9 列材料参考表（密度 / 透光率 / 抗冲击 / 抗 UV / 耐热 / 耐化学 / 食品级 / 适用工艺）、
+  5 条使用限制（酒精与清洁剂侵蚀、UV 非永久、非食品级板不得食品接触、PC/PETG 不得激光切割、60–80 °C 使用温度）、
+  RIC #7 三角回收标识的正确解释（**代码标识聚合物，不等于食品接触合规**）、
+  FDA 21 CFR 170 / 172 与 Plexiglas 官方物性页引用。
+- 9 个分类页：每个分类新增 3 段分类级正文（150–250 词）+ 2 条相关工艺页链接 + 1 条 `/en/materials` 链接。
+- `/en/capabilities`：新增「What each process covers」区块，6 条工艺页链接 + `/en/manufacturing`、`/en/materials` 收口链接。
+- `/en/contact`：新增「While you wait for a reply」区块，5 条出站链接（产品 / 工艺 / 材料 / 案例 / 博客），
+  修掉 SEO-RULES §2.6「`/en/contact` 不能是单向 sink」。
+
+#### 顺带修掉的规则违反
+
+`/en/manufacturing` 此前链到 5 个 **301 目标** slug
+（`flame-polishing` / `silk-screen-printing` / `hot-bending` / `bonding` / `assembly` / `packaging`），
+违反 SEO-RULES §3.1 规则 5「链接目标不得已 301」→ 这 5 个工艺名现改为**纯文本**，不再生成链接。
+
+#### 验证
+
+- `npx tsc --noEmit` → 通过
+- `npm run build` → 通过
+- 67 个唯一内链目标 → **无死链、无 301**
+- 每个改动页 h1 唯一
+
+#### 待做（需用户授权）
+
+- ⏳ `git push origin master` → Vercel 自动部署（规则：不得自动部署网站）
+- ⏳ `node --env-file=.env.local scripts/apply-blog-references.mjs --apply`
+  —— 写入 5 篇核心博客的 References 区块与外部引用（**改的是线上生产数据**，
+  脚本已 dry run 通过，5/5 匹配；写库必须用 row 旧 slug，见 `BLOG_SLUG_RENAMES`）
+- ⏳ 提交 5 封外联（草稿见 `SEO-Management/backlink-outreach-2026-12-01.md`，**尚未发送**）
+
+> ⚠️ 本地 `.env.local` **没有** `RESEND_API_KEY`（生产站用 Vercel 上的 `111`），
+> 而泄露待删的 `896578` 不应拿来发第三方冷邮件 → 外联通道需用户决定（自建专用 key / 用户自己发 / 只走表单）。

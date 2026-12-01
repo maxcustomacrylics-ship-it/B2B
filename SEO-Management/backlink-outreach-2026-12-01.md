@@ -1,0 +1,444 @@
+# 外联草稿 — 2026-12-01（**草稿，未发送**）
+
+> 对应 `SEO-Management/backlink-slots-2026-12-01.md` 的 9 个可挂位（5 个站点）。
+> 参照 11-30 轮的教训：**11-30 发的是同行（acrylicfabworks / toplinktec / clearmaxpro /
+> kingscope / longwindisplay / apacrylic），6 封全部有服务端回执，0 转化** ——
+> 同行没有理由给链接位。本轮 5 个目标**都不是同行**，且都已被验证有"在买家指南里引用外部来源"的习惯。
+>
+> **状态：全部未发送。** 发送需用户明确授权（SEO-RULES §0：❌ 不得自动发送 outreach 邮件 /
+> ❌ 不得自动提交外链）。
+
+---
+
+## 0. 本轮与 11-30 的三个关键差异
+
+| | 11-30 | 12-01 |
+|---|---|---|
+| 目标类型 | 同行供应商站 | **买家指南型 / 媒体 / 采购方**（无利益冲突） |
+| 引用先例 | 未知 | **已验证**：gdmrfoundation 引同行 brandsignages；globetv 引供应商 4 次；leadmachinery 6 篇榜单各挂 8–10 家 |
+| 我们的落地页 | 薄（capabilities 57 词 / materials 239 词） | **已扩写**：manufacturing 1232 词 + 4 个标准引用；materials 902 词 + 4 个标准引用 |
+| 姿态 | 主动索取收录位 | **先给可引用内容**（公差表 / 板材等级 / 承重 / 体积重），再提链接 |
+
+> **姿态是本轮最重要的变量。** 11-30 的正文是"我们想被列进去"；
+> 12-01 的正文一律是"这是你可以直接引用的答案，顺带一提我们写了一份公开的完整版本"。
+
+---
+
+## 1. 统一签名与落点（随信附上，不算外链请求的一部分）
+
+```
+Max Custom Acrylics
+Custom acrylic manufacturing — Hefei, China
+info@maxcustomacrylics.com
+https://www.maxcustomacrylics.com/en/manufacturing
+```
+
+- 全部链接指向**站内**（含 `/en` 前缀），符合 SEO-RULES §3.1。
+- 我们**不在信里放裸域名**，锚文本由对方决定（见各封的建议锚文本）。
+
+---
+
+## 2. 逐封草稿
+
+### 2.1 leadmachinery.net — 5 个位（1 封信）
+
+- **收件人**：`info@leadmachinery.net`（其官网唯一公开邮箱）
+- **备用通道**：`https://leadmachinery.net/contact.html`
+- **影响的位**：
+  1. `/acrylic-vs-plastic-for-b2b-buyers-smart-sourcing/` — "Spotlight on Potential acrylic vs plastic Manufacturers and Suppliers" → "10 Acrylic manufacturers in the World 2025"
+  2. `/top-acrylic-manufacturing-compare/` — "Top 10 Acrylic manufacturing China Products Compare 2025"（每条 Product Details / Pros / Cons）
+  3. `/top-10-acrylic-manufacturers/` — "Top Acrylic Manufacturers: Best Companies & Products"
+  4. `/top-acrylic-cnc-china-factory-products-compare/` — "Top 10 Acrylic CNC Service Compare for buyer"
+  5. `/top-acrylic-machining-china-factory-products-compare/` — "Top 10 Acrylic machining Service Compare for buyer"
+  6. （附带）`/how-much-is-a-4x8-sheet-of-acrylic-guide/` — "4x8 Acrylic Sheet Price Guide"（全页仅 1 个供应商位）
+
+- **对方已有内容（我们逐条读过）**：
+  - "10 Acrylic manufacturers in the World 2025" 已列 `sourcifychina.com`（Sourcify）、`plasticranger.com`（Plastic Ranger）、`shoppopdisplays.com`（Shop Pop Displays），每条带 100 字说明
+  - "Top 10 Acrylic manufacturing China Products Compare 2025" 逐条结构为 "Product Details / Pros / Cons"，已列 UVACRYLIC、Weacrylic、AP Acrylic、Feilong Acrylic 等
+  - "Top Acrylic Manufacturers" 已列 iqsdirectory、metoree、custommadebetter、uvacrylic、tapplastics、acrilex —— 欧美厂与目录站都在里面
+  - "Top 10 Acrylic CNC Service Compare for buyer" 已列 fictiv、rapiddone、rpproto、machiningtoday、at-machining、china-machining、cncfirst、weacrylic、boyiprototyping
+  - "Top 10 Acrylic machining Service Compare for buyer" 已列 etcnmachining、chinalasercuttingservice 等
+  - 正文另有一句："For buyers in regions with high sunlight exposure, such as Africa or the Middle East, sourcing UV-resistant acrylic is critical to prevent yellowing."
+
+- **建议锚文本**：`Max Custom Acrylics`（该站榜单惯例 = 品牌名 / 裸域名）
+- **我们的落点**：`/en/manufacturing`（新增：工艺→公差对照表、板材等级表、MOQ/交期表、四段质检流程）
+
+**正文草稿**
+
+```text
+Subject: A data set your acrylic buyer guides could cite — plus a listing request
+
+Hi Lead team,
+
+I read "Acrylic vs Plastic for B2B Buyers: Smart Sourcing" and the section
+"Spotlight on Potential acrylic vs plastic Manufacturers and Suppliers" — in
+particular the way each entry pairs a one-line "Focus Summary" with the domain
+link. That structure is more useful to a buyer than a ranked list, and it is why
+your guide reads differently from most pages on this topic.
+
+Two things, and the first one does not need anything from you.
+
+1) A citable figure set. Your guide says: "For buyers in regions with high
+sunlight exposure, such as Africa or the Middle East, sourcing UV-resistant
+acrylic is critical to prevent yellowing." We publish the process data behind
+that kind of statement — the tolerance each process actually holds, the cast vs
+extruded trade-off, the material limits that get a part rejected at the buyer's
+site, and our QC gates from sheet to carton. It is written up openly at
+https://www.maxcustomacrylics.com/en/manufacturing
+
+If any of it is useful as a reference for the guide, please cite it. There is no
+condition attached — if it is useful, link it; if it is not, ignore this
+paragraph entirely.
+
+2) A listing request. Your "10 Acrylic manufacturers in the World 2025" list
+currently profiles three suppliers: Sourcify (material), Plastic Ranger
+(transparent polymers) and Shop Pop Displays (custom and stock acrylic). We sit
+in a different category again — we are a fabricator, not a sheet supplier, and
+not a stocked-display seller. We make custom acrylic parts to a buyer's drawing
+(laser cutting, CNC machining, diamond edge polishing, UV printing, solvent
+bonding and assembly, all in-house), from one piece upwards, shipping to the
+US, UK, Canada, Australia and Europe.
+
+If that category belongs in the list, we would like to be in it, linking to the
+page above. If the list is deliberately limited to material and catalogue
+suppliers, please ignore this part — no explanation needed.
+
+A note on why we are asking you directly rather than sending a form: your
+"Product Details / Pros / Cons" format in "Top 10 Acrylic manufacturing China
+Products Compare 2025" is the part we most want to be able to fill in
+correctly, so the entry we would send is written in exactly that shape.
+
+Thanks for reading,
+
+Max Custom Acrylics
+Custom acrylic manufacturing — Hefei, China
+info@maxcustomacrylics.com
+https://www.maxcustomacrylics.com/en/manufacturing
+```
+
+> **诚实备注**：该站 6,574 篇文章疑似批量生成，榜单锚文本是裸域名，收录位可能带付费/互换性质。
+> 因此**只发这一封、不要围绕它批量投递、绝不付费**（SEO-RULES §4）。
+> 一封信同时覆盖 5 个位，是成本最低的试探。
+
+---
+
+### 2.2 globetv.app — 1 个位
+
+- **通道**：`https://globetv.app/contact`（表单有 **"Editorial enquiry"** 选项）
+  - 字段：Name(选填) / Email(必填) / Request type / Subject(必填) / Message(必填)
+  - ⚠️ 页面自带说明："Email forwarding is currently disabled unless configured by the
+    administrator." —— 消息进他们的后台面板，需管理员查看。**这一点要如实告诉用户**。
+- **影响的位**：`/news/custom-retail-display-stands-a-procurement-guide-for-retail-buyers`
+- **对方已有内容**：
+  - 署名 "Globe TV Editorial Desk"，标题 "Custom Retail Display Stands: A Procurement Guide for Retail Buyers"
+  - 正文 **4 次**引用供应商 `zsguanyi.com`，锚文本全为描述性：
+    "Guanyi Display's materials overview" / "custom display stand" / "Guanyi Display's cost guide" / "Guanyi Display"
+  - "Before approving any acrylic design, confirm the fabrication approach and get the load rating in writing."
+  - "Freight cost depends on destination, shipping mode, carton dimensions, and cubic weight. Any number I could put in a table here would be [an estimate]"
+  - **无赞助/付费披露**
+- **建议锚文本**：`custom display stand`（描述性，照该文惯例）
+- **我们的落点**：`/en/products/acrylic-cosmetic-display-rack`（2,177 词，22 处数字规格）或
+  `/en/products/acrylic-displays-2`（已补正文至 590 词）
+
+**正文草稿**
+
+```text
+Name: Max Custom Acrylics
+Email: info@maxcustomacrylics.com
+Request type: Editorial enquiry
+Subject: Two answers for the procurement guide — the load rating and the freight calculation
+
+Hello Globe TV Editorial Desk,
+
+"Custom Retail Display Stands: A Procurement Guide for Retail Buyers" is one of
+the more useful procurement pieces I have read on retail display stands,
+particularly two lines in it:
+
+"Before approving any acrylic design, confirm the fabrication approach and get
+the load rating in writing."
+
+and
+
+"Freight cost depends on destination, shipping mode, carton dimensions, and
+cubic weight. Any number I could put in a table here would be [an estimate]."
+
+Both are the right questions, and both are usually where a buyer's cost
+estimate goes wrong. We manufacture custom acrylic, so we can answer them
+directly rather than in the abstract.
+
+On load rating: we issue the load rating for the specific design in writing
+before production, with the fixture geometry and the fixings stated, not a
+generic figure for the material.
+
+On freight: the number that surprises buyers is usually the difference between
+volumetric weight and actual weight. An acrylic display is light but bulky, so
+the freight bill is often decided by the carton dimensions rather than what is
+inside it. We send our export packing dimensions with the quote for exactly
+that reason.
+
+We have written both up in more detail — our manufacturing capability page,
+including the tolerance each process actually holds and the QC gates from sheet
+to carton, is public at
+https://www.maxcustomacrylics.com/en/manufacturing
+
+Would either of those be useful to cite in the guide? If so, the acrylic
+display stand page is here:
+https://www.maxcustomacrylics.com/en/products/acrylic-displays-2
+
+We are a fabricator rather than an editorial outlet, so I would understand
+perfectly if the answer is no. Happy to send the underlying figures in whatever
+form is most useful for your readers either way.
+
+Thanks for the guide — it is the kind of piece that makes the category easier
+to buy from.
+
+Best regards,
+Max Custom Acrylics
+Custom acrylic manufacturing — Hefei, China
+info@maxcustomacrylics.com
+```
+
+---
+
+### 2.3 gdmrfoundation.com — 1 个位
+
+- **收件人**：`info@gdmrfoundation.com`（该站**没有联系表单**，只有这个邮箱）
+- **影响的位**：`/how-to-choose-the-best-sign-fabrication-provider-in-kerala`
+- **对方已有内容**（原文摘录）：
+  - "Ask specifically whether CNC routing, laser cutting, and contour cutting are done in-house."
+  - "Avoid untreated mild steel or thin acrylic bodies as the primary structure for outdoor signs; vendors sometimes push these for cost reasons, and they degrade quickly in Kerala's conditions."
+  - "Standard acrylic yellows and hazes under prolonged sun exposure; UV-stabilised grades maintain clarity significantly longer, which preserves the illuminated appearance of glow signs and channel letters over time."
+  - "If vendor A quotes PVDF-coated ACP with IP65-rated modules and vendor B quotes a generic acrylic board with unrated LEDs, the price difference reflects a real quality difference, not vendor efficiency."
+  - 正文外链：`brandsignages.com`（锚文本 "shop sign fabricators in Kochi"）、`lsgkerala.gov.in`（许可流程）、`vivaacp.com`（PVDF 涂层 4mm ACP）、`casemine.com`
+- **为什么这个位最值得做**：**这是本轮唯一的"同行被引用"实证** —— 一篇"怎么选供应商"的买家指南，
+  正文点名引用了同行厂 brandsignages.com。说明这类文章确实给供应商留位置。
+- **建议锚文本**：`acrylic display stand manufacturer`
+- **我们的落点**：`/en/blog/a-complete-guide-to-acrylic-cutting-methods`（2,843 词 / 13 处数字规格，
+  已补 ASTM D788 / D883 / D638 引用）或 `/en/materials`
+
+**正文草稿**
+
+```text
+Subject: The three checks in your Kerala guide — our answers
+
+Hi GDMR team,
+
+"How to choose the best sign fabrication provider in Kerala" asks three
+questions that decide whether a quote is comparable, and all three are questions
+a supplier can answer in writing:
+
+"Ask specifically whether CNC routing, laser cutting, and contour cutting are
+done in-house."
+
+"Standard acrylic yellows and hazes under prolonged sun exposure; UV-stabilised
+grades maintain clarity significantly longer."
+
+and
+
+"If vendor A quotes PVDF-coated ACP with IP65-rated modules and vendor B quotes
+a generic acrylic board with unrated LEDs, the price difference reflects a real
+quality difference, not vendor efficiency."
+
+We manufacture acrylic and answer each of them directly:
+
+- In-house: laser cutting, CNC machining, diamond edge polishing, UV printing
+  and solvent bonding all run in our own factory. Nothing is sub-contracted
+  out, which is also why we can state the tolerance each process holds rather
+  than a single tolerance for the whole part.
+- Acrylic grade: UV-stabilised grade is what we specify for anything that sees
+  daylight. Standard PMMA yellows unevenly while the print stays crisp, which
+  is the worst-looking failure mode on a sign.
+- Comparability: we state the tolerance, the board grade and the edge finish on
+  the quote, so a quote can be compared like for like instead of like for vague.
+
+We have written the underlying detail up openly — the process data, the board
+grades and the limits that get a part rejected — here:
+https://www.maxcustomacrylics.com/en/materials
+
+and the cutting-process comparison here:
+https://www.maxcustomacrylics.com/en/blog/a-complete-guide-to-acrylic-cutting-methods
+
+If either is useful to cite in the guide, we would be glad for you to. If it is
+not, no problem at all — the point was that the answers are available.
+
+We noticed your guide already references other suppliers by name, so if you
+would rather list a fabricator than only link a reference, our capability page
+is the one to point at:
+https://www.maxcustomacrylics.com/en/manufacturing
+
+Best regards,
+Max Custom Acrylics
+Custom acrylic manufacturing — Hefei, China
+info@maxcustomacrylics.com
+```
+
+> **市场匹配度备注**：该站读者在 Kerala。我们的定位是"面向欧美交付 + 小批量 + 图纸驱动"，
+> 匹配度中等。**这是机制验证位，不是流量位** —— 拿它来验证"买家指南型文章愿不愿意引用我们"，
+> 而不是指望带来订单。
+
+---
+
+### 2.4 creatorsandmakers.com — 1 个位
+
+- **收件人**：待定 —— 该站从本机**连不通**（HTTP 000，多次重试失败），
+  需改用 headless Edge 抓首页导航找邮箱/联系页，或换网络环境重试
+- **影响的位**：`/blog/visual-merchandising-trends-2026/`
+- **对方已有内容**：
+  - "Rather than flooding the entire store with uniform brightness, retailers are investing in targeted illumination: edge-lit acrylic panels, under-lit plinths and programmable LED systems that highlight specific products or zones."
+  - 两条正文外链**全是权威源**：`deloitte.com`（锚文本 "Deloitte's Retail Industry Global Outlook"）、`ons.gov.uk`（锚文本 "ONS retail sales data for January 2026"）
+- **为什么值得做**：**英国 POS 设计公司（买家，不是同行）**，市场与我们完全重合。
+  它的引用习惯是"引数据源"。所以我们的姿态必须是**数据源**，不是"又一家厂"。
+- **建议锚文本**：`acrylic retail display fabrication`
+- **我们的落点**：`/en/projects/retail-chain-display-system`（1,676 词，全国连锁陈列系统 rollout 案例）
+
+**正文草稿（收件人待补）**
+
+```text
+Subject: A number for the edge-lit acrylic panel paragraph in your 2026 trends guide
+
+Hi [Name],
+
+"Visual Merchandising Trends 2026: UK Retail Guide" is the piece I would expect
+a retailer to actually keep open, because it treats visual merchandising as a
+lighting and zoning decision rather than a fixture decision.
+
+One line in particular:
+
+"Rather than flooding the entire store with uniform brightness, retailers are
+investing in targeted illumination: edge-lit acrylic panels, under-lit plinths
+and programmable LED systems that highlight specific products or zones."
+
+That is also where the cost argument usually breaks down, and it is where we
+have something concrete to offer. Edge-lit acrylic panels are not a lighting
+product with an acrylic frame — the light guide, the diffuser and the panel
+thickness are one optical decision, and getting the panel wrong makes the
+lighting hardware look wrong.
+
+We build these as a fabricator, so we work from the panel outward: board grade,
+edge finish, the light guide geometry, and the resulting cost per lit shelf.
+Our retail rollout case, which covers how a chain specified and rolled out a
+display system across stores, is here:
+https://www.maxcustomacrylics.com/en/projects/retail-chain-display-system
+
+and the underlying process and tolerance data here:
+https://www.maxcustomacrylics.com/en/manufacturing
+
+You cite Deloitte and ONS as sources in the guide, so I assume the standard you
+are working to is data you can point a reader at. If the figures above are
+useful to cite in that way, we would be glad for you to. If they are not
+useful, please ignore this — no pitch attached.
+
+We are a custom acrylic manufacturer in China shipping to the UK, and the reason
+I am writing rather than your standard supplier is that this is a technical
+question rather than a catalogue one.
+
+Best regards,
+Max Custom Acrylics
+Custom acrylic manufacturing — Hefei, China
+info@maxcustomacrylics.com
+```
+
+---
+
+### 2.5 west-af.net — 1 个位
+
+- **收件人**：待定 —— `/contact/30.html` 从本机返回 **403**（Edge 取到 1045 字节，应为拦截页）。
+  需换 User-Agent / 换网络环境，或走其 WhatsApp（`api.whatsapp.com`，页面上有）
+- **影响的位**：`/retail-display-manufacturer-guide-what-to-look-for-in-2026`
+- **对方已有内容**：
+  - "…selecting a retail display manufacturer without format-specific experience is a risk many brands discover too late…"
+  - "very low MOQs (under 20 units) in metal or wood almost always attract a small-batch premium of 25–40% above the standard cost bands above"
+  - 外链：`en.wikipedia.org`（锚文本 "retail display overview"）、`shopify.com`（锚文本 "types of retail displays"）
+- **注意其锚文本惯例**：**用通俗词条**（"retail display overview"、"types of retail displays"），
+  不是品牌名。所以我们的锚文本也应是通俗词 —— 这与 leadmachinery 的惯例相反，
+  **同一批页面不要用同一个锚**（11-30 §6-B.7 的结论）。
+- **建议锚文本**：`types of acrylic retail displays`
+- **我们的落点**：`/en/products/acrylic-retail-shelves`（2,168 词 / 22 处数字规格）
+
+**正文草稿（收件人待补）**
+
+```text
+Subject: The acrylic answer to your small-batch MOQ paragraph
+
+Hi [Name],
+
+"Retail display manufacturer guide: what to look for in 2026" states the point
+about format experience better than most pages on this subject:
+
+"selecting a retail display manufacturer without format-specific experience is
+a risk many brands discover too late"
+
+and
+
+"very low MOQs (under 20 units) in metal or wood almost always attract a
+small-batch premium of 25–40% above the standard cost bands above"
+
+Acrylic is the exception to that rule, and it is worth being precise about
+why, because the exception has limits.
+
+Where acrylic does not behave like metal or wood: sheet goods are bought by
+area, not by volume of material, so a small run is not paying for a whole
+extrusion die or a kiln. A display run of 20 pieces in acrylic does not carry
+the same small-batch penalty as the same run in metal, because the material
+cost scales with area used rather than with a minimum melt quantity.
+
+Where the exception stops: acrylic is not a structural material. Over a long
+span it deflects where a metal frame would not, so a wide acrylic shelf still
+needs either a deeper section or a supporting frame. And acrylic cannot be
+assembled the way a metal fixture can — the joint is solvent bonded, which
+means flatness at assembly is a process question, not a fitting one.
+
+We make custom acrylic display systems and publish the process detail behind
+it — board grades, the tolerance each process holds, and the assembly and QC
+gates — here:
+https://www.maxcustomacrylics.com/en/manufacturing
+
+If that is useful to cite in the guide, the acrylic retail shelf page is here:
+https://www.maxcustomacrylics.com/en/products/acrylic-retail-shelves
+
+No pitch attached — if the acrylic numbers are not what you need for the guide,
+there is nothing to reply to.
+
+Best regards,
+Max Custom Acrylics
+Custom acrylic manufacturing — Hefei, China
+info@maxcustomacrylics.com
+```
+
+---
+
+## 3. 本轮口径
+
+| 项 | 值 |
+|---|---|
+| 目标站点 | 5 个（对应 9 个链接位） |
+| 草稿完成 | 5 / 5 |
+| **已发送** | **0** |
+| **已提交表单** | **0** |
+| **已付费** | **0** |
+| 已修改网站源码 | 5 个页面（已本地 commit `404f4e3`，**未推送**） |
+| 已写生产博客正文 | **0**（脚本已备好，等授权） |
+
+### 发送前必须先完成的两件事
+
+1. **部署**（`git push origin master` → Vercel）—— 否则信里链接到的
+   `/en/manufacturing`（1,232 词）与 `/en/materials`（902 词）仍是旧的薄页，
+   对方点进去看到的是 313 词 / 239 词，内容撑不住"请你引用"这句话。
+2. **写入 5 篇博客正文的外部引用**（`scripts/apply-blog-references.mjs --apply`）——
+   否则 `/en/blog/a-complete-guide-to-acrylic-cutting-methods` 等仍是无外部引用的旧文，
+   与信里"we publish the process data"不一致。
+
+### 通道与风险
+
+| 站点 | 通道 | 风险 |
+|---|---|---|
+| leadmachinery.net | 邮件 `info@leadmachinery.net` | 批量生成内容站，收录位可能付费性质 → **只发 1 封，不批量，不付费** |
+| globetv.app | 联系表单（选 "Editorial enquiry"） | 站点自述"邮件转发已禁用"，消息进其后台 → **可能无人查看** |
+| gdmrfoundation.com | 邮件 `info@gdmrfoundation.com` | 读者在 Kerala，市场匹配中等 → 机制验证位 |
+| creatorsandmakers.com | 邮件（**收件人待补**，站点本机连不通） | 未定 |
+| west-af.net | 待定（**403**，需换环境） | 未定 |
+
+> ⚠️ **邮件发送通道目前不可用**：本地 `.env.local` **没有** `RESEND_API_KEY`（生产站用 Vercel 上的 `111`），
+> 而被泄露的 `896578` 是待删除的 key，**不应拿它发第三方冷邮件**（会污染审计线索，且 `noreply@` 发件人不适合外联）。
+> → 需用户决定：① 给本地配置一个专用发信 key；② 由用户自己从 `info@maxcustomacrylics.com` 发出；
+> ③ 只走对方的联系表单（globetv）。
