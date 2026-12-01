@@ -74,11 +74,21 @@ function stripHtml(html: string): string {
 }
 
 export async function GET() {
+  // Names only — never values. This answers "is the variable set, and under
+  // what name?" without leaking a secret into a public response.
+  const resendVars = Object.keys(process.env)
+    .filter((k) => k.startsWith("RESEND"))
+    .sort();
+
+  const missing: string[] = [];
+  if (!process.env.RESEND_API_KEY) missing.push("RESEND_API_KEY");
+  if (!process.env.RESEND_WEBHOOK_SECRET) missing.push("RESEND_WEBHOOK_SECRET");
+
   return NextResponse.json({
     ok: true,
-    configured: Boolean(
-      process.env.RESEND_API_KEY && process.env.RESEND_WEBHOOK_SECRET,
-    ),
+    configured: missing.length === 0,
+    missing,
+    resendVars,
   });
 }
 
