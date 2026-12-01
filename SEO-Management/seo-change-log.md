@@ -1218,3 +1218,27 @@ Vercel 的文件系统是只读的，后台保存写不回这个文件 —— �
 4. 三个链接段选中的条目在页面上渲染为真链接（`<a href="/en/products/...">`）
 5. 不执行 SQL 时，后台保存正文会明确报错「case_documents 表不存在」，
    **不会静默丢数据**
+
+### 2026-12-01：外链实测盘点（只读核验，未改动网站）
+
+用户要求「验证网站挂了多少条外链」。**只抓取、只记录，未做任何提交或改动。**
+
+| 方向 | 实测结果 |
+|---|---|
+| 入站（指向本站） | **46 条，引用域 1 个** —— 全部来自自有 `maxcustomacrylics.blogspot.com`（14 篇，每篇 2–7 条） |
+| 第三方入站 | **0** —— 17 个候选页 + 8 个站首页/sitemap 全查，零命中 |
+| 出站 | 177 条外部链接，**全部是 `wa.me` WhatsApp CTA**；编辑性外链 **0** |
+| 站内链接 | 6,805+ |
+| 覆盖 | sitemap 全部 176 个 URL，176/176 抓取成功 |
+| 社交 / `sameAs` | 无 |
+
+新增脚本：`scripts/verify-backlinks.mjs`（第三方页查入站）、
+`scripts/audit-outbound-links.mjs`（递归出站）、`scripts/audit-outbound-all.mjs`（sitemap 全量出站）。
+
+**两个需要用户决策的发现**：
+1. blogspot 14 篇与主站 `/en/blog` 文章**一一对应**（重复内容）——
+   建议加 `canonical` 指向主站 或 blogspot 全站 `noindex`（可同时做）。
+2. 全站 **0 条编辑性出站外链**，博客/技术页未引用任何权威来源
+   （ACRYLITE / PLEXIGLAS 官方文档、ASTM D788、ISO 9001、IAPD 等）——违反 `SEO-RULES.md` §2.5 / §6.2。
+
+完整记录见 `SEO-Management/backlink-tracking.md` §6–§7。
