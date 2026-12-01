@@ -1428,3 +1428,32 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
 
 > ⚠️ 本地 `.env.local` **没有** `RESEND_API_KEY`（生产站用 Vercel 上的 `111`），
 > 而泄露待删的 `896578` 不应拿来发第三方冷邮件 → 外联通道需用户决定（自建专用 key / 用户自己发 / 只走表单）。
+
+---
+
+### 2026-12-01：外联执行通道（脚本层，无页面改动）
+
+**类型**：工具 / 外联准备
+**执行状态**：✅ 脚本已写并本地提交 `efd628d` · ⏳ **未发送任何邮件、未提交任何表单**
+
+| 文件 | 内容 |
+|---|---|
+| `scripts/send-outreach.mjs`（新增） | 从 `SEO-Management/backlink-outreach-2026-12-01.md` 的代码块读正文（**文档是唯一副本**），拆 `Subject:`，走 Resend HTTP API 发送，结果写 `send-log.json`。默认 dry run，`--apply` 才发，支持 `--only 2.4` 单发 |
+| `SEO-Management/outreach-2026-12-01/globetv-editorial-enquiry.json`（新增） | globetv.app 联系表单的字段载荷（category=`editorial`） |
+| `scripts/link-opps-submit.py`（改） | 见下 |
+
+**`link-opps-submit.py` 的四处补强**（globetv.app 的表单是 React 渲染 + 算术安全题 + 必勾同意框）
+
+1. `__pickForm` 现在按 **`id`** 匹配（此前只按 `name`）。
+   该表单的 input 只有 `id`（`contact-email` 等）没有 `name`，
+   不改的话 `hosts` 为空 → 回退 `forms[0]` → **选中页首的搜索框**而不是联系表单。
+   已实测：改前选中 search，改后正确选中 contact form。
+2. 新增 `GENERIC_CAPTCHA_JS` —— 读取页面自己渲染的算术安全题（实测读到 `8 + 3 = ?`），
+   复用既有 `solve_quiz()`。**解不出来的题报出来，不猜**（沿用原脚本原则）。
+3. `FILL_JS` 增加**必勾同意框**自动勾选：只勾可见且 `required` 的 checkbox，
+   隐藏的不碰（honey pot 特征）。
+4. 新增 `INSTALL_NET_JS` / `NET_LOG_JS` —— 记录页面自己的 fetch/XHR 响应体，
+   **以服务端返回体作为"真的发出去了"的证据**。
+   理由：React 表单可能在接口失败时照样渲染 thank you，只看页面文字会误判。
+
+**dry run 结果**：4 封邮件正文全部正确解析（2393 / 2135 / 2469 / 1869 字符），收件人、标题、发件人正确。
