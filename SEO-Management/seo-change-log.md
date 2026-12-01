@@ -1108,3 +1108,17 @@ text/plain 附件，内容含 marker `attachment-check-7f3a9c`）。
 - ⚠️ 换 key 的坑：**新 key 必须 `full_access`**。`sending_access` 读不了入站正文
   和附件（`emails.receiving.get` / `attachments.get` 会 401 `restricted_api_key`），
   降级会让入站转发静默死掉。
+
+### 2026-12-01 补充：apex SPF 已添加；泄露的 API key 未删
+
+- **apex SPF 已加**（用户操作）：`TXT @  v=spf1 include:amazonses.com ~all`
+  - 8.8.8.8 与 1.1.1.1 均已解析到（两值共存：SPF + google-site-verification，互不干扰）
+  - SPF 链核查：`include:amazonses.com` → `amazonses.com` 自己的记录是**扁平 ip4 列表 + `-all`**，
+    无嵌套 include → DNS 查询次数 1 次，远低于 10 次上限 → 不会 permerror
+  - 域名状态复核：`maxcustomacrylics.com | verified`，capabilities `sending/receiving` 均 enabled
+  - 加 SPF 后历史发送结果无变化（最新的转发件仍 `delivered`）
+- ⚠️ **泄露的 key `896578`（id `d5cec9f1`）用户未删除，仍处于有效状态。**
+  - 该 key 权限为 `full_access`（可增删 key / 改域名 / 读全部入站邮件），
+    且明文存在于对话记录中 —— **泄露风险尚未消除**。
+  - 生产用的是 `111`（id `18b7940c`），未泄露，不受影响。
+  - 处置方法见 `SEO-Management/resend-key-and-spf-runbook.md` 第 1 节。
