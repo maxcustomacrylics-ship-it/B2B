@@ -1281,3 +1281,48 @@ Vercel 的文件系统是只读的，后台保存写不回这个文件 —— �
 2. 锚文本统一走品牌名（`Max Custom Acrylics`），不用纯关键词锚；
 3. 只对 Tier A 前 3 条做低投入尝试，**不围绕 leadmachinery.net 批量投递、不付费**（SEO-RULES §4）；
 4. 之后用 `/acrylic-b2b:backlink-outreach` 出草稿（只存草稿，不发送）。
+
+---
+
+## 2026-12-01 — 项目页编辑器修正：新增页也带 14 段 + 修「编辑一直转圈」
+
+**类型**：后台工具（bug 修复 + 功能补齐）
+**影响页面**：`/en/admin/cases/new`、`/en/admin/cases/[slug]`、
+`/api/admin/cases`、`/api/admin/cases/[slug]`
+**执行状态**：✅ 代码完成，待部署
+**登记**：`SEO-Management/internal-link-approved.md` A-017（同一次需求的续作）
+
+### 用户反馈
+「我的意思是新增项目要有这些内容，另外我点到已有项目编辑一直转圈进不去」
+
+### 两个问题与根因
+
+**问题 1 —— 新增项目页没有那 14 段。**
+上一轮把 14 段做在了「每案例编辑器」上，「新增项目」表单只收 9 个基础字段，
+提交后跳到编辑器。用户要的是**新增时就能写全部内容**，不是写一半再跳一次。
+
+**问题 2 —— 点「编辑」一直转圈。**
+`src/app/[locale]/admin/cases/[slug]/page.tsx` 的 `useEffect` 里，
+`setLoading(false)` 只写在两个分支上（`catch` 与 `!caseRes.ok`），
+**成功的分支漏了**，所以 `loading` 永远停在 `true`，转圈不止。
+这是纯代码疏漏，与数据库、与 `case_documents` 表都无关。
+
+### 改动
+
+| # | 内容 | 文件 |
+|---|---|---|
+| 1 | **编辑器抽成共用组件**，新增页与编辑页共用同一套 UI | 新增 `src/components/admin/CaseEditor.tsx` |
+| 2 | **新增页带全部 14 段**：逐段开关 + 三组内链选择器 + 参数表 + 侧栏 | `src/app/[locale]/admin/cases/new/page.tsx`（改为薄壳） |
+| 3 | **修转圈**：成功分支补 `setLoading(false)` | 同上（`CaseEditor.tsx`） |
+| 4 | **正文与行一次写入**：新增走 `POST /api/admin/cases`（行 + 文档一起落库） | `src/app/api/admin/cases/route.ts` |
+| 5 | **文档构造逻辑共用**：新建与编辑用同一份 `buildCaseDocument()` | 新增 `src/lib/case-document.ts` |
+| 6 | **编辑器 GET 改用 `getCaseBySlug()`**：此前返回的是仓库副本，改正文被保存后读回来的应是库里的文档 | `src/app/api/admin/cases/[slug]/route.ts` |
+
+### 对现有页面的影响：无
+- 渲染端 `src/app/[locale]/projects/[slug]/page.tsx` **本次一个字都没改**。
+- 现有 6 个案例的正文与内链不变：仓库副本 `src/data/case-details.json`
+  仍是未编辑案例的来源，`mergeCaseDetails()` 的优先级未变。
+- 内链规则不变（§3.1 全带 `/en`、链接目标不得已 301、排除自引用）。
+
+### 已知遗留（未改）
+- `corporate-office-acrylic-partitions` 的自引用内链仍在（按 §0 不擅自改现有页面）。

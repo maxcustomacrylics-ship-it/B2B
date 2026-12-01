@@ -271,6 +271,21 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
   —— **待用户在 Supabase SQL Editor 执行**，不执行后台只能读不能存正文。
 - **执行**：2026-12-01 代码完成，待部署
 
+#### A-017 续作（2026-12-01，用户反馈后修正）
+
+用户反馈：「我的意思是新增项目要有这些内容，另外我点到已有项目编辑一直转圈进不去」。
+
+| 项 | 内容 |
+|---|---|
+| 改动 A | 编辑器抽成共用组件 `src/components/admin/CaseEditor.tsx`；**「新增项目」页现在直接带全部 14 段**（逐段开关 + 三组内链选择器 + 参数表 + 侧栏），不再是「先建行再跳编辑器」 |
+| 改动 B | 修「编辑一直转圈」：`useEffect` 成功分支漏写 `setLoading(false)`（纯代码疏漏，与数据库无关） |
+| 改动 C | 新建走 `POST /api/admin/cases`，行与文档一次写入（文档先写，失败则整体不落库） |
+| 改动 D | 新增 `src/lib/case-document.ts`：新建与编辑共用同一份 `buildCaseDocument()`，避免两条路径写出不同结构 |
+| 改动 E | 编辑器 GET 由 `getCaseStudies()` 改为 `getCaseBySlug()` —— 前者只合并仓库副本，改正文后读回来会是旧内容 |
+| 渲染端 | **未改动**（`src/app/[locale]/projects/[slug]/page.tsx` 一个字节没动） |
+| 内链规则 | 不变：三组链接仍只列真实存在的产品 / 6 个可路由工艺页 / 排除自身 |
+| **对现有页面的影响** | **无** —— 现有 6 个案例的正文与内链不变；未编辑的案例仍以 `src/data/case-details.json` 为准 |
+
 ---
 
 ## 待批准（Pending Approval）
