@@ -247,7 +247,12 @@ export default async function MaterialsPage() {
             (7 = Other / PMMA), alongside PET 1, HDPE 2, PVC 3, LDPE 4, PP 5 and PS 6.
             Because the code identifies the polymer and not the grade, it does not by
             itself establish food-contact suitability — that depends on the specific
-            formulation and its compliance documentation.
+            formulation and its compliance documentation. The same limit applies to
+            recycled content: a #7 mark says the sheet is PMMA, not that it contains
+            any post-consumer material. Recycled-content acrylic is a real product
+            category and we do specify it, but recycled content has to be established
+            from the supplier's own declaration for the grade and batch, because the
+            resin code is identical on recycled and virgin sheet.
           </p>
         </Container>
       </section>

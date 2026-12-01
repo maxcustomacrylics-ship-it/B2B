@@ -392,6 +392,20 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 - **理由**：SEO-RULES §5.3「材料/能力/定制方案页 → BreadcrumbList」；
   `/en/manufacturing` 作为能力总览页应声明 Service
 
+### A-025 ✅ `/en/materials` RIC 段补「再生料」说明（2026-12-01，A-019 补充）
+
+- **来源页**：`/en/materials`
+- **改动内容**：在 RIC #7 段落末尾补 4 句 —— 说明**三角回收标识只标识聚合物，不标识再生料含量**，
+  再生亚克力是真实品类（我们也用），但再生料比例必须看供应商对该牌号/批次的书面声明，
+  因为再生板与原生板的树脂标识完全相同
+- **理由**：creatorsandmakers.com《Visual Merchandising Trends 2026》在"可持续陈列"一节
+  列出 "Recycled acrylic (such as Recrylic) for transparent display elements" ——
+  这是该文唯一的外部引用位（Deloitte / ONS 之外），
+  而"如何分辨再生亚克力"正好是我们作为加工方能回答、而对方写不出的技术点。
+  补上这段，该页才真正成为**可被引用的数据源**
+- **不新增链接**：纯正文补充，不改内链结构
+- **风险**：低（无链接变更）
+
 ---
 
 ## 待批准（Pending Approval）

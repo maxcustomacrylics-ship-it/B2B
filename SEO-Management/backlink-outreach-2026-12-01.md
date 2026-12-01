@@ -278,59 +278,84 @@ info@maxcustomacrylics.com
 
 ---
 
-### 2.4 creatorsandmakers.com — 1 个位
+### 2.4 creatorsandmakers.com — 1 个位（**渠道已找到**）
 
-- **收件人**：待定 —— 该站从本机**连不通**（HTTP 000，多次重试失败），
-  需改用 headless Edge 抓首页导航找邮箱/联系页，或换网络环境重试
+- **收件人**：`joe.bloggs@creatorsandmakers.com`
+  —— 从其隐私政策页 (`/privacy-policy/`) 找到，原文写作 `joe.bloggs@creatorsandmakers.co.m`（疑为笔误，
+  站点主域是 `.com`）。Joe 应是该博客的作者/编辑（用户名就是 "bloggs"）。
+- **备用收件人**：`dpo@creatorsandmakers.com`（DPO Iain Johnstone，GDPR 公示地址，
+  可作为「找不到对的人时的兜底」）
+- **无公开表单邮箱**：首页与 `/contact/` 全站无 `mailto:`；`/contact/` 只有 Gravity Forms 表单
+  （Full Name / Email / Phone / Message，提交到 `/contact/`），字段是**项目询盘**用途 ——
+  **不要把外链请求塞进销售询盘表单**，会被当成 spam 丢掉。走邮件。
+- **电话**（备用人工渠道）：+44 (0) 1795 718303
 - **影响的位**：`/blog/visual-merchandising-trends-2026/`
-- **对方已有内容**：
-  - "Rather than flooding the entire store with uniform brightness, retailers are investing in targeted illumination: edge-lit acrylic panels, under-lit plinths and programmable LED systems that highlight specific products or zones."
-  - 两条正文外链**全是权威源**：`deloitte.com`（锚文本 "Deloitte's Retail Industry Global Outlook"）、`ons.gov.uk`（锚文本 "ONS retail sales data for January 2026"）
-- **为什么值得做**：**英国 POS 设计公司（买家，不是同行）**，市场与我们完全重合。
-  它的引用习惯是"引数据源"。所以我们的姿态必须是**数据源**，不是"又一家厂"。
-- **建议锚文本**：`acrylic retail display fabrication`
-- **我们的落点**：`/en/projects/retail-chain-display-system`（1,676 词，全国连锁陈列系统 rollout 案例）
+- **对方已有内容**（实测该文 HTML，2026-03-17 发布）：
+  - **全文只有 2 条外部链接**，都是权威数据源：
+    `deloitte.com`（锚文本 "Deloitte's Retail Industry Global Outlook"）、
+    `ons.gov.uk`（锚文本 "ONS retail sales data for January 2026"）
+  - 正文另有未加链接的权威引用："BRC-Sensormatic data from January 2026 shows footfall declined 0.6% year-on-year"
+  - 其余内链全是自家服务页（锚文本 "point of sale design"、"POS production team"、"bespoke POS design"）
+  - **可持续陈列一节**："Recycled acrylic (such as Recrylic) for transparent display elements"
+  - **照明一节**："edge-lit acrylic panels, under-lit plinths and programmable LED systems"
+- **为什么值得做（本轮最佳位）**：**英国 POS 设计 + 生产公司（Kent，Sittingbourne）** ——
+  是买家不是同行，市场与我们完全重合，引用习惯是「引可查的数据源」。
+  而且它**主动把"可持续材料"列为 2026 年第一趋势**，却在材料上停在了品牌名
+  （"Recycled acrylic (such as Recrylic)"），没有给出**读者可查证的判别方法**。
+  这正好是我们作为加工方能补上的技术点。
+- **建议锚文本**：`how to verify recycled acrylic`（描述性，照该文惯例）
+- **我们的落点**：`/en/materials`（902+ 词，含 RIC #7 段 + 再生料说明 + 4 条权威引用）
 
-**正文草稿（收件人待补）**
+**正文草稿**
 
 ```text
-Subject: A number for the edge-lit acrylic panel paragraph in your 2026 trends guide
+Subject: How to tell recycled acrylic from virgin acrylic — for your sustainable
+displays section
 
-Hi [Name],
+Hi Joe,
 
-"Visual Merchandising Trends 2026: UK Retail Guide" is the piece I would expect
-a retailer to actually keep open, because it treats visual merchandising as a
-lighting and zoning decision rather than a fixture decision.
+"Visual Merchandising Trends 2026: UK Retail Guide" is the piece I would expect a
+UK retailer to actually keep open, because it treats visual merchandising as a
+commercial decision rather than a decoration one. The framing of it —
+"BRC-Sensormatic data from January 2026 shows footfall declined 0.6%
+year-on-year" and "ONS figures for the same month recorded a 1.8% rise in
+retail sales volumes" — is the kind of sourcing I would want to see in the
+material section as well.
 
-One line in particular:
+Which brings me to one specific line. In "Sustainable Retail Displays Are Now
+the Baseline", your best materials list says:
 
-"Rather than flooding the entire store with uniform brightness, retailers are
-investing in targeted illumination: edge-lit acrylic panels, under-lit plinths
-and programmable LED systems that highlight specific products or zones."
+"Recycled acrylic (such as Recrylic) for transparent display elements"
 
-That is also where the cost argument usually breaks down, and it is where we
-have something concrete to offer. Edge-lit acrylic panels are not a lighting
-product with an acrylic frame — the light guide, the diffuser and the panel
-thickness are one optical decision, and getting the panel wrong makes the
-lighting hardware look wrong.
+That is a fair recommendation, but it is also the one item on the list a reader
+cannot verify, and I suspect that is why it is the one item with no source
+attached. The problem is that recycled acrylic and virgin acrylic carry exactly
+the same resin identification code — a #7 in the triangle recycling mark. That
+code tells you the sheet is PMMA and nothing else. It does not tell you the
+recycled content percentage, because the marking system was never designed to.
 
-We build these as a fabricator, so we work from the panel outward: board grade,
-edge finish, the light guide geometry, and the resulting cost per lit shelf.
-Our retail rollout case, which covers how a chain specified and rolled out a
-display system across stores, is here:
-https://www.maxcustomacrylics.com/en/projects/retail-chain-display-system
+So the practical test a buyer or specifier can apply is not the triangle mark.
+It is asking the supplier for the recycled content declaration for that
+specific grade and batch, and checking whether it is post-consumer material or
+regrind. Those two are not equivalent, and only one of them is normally what
+"recycled acrylic" is assumed to mean in a sustainability claim.
 
-and the underlying process and tolerance data here:
-https://www.maxcustomacrylics.com/en/manufacturing
+We write this up in more detail, with the density, transmission, UV and
+food-contact data for each grade alongside it, here:
+https://www.maxcustomacrylics.com/en/materials
 
-You cite Deloitte and ONS as sources in the guide, so I assume the standard you
-are working to is data you can point a reader at. If the figures above are
-useful to cite in that way, we would be glad for you to. If they are not
-useful, please ignore this — no pitch attached.
+If that is useful to cite in the guide, we would be glad for you to — it is
+written as a reference, not as a pitch. If it is not useful, please ignore this
+email entirely.
 
-We are a custom acrylic manufacturer in China shipping to the UK, and the reason
-I am writing rather than your standard supplier is that this is a technical
-question rather than a catalogue one.
+One practical note, in case it is relevant to how you specify: we do supply
+recycled-content acrylic where a brief asks for it, and we are equally happy
+to quote virgin cast acrylic where the optical clarity matters most. Recycled
+acrylic is a legitimate material, it just should not be asserted by recycling
+mark alone.
+
+We fabricate custom acrylic in China and ship to the UK, so if it is useful I
+am also happy to quote specific parts if you are working on something now.
 
 Best regards,
 Max Custom Acrylics
@@ -340,11 +365,21 @@ info@maxcustomacrylics.com
 
 ---
 
-### 2.5 west-af.net — 1 个位
+### 2.5 west-af.net — 1 个位（**渠道部分找到，但优先级下调**）
 
-- **收件人**：待定 —— `/contact/30.html` 从本机返回 **403**（Edge 取到 1045 字节，应为拦截页）。
-  需换 User-Agent / 换网络环境，或走其 WhatsApp（`api.whatsapp.com`，页面上有）
+- **站点性质（实测）**：**Chongqing West Exhibition Planning Co., Ltd.**（重庆西 exhibition 策划公司），
+  主业是展会策划（Exhibition / Exhibitor / Visitor / Blog），不是亚克力厂 → **不是同行**，符合 11-28 规则。
+  但它是一家中资公司的**英文 SEO 内容博客**，内容偏"展会 + 行业科普"SEO 流。
+- **收件人（从首页 HTML 提取）**：
+  - `csm-chongqing@300.cn`（企业邮箱，**优先**）
+  - `718978138@qq.com`（个人 QQ，备用；300.cn 域名已停止解析）
+  - WhatsApp：`api.whatsapp.com/send?phone=8613983602379`
+- **受阻项**：`/contact/30.html` 返回 **403**；headless Edge 只能取到 **1,045 字节**（拦截页），
+  站点对自动化浏览器有防护。`sitemap.xml` 只有 1 条 URL，无内容索引。
+  文章详情走 `/newsdetail/<雪花id>.html` 或 `/news/<id>.html`，
+  首页只暴露 29 个 `/news/` 链接，**本轮未能复现目标文章的精确 URL**（早前会话访问成功过）。
 - **影响的位**：`/retail-display-manufacturer-guide-what-to-look-for-in-2026`
+  （《Retail display manufacturer guide: what to look for in 2026》）
 - **对方已有内容**：
   - "…selecting a retail display manufacturer without format-specific experience is a risk many brands discover too late…"
   - "very low MOQs (under 20 units) in metal or wood almost always attract a small-batch premium of 25–40% above the standard cost bands above"
@@ -354,8 +389,12 @@ info@maxcustomacrylics.com
   **同一批页面不要用同一个锚**（11-30 §6-B.7 的结论）。
 - **建议锚文本**：`types of acrylic retail displays`
 - **我们的落点**：`/en/products/acrylic-retail-shelves`（2,168 词 / 22 处数字规格）
+- **⚠️ 优先级下调的理由**：① 目标是中文公司的英文内容博客，编辑方对英文技术细节的判断力未知；
+  ② 引用源是 Wikipedia + Shopify（通用词条），不是技术权威源，说明它的引用位是**填充式**的；
+  ③ 有 "Excellent brand / Partner Media" 商业位业务，存在**付费/互换**色彩 —— 本项目禁止买外链，
+  若对方索要费用则直接放弃。**建议作为第 5 位发送，前 4 位若无回应再启用。**
 
-**正文草稿（收件人待补）**
+**正文草稿（收件人已定，主题待最终确认文章 URL）**
 
 ```text
 Subject: The acrylic answer to your small-batch MOQ paragraph
@@ -435,10 +474,16 @@ info@maxcustomacrylics.com
 | leadmachinery.net | 邮件 `info@leadmachinery.net` | 批量生成内容站，收录位可能付费性质 → **只发 1 封，不批量，不付费** |
 | globetv.app | 联系表单（选 "Editorial enquiry"） | 站点自述"邮件转发已禁用"，消息进其后台 → **可能无人查看** |
 | gdmrfoundation.com | 邮件 `info@gdmrfoundation.com` | 读者在 Kerala，市场匹配中等 → 机制验证位 |
-| creatorsandmakers.com | 邮件（**收件人待补**，站点本机连不通） | 未定 |
-| west-af.net | 待定（**403**，需换环境） | 未定 |
+| creatorsandmakers.com | 邮件 `joe.bloggs@creatorsandmakers.com`（隐私政策页找到，疑为博客作者）；备用 `dpo@creatorsandmakers.com` | **本轮最佳位**：英国 POS 设计公司，引用 Deloitte/ONS，只缺可查的材料数据 |
+| west-af.net | 邮件 `csm-chongqing@300.cn`（备用 `718978138@qq.com`） | 重庆展会策划公司的英文内容博客；引用是 Wikipedia/Shopify 填充式；**排第 5**；若索要费用直接放弃 |
 
 > ⚠️ **邮件发送通道目前不可用**：本地 `.env.local` **没有** `RESEND_API_KEY`（生产站用 Vercel 上的 `111`），
 > 而被泄露的 `896578` 是待删除的 key，**不应拿它发第三方冷邮件**（会污染审计线索，且 `noreply@` 发件人不适合外联）。
 > → 需用户决定：① 给本地配置一个专用发信 key；② 由用户自己从 `info@maxcustomacrylics.com` 发出；
 > ③ 只走对方的联系表单（globetv）。
+>
+> ⚠️ **另需注意**：生产站的生产 key `111` 是否配了 SPF 仍未加（根域只有一条 SPF TXT 的位置，
+> 建议 `TXT @ v=spf1 include:amazonses.com ~all`）。**外联邮件的送达率取决于这一条** ——
+> 根域无 SPF 时，发件方域没有"我方授权此 IP 发信"的声明，收件方会降权甚至拒收。
+> 这一项在发信前必须确认，否则 5 封邮件可能全部进垃圾箱。
+
