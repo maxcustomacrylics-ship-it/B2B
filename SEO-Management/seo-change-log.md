@@ -1070,3 +1070,22 @@ Resend webhook (email.received)
   新脚本 `scripts/set-contact-email.mjs`（只读密码、不打印、不落盘）。
 - 线上复核：`/en/contact` 与 `/en` 页脚可见的 mailto 均已是 `info@maxcustomacrylics.com`。
 - 本次提交已推生产（`2286d11..9a340a1`）。
+
+### 2026-12-01 补充：入站转发链路端到端验证通过
+
+用户授权后发了一封测试信到 `info@maxcustomacrylics.com`（带一个
+text/plain 附件，内容含 marker `attachment-check-7f3a9c`）。
+
+| 环节 | 证据 |
+|---|---|
+| 发信 | Resend send id `01a22faa-7c3a-7450-b1aa-09d5d624eed2` |
+| Resend 收信 | inbound id `25b53743-00ea-4048-945f-7b6b6f80fe9f`，附件元数据齐全（76 字节） |
+| webhook 触发 | 无需人工介入，路由自动收到 `email.received` |
+| 转发 | Resend send id `01a22faa-93fe-70f5-b4a9-fcf054b051a4`，收件人 `maxcustomacrylics@gmail.com`，主题 `Fwd: Inbound forwarding test …` |
+| 投递状态 | `delivered` |
+| 附件保真 | 转发件附件下载后内容与原附件逐字节一致，marker `attachment-check-7f3a9c` 匹配 |
+| reply_to | 设为原始发件人（测试中为 `noreply@maxcustomacrylics.com`） |
+
+耗时：发信 03:33:19 → Resend 收信 03:33:51（约 32 秒）→ 转发 03:33:58（约 7 秒）。
+
+结论：MX → Resend 收信 → 验签 → 取正文 → 附件重挂 → 转 Gmail 整条链路打通。
