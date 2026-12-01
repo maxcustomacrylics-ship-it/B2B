@@ -678,7 +678,15 @@ export async function saveTestimonials(testimonials: Testimonial[]): Promise<voi
 export async function getSettings(): Promise<Settings> {
   let result: Settings = { ...defaultSettings };
 
-  // Try Supabase first — use direct fetch to avoid client creation issues
+  // Local JSON first — LOWER precedence. It is the offline fallback written by
+  // saveSettings(); on Vercel it lives in /tmp and is wiped by a cold start.
+  const sp = path.join(DATA_DIR, "settings.json");
+  try { if (fs.existsSync(sp)) { const local = JSON.parse(fs.readFileSync(sp, "utf-8")); result = { ...result, ...local }; } } catch {}
+
+  // Supabase second — HIGHER precedence. The database is the source of truth:
+  // changes made in the admin panel *or* directly in the DB must win over the
+  // local mirror. (Previously the local file was merged last, so it silently
+  // shadowed the database until the container was recycled.)
   const supabaseUrl = SUPABASE_URL;
   const supabaseKey = SUPABASE_ANON_KEY;
   if (supabaseUrl && supabaseKey) {
@@ -691,12 +699,8 @@ export async function getSettings(): Promise<Settings> {
         const rows = await res.json();
         for (const row of rows) result[row.key] = row.value;
       }
-    } catch { /* fall through to local */ }
+    } catch { /* keep local values */ }
   }
-
-  // Merge local JSON
-  const sp = path.join(DATA_DIR, "settings.json");
-  try { if (fs.existsSync(sp)) { const local = JSON.parse(fs.readFileSync(sp, "utf-8")); result = { ...result, ...local }; } } catch {}
 
   return result;
 }

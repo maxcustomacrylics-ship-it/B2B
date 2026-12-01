@@ -199,7 +199,7 @@ export async function GET(request: Request) {
   //    poll for a delivery outcome without sending more mail.
   const url = new URL(request.url);
   const shouldSend = url.searchParams.has("send");
-  const to = url.searchParams.get("to") || "info@maxcustomacrylics.com";
+  const to = url.searchParams.get("to") || "maxcustomacrylics@gmail.com";
   const from =
     process.env.RESEND_FROM ||
     "Max Custom Acrylics <noreply@maxcustomacrylics.com>";

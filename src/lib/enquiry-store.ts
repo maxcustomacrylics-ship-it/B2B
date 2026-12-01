@@ -13,10 +13,18 @@ import {
  * Durable enquiry store.
  *
  * The site's only copy of an enquiry used to be an email to
- * info@maxcustomacrylics.com. That address cannot receive mail: the domain
- * publishes no MX record, so every delivery attempt is discarded by the
- * receiving side. A form that depends on mail delivery therefore loses every
- * enquiry it accepts.
+ * info@maxcustomacrylics.com. That address could not receive mail: the
+ * domain published no MX record, so every delivery attempt was discarded by
+ * the receiving side. A form that depends on mail delivery therefore lost
+ * every enquiry it accepted.
+ *
+ * (Planned fix: publish an MX record for the apex — Resend inbound routing
+ * forwarding to the real mailbox — so the displayed address also accepts
+ * mail. Until that lands, the displayed address stays info@maxcustomacrylics.com
+ * and notifications are delivered to maxcustomacrylics@gmail.com instead.
+ * The store still persists first and reports the mail outcome separately,
+ * because "the enquiry is safe" and "the notification was delivered" are
+ * different facts and only one of them should decide whether a lead survives.)
  *
  * This module persists the enquiry in the database *before* the mail attempt
  * and reports the mail outcome back onto the stored row. The enquiry is then

@@ -94,7 +94,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <SettingsProvider settings={settings}>
         <Header />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer email={settings.email} />
         <WhatsAppButton />
         <MobileCTABar />
         {/* Spacer for mobile CTA bar */}

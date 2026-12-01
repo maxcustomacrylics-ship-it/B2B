@@ -8,19 +8,22 @@ import { createSignedUrl, ENQUIRY_BUCKET } from "@/lib/storage";
 /**
  * Enquiry notification.
  *
- * The address the mail goes to is configurable. The reason is that
- * maxcustomacrylics.com publishes no MX record, so nothing can be delivered
- * to info@maxcustomacrylics.com at all — the mail is accepted by the sender
- * and then discarded by the receiving side. A configurable recipient list
- * means the notification can point at a mailbox that actually receives mail
- * while the DNS is being fixed, and it can be moved back with one setting
- * change afterwards.
+ * The address the mail goes to is configurable, and deliberately NOT the same
+ * as the address the site displays.
+ *
+ * Display address  — `info@maxcustomacrylics.com`, shown in the footer, on
+ *   /en/contact and in the Organization schema. It only starts accepting mail
+ *   once the domain publishes an MX record (Resend inbound routing).
+ * Delivery address — `maxcustomacrylics@gmail.com`, a real mailbox that
+ *   receives mail today. Notification delivery must never depend on DNS
+ *   being fixed, so the default points here and the displayed address is
+ *   free to change independently.
  *
  * `enquiryNotifyEmails` — comma-separated list of notification recipients.
- * Falls back to `notifyEmail`, then to the site's own contact address.
+ * Falls back to `notifyEmail`, then to DEFAULT_NOTIFY_EMAIL (a real mailbox).
  */
 
-export const DEFAULT_NOTIFY_EMAIL = "info@maxcustomacrylics.com";
+export const DEFAULT_NOTIFY_EMAIL = "maxcustomacrylics@gmail.com";
 
 /** Resolve the list of addresses an enquiry notification should go to. */
 export async function resolveNotifyEmails(): Promise<string[]> {

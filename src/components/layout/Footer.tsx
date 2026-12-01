@@ -10,7 +10,7 @@ const productLinks = [
   { label: "Protective Products", href: "/en/products/protective-products-2" },
 ];
 
-export default function Footer() {
+export default function Footer({ email = "info@maxcustomacrylics.com" }: { email?: string }) {
   return (
     <footer className="bg-gray-950 text-gray-400">
       <Container className="py-20">
@@ -19,7 +19,7 @@ export default function Footer() {
           <div className="col-span-2 lg:col-span-2">
             <Link href="/en" className="text-2xl font-bold text-white tracking-tight">Max Custom Acrylics</Link>
             <p className="mt-4 text-sm leading-relaxed text-gray-400 max-w-sm">Custom acrylic products engineered for your business. From design review to worldwide delivery.</p>
-            <a href="mailto:info@maxcustomacrylics.com" className="mt-5 inline-block text-sm text-gray-400 hover:text-white transition-colors">info@maxcustomacrylics.com</a>
+            <a href={`mailto:${email}`} className="mt-5 inline-block text-sm text-gray-400 hover:text-white transition-colors">{email}</a>
           </div>
 
           {/* Products */}
