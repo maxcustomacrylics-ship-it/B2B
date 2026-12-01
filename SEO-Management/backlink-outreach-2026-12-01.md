@@ -482,8 +482,12 @@ info@maxcustomacrylics.com
 > → 需用户决定：① 给本地配置一个专用发信 key；② 由用户自己从 `info@maxcustomacrylics.com` 发出；
 > ③ 只走对方的联系表单（globetv）。
 >
-> ⚠️ **另需注意**：生产站的生产 key `111` 是否配了 SPF 仍未加（根域只有一条 SPF TXT 的位置，
-> 建议 `TXT @ v=spf1 include:amazonses.com ~all`）。**外联邮件的送达率取决于这一条** ——
-> 根域无 SPF 时，发件方域没有"我方授权此 IP 发信"的声明，收件方会降权甚至拒收。
-> 这一项在发信前必须确认，否则 5 封邮件可能全部进垃圾箱。
+> ✅ **发送侧 DNS 已就绪**（2026-12-01 实测 nslookup）：
+> - 根域 SPF：`v=spf1 include:amazonses.com ~all`（Resend 的标准记录，Resend 底层走 SES）
+> - `send.maxcustomacrylics.com`：SPF + MX → `feedback-smtp.ap-northeast-1.amazonses.com`
+> - DKIM：`resend._domainkey.maxcustomacrylics.com` 有 `p=` 公钥
+> - 根域 MX → `receive-apne1.forge.rmta.net`（入站收信，与外发无关）
+>
+> → **发信域名本身没有问题**，缺的只是本地一把能用的 Resend API key。
+> （`SEO-Management/resend-key-and-spf-runbook.md` 里"根域 SPF 还没加"的备注已过时，实际已加。）
 
