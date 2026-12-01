@@ -1122,3 +1122,37 @@ text/plain 附件，内容含 marker `attachment-check-7f3a9c`）。
     且明文存在于对话记录中 —— **泄露风险尚未消除**。
   - 生产用的是 `111`（id `18b7940c`），未泄露，不受影响。
   - 处置方法见 `SEO-Management/resend-key-and-spf-runbook.md` 第 1 节。
+
+### 2026-12-01 补充：全站邮箱地址盘点（后台无需再改）
+
+用户问「后台的邮箱是不是也要改」。逐项核查结论：**后台不用改，已经是对的**。
+
+| 位置 | 当前值 | 判定 |
+|---|---|---|
+| 后台 Contact → Email | `info@maxcustomacrylics.com` | ✅ 显示地址，正确 |
+| 后台 Contact → Enquiry Notification Address | `maxcustomacrylics@gmail.com` | ✅ 投递地址，正确 |
+| `settings.notifyEmail` | 未设置 | ✅ 正常 —— 有 `enquiryNotifyEmails` 兜底，不该同时设两个 |
+| 线上 `/en/contact` 页可见邮箱 | `info@`（12 处） | ✅ |
+| 线上 JSON-LD `Organization.email` | `info@maxcustomacrylics.com` | ✅ |
+| `src/data/settings.json` / `defaultSettings` / `SettingsProvider` fallback | `info@` | ✅ 三处默认值一致 |
+| `src/messages/en.json` `footer.email` | `info@` | ⚠️ **死键** —— Footer 改为读 settings 后无人引用 |
+| `enquiry-notify.ts` `DEFAULT_NOTIFY_EMAIL` | `maxcustomacrylics@gmail.com` | ✅ 投递默认 |
+| `diag/mail`、`resend/inbound` 的 `FORWARD_TO` | `maxcustomacrylics@gmail.com` | ✅ 投递/转发目标 |
+
+**DNS 侧**：根域 MX 仅 `receive-apne1.forge.rmta.net`（Resend inbound）；
+无 `autodiscover/imap/pop/webmail/mail/email` 等任何邮箱托管主机名记录
+→ 域名上没有第二个邮箱服务商，不存在「两处托管抢同一个域名」的问题。
+
+**SMTP 收件人范围（实测，未发 DATA，无任何邮件被投递）**：
+
+```
+RCPT <info@maxcustomacrylics.com>:    250 OK
+RCPT <sales@maxcustomacrylics.com>:   250 OK
+RCPT <contact@maxcustomacrylics.com>: 250 OK
+RCPT <dmarc@maxcustomacrylics.com>:   250 OK
+```
+
+→ Resend 收信端是**全域接收**（catch-all 行为），但账号里只建了
+`info@` 一个 inbox。注意：SMTP 层 250 接受**不等于**邮件会被存下来 ——
+`info@` 之外的地址没有对应 inbox，实际行为需实测（发一封到 sales@ 才知道）。
+如需让别的地址也进站，要在 Resend 后台**再建 inbox**（每个地址一条）。
