@@ -1008,3 +1008,53 @@ Postgres 的 RLS 拒绝是**静默过滤行**，不是报错。所以：
 - 未改任何公开页面正文、内链、元数据；未发邮件；未购买外链。
 - 未新增/删除任何公开 URL。
 
+
+---
+
+## 2026-12-01 — 入站邮件转发（info@ → gmail）
+
+### 背景
+
+- 域名的 MX 指向 Resend inbound（`receive-apne1.forge.rmta.net`，优先级 10），
+  所以 `info@maxcustomacrylics.com` 现在**能收信**了（`RCPT TO` 返回 `250 OK`）。
+- 但你只有一个真正会用的信箱：`maxcustomacrylics@gmail.com`。
+- Resend 后台**没有**「把收到的信自动转发到另一个邮箱」的开关：
+  - 逐封 forward 要人点；
+  - Agent 的 `forward_thread` 只存草稿；
+  - setup 时的 `--forwarding` 是**反方向**（你的信箱 → Resend）。
+
+### 方案（用户选定：Option C「Resend 收信转发到 gmail」）
+
+新增 `src/app/api/resend/inbound/route.ts`：
+
+```
+Resend webhook (email.received)
+  → 验签（svix-id / svix-timestamp / svix-signature）
+  → resend.emails.receiving.get(email_id) 取正文
+  → 逐个取附件 → 下载 → base64 重挂
+  → resend.emails.send(到 maxcustomacrylics@gmail.com, replyTo=原发件人)
+```
+
+要点：
+
+| 设计 | 原因 |
+|---|---|
+| 先验签再处理 | 否则任何人能伪造事件让站点发信 |
+| 转发目标写死为常量 | 不是开放中继 |
+| 附件下载后 base64 重挂 | 客户发来的图纸不能在转发中丢失 |
+| `replyTo` = 原发件人 | 转发后能直接回复客户 |
+| 进程内记住已转发的 `email_id` | webhook 重试不重复投递 |
+| 正文前加转发抬头 | 保留 From / Date / To / Subject |
+
+### Resend 侧配置（已完成）
+
+- Webhook id `16c62288-5e90-401f-bc3f-18623bece2e4`
+- 端点 `https://www.maxcustomacrylics.com/api/resend/inbound`
+- 事件 `email.received`
+- 签名密钥已生成（`whsec_` 前缀），**需由用户填进 Vercel 的 `RESEND_WEBHOOK_SECRET`**
+
+### 边界
+
+- 未改任何公开页面正文、内链、元数据；未新增/删除任何公开 URL。
+- 未发邮件；未购买外链。
+- 未改 `settings.email`（用户自己在后台改）。

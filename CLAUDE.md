@@ -192,16 +192,30 @@ SERP 相关搜索、PAA、搜索量、KD、CPC、真实排名 —— 一律不�
   （注：这只针对**本地** `.env.local`；生产环境 Vercel 上的 key 是有效的 219 字符 JWT。
   `src/lib/supabase.ts` 的 `getSupabaseAdmin()` 已加 JWT 形状校验，占位符会返回 null
   而不是创建出一个注定失败的客户端。）
-- ⏳ **待办 3（2026-11-30 新增，根因级）**：`maxcustomacrylics.com` **没有 MX 记录**
+- ✅ **待办 3（根因级，2026-12-01 收尾）**：`maxcustomacrylics.com` 原本**没有 MX 记录**
   → 任何发往 `info@maxcustomacrylics.com` 的邮件都会被丢弃，询盘邮件从来收不到。
   证据与修复步骤见 `SEO-Management/enquiry-delivery-dns-fix.md`：
-  1. **Spaceship 加 MX 记录**（主机 `@`，指向邮箱服务商）+ apex SPF
+  1. ~~**Spaceship 加 MX 记录**~~ ✅ **已加**：主机 `@` → `receive-apne1.forge.rmta.net`（优先级 10）。
+     SMTP 协议层已实测 `RCPT TO <info@maxcustomacrylics.com>` 返回 `250 OK`，
+     该信箱现在真的能收信了。
+     ⚠️ **仍待做**：apex SPF 还没加（根域目前只有 `google-site-verification`，
+     根域只能有一条 SPF TXT）—— 建议 `TXT @ v=spf1 include:amazonses.com ~all`。
   2. ~~**Supabase SQL Editor 跑 `SEO-Management/enquiries-table.sql`**~~ ✅ **2026-11-30 已执行**
      （`enquiries` 表已建好，17 列；`enquiryNotifyEmails` 已设为
      `info@maxcustomacrylics.com,maxcustomacrylics@gmail.com`）
   3. ~~`/en/admin/settings` → Contact → 通知地址~~ ✅ 已随第 2 步的 SQL 写入 settings
   代码侧已修（提交 `5600ceb`）：询盘**先入库再发信**，新增后台 `/en/admin/enquiries`
   收件箱，图纸改存 Supabase Storage（原来写 `public/uploads`，Vercel 只读 → 全部丢失）。
+- ⏳ **待办 4（2026-12-01）**：**入站邮件转发上线**（用户选的 Option C：Resend 收信 → gmail）。
+  - 代码已写完并提交（`90cb9e6`）：`src/app/api/resend/inbound/route.ts` ——
+    验签 → 取正文 → 下载附件重挂 → 转发到 `maxcustomacrylics@gmail.com`，
+    `replyTo` = 原发件人，进程内去重防重试重复投递。
+  - Resend 侧 webhook 已建（id `16c62288-…`，端点 `/api/resend/inbound`，事件 `email.received`）。
+  - ⏳ **待用户做**：把 `RESEND_WEBHOOK_SECRET`（`whsec_` 开头）加进 Vercel
+    Production 环境变量 → 然后**重新部署**（新 env var 必须重新部署才生效）。
+  - ⏳ **待部署**：`git push origin master`（提交 `73f510a` + `90cb9e6`）。
+  - ⚠️ **安全**：Resend API key 曾在对话里明文出现过，配置完请在 Resend 后台
+    rotate 一次（API keys → revoke 旧的 → 建新的 → 更新 Vercel 的 `RESEND_API_KEY`）。
 - 技术审计已完成（2026-11-28），11 项发现，见 `audits/technical-audit-2026-11-28/report.html`。
 - 第三批已执行完毕（2026-11-29），方案与交付物在 `SEO-Management/`：
   - `batch3-title-optimization.md` —— 首页双重品牌模板的**根因**（Next.js 的
