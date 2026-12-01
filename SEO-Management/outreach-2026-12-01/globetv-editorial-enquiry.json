@@ -1,0 +1,13 @@
+{
+  "url": "https://globetv.app/contact",
+  "form_field": "contact-email",
+  "shot": ".work/outreach/globetv.png",
+  "wait": 20,
+  "fields": {
+    "contact-name": "Max Custom Acrylics",
+    "contact-email": "info@maxcustomacrylics.com",
+    "contact-category": "editorial",
+    "contact-subject": "Two answers for the procurement guide: the load rating, and what actually drives the freight bill",
+    "contact-message": "Hello Globe TV Editorial Desk,\n\n\"Custom Retail Display Stands: A Procurement Guide for Retail Buyers\" is one of the more useful procurement pieces I have read on retail display stands, particularly two lines in it:\n\n\"Before approving any acrylic design, confirm the fabrication approach and get the load rating in writing.\"\n\nand\n\n\"Freight cost depends on destination, shipping mode, carton dimensions, and cubic weight. Any number I could put in a table here would be [an estimate]\"\n\nBoth are the right questions, and both are usually where a buyer's cost estimate goes wrong. We manufacture custom acrylic, so we can answer them directly rather than in the abstract.\n\nOn load rating: we issue the load rating for the specific design in writing before production, with the fixture geometry and the fixings stated, not a generic figure for the material.\n\nOn freight: the number that surprises buyers is usually the difference between volumetric weight and actual weight. An acrylic display is light but bulky, so the freight bill is often decided by the carton dimensions rather than by what is inside it. We send our export packing dimensions with the quote for exactly that reason.\n\nWe have written both up in more detail - our manufacturing capability page, including the tolerance each process actually holds and the QC gates from sheet to carton, is public at:\nhttps://www.maxcustomacrylics.com/en/manufacturing\n\nWould either of those be useful to cite in the guide? If so, the acrylic display stand page is here:\nhttps://www.maxcustomacrylics.com/en/products/acrylic-displays-2\n\nWe are a fabricator rather than an editorial outlet, so I would understand perfectly if the answer is no. Happy to send the underlying figures in whatever form is most useful for your readers either way.\n\nThanks for the guide - it is the kind of piece that makes the category easier to buy from.\n\nBest regards,\nMax Custom Acrylics\nCustom acrylic manufacturing - Hefei, China\ninfo@maxcustomacrylics.com"
+  }
+}

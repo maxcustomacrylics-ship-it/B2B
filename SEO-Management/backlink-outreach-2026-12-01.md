@@ -309,8 +309,7 @@ info@maxcustomacrylics.com
 **正文草稿**
 
 ```text
-Subject: How to tell recycled acrylic from virgin acrylic — for your sustainable
-displays section
+Subject: How to tell recycled acrylic from virgin acrylic
 
 Hi Joe,
 
@@ -491,3 +490,61 @@ info@maxcustomacrylics.com
 > → **发信域名本身没有问题**，缺的只是本地一把能用的 Resend API key。
 > （`SEO-Management/resend-key-and-spf-runbook.md` 里"根域 SPF 还没加"的备注已过时，实际已加。）
 
+
+---
+
+## 4. 执行方式（全部已备好，等授权）
+
+### 4.1 发送前的前置条件（顺序不能反）
+
+| # | 前置 | 为什么 | 状态 |
+|---|---|---|---|
+| 1 | `git push origin master` → Vercel 部署 | 否则信里链接到的 `/en/manufacturing`（1,232 词）、`/en/materials`（900+ 词）仍是旧的薄页（313 / 239 词），对方点进来撑不住"请你引用"这句话 | ⏳ **未推送** |
+| 2 | `node --env-file=.env.local scripts/apply-blog-references.mjs --apply` | 5 篇核心博客的 References 区块与外部引用还没上线，而 2.4 的信里承诺 "we publish the process data" | ⏳ **未写入**（dry run 5/5 通过） |
+| 3 | 配一把专用的 `RESEND_API_KEY` 到 `.env.local` | 本地目前没有发信凭据（生产站用 Vercel 上的 `111`）；**泄露待删的 `896578` 不能用来发第三方冷邮件** | ⏳ 待用户 |
+
+### 4.2 四封邮件
+
+```bash
+# dry run（默认，不发）
+node --env-file=.env.local scripts/send-outreach.mjs
+
+# 单封先试
+node --env-file=.env.local scripts/send-outreach.mjs --apply --only 2.4
+
+# 全发
+node --env-file=.env.local scripts/send-outreach.mjs --apply
+```
+
+- 正文**直接从本文档的代码块里读**（`### 2.x` 标题下的第一个 ```text 块），
+  第一行 `Subject:` 会自动拆成标题 —— **本文档是唯一副本**，改文案只需改这里。
+- 发件人：`Max Custom Acrylics <info@maxcustomacrylics.com>`（**不是** `noreply@` —— 外联不能用 noreply）
+- 回信地址：`info@maxcustomacrylics.com`
+- 发送结果写入 `SEO-Management/outreach-2026-12-01/send-log.json`（含 Resend 邮件 id）
+
+### 4.3 globetv.app 的表单（不是邮件）
+
+```bash
+python3 scripts/link-opps-submit.py \
+  --fields SEO-Management/outreach-2026-12-01/globetv-editorial-enquiry.json
+```
+
+- 走 **CDP 驱动真实 Edge**（不是裸 HTTP）：该表单是 React 渲染 + 算术安全题 + 必勾的隐私同意框，
+  手工 POST 会被拒。
+- `scripts/link-opps-submit.py` 本轮为此补了三处：
+  1. `__pickForm` 现在按 **`id`** 匹配（此前只按 `name`）—— 该表单的 input 只有 `id` 没有 `name`，
+     不改的话会选中页首的**搜索框**而不是联系表单（已实测修正）；
+  2. 新增 `GENERIC_CAPTCHA_JS` —— 读取页面自己渲染的算术题（实测读到 `8 + 3 = ?`），
+     用同一个 `solve_quiz()` 求解。**解不出来的题会报出来，不猜**；
+  3. FILL_JS 增加**必勾同意框**的自动勾选（只勾可见且 `required` 的，隐藏的当 honeypot 不碰）。
+- 新增 `INSTALL_NET_JS` —— 记录页面自己的 fetch/XHR 响应，
+  **以服务端返回体作为"真的发出去了"的证据**（React 表单可能渲染 thank you 但接口其实失败）。
+- 实测（只读，未提交）：`pickForm('contact-email')` → 正确选中联系表单；
+  captcha 检测 → `contact-captcha` / `8 + 3 = ?`。
+
+### 4.4 发送后的跟进
+
+- 7–14 天无回应 → 跟一封**只问具体问题**的邮件（不重复全文）。
+- 对方回"付费才收录" → **直接放弃**（SEO-RULES §4）。
+- 对方回"我们只放自家产品" → 放弃该位，回填到 `backlink-tracking.md`。
+- 任何一条链接上线 → 记进 `SEO-Management/backlink-tracking.md`，并把锚文本与落点页登记到本文档。

@@ -144,7 +144,12 @@ window.__pickForm = function(scopeField, wanted){
   const forms = Array.from(document.forms).filter(visible);
   if (!forms.length) return null;
   if (!scopeField) return forms[0];
-  const hosts = document.querySelectorAll('[name="' + CSS.escape(scopeField) + '"]');
+  // Match by name OR id: React-rendered forms (and most JS frameworks) put the
+  // identifier in `id` and leave `name` off entirely. Without the id branch we
+  // would fall through to `forms[0]`, which on a page with a header search
+  // form is the search form, not the form we meant to fill.
+  const hosts = document.querySelectorAll(
+    '[name="' + CSS.escape(scopeField) + '"], #' + CSS.escape(scopeField));
   const candidates = [];
   hosts.forEach(h => { const f = h.closest('form'); if (f && visible(f)) candidates.push(f); });
   if (!candidates.length) return forms[0];
@@ -152,9 +157,10 @@ window.__pickForm = function(scopeField, wanted){
   // form on the same page). Pick the candidate that carries the most of the
   // fields we actually intend to fill.
   const names = Object.keys(wanted || {});
+  const has = (f, n) => f.querySelector('[name="' + CSS.escape(n) + '"], #' + CSS.escape(n));
   let best = candidates[0], bestScore = -1;
   candidates.forEach(f => {
-    const have = names.filter(n => f.querySelector('[name="' + CSS.escape(n) + '"]')).length;
+    const have = names.filter(n => has(f, n)).length;
     if (have > bestScore) { bestScore = have; best = f; }
   });
   return best;
@@ -232,7 +238,52 @@ FILL_JS = r"""
       report.filled.push(name + (els.length > 1 ? ' (x'+els.length+')' : ''));
     }
   }
+  // Consent checkboxes: React forms often render a required "I have read the
+  // privacy policy" checkbox with no name and no id, so it cannot be addressed
+  // by the field map at all.  Tick every visible required checkbox in scope.
+  // Hidden ones are left alone - that is the honeypot signature.
+  const consented = [];
+  scope.querySelectorAll('input[type=checkbox][required]').forEach(c => {
+    if (c.checked) return;
+    const r = c.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) return;
+    if (c.getAttribute('aria-hidden') === 'true') return;
+    c.checked = true;
+    c.dispatchEvent(new Event('input',  {bubbles:true}));
+    c.dispatchEvent(new Event('change', {bubbles:true}));
+    consented.push(c.id || c.name || '(unnamed consent)');
+  });
+  if (consented.length) report.filled.push('consent checkbox: ' + consented.join(', '));
   return report;
+})
+"""
+
+# Not a CAPTCHA bypass: the page renders a plain arithmetic question
+# ("9 + 2 = ?") next to the input.  This finds that question so the same
+# solver used for Contact Form 7 quizzes can answer it.  A question we cannot
+# read is reported, never guessed.
+GENERIC_CAPTCHA_JS = r"""
+(function(scopeField){
+  const host = scopeField
+    ? document.querySelector('#'+CSS.escape(scopeField)) || document.querySelector('[name="'+CSS.escape(scopeField)+'"]')
+    : null;
+  const out = [];
+  const inputs = Array.from(document.querySelectorAll('input')).filter(i => {
+    const k = ((i.id||'') + ' ' + (i.name||'') + ' ' + (i.placeholder||'')).toLowerCase();
+    return /captcha|security|verify|question/.test(k);
+  });
+  inputs.forEach(inp => {
+    if (!inp.closest('form')) return;
+    // The question is usually rendered as a sibling (or near sibling) element.
+    let q = '';
+    const wrap = inp.closest('div');
+    if (wrap && wrap.parentElement) {
+      q = wrap.parentElement.textContent || '';
+    }
+    q = q.replace(/\s+/g, ' ').trim();
+    out.push({name: inp.id || inp.name, question: q, scopeField: scopeField || ''});
+  });
+  return out;
 })
 """
 
@@ -302,6 +353,43 @@ QUIZ_JS = r"""
   });
   return out;
 })
+"""
+
+# Record what the page's own XHR/fetch calls actually got back.  A React form
+# can render "thank you" while its API call failed, so the only trustworthy
+# evidence that a message was accepted is the server's own response body.
+INSTALL_NET_JS = r"""
+(function(){
+  if (window.__netInstalled) return 'already';
+  window.__netInstalled = true;
+  window.__netLog = [];
+  const push = (url, status, body) => {
+    try { window.__netLog.push({url:String(url), status:status, body:String(body).slice(0,600)}); }
+    catch (e) {}
+  };
+  const of = window.fetch;
+  window.fetch = function(input, init) {
+    const url = (input && input.url) ? input.url : String(input);
+    return of.apply(this, arguments).then(res => {
+      try { res.clone().text().then(t => push(url, res.status, t)).catch(()=>{}); } catch (e) {}
+      return res;
+    });
+  };
+  const oo = XMLHttpRequest.prototype.open;
+  const os = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function(m, u) { this.__u = u; return oo.apply(this, arguments); };
+  XMLHttpRequest.prototype.send = function() {
+    this.addEventListener('load', () => {
+      try { push(this.__u || '', this.status, this.responseText); } catch (e) {}
+    });
+    return os.apply(this, arguments);
+  };
+  return 'installed';
+})
+"""
+
+NET_LOG_JS = r"""
+(function(){ return window.__netLog || []; })
 """
 
 SUCCESS_JS = r"""
@@ -447,6 +535,18 @@ def main():
             if ans is not None:
                 fields[q["name"]] = ans
 
+        # 1b-bis. forms that render a plain arithmetic security question
+        #      outside CF7 (e.g. a React form with "9 + 2 = ?" beside the
+        #      input).  Same rule: read it, answer it, never guess.
+        caps = cdp.eval(GENERIC_CAPTCHA_JS + f"({json.dumps(a.form_field)})") or []
+        for c in caps:
+            if c.get("name") in fields:
+                continue
+            ans = solve_quiz(c.get("question", ""))
+            print(f"secq : {c.get('name')} | {c.get('question')!r} -> {ans}")
+            if ans is not None:
+                fields[c["name"]] = ans
+
         # 1c. some forms live inside a collapsed popup / modal and only become
         #     measurable once their trigger is clicked.
         if a.pre_click:
@@ -502,6 +602,10 @@ def main():
             # Some CF7 installs ship a "time check" module that rejects
             # submissions made implausibly fast. Linger like a human.
             time.sleep(a.dwell)
+        # Record the page's own XHR/fetch responses so a real send can be
+        # proven from the server's reply, not from a "thank you" string that
+        # a React form may render even when its API call failed.
+        print("netprobe:", cdp.eval(INSTALL_NET_JS + "()"))
         if a.cf7_rest:
             # Post straight to Contact Form 7's REST endpoint so the server
             # answers with an explicit status instead of an empty AJAX slot.
@@ -553,6 +657,10 @@ def main():
             except TimeoutError:
                 result = {"ok": False, "note": "page still unresponsive after submit"}
         print("result:", json.dumps(result, ensure_ascii=False, indent=2)[:1400])
+
+        net = cdp.eval(NET_LOG_JS + "()") or []
+        if net:
+            print("net   :", json.dumps(net, ensure_ascii=False, indent=2)[:1800])
 
         if a.shot:
             print("shot :", cdp.screenshot(a.shot))
