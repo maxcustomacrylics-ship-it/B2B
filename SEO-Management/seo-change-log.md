@@ -2132,3 +2132,46 @@ sitemap.xml 里已经是两个干净 URL。缺的只是数据库这一步。
 仍不合规的 3 条正好是 `fix-product-slugs.sql` 会处理的那 3 条
 （`1` 79 字符、`acrylic-&-wood-trophy` 222 字符、`lockable-box` 184 字符）——
 跑完那个脚本就全部合规了。
+
+### 6.5 fix-product-slugs.sql v1 执行失败 → v2（2026-12-02 同日）
+
+**失败现象**：用户执行 v1，报
+`ERROR 42703: column "related_products" does not exist / LINE 122`。
+
+**原因**：v1 阶段 4 去查 `case_studies.related_products`。
+但 `case_studies` 表只有
+`id / slug / title / client / industry / challenge / solution / results / image / featured / 时间戳`，
+**没有 related_products 列** —— 案例页的关联产品存在
+`case_documents.content` 这个 JSONB 里（键名 `related_products`，值是 slug 字符串数组）。
+
+**影响范围**：PostgreSQL 把一段多语句查询当**一个隐式事务**执行，
+所以那一报错把阶段 0–3 的改动**全部回滚**了。跑完 v1 数据库跟没跑过一样：
+`products` 仍是 116 行，`1` 与 `acrylic-&-wood-trophy` 都还在原样，
+备份表也没留下。已核对线上确认。
+
+**v2 改了什么**：
+1. 阶段 4 改成查 / 改 `case_documents.content->'related_products'`，
+   匹配用 `content->'related_products' ? '<旧 slug>'`
+   （jsonb 的 `?` 运算符对数组就是「是否含这个元素」）
+2. 顺手发现并修掉 v1 里另一处会误判的地方：验证项 6.4 原本写成
+   「必须返回 0 行」，但它把逗号 slug 也算进去了 —— 那两个归
+   `batch4-comma-slugs.sql` 管，跑完本脚本仍会有 2 行。
+   已拆成 6.4（跑完本脚本应为 0 行）和 6.4b（预期 2 行，标注归属）
+3. 文件头加了 v2 说明，写清 v1 的失败原因和「什么都没改」的事实
+
+**`batch4-comma-slugs.sql` 里同一个错也修了**：它的阶段 2.1/2.2 同样查
+`case_studies.related_products`，同样会报 42703 并让整段回滚。
+已合并成一条改 `case_documents.content` 的 UPDATE
+（原来 2.2 和 2.3 改的是同一张表的同一列，分开写会互相覆盖）。
+
+**上线前的验证**：脚本用到的每个列名都对着线上库逐个探测过
+（`products` 10 个列、`case_documents` 5 个列全部存在；
+`case_studies.related_products` 确认不存在，与报错一致）。
+线上 7 个案例、5 个带 `related_products`、共 28 个关联产品，
+**没有一个指向本次改动的 3 个旧 slug**，所以阶段 4 预期影响 0 行。
+
+**v2 自查又发现一处**：阶段 4.2 的 `jsonb_set(` 少了一个右括号 ——
+v1 里那句是 `)` 换行 `)` 两层，v2 改写时把 `jsonb_set(` 的那层吃掉了。
+语法错会在跑到那条语句时才报，同样会让整段回滚。
+已补上，并把两个脚本逐条语句做了括号平衡检查
+（fix-product-slugs.sql 19 条、batch4-comma-slugs.sql 11 条，全部平衡）。

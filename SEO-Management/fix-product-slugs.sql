@@ -26,7 +26,20 @@
 --       仍占一个卡片，点进去却是 301
 --
 -- ⚠️ 执行方式：整段复制到 Supabase Dashboard → SQL Editor → Run。
---    本脚本尚未在任何环境执行过（按约定不直接改生产数据）。
+--
+-- 📌 v2（2026-12-02）：v1 第一次跑失败了。
+--    失败点：阶段 4 误查 case_studies.related_products —— 那张表没有这一列
+--    （案例页的关联产品在 case_documents.content 这个 JSONB 里），
+--    报 ERROR 42703 column "related_products" does not exist。
+--    PostgreSQL 把整段多语句查询当**一个隐式事务**，所以那一报错把
+--    阶段 0–3 的改动全部回滚了 —— 跑完 v1 数据库跟没跑过一样。
+--    已核对：跑完 v1 后 products 仍是 116 行，`1` 与 `acrylic-&-wood-trophy`
+--    都还在原样，备份表也没留下。
+--    v2 修好了阶段 4，并把验证项 6.4 / 6.4b 的预期值改成真实的
+--    （6.4 应返回 0 行；6.4b 应返回 2 行 —— 那两个逗号 slug 归
+--    batch4-comma-slugs.sql 管）。
+--
+--    本脚本尚未在任何环境成功执行过（按约定不直接改生产数据）。
 -- ═══════════════════════════════════════════════════════════════════════════
 
 
@@ -111,30 +124,33 @@ WHERE slug = 'acrylic-and-wood-trophy';
 
 
 -- ═══════════════════════════════════════════════════════════════════════════
--- 阶段 4：连带引用（案例页的 related_products / case_documents.content）
+-- 阶段 4：连带引用（案例页文档里的 related_products）
 --
--- 这两行的 slug 只在 products 表里出现过一次（已核对：仓库 src/ 与线上
--- case_studies / case_documents 都没有引用），所以下面两条预期都影响 0 行。
--- 还是写出来：换库、换站、以后新加的案例引用了这两个 slug，脚本能兜住。
+-- ⚠️ 案例页的关联产品**不在 case_studies 表里**。那张表只有
+--    id / slug / title / client / industry / challenge / solution /
+--    results / image / featured / 时间戳，没有 related_products 列。
+--    关联产品存在 case_documents.content 这个 JSONB 里，键名 related_products，
+--    值是 slug 字符串数组。
+--    （本脚本 v1 误写成查 case_studies.related_products，报
+--     ERROR 42703 column "related_products" does not exist，
+--     PostgreSQL 把整段多语句查询当一个隐式事务回滚了 —— 什么都没改。
+--     库仍需重跑本 v2。）
+--
+-- 已核对线上：7 个案例，5 个带 related_products，共 28 个关联产品，
+-- 没有一个指向本次改动的 3 个旧 slug。所以下面这条 UPDATE 预期影响 0 行，
+-- 写出来是为了防以后新增的案例引用了旧 slug。
 -- ═══════════════════════════════════════════════════════════════════════════
 
--- 4.1 先看有没有案例引用了这两个旧 slug
-SELECT slug, related_products
-FROM case_studies
-WHERE '1' = ANY(related_products)
-   OR 'acrylic-&-wood-trophy' = ANY(related_products);
+-- 4.1 先看有没有案例文档引用了这两个旧 slug
+SELECT slug, content->'related_products' AS related_products
+FROM case_documents
+WHERE content ? 'related_products'
+  AND (
+    content->'related_products' ? '1'
+    OR content->'related_products' ? 'acrylic-&-wood-trophy'
+  );
 
 -- 4.2 有的话一并替换（数组元素整体替换）
-UPDATE case_studies
-SET related_products = array_replace(
-      array_replace(related_products, '1', 'acrylic-shoe-box'),
-      'acrylic-&-wood-trophy', 'acrylic-and-wood-trophy'
-    ),
-    updated_at = now()
-WHERE '1' = ANY(related_products)
-   OR 'acrylic-&-wood-trophy' = ANY(related_products);
-
--- 4.3 case_documents.content 是 JSONB，里面的 related_products 同样是 slug 数组
 UPDATE case_documents
 SET content = jsonb_set(
       content,
@@ -150,12 +166,13 @@ SET content = jsonb_set(
                  END
                )
         FROM jsonb_array_elements_text(content->'related_products') AS elem
-      )
+      ),
+      updated_at = now()
     )
 WHERE content ? 'related_products'
   AND (
-    content::text LIKE '%"acrylic-&-wood-trophy"%'
-    OR content::text LIKE '%"acrylic-shoe-box"%'
+    content->'related_products' ? '1'
+    OR content->'related_products' ? 'acrylic-&-wood-trophy'
   );
 
 
@@ -201,14 +218,22 @@ SELECT 'products' AS t,
        (SELECT count(*) FROM products_backup_slugs)      AS 备份,
        (SELECT count(*) FROM products_backup_slugs) - 1  AS 预期源表;
 
--- 6.4 全表再扫一遍非法 slug（必须返回 0 行）
---     这条是 sitemap 的 isUsableSlug() 的数据库版本，跑完它必须是空的
+-- 6.4 全表再扫一遍非法 slug
+--     这条是 sitemap 的 isUsableSlug() 的数据库版本。
+--     **跑完本脚本后，它应该返回 0 行**（本脚本负责的四种都清了）。
+--     逗号那两个不在本脚本范围内 —— 见 6.4b。
 SELECT slug FROM products
 WHERE slug ~ '^\d+$'
    OR slug LIKE '%&%'
-   OR slug LIKE '%,%'
    OR slug LIKE '%meta-description%'
    OR slug LIKE 'he-%';
+
+-- 6.4b 还剩下的非法 slug（**预期返回 2 行**）
+--     这两个带逗号的 slug 由 SEO-Management/batch4-comma-slugs.sql 处理。
+--     跑完那个脚本后，这一条才应该返回 0 行。
+--     注意：这两个 URL 现在是能正常访问的（逗号在 path segment 里合法），
+--     只是不合 §5.1 的 slug 字符规范，且在邮件 / RSS / CSV 里容易被截断。
+SELECT slug FROM products WHERE slug LIKE '%,%';
 
 -- 6.5 这两行现在的样子
 SELECT id, slug, name, category, description,

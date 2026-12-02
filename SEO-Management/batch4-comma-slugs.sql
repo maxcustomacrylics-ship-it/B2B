@@ -76,28 +76,23 @@ WHERE slug = 'transparent-acrylic-inclined-display-rack,-multi-layer-display-rac
 -- 阶段 2：连带引用（案例页的 related_products）
 -- ═══════════════════════════════════════════════════════════════════════════
 
--- 2.1 先看有没有案例引用了这两个旧 slug
-SELECT slug, related_products
-FROM case_studies
-WHERE 'acrylic-ladder-display-stand,-multi-layer-display-stand' = ANY(related_products)
-   OR 'transparent-acrylic-inclined-display-rack,-multi-layer-display-rack' = ANY(related_products);
+-- ⚠️ 案例页的关联产品**不在 case_studies 表里**。那张表只有
+--    id / slug / title / client / industry / challenge / solution /
+--    results / image / featured / 时间戳，没有 related_products 列 ——
+--    查它会报 ERROR 42703 column "related_products" does not exist，
+--    而 PostgreSQL 会把整段多语句查询整体回滚，本脚本等于白跑。
+--    关联产品在 case_documents.content 这个 JSONB 里。
+--
+-- 2.1 先看有没有案例文档引用了这两个旧 slug
+SELECT slug, content->'related_products' AS related_products
+FROM case_documents
+WHERE content ? 'related_products'
+  AND (
+    content->'related_products' ? 'acrylic-ladder-display-stand,-multi-layer-display-rack'
+    OR content->'related_products' ? 'transparent-acrylic-inclined-display-rack,-multi-layer-display-rack'
+  );
 
 -- 2.2 有的话一并替换（数组元素整体替换）
-UPDATE case_studies
-SET related_products = array_replace(
-      array_replace(
-        related_products,
-        'acrylic-ladder-display-stand,-multi-layer-display-stand',
-        'acrylic-ladder-display-stand-multi-layer-display-stand'
-      ),
-      'transparent-acrylic-inclined-display-rack,-multi-layer-display-rack',
-      'transparent-acrylic-inclined-display-rack-multi-layer-display-rack'
-    ),
-    updated_at = now()
-WHERE 'acrylic-ladder-display-stand,-multi-layer-display-stand' = ANY(related_products)
-   OR 'transparent-acrylic-inclined-display-rack,-multi-layer-display-rack' = ANY(related_products);
-
--- 2.3 case_documents.content 是 JSONB，里面的 related_products 同样是 slug 数组
 UPDATE case_documents
 SET content = jsonb_set(
       content,
@@ -111,19 +106,20 @@ SET content = jsonb_set(
                    -- (These literals used to include the quotes on both sides,
                    -- which never matched — the statement silently did nothing.)
                    WHEN 'acrylic-ladder-display-stand,-multi-layer-display-rack'
-                     THEN '"acrylic-ladder-display-stand-multi-layer-display-stand"'
+                     THEN '"acrylic-ladder-display-stand-multi-layer-display-rack"'
                    WHEN 'transparent-acrylic-inclined-display-rack,-multi-layer-display-rack'
                      THEN '"transparent-acrylic-inclined-display-rack-multi-layer-display-rack"'
                    ELSE elem
                  END
                )
         FROM jsonb_array_elements_text(content->'related_products') AS elem
-      )
+      ),
+      updated_at = now()
     )
 WHERE content ? 'related_products'
   AND (
-    content::text LIKE '%acrylic-ladder-display-stand,-multi-layer-display-stand%'
-    OR content::text LIKE '%transparent-acrylic-inclined-display-rack,-multi-layer-display-rack%'
+    content->'related_products' ? 'acrylic-ladder-display-stand,-multi-layer-display-rack'
+    OR content->'related_products' ? 'transparent-acrylic-inclined-display-rack,-multi-layer-display-rack'
   );
 
 
