@@ -45,6 +45,29 @@ const PLEXIGLAS_PROPS =
  */
 const EDITS = {
   "a-complete-guide-to-acrylic-cutting-methods": {
+    repairs: [
+      {
+        // An earlier, non-idempotent run inserted this sentence twice.
+        // Collapse the doubled text back to one copy.
+        find:
+          "The behaviour of the sheet itself in every one of these processes is set by the polymer: " +
+          ASTM_D788 +
+          " is the standard practice for PMMA plastics, and " +
+          ASTM_D883 +
+          " is the terminology the industry uses for the same materials. " +
+          "The behaviour of the sheet itself in every one of these processes is set by the polymer: " +
+          ASTM_D788 +
+          " is the standard practice for PMMA plastics, and " +
+          ASTM_D883 +
+          " is the terminology the industry uses for the same materials. ",
+        replace:
+          "The behaviour of the sheet itself in every one of these processes is set by the polymer: " +
+          ASTM_D788 +
+          " is the standard practice for PMMA plastics, and " +
+          ASTM_D883 +
+          " is the terminology the industry uses for the same materials. ",
+      },
+    ],
     title: [
       {
         find: "A Complete Guide to Acrylic Cutting Methods: Choosing the Best Process for Every Project  Meta Description",
@@ -72,6 +95,31 @@ const EDITS = {
   },
 
   "cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose": {
+    repairs: [
+      {
+        // An earlier, non-idempotent run inserted this sentence twice.
+        // The two copies are separated by a single space and the second one is
+        // followed by a newline, so the match must not assume the trailing
+        // separator.
+        find:
+          "The property differences behind those two choices are published in " +
+          PLEXIGLAS_PROPS +
+          ", and the standard practice for PMMA plastics is " +
+          ASTM_D788 +
+          ". " +
+          "The property differences behind those two choices are published in " +
+          PLEXIGLAS_PROPS +
+          ", and the standard practice for PMMA plastics is " +
+          ASTM_D788 +
+          ".",
+        replace:
+          "The property differences behind those two choices are published in " +
+          PLEXIGLAS_PROPS +
+          ", and the standard practice for PMMA plastics is " +
+          ASTM_D788 +
+          ".",
+      },
+    ],
     body: [
       {
         find:
@@ -187,20 +235,41 @@ function applyEdits(slug, post) {
   let title = post.title;
   let body = post.content || "";
 
-  for (const e of spec.title || []) {
-    if (!title.includes(e.find)) {
-      problems.push(`title: ${JSON.stringify(e.find.slice(0, 60))}`);
-      continue;
+  // Idempotent: an edit whose `replace` is already present was applied by an
+  // earlier run.  The check must come FIRST and use `replace`, not `find`:
+  // every replacement here ends with the text it replaced, so `find` is still
+  // present afterwards and a `find`-first check would re-apply the insert on
+  // every run.  A run can die mid-way (Vercel drops connections), and a
+  // non-idempotent script would then duplicate text forever.
+  //
+  // `repairs` run before the edits.  They collapse text that an earlier,
+  // non-idempotent version of this script wrote twice.
+  for (const e of spec.repairs || []) {
+    if (body.includes(e.find)) {
+      body = body.split(e.find).join(e.replace);
+    } else if (!body.includes(e.replace)) {
+      problems.push(`repair: ${JSON.stringify(e.find.slice(0, 60))}`);
     }
-    title = title.replace(e.find, e.replace);
+  }
+
+  for (const e of spec.title || []) {
+    if (title.includes(e.replace)) {
+      // already applied
+    } else if (title.includes(e.find)) {
+      title = title.replace(e.find, e.replace);
+    } else {
+      problems.push(`title: ${JSON.stringify(e.find.slice(0, 60))}`);
+    }
   }
 
   for (const e of spec.body || []) {
-    if (!body.includes(e.find)) {
+    if (body.includes(e.replace)) {
+      // already applied
+    } else if (body.includes(e.find)) {
+      body = body.replace(e.find, e.replace);
+    } else {
       problems.push(`body: ${JSON.stringify(e.find.slice(0, 70))}`);
-      continue;
     }
-    body = body.replace(e.find, e.replace);
   }
 
   // Don't append the References section twice if the run is repeated.
@@ -211,10 +280,36 @@ function applyEdits(slug, post) {
   return { title, body, problems };
 }
 
+/**
+ * The production host drops connections often enough that a single fetch can
+ * fail with a connect timeout.  Retry with backoff instead of losing the run.
+ */
+async function fetchRetry(url, init = {}, tries = 10) {
+  let last;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const res = await fetch(url, init);
+      if (res.status >= 500 && i < tries - 1) {
+        last = new Error(`HTTP ${res.status}`);
+        await new Promise((r) => setTimeout(r, 3000 * (i + 1)));
+        continue;
+      }
+      return res;
+    } catch (e) {
+      last = e;
+      if (i < tries - 1) {
+        await new Promise((r) => setTimeout(r, 4000 * (i + 1)));
+        continue;
+      }
+    }
+  }
+  throw last;
+}
+
 async function login() {
   const password = process.env.ADMIN_PASSWORD;
   if (!password) throw new Error("ADMIN_PASSWORD is not set");
-  const res = await fetch(`${SITE}/api/admin/auth`, {
+  const res = await fetchRetry(`${SITE}/api/admin/auth`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ password }),
@@ -232,7 +327,7 @@ async function main() {
   const results = [];
   for (const [slug, spec] of Object.entries(EDITS)) {
     const dbSlug = DB_SLUG[slug];
-    const res = await fetch(`${SITE}/api/admin/blogs/${dbSlug}`);
+    const res = await fetchRetry(`${SITE}/api/admin/blogs/${dbSlug}`);
     if (!res.ok) {
       console.log(`✗ ${slug} — fetch HTTP ${res.status}`);
       results.push({ slug, ok: false });
@@ -274,7 +369,7 @@ async function main() {
   console.log("\nlogged in, writing…");
 
   for (const r of results) {
-    const res = await fetch(`${SITE}/api/admin/blogs/${r.dbSlug}`, {
+    const res = await fetchRetry(`${SITE}/api/admin/blogs/${r.dbSlug}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json", Cookie: cookie },
       body: JSON.stringify({ title: r.title, content: r.body }),
@@ -288,7 +383,7 @@ async function main() {
 
   console.log("\nVerifying from the public site…");
   for (const [slug] of Object.entries(EDITS)) {
-    const page = await fetch(`${SITE}/en/blog/${slug}`);
+    const page = await fetchRetry(`${SITE}/en/blog/${slug}`);
     const html = await page.text();
     const astm = (html.match(/astm\.org/g) || []).length;
     const plex = (html.match(/plexiglas\.de/g) || []).length;

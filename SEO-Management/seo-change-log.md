@@ -1457,3 +1457,40 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
    理由：React 表单可能在接口失败时照样渲染 thank you，只看页面文字会误判。
 
 **dry run 结果**：4 封邮件正文全部正确解析（2393 / 2135 / 2469 / 1869 字符），收件人、标题、发件人正确。
+
+---
+
+### 2026-12-01：5 篇核心博客 —— 写入外部权威引用（**已上线**）
+
+**类型**：生产内容写入（用户本轮明确授权「授权写入」）
+**执行状态**：✅ **5/5 已写入线上并核验**
+**改动方式**：`node --env-file=.env.local scripts/apply-blog-references.mjs --apply`
+（走站点自己的 admin API：`POST /api/admin/auth` 换 `admin_session` cookie →
+`PUT /api/admin/blogs/{row 的旧 slug}` → `supabaseUpsert("blog_posts", …, "slug")`）
+
+| 博客 | 正文字数 | 外部引用 | 线上核验 |
+|---|---|---|---|
+| a-complete-guide-to-acrylic-cutting-methods | 16,858 | **5** 条（ASTM D788 / D883 正文内 + D788 / D883 / D638 参考文献） | astm.org ×5 href ✓ |
+| cast-acrylic-vs-extruded-acrylic-… | 6,184 | **4** 条（正文内 Plexiglas + ASTM D788 + 参考文献 2 条） | astm.org ×2 + plexiglas.de ×2 ✓ |
+| uv-resistant-acrylic-board-buying-guide | 5,502 | **4** 条 | ✓ |
+| how-to-choose-acrylic-thickness-for-your-project | 6,383 | **4** 条 | ✓ |
+| the-complete-guide-to-acrylic-polishing-process-… | 19,500 | **4** 条 | ✓ |
+
+**顺带修掉的线上内容缺陷**（一并已修）：
+
+| 缺陷 | 处理 |
+|---|---|
+| 切割工艺指南的 title 尾部多了 `"  Meta Description"` | 已修（SEO-RULES §5.2 title 不带 SEO 文字） |
+| uv-resistant 文中 `[retail displays](en/products/custom-acrylic-products)` 缺 `/en` 前缀 | 已修为 `/en/products/custom-acrylic-products` |
+| uv-resistant 文中死链 `https://www.maxcustomacrylics.comc/` | 已改为站内链接 |
+| 抛光工艺指南正文残留一句 `"Want me to generate this section as a formatted Word document to match your previous guides?"`（生成过程泄漏） | 已删 |
+| 抛光工艺指南链到 `/en/products/precision-instruments`（301 目标） | 已改为 `/en/products/custom-acrylic-products`（§3.1 规则 5） |
+
+**过程中修掉的脚本自身缺陷**（`scripts/apply-blog-references.mjs`）
+
+1. **非幂等**：每条 edit 的 `replace` 都以 `find` 结尾，所以应用后 `find` 仍在正文里，
+   第二次运行会**再插一遍** —— 第一次执行时 5 篇里已有 2 篇被写重了（正文里同一句出现两次）。
+   改为**先判 `replace` 是否已存在**，且新增 `repairs` 机制把已写重的两篇折回单份。
+2. **无重试**：Vercel 从本机连接会随机超时（`ConnectTimeoutError`），第一次执行写到第 3 篇就断了。
+   新增 `fetchRetry()`（10 次重试、递增退避）。
+3. 修好后重跑已是**幂等的**（再跑一次 5 篇全部 0 变化）。
