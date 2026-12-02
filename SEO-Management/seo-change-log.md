@@ -1826,3 +1826,67 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
 - 脚本改动：`scripts/link-opps-submit.py` 新增 `LINK_OPPS_PROXY` 环境变量，
   给无头 Edge 传 `--proxy-server`（本机系统代理是 `127.0.0.1:7890`，Clash）。
   本轮结论是该代理也解决不了（Google 对该出口 IP 限流），但该开关对其它站点有用，予以保留。
+
+---
+
+## 2026-12-02 — 产品展示图框统一 1:1 且完整显示（分类页 / 首页产品卡 / 详情页相关产品）
+
+**类型**：UI / 展示（无文字内容改动，无内链改动）
+**影响页面**：`/en/products/{9 个分类}`、`/`（首页产品区）、`/en/products/{产品详情}`
+
+### 1. 改动内容
+
+| 位置 | 文件 | 改前 | 改后 |
+|---|---|---|---|
+| 分类页 "Product Collection" 网格（9 个分类页共用同一段代码） | `src/app/[locale]/products/[slug]/page.tsx:315-316` | `aspect-[4/3]` + `object-cover` + hover 放大 | `aspect-square` + `object-contain`，去掉 hover 放大 |
+| 首页产品区卡片 | `src/components/products/ProductCard.tsx:22,28` | `aspect-square` + `object-cover` | `aspect-square` + `object-contain` |
+| 产品详情页 "Related Products" | `src/components/products/ProductRelated.tsx:23,25` | `aspect-[4/3]` + `object-cover` + hover 放大 | `aspect-square` + `object-contain`，去掉 hover 放大 |
+
+- **执行状态**：✅ 本地构建通过、浏览器实测通过；⏳ 待部署
+
+### 2. 为什么去掉 hover 放大
+
+`group-hover:scale-105` 是在 `object-cover` 上做"轻微放大"的常见手法，
+但目标既然是**完整展示**，放大就会重新裁掉边缘 —— 与目的相反，故一并移除。
+
+### 3. 实测（本地 production build + 无头 Chrome，1400×1000）
+
+| 项 | 结果 |
+|---|---|
+| 分类页产品图框 | 28 个框**全部精确正方**（287×287） |
+| 计算样式 `object-fit` | 28/28 = `contain` |
+| 竖图（800×1067）像素级 | 内容宽 251 < 框宽 287 → **左右留白，未裁切**（cover 会是满宽 287） |
+| 横图（643×490）像素级 | 内容高 253 < 框高 287 → **上下留白，未裁切**（cover 会是满高 287） |
+| 方图（1024×1024） | 与改前一致（正好填满） |
+| 残留 `aspect-[4/3]` / `object-cover`（产品网格内） | 0 |
+
+### 3.1 追加：`/en/products` 总览页的 9 张分类卡
+
+- 文件：`src/app/[locale]/products/page.tsx`（分类卡容器与内联 `objectFit`）
+- 改前：`paddingBottom: "62.5%"`（= 8:5）+ `objectFit: "cover"`
+- 改后：`paddingBottom: "100%"`（= 1:1）+ `objectFit: "contain"`
+- 实测：本地渲染 9 个框全部 387×387 正方、`object-fit: contain`；
+  9 张分类封面图实测 5 张方图、4 张非方图（494×407、2000×2636、583×627、750×970）
+  → 方图不变，非方图完整显示并留出底色。
+
+### 4. 未改动的图框（按用户确认）
+
+- **产品详情页主图库** `ProductGallery`：本就是 1:1，保留 `object-cover` ——
+  它是"看细节"的可滑动图库，改 contain 会让非方图大幅缩小。
+- 详情页 Features / Customization 的功能小图（16 张）：不是产品展示卡。
+- 首页 Hero 四张小图、博客卡片、项目页、about 页：不属于产品展示位。
+
+### 5. 实测数据：产品主图本身一半不是方的
+
+分类页 28 张主图实测：方图 13 张（1024²/2000²/500²/3600²…），
+非方图 15 张（4268×3200、800×1067、2000×2664、22208×17383、1852×2000、643×490…）。
+→ `object-contain` 对方图无变化，对非方图是"完整显示 + 露出渐变底色留白"。
+⚠️ `SEO-RULES.md` §5.6 要求主图 1200×1200，库里实际未落实 —— **另立任务处理，本次未碰**。
+
+### 6. 验证
+
+| 项 | 结果 |
+|---|---|
+| `npx tsc --noEmit` | ✅ 通过 |
+| `NEXT_DIST_DIR=.next-build npm run build` | ✅ 通过 |
+| 分类页 / 详情页本地渲染 | ✅ 200，class 全部为 `aspect-square` + `object-contain` |
