@@ -2047,3 +2047,63 @@ URL 说菜单架、整页讲纸巾盒 —— 这类页面既拿不到「菜单�
 - 不写「不是 X，而是 Y」这类 AI 腔
 
 最终扫描：**违禁词 0、英式拼写 0、内容里无链接**。
+
+### 6. 补充：新增产品的内容 + slug 收尾 SQL（2026-12-02 同日追加）
+
+**6.1 `pull-down-gravity-candy-box`**
+
+写内容期间发现库里多了一个新产品（id=298，`Pull down gravity candy box`，
+category `acrylic-boxes`，4 张图），不是本批改出来的，是后台新增的。
+它没有手写内容，会退回旧模板 —— 与其余 114 页不一致。已补齐：
+intro（重力出料原理 → 料槽宽度决定一切 → 建造方式 → 食品接触说明）、
+5 条产品专属 FAQ、5 条定制项、3 条限制、5 条应用场景。
+
+该产品库里 `description` 与 `long_description` 写着
+「food-safe acrylic sheet meets food contact standard」——
+按 §6.1 / 本批写作纪律不能这样断言（没有认证就不能说符合标准）。
+手写内容里改成了如实说法：**标准 PMMA 不是食品接触材料**，
+需要食品接触的地方我们按具体牌号采购并提供该牌号的材料文件。
+
+**6.2 `SEO-Management/fix-product-slugs.sql`（新脚本，等用户执行）**
+
+2 个脏 slug 的**代码侧早就上线并验证通过**：
+`/en/products/1` → 301 → `/en/products/acrylic-shoe-box`，
+`/en/products/acrylic-%26-wood-trophy` → 301 → `/en/products/acrylic-and-wood-trophy`，
+sitemap.xml 里已经是两个干净 URL。缺的只是数据库这一步。
+
+脚本做 4 件事：
+1. 改 2 个 slug（`1` → `acrylic-shoe-box`，`acrylic-&-wood-trophy` → `acrylic-and-wood-trophy`）
+2. 补这 2 行的 description —— 之前按 slug 定位时这 2 行被跳过了；
+   且一条只有 79 字符、一条 222 字符，都不符合 §5.2 的 110–160
+3. 删 `lockable-box`（`acrylic-storage-box` 的重复行，正文是通用模板，
+   在分类页网格里占一个卡片但点进去是 301）
+4. 连带更新 `case_studies.related_products` 与 `case_documents.content`
+   （已核对当前无引用，脚本里的 UPDATE 是防未来的兜底）
+
+自带整表快照、逐项验证查询与回滚语句。
+
+**6.3 修掉一个静默空转的 SQL bug**
+
+`batch4-comma-slugs.sql` 阶段 2.3 的 `jsonb_agg(CASE elem WHEN '"..."' THEN ...)`
+比较值带引号，但 `jsonb_array_elements_text` 的输出是不带引号的纯文本
+—— 两边永远匹配不上，整条语句静默不做任何事。已改成不带引号比较、
+带引号输出。
+
+**6.4 ⚠ 发现一处内容与事实冲突（待用户决定）**
+
+今天应用的 batch3 文案里，有 **19 个产品**的 meta description 带了
+「N-M-day lead time」，与站点统一口径（`SUPPLY_POLICY`：
+Samples 3–5 days · Production 10–18 business days）对不上：
+
+| 写法 | 产品数 | 冲突 |
+|---|---|---|
+| `10-18-day lead time` | 6 | 一致 |
+| `15-20-day lead time` | 4 | 上限超过 18 |
+| `7-15-day lead time` | 4 | 下限低于 10 |
+| `10-15-day lead time` | 1 | 下限低于 10 |
+| `10-20-day lead time` | 1 | 上限超过 18 |
+| `25-30-day lead time` | 2 | 整段对不上 |
+
+同一个页面的 meta description 说 25–30 天、页面上的 FAQ 说 10–18 个工作日，
+买家会看到自相矛盾的数字。建议把这 19 条描述里的交期从句去掉
+（交期由页面 FAQ 统一说明），但改法要用户拍板。

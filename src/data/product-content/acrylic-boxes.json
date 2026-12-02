@@ -462,5 +462,34 @@
       { "q": "How do you ventilate a closed acrylic box?", "a": "With grilles in the lid or a vent strip, sized to the animal so it cannot escape through the mesh. The airflow rate has to match the heat load, so a bigger animal in the same box needs more vent area than the panel alone provides." },
       { "q": "Can the enclosure be cleaned?", "a": "Yes, with warm water and mild soap. Alcohol and solvent cleaners haze and craze PMMA permanently, and they are the ones most often used on a reptile enclosure, so they are worth keeping away from the panels." }
     ]
+  },
+  "pull-down-gravity-candy-box": {
+    "intro": "A gravity candy box dispenses by weight, not by a paddle or an auger. The product sits in a vertical chamber, an outlet at the bottom releases it, and a gate you pull with one hand controls the flow. That makes the outlet width the whole design: it has to be wider than the smallest dimension of the product so it flows, and narrow enough that a dispense does not gush. The box is chosen around the candy, not the other way round.\n\nThe build follows from that. The chamber is a folded or solvent-bonded clear acrylic body so the customer can see the level, the chute is a separate screwed-in piece so it can be removed for washing, and the gate slides on a stainless pin so it can be replaced rather than rebuilt. Mounting is your choice: a countertop base, a wall bracket, or a shelf clamp for a run of dispensers along a gondola.\n\nOne material point comes first. General-purpose PMMA sheet is not a food-contact material. Where the product touches the panel, say so at quotation and we will source a grade intended for that contact and provide the documentation for that grade. Send us the product, its smallest dimension, the fill weight you want and how often it has to dispense.",
+    "customization": [
+      { "title": "Outlet width", "desc": "Matched to the smallest dimension of the product so it feeds without bridging." },
+      { "title": "Fill volume", "desc": "Chamber height set to your target fill weight; we quote capacity in volume and grams." },
+      { "title": "Gate", "desc": "Pull-down sliding gate on a stainless pin, or a hinged flap with a spring return." },
+      { "title": "Mounting", "desc": "Countertop base, wall bracket, or a shelf-clamp mount for a run of dispensers." },
+      { "title": "Decoration", "desc": "UV printed header panel, engraved brand mark, or a printed fascia band above the outlet." }
+    ],
+    "limits": [
+      { "title": "Food contact needs the right grade", "detail": "Standard PMMA sheet is not a food-contact material. For dry food we source a grade intended for food contact and provide the documentation for that grade. Any regulation that applies to how you use the dispenser in your market stays with you." },
+      { "title": "Small irregular products bridge", "detail": "Granola, nuts and anything irregular can arch over the outlet and stop feeding. A wider outlet fixes it; a narrow chute needs a product with a consistent smallest dimension." },
+      { "title": "The chute needs cleaning", "detail": "Crumbs and sugar dust collect in the corners of the chute. It unbolts for washing. Use warm water and a soft cloth, never alcohol or ammonia, which craze the surface of PMMA and leave it permanently cloudy." }
+    ],
+    "applications": [
+      "Bulk candy shop counters with a self-serve gravity wall",
+      "Supermarket bulk snack and granola stations",
+      "Coffee shop and dessert bar candy dispensers",
+      "Cinema and event concession candy counters",
+      "Dry goods dispensers for nuts, dried fruit and beans"
+    ],
+    "faqs": [
+      { "q": "How do you choose the width of the dispensing outlet?", "a": "The outlet is sized to the smallest dimension of the product you are dispensing. Too wide and it gushes, too narrow and it bridges and stops. Send us the product and we will tell you the range we would quote, together with what it does at the fill rate you expect." },
+      { "q": "Is the acrylic a food-contact grade?", "a": "Standard PMMA sheet is not a food-contact material. Where the product touches the panel we source a grade intended for that contact and provide the material documentation for that specific grade. Any regulation that applies to how you use the dispenser in your market stays with you." },
+      { "q": "Can it be mounted on a wall instead of a counter?", "a": "Yes. We build the chamber so it can be carried by a wall bracket or a shelf clamp as well as a countertop base, but the load path has to be designed for it. Tell us the mounting surface and we will specify the bracket and the fixing points with it." },
+      { "q": "How do you clean the chute?", "a": "The chute is a separate bonded piece held with a screw and nut, so it unbolts and washes out. Use warm water, a soft cloth and a mild detergent. Do not use alcohol, ammonia or solvent cleaners, which craze PMMA and turn the panel permanently cloudy." },
+      { "q": "How much does it hold, and how fast does it dispense?", "a": "Both depend on the product. Capacity is the chamber volume we build to your fill weight; dispense rate is set by the outlet width and by how full the chamber is. Give us the product, the target fill and the dispenses per minute you need, and we will size it and quote it." }
+    ]
   }
 }

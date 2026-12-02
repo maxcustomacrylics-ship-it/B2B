@@ -105,9 +105,14 @@ SET content = jsonb_set(
       (
         SELECT jsonb_agg(
                  CASE elem
-                   WHEN '"acrylic-ladder-display-stand,-multi-layer-display-stand"'
+                   -- elem is the output of jsonb_array_elements_text: plain text
+                   -- WITHOUT quotes, so the comparison must not carry quotes.
+                   -- The replacement is a jsonb string, so it does need them.
+                   -- (These literals used to include the quotes on both sides,
+                   -- which never matched — the statement silently did nothing.)
+                   WHEN 'acrylic-ladder-display-stand,-multi-layer-display-rack'
                      THEN '"acrylic-ladder-display-stand-multi-layer-display-stand"'
-                   WHEN '"transparent-acrylic-inclined-display-rack,-multi-layer-display-rack"'
+                   WHEN 'transparent-acrylic-inclined-display-rack,-multi-layer-display-rack'
                      THEN '"transparent-acrylic-inclined-display-rack-multi-layer-display-rack"'
                    ELSE elem
                  END
