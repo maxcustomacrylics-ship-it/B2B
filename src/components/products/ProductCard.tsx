@@ -25,7 +25,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             src={typeof product.images[0] === "string" ? product.images[0] : (product.images[0] as any)?.src ?? ""}
             alt={product.name}
             fill
-            className="object-cover"
+            className="object-contain"
             onError={() => setImgError(true)}
             unoptimized
           />
