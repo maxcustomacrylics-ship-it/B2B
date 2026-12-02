@@ -5,6 +5,7 @@ import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateOrganizationSchema, generateWebSiteSchema, generateFAQSchema } from "@/lib/schema";
 import { getBlogPosts, getCaseStudies, getSettings } from "@/lib/data-store";
 import { blogPath } from "@/lib/urls";
+import { buildHomeFaqs } from "@/data/home-faq";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -30,13 +31,9 @@ export default async function HomePage() {
 
   // The FAQ list is defined once and used twice: the visible accordion below
   // and the FAQPage schema. Keeping them on the same array is what stops the
-  // structured data from drifting away from the text on the page.
-  const faqs = [
-    { q: s.faq1Q || "Can all products be customized?", a: s.faq1A || "Yes. Every product can be customized in dimensions, material, color, finish, and branding." },
-    { q: s.faq2Q || "What is your MOQ?", a: s.faq2A || "MOQ starts from 1 piece. Prototypes and small batches are welcome — scale up when you're ready." },
-    { q: s.faq3Q || "Can you manufacture from drawings?", a: s.faq3A || "Absolutely. Send us your CAD files, sketches, or reference samples." },
-    { q: s.faq4Q || "What is your lead time?", a: s.faq4A || "Standard lead time is 10–18 business days depending on complexity and quantity." },
-  ];
+  // structured data from drifting away from the text on the page. Four of the
+  // questions can be reworded from the admin area (Settings → FAQ).
+  const faqs = buildHomeFaqs(s);
 
   return (
     <>

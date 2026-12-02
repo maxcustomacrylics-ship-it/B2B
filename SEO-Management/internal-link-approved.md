@@ -442,6 +442,57 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 - **同步**：`src/lib/enquiry-notify.ts`（询盘通知邮件里的产品页链接）同样改走 `productPath()`
 - **风险**：低（URL 形态变化，最终落点不变）
 
+### A-028 ✅ 删掉指向 301 目标的服务卡片（落地 P-011，2026-12-02）
+
+- **来源页**：`/en/services`、`/en/custom-solutions/fabrication`
+- **改动内容**：
+  1. `src/data/service-pages.ts` 新增 `SERVICE_PAGE_ROUTES`（6 个真实存在的工艺页）
+     与 `liveServicePages`（由它过滤出来的 6 条）—— **单一事实源**
+  2. `/en/services` 的卡片列表从 `servicePages`（8 条）换成 `liveServicePages`（6 条），
+     `flame-polishing`、`thermoforming` 两张 301 卡片**删除**
+  3. `/en/custom-solutions/fabrication` 的卡片列表从 `src/data/services.ts`（10 条 legacy）
+     换成 `liveServicePages`（6 条）—— 原来 10 条里有 6 条是 301 目标
+     （`flame-polishing` / `silk-screen-printing` / `hot-bending` / `bonding` / `assembly` / `packaging`），
+     现在 6 条全部指向真实页面，其中 `bonding-assembly` 与 `oem-project-support`
+     是原来漏掉、现在补上的
+  4. `/en/services` 补 `ItemList`（6 条，全部是真实页面）
+  5. `/en/manufacturing` 的本地 `ROUTABLE_SERVICE_SLUGS` 改为引用 `SERVICE_PAGE_ROUTES`
+     （行为不变，只消除重复常量）
+- **理由**：SEO-RULES §3.1 规则 5「链接目标不得已 301」。
+- **验证**（production build，端口 3100）：
+  - 23 个重点页面、94 条站内链接全量复查 → **0 条指向重定向** ✅
+  - `/en/services` 与 `/en/custom-solutions/fabrication` 的工艺链接只剩 6 个真实页面 ✅
+- **风险**：低。两页各少 2 / 4 张卡片，但少掉的全是跳转卡；两张页面承诺的「六大工艺」一个不少。
+
+### A-029 ✅ 移动端 CTA 栏的 `/contact` 补 `/en` 前缀（2026-12-02）
+
+- **来源页**：全站（`src/components/shared/MobileCTABar.tsx`，挂在 layout 上）
+- **改动内容**：`href="/contact"` → `href="/en/contact"`
+- **理由**：SEO-RULES §3.1 规则 1「所有内部链接必须带 `/en` 前缀」。
+  `localePrefix: "always"` 下裸路径会被中间件 307 一次，
+  而这个 CTA 栏是**移动端每个页面**都出现的常驻条 —— 等于每个移动端页面
+  都先吃一次 307 才到询盘表单。
+- **发现方式**：全量站内链接复查时唯一一条残留的重定向链接
+- **验证**：94 条站内链接复查 → 0 条指向重定向 ✅
+- **风险**：低（落点页面不变）
+
+### A-030 ✅ 首页 FAQ 扩到 13 条 + FAQPage schema（2026-12-02）
+
+- **来源页**：`/en`（首页）
+- **改动内容**：
+  1. 新增 `src/data/home-faq.ts` —— 13 条问答的单一来源
+  2. 首页可见折叠列表从 4 条改成 13 条
+  3. 首页补 `FAQPage` schema（13 条），与可见列表同源
+  4. `src/components/home/FAQSection.tsx`（原本是死代码）改为引用同一份数据
+- **理由**：用户本轮明确要求「12 条接到首页上」。
+  原先 `FAQSection.tsx` 里那 12 条问答**没有任何页面引用**，
+  首页真正的 FAQ 只有 4 条 —— 结构化数据与 AI 答案引擎能看到的问答都太薄。
+  4 条后台可编辑项（`faq1Q/faq1A` … `faq4Q/faq4A`）继续生效，
+  后台留空则回落到静态文案。
+- **不新增内链**：FAQ 本身不含链接
+- **风险**：低（首页可见内容增加，正文未删改）
+- **验证**：可见 `<details>` 13 个 / FAQPage `"@type":"Question"` 13 条，一一对应 ✅
+
 ## 待批准（Pending Approval）
 
 > 以下为审计建议，**未获批准前不得实施**。
@@ -517,7 +568,7 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 
 ---
 
-### P-011 清理指向 301 目标的内链（`/en/services`、`/en/custom-solutions/fabrication`）
+### ~~P-011 清理指向 301 目标的内链~~ —— 已落地，转 A-028（2026-12-02）
 
 - **来源页**：`/en/services`、`/en/custom-solutions/fabrication`
 - **现状**（2026-12-02 复核）：

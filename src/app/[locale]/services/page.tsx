@@ -3,10 +3,14 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import InquiryForm from "@/components/products/InquiryForm";
-import { servicePages } from "@/data/service-pages";
+import { liveServicePages } from "@/data/service-pages";
 import { ArrowRight } from "lucide-react";
 import SchemaOrg from "@/components/shared/SchemaOrg";
-import { generateBreadcrumbSchema, generateCollectionPageSchema } from "@/lib/schema";
+import {
+  generateBreadcrumbSchema,
+  generateCollectionPageSchema,
+  generateItemListSchema,
+} from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -25,6 +29,14 @@ export default function ServicesPage() {
               "Complete custom acrylic fabrication services — laser cutting, CNC machining, diamond polishing, UV printing, bonding & assembly, and OEM project support.",
             url: `${SITE_URL}/en/services`,
           }),
+          // Every entry is a page that actually exists — the two legacy
+          // service entries that are 301 targets are not rendered at all.
+          generateItemListSchema(
+            liveServicePages.map((s) => ({
+              name: s.title,
+              url: `${SITE_URL}/en/services/${s.slug}`,
+            }))
+          ),
           generateBreadcrumbSchema([
             { name: "Home", url: SITE_URL },
             { name: "Services", url: `${SITE_URL}/en/services` },
@@ -38,7 +50,7 @@ export default function ServicesPage() {
       </div>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {servicePages.map((s) => (
+        {liveServicePages.map((s) => (
           <Link key={s.slug} href={`/en/services/${s.slug}`} className="group rounded-xl border border-gray-200 bg-white p-6 hover:shadow-md hover:border-blue-200 transition-all">
             <h2 className="text-xl font-semibold text-[#0F2744] group-hover:text-blue-700">{s.title}</h2>
             <p className="mt-2 text-sm text-gray-500 line-clamp-2">{s.metaDesc}</p>

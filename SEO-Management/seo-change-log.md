@@ -1631,3 +1631,107 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
 | 4 | 案例页只有 1 张实拍图 | 需要用户补 4–8 张，第三批 |
 | 5 | 部分博客的 `excerpt` 与标题主题不符（标题讲 A，摘要讲 B） | 数据库内容问题，需人工逐篇核对 |
 | 6 | 3 篇文章的 `excerpt` 为空（llms.txt 已用正文首段兜底） | 数据库内容问题 |
+
+---
+
+## 2026-12-02 — 第四批 GEO 优化 · 第 2 批（301 卡片清理 / 首页 13 条 FAQ / 博客摘要纠错）
+
+**类型**：内链 + 内容 + 技术 SEO
+**影响页面**：`/en`、`/en/services`、`/en/custom-solutions/fabrication`、`/en/manufacturing`、
+全站移动端 CTA 栏、3 篇博客的 meta description
+**执行状态**：⏳ 代码待上线；**3 篇博客的 excerpt 已写入线上并核验** ✅
+**动机**：用户在本轮明确批准的三件事：① 删掉指向 301 的卡片 ② 12 条 FAQ 接上首页 ③ 修摘要。
+
+---
+
+### 1. 删掉指向 301 目标的服务卡片（A-028，落地 P-011）
+
+- **文件**：`src/data/service-pages.ts`、`src/app/[locale]/services/page.tsx`、
+  `src/app/[locale]/custom-solutions/fabrication/page.tsx`、
+  `src/app/[locale]/manufacturing/page.tsx`
+- **改动**：
+  | 页面 | 改前 | 改后 |
+  |---|---|---|
+  | `/en/services` | 8 张卡（2 张指向 301） | **6 张**（全部真实页面） |
+  | `/en/custom-solutions/fabrication` | 10 张卡（6 张指向 301） | **6 张**（全部真实页面） |
+- **新增单一事实源**：`src/data/service-pages.ts` 的 `SERVICE_PAGE_ROUTES` +
+  `liveServicePages`。`/en/manufacturing` 里那份重复的 `ROUTABLE_SERVICE_SLUGS`
+  也改为引用它，行为不变。
+- **顺带补齐**：`/en/custom-solutions/fabrication` 原来没有 `bonding-assembly`
+  和 `oem-project-support` 两张卡（legacy 数据里只有 `bonding` / `assembly` 两个旧 slug），
+  现在补上了 —— 两页承诺的「六大工艺」一个不少。
+- **`/en/services` 补 `ItemList`**（6 条，全是真实页面），
+  与 `/en/capabilities` 的做法保持一致。
+
+### 2. 首页接上 13 条 FAQ（A-030）
+
+- **文件**：新增 `src/data/home-faq.ts`；`src/app/[locale]/page.tsx`；
+  `src/components/home/FAQSection.tsx`
+- **做法**：把原本只存在于 `FAQSection.tsx`（**死代码，没有任何页面引用它**）里的
+  12 条问答提到 `src/data/home-faq.ts`，首页的可见折叠列表和 FAQPage schema
+  **共用同一个数组**。
+- **13 条而不是 12 条**：新增的 4 条后台可编辑项
+  （`faq1Q/faq1A` … `faq4Q/faq4A`）分别对应
+  「能否定制 / 能否按图纸生产 / MOQ / 交期」，
+  原来的 12 条里「MOQ / 图纸 / 交期」三条已被它们覆盖，
+  「能否定制」是新的一条 —— 所以最终是 13 条。
+  12 条里的「Why work with Max Custom Acrylics?」保留。
+- **后台可编辑性没丢**：4 条带 `settings` 指针的问答会被 admin 的
+  `faq1Q/faq1A … faq4Q/faq4A` 覆盖；后台字段留空则回落到静态文案，
+  不会出现空白问答。
+- **验证**（production build）：可见 `<details>` **13** 个，FAQPage 里
+  `"@type":"Question"` **13** 条 —— 一一对应 ✅
+
+### 3. 三篇博客的 excerpt 纠错（**已写入线上** ✅）
+
+- **脚本**：`scripts/fix-blog-excerpts.mjs`（新增，先 dry run 再 `--apply`）
+- **写入方式**：走站点自己的 admin API
+  （`POST /api/admin/auth` 换 `admin_session` cookie → `PUT /api/admin/blogs/{行 slug}`），
+  按行自己的 slug upsert，不碰其他字段
+- **问题**：`post.excerpt` 既是 meta description 又是 og:description
+  （`src/app/[locale]/blog/[slug]/page.tsx`），所以摘要错 = 搜索摘要错，
+  而且 AI 答案引擎读到的第一句话就和标题对不上。
+
+| 行 slug | 标题 | 改前 excerpt | 改后 |
+| |---|---|---|---|
+| `maximizing-roi-custom-acrylic-displays` | Acrylic vs Glass: Which Material Is Better… | 讲 ROI（另一篇的摘要） | Acrylic vs glass for custom displays: acrylic transmits up to 92% of light, weighs half as much, and is far safer and easier to fabricate than glass. （149 字符） |
+| `cast-vs-extruded-acrylic` | The Difference Between UV-Resistant Acrylic and Standard… | 讲浇注 vs 挤出（另一篇的摘要） | UV-resistant vs standard acrylic: how yellowing, transparency loss and impact strength differ, and which grade to specify for outdoor displays. （143 字符） |
+| `the-complete-guide-to-acrylic-polishing-process-…` | The Complete Guide to Acrylic Polishing Process… | **空**（= 空 meta description） | Acrylic polishing methods compared: wet sanding, flame, diamond-edge, buffing and chemical polishing, with cost, clarity and best-use guidance. （143 字符） |
+
+- **新摘要都是照着文章正文写的**，长度都在 SEO-RULES §5.2 要求的 110–160 字符内
+- **线上核验**：3 个页面的 `meta` 与 `og:description` 均已是新文案 ✅
+  （`/en/blog/acrylic-vs-glass-for-custom-displays`、
+  `/en/blog/uv-resistant-vs-standard-acrylic-difference`、
+  `/en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications`）
+- **顺带修好的**：llms.txt 的 Articles 段现在也带上了正确摘要
+
+### 4. 顺带修掉的：移动端 CTA 栏的 `/contact`（A-029）
+
+- **文件**：`src/components/shared/MobileCTABar.tsx`
+- `/contact` → `/en/contact`。这个 CTA 栏挂在 layout 上，**移动端每个页面**都有，
+  裸路径每次点击都先吃一次 307。
+- 是全量站内链接复查里唯一残留的一条重定向链接。
+
+---
+
+### 验证（production build，端口 3100）
+
+| 项 | 结果 |
+|---|---|
+| `npm run build` | ✅ 通过 |
+| `tsc --noEmit` | ✅ 通过 |
+| 23 个重点页面加载 | ✅ 全部 200 |
+| **94 条站内链接全量复查** | ✅ **0 条指向重定向** |
+| 首页 FAQ | ✅ 可见 13 条 / FAQPage 13 条 |
+| `/llms.txt` | ✅ 200，54 条链接 / 7 个段落，摘要已是修正版 |
+| 旧逗号 slug → 301 | ✅ |
+| 新 slug → 200 + canonical 自指 | ✅ |
+
+### 仍未做
+
+| # | 问题 | 状态 |
+|---|---|---|
+| 1 | 105 个产品页的 FAQ 仍有 6/8 条模板化雷同 | 第四批主体，单独立项 |
+| 2 | Organization schema 缺 `sameAs` / `foundingDate` / `areaServed`，logo 还是 SVG | 需要用户提供真实值 + PNG logo |
+| 3 | 案例页只有 1 张实拍图 | 需要用户补 4–8 张 |
+| 4 | `how-to-choose-acrylic-thickness-for-your-project` 的 category 为空 | 小问题，未处理 |

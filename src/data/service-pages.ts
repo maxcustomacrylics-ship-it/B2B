@@ -184,3 +184,26 @@ export const servicePages: ServicePageData[] = [
 export function getServicePage(slug: string): ServicePageData | undefined {
   return servicePages.find((s) => s.slug === slug);
 }
+
+/**
+ * The service pages that have their own route under /en/services/{slug}.
+ *
+ * `servicePages` also carries two legacy entries — flame-polishing and
+ * thermoforming — that are 301 targets in `legacy-redirects.mjs`. They stay in
+ * the data (the 301 rules point at real pages, and the copy is still useful
+ * reference), but SEO-RULES §3.1 rule 5 forbids linking to a URL that
+ * redirects, so they are never rendered as a link.
+ */
+export const SERVICE_PAGE_ROUTES = [
+  "laser-cutting",
+  "cnc-machining",
+  "diamond-polishing",
+  "uv-printing",
+  "bonding-assembly",
+  "oem-project-support",
+] as const;
+
+/** The six service pages that are actually routable. */
+export const liveServicePages: ServicePageData[] = servicePages.filter((s) =>
+  (SERVICE_PAGE_ROUTES as readonly string[]).includes(s.slug)
+);

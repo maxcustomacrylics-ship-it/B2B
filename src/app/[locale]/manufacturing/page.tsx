@@ -8,6 +8,7 @@ import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 import { services } from "@/data/services";
+import { SERVICE_PAGE_ROUTES } from "@/data/service-pages";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
@@ -25,19 +26,15 @@ export const metadata: Metadata = {
 
 /**
  * Only six of the slugs in `src/data/services.ts` have a routable page.
- * The remaining five (flame-polishing, silk-screen-printing, hot-bending,
+ * The remaining ones (flame-polishing, silk-screen-printing, hot-bending,
  * bonding, assembly, packaging) are 301 targets in `legacy-redirects.mjs`,
  * and SEO-RULES §3.1 forbids linking to a URL that redirects — so they are
  * rendered as plain text instead of links.
+ *
+ * The list itself comes from `src/data/service-pages.ts`, which is the single
+ * source of truth for "which service pages actually exist".
  */
-const ROUTABLE_SERVICE_SLUGS = new Set([
-  "laser-cutting",
-  "cnc-machining",
-  "diamond-polishing",
-  "uv-printing",
-  "bonding-assembly",
-  "oem-project-support",
-]);
+const ROUTABLE_SERVICE_SLUGS = new Set<string>(SERVICE_PAGE_ROUTES);
 
 /** External standards references. Every URL here was verified HTTP 200. */
 const STANDARDS = [

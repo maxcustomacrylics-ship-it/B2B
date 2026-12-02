@@ -1,58 +1,9 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { Upload, MessageCircle } from "lucide-react";
-import { SUPPLY_POLICY } from "@/lib/supply-policy";
+import { HOME_FAQS } from "@/data/home-faq";
 
-const faqs = [
-  {
-    q: "Can you manufacture based on our drawings or samples?",
-    a: "Yes. Send us your CAD files, technical drawings, or even a physical sample. Our engineering team will review everything and confirm manufacturability before providing a quotation.",
-  },
-  {
-    q: "What is your minimum order quantity (MOQ)?",
-    a: `MOQ is flexible and depends on the product type. ${SUPPLY_POLICY.moq.full}. We accommodate both small custom orders and large production runs.`,
-  },
-  {
-    q: "Can you help improve our design before production?",
-    a: "Absolutely. Our engineering team provides design-for-manufacturing review at no extra cost. We can suggest material optimisations, process improvements, and cost-saving modifications before production begins.",
-  },
-  {
-    q: "What acrylic materials do you use?",
-    a: "We work with cast acrylic, extruded acrylic, frosted, coloured, mirror, and specialty acrylic grades. Thicknesses range from 1mm to 50mm. We also process PETG, polycarbonate, PVC and ABS for specific applications.",
-  },
-  {
-    q: "Can you provide samples before mass production?",
-    a: "Yes. We strongly recommend a pre-production sample for approval. This allows you to verify dimensions, finish quality, colour accuracy, and overall workmanship before we proceed with the full production run.",
-  },
-  {
-    q: "How do you ensure product quality?",
-    a: "Quality control is integrated throughout the process — incoming material inspection, in-process checks at key production stages, final dimensional and visual inspection, and pre-shipment photo reports. You know exactly what you are receiving.",
-  },
-  {
-    q: "How long does production take?",
-    a: "Standard production lead time is 10–18 business days depending on complexity and quantity. Rush orders can be completed in 5–7 business days. We provide a confirmed timeline with every quotation.",
-  },
-  {
-    q: "Which countries do you ship to?",
-    a: "We ship to over 30 countries worldwide via sea freight, air freight and express courier. We handle export documentation including commercial invoice, packing list and certificate of origin.",
-  },
-  {
-    q: "Can you sign an NDA?",
-    a: "Yes. We regularly sign non-disclosure agreements with clients. Your designs, specifications and project details remain confidential throughout our engagement.",
-  },
-  {
-    q: "What file formats do you accept?",
-    a: "We accept DXF, DWG, AI, EPS, PDF, SVG (vector), STEP, IGES (3D), and high-resolution reference images. Our engineering team can also work from sketches, photos or physical samples.",
-  },
-  {
-    q: "Can you combine multiple manufacturing processes?",
-    a: "Yes — and we do this regularly. A single project often involves laser cutting, CNC machining, diamond polishing, UV printing and assembly. Our engineering team coordinates all processes into one seamless workflow.",
-  },
-  {
-    q: "Why work with Max Custom Acrylics?",
-    a: "We combine engineering expertise, access to qualified manufacturing partners, rigorous quality control and professional project management. You get a single point of contact who handles everything from design review to delivery — giving you confidence and saving you time.",
-  },
-];
+const faqs = HOME_FAQS.map(({ q, a }) => ({ q, a }));
 
 export default function FAQSection() {
   return (

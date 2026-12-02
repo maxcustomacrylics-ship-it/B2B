@@ -25,7 +25,10 @@ export default function MobileCTABar() {
       pathname
     );
 
-  const href = isProductDetail ? "#product-inquiry" : "/contact";
+  // Every internal link must carry the locale prefix (SEO-RULES §3.1 rule 1).
+  // A bare "/contact" makes the middleware answer with a 307 on every mobile
+  // page before the visitor ever reaches the contact form.
+  const href = isProductDetail ? "#product-inquiry" : "/en/contact";
   const label = isProductDetail ? "Get My Quote" : "Request Quote";
 
   useEffect(() => {
