@@ -29,6 +29,42 @@ const REPLY_TO = "info@maxcustomacrylics.com";
 const MAX_RECIPIENTS = 10;
 const OWN_DOMAIN = /@maxcustomacrylics\.com>$/i;
 
+/**
+ * GET ?id=<resend-email-id> — the delivery record for one send.
+ *
+ * Needed because "bounced" on its own does not say why. A recipient that
+ * does not exist, a recipient that refuses our sending IP, and a recipient
+ * that rejects the content all surface as `bounced`, and each one needs a
+ * different response (fix the address, change the channel, change the copy).
+ */
+export async function GET(request: Request) {
+  const unauth = await requireAdmin();
+  if (unauth) return unauth;
+
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json(
+      { error: "RESEND_API_KEY is not set in this environment." },
+      { status: 503 },
+    );
+  }
+
+  const id = new URL(request.url).searchParams.get("id");
+  if (!id) {
+    return NextResponse.json({ error: "id is required." }, { status: 400 });
+  }
+
+  const resend = new Resend(apiKey);
+  const res = await resend.emails.get(id);
+  if (res?.error) {
+    return NextResponse.json(
+      { ok: false, error: res.error.message ?? String(res.error) },
+      { status: 502 },
+    );
+  }
+  return NextResponse.json({ ok: true, email: res?.data ?? null });
+}
+
 export async function POST(request: Request) {
   const unauth = await requireAdmin();
   if (unauth) return unauth;
