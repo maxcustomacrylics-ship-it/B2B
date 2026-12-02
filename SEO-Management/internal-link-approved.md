@@ -493,6 +493,43 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 - **风险**：低（首页可见内容增加，正文未删改）
 - **验证**：可见 `<details>` 13 个 / FAQPage `"@type":"Question"` 13 条，一一对应 ✅
 
+### A-031 ✅ 114 个产品页去模板化 + 19 个错位产品数据修正（2026-12-02）
+
+- **用户批准**：本轮对话「先完成第 1 条 105 产品页去模板化」；
+  数据修正经用户选择「我通过 admin API 应用」
+- **来源页**：`/en/products/{slug}` 全部 114 个在售产品页
+- **改动内容**：
+  1. 新增 `src/lib/product-content.ts` + `src/data/product-content/*.json`（11 个分类文件），
+     每个产品一份手写内容：`intro`（150–250 词）、`faqs`（5 条产品专属）、
+     `customization`（4–6 条产品专属）、`limits`（2–4 条产品专属）、
+     `applications`（3–5 条产品专属）
+  2. 合并优先级：手写内容 > 库 `long_description` > 旧硬编码模板
+  3. MOQ / 交期 / 打样这 3 条公司事实问答由 `SUPPLY_POLICY` 统一提供，不再手写
+  4. `ProductFAQ` / `ProductSEOIntro` / `ProductCustomization` /
+     `ProductApplications` 四个组件改为按 slug 取内容
+  5. **线上数据**：102 行的 name / description / category 经 admin API 修正
+     （解析 `batch3-products.sql` 的既有修正，不新造数据）；
+     其中 19 个产品的整页内容原本属于别的产品
+- **未动**（用户决定保留）：`Why Choose Max Custom Acrylics`（8 块）、
+  `Our Manufacturing Process`（7 步）、`How to Order`、`Quality & Compliance`
+- **内链影响**：无。新内容不含链接，产品页出链结构未变
+- **度量**（`scripts/check-product-duplication.mjs`，本地 production build）：
+
+  | 指标 | 改前 | 改后 |
+  |---|---|---|
+  | 两两相似度中位 | 0.702 | 0.442 |
+  | 两两相似度最高 | 1.000 | 0.515 |
+  | 样板率中位 | 82.9% | 61.1% |
+
+  逐段归因显示剩余重复全部落在用户选择保留的三块公司级内容
+  （Why Choose 100% / Manufacturing Process 100% / How to Order 99%）
+  与 3 条公司事实问答（FAQ 35%）上。
+- **仍待用户执行 SQL**（admin API 改不了 slug）：
+  - `products.slug = '1'` → `'acrylic-shoe-box'`
+  - `acrylic-&-wood-trophy` 的 `&` 脏 slug 改名 + 301 + sitemap 过滤
+- **风险**：低。新内容全部有产品专属信息，无编造认证与性能数字；
+  数据修正用的是 2026-11-28 就已人工复核过的既有修正。
+
 ## 待批准（Pending Approval）
 
 > 以下为审计建议，**未获批准前不得实施**。

@@ -1,0 +1,282 @@
+{
+  "acrylic-large-machine-protective-cover": {
+    "intro": "Size is the whole problem with a large machine cover. Once a panel has to span more than about 900 mm in one direction, the sheet stops being a flat plate with a small stiffness margin and becomes a panel that bows under its own weight. That bow is what pulls mounting holes out of alignment and opens a gap at the seal.\n\nMost buyers of this product are guarding equipment that has to stay visible while it runs: a laser or router bed, an inspection station, a mixing vessel. The decision that shapes the quote is whether the cover is a fixed cabinet or a set of removable panels. Fixed panels can be thinner and cheaper. Removable panels need a frame, usually aluminum or steel, plus finger clearance so an operator can lift a panel off without touching the machine.\n\nSend us the machine envelope, the clearance you need on each side, and whether the cover has to be opened during a cycle. Those three answers decide the panel layout, the sheet thickness and whether we cut vents or hinge slots.",
+    "customization": [
+      { "title": "Panel size and shape", "desc": "Cut to the machine envelope with working clearance, so no panel rubs or interferes during a cycle." },
+      { "title": "Sheet thickness", "desc": "Commonly 3, 5 or 8 mm PMMA. Thicker sheet stiffens the span but adds weight and cost." },
+      { "title": "Mounting style", "desc": "Fixed panels with counter-sunk fixings, or hinged panels with stainless hardware and a lift handle." },
+      { "title": "Ventilation and access", "desc": "Cut-out slots, cable pass-throughs and hinge barrels machined from your layout drawing." },
+      { "title": "Surface and edges", "desc": "Polished clear, frosted to cut glare, or tinted smoke. Edges flame-polished or left as-cut." }
+    ],
+    "limits": [
+      { "title": "Unsupported spans", "detail": "A single panel spanning much more than 900 mm will bow under its own weight. We add a mid-rib, a frame member or a stepped two-panel joint instead of one wide sheet." },
+      { "title": "Heat from the machine", "detail": "Acrylic softens near 100 °C. Over a hot process the cover needs an air gap and a lower temperature rating, and the panel should not sit directly on a warm machine frame." },
+      { "title": "Impact and swarf", "detail": "Acrylic scratches from chips and dust and will crack if a tool is dropped against it. Treat this as a visibility cover, not as a safety-rated barrier." }
+    ],
+    "applications": [
+      "Covering a large-format laser or CNC router bed during operation",
+      "Enclosing an inspection station where operators must watch the part",
+      "Guarding a mixing vessel and its agitator shaft",
+      "Containing dust and chips around a cutting or trimming cell"
+    ],
+    "faqs": [
+      { "q": "How large a cover can you build as one piece?", "a": "Single panels get difficult past roughly 900 mm because the sheet bows under its own weight. Above that we split the face into framed sections or add a mid-rib. Send the machine envelope and we will tell you which route we would take." },
+      { "q": "Does the cover need to open while the machine is running?", "a": "If yes, the design changes completely. We need a removable or hinged panel with a handle and enough clearance to lift it clear of the work area, plus finger-safe edges. Say whether it opens per cycle or only for maintenance." },
+      { "q": "Can you cut vents, cable holes and hinge slots in the panels?", "a": "Yes. Slots, pass-throughs, counter-bored fixings and hinge barrels are all cut or machined from your drawing. Give us the panel thickness and the fixing standard you are working to and we will match it." },
+      { "q": "Will the panels scratch around a working machine?", "a": "They will if swarf or dust is allowed to settle on them, and PMMA marks easily once polished. We ship each panel bagged, and for machine environments we can quote a frosted face, which hides fine scratching better than polished clear." },
+      { "q": "How is the cover fixed to the machine or the floor?", "a": "Either to the machine frame with counter-sunk fixings, or to a separate aluminum or steel frame you specify. If the machine vibrates, we bond or clamp a rubber strip along the sealing edge so the panel does not rattle against the frame." }
+    ]
+  },
+  "acrylic-waterproof-cover-plate-for-socket": {
+    "intro": "A socket cover plate is a flat sheet of acrylic that sits over a wall outlet and keeps water off the face of it. It is a short-lived product in the sense that the plate takes the abuse while the socket behind it stays dry.\n\nThe decision is the cut-out. The plate has to clear the socket body without being so large that it collects dust around the edges, and it has to be thick enough not to flex when a plug is pushed in or pulled out. A plug being inserted into a wet socket is the moment that matters, so the plate is usually paired with a raised or recessed socket body rather than a flush one.\n\nWe work to the outlet pattern you send us. Send a photo or a dimension of the socket, the plate size you want, and whether the plate is mounted to the wall box or bonded to a wall tile. From there we can tell you what thickness keeps the plate flat and whether the fixing should be through-drilled or adhesive.",
+    "customization": [
+      { "title": "Cut-out size", "desc": "Cut to fit your outlet: a single-gang box, a multi-gang box, or a measured cut-out from a photo." },
+      { "title": "Plate thickness", "desc": "Commonly 3 mm for a small plate on tile, 5 mm where a plug is pushed straight into the face." },
+      { "title": "Fixing method", "desc": "Through-drilled with counter-sunk screws into the box, or a self-adhesive backing on tiles and glass." },
+      { "title": "Edge and surface", "desc": "Rounded corners with polished edges, or square cut. Frosted panels cut glare from bathroom lighting." },
+      { "title": "Marking", "desc": "Laser-etched warnings or a small icon near the cut-out, applied to the face without thinning the plate." }
+    ],
+    "limits": [
+      { "title": "A plate is not a sealed enclosure", "detail": "It deflects splashes and airborne water, but water can still run in around the edges and behind the plate. It does not make a socket suitable for immersion or continuous outdoor exposure." },
+      { "title": "Plug access", "detail": "A flat plate puts a plug body 3 to 5 mm further out from the wall, so a plug that needs a tight push into the socket may not seat. Check the plug's insertion depth before ordering." },
+      { "title": "Outdoor use", "detail": "Standard PMMA yellows under long UV exposure and its edges cloud with weathering. For permanent outdoor fittings specify a UV-stabilized grade and expect to replace it eventually." }
+    ],
+    "applications": [
+      "Splashing over a socket beside a kitchen sink",
+      "Covering an outlet in a bathroom or wash-up area",
+      "Guarding an outlet on an outdoor wall or in a workshop",
+      "Shrouding a socket on a reception desk or counter"
+    ],
+    "faqs": [
+      { "q": "Will the plate fit my outlet if I send a photo?", "a": "A photo lets us identify the box type and the plate proportions, but we need a dimension before cutting. Measure the distance between the fixing holes and the width of the box, and we will cut the hole pattern to suit." },
+      { "q": "How thick should the acrylic be so the plate does not flex?", "a": "For a plate roughly 80 to 120 mm across, 3 mm is usually enough if it is bonded to a flat wall. Where a plug pushes straight into the face, 5 mm is the safer choice and we can quote it with polished edges." },
+      { "q": "Is this plate a substitute for a weatherproof socket?", "a": "No. The acrylic plate is a splash shield for an indoor or semi-sheltered outlet. If the fitting has to sit in a genuinely wet location, it needs a properly sealed enclosure with a rated lid, and the acrylic is only an additional guard." },
+      { "q": "How do you fix it to a tiled wall?", "a": "On tile we use an adhesive-backed plate with a full-area bond, because drilling through tile risks cracking it. On a plasterboard or drywall wall we through-drill and use screws into a suitable plug, or into the box itself." },
+      { "q": "Does the acrylic plate yellow over time?", "a": "Standard PMMA yellows gradually under strong daylight and heat. Indoors in a bathroom it will stay clear for years. For an exterior or sunlit wall we can quote a UV-stabilized grade, which slows the change considerably." }
+    ]
+  },
+  "acrylic-protective-cover-for-mechanical-equipment": {
+    "intro": "A mechanical equipment cover is a localized shield over one part of a drive: a belt, a coupling, a gearbox, a pump shaft, a bearing housing. It is not a room-sized enclosure. The reason to cover that one part is usually noise, dust ingress, or a lubricant that keeps spraying onto whatever is beside it.\n\nBecause the covered component moves, the geometry matters more here than on a static cover. The cover has to clear the belt path and the shaft end, it has to sit close enough to actually stop the dust, and it has to open for a belt change. A common layout is a clear box on a bolt-on frame with a window panel over the inspection point, so a technician can see the alignment without taking anything apart.\n\nSend the component you want covered, its swept envelope, the space available around it, and how often it needs to be opened. That tells us whether a one-piece molded-style cover works or whether a bolted frame with separate panels is the better build.",
+    "customization": [
+      { "title": "Coverage area", "desc": "Built around the swept envelope of the component, with a clearance band so nothing binds during rotation." },
+      { "title": "Panel arrangement", "desc": "One-piece hood, or a framed box with separate side and top panels bolted to a support frame." },
+      { "title": "Inspection window", "desc": "A fixed clear panel over the alignment point so a technician can check it in place." },
+      { "title": "Access for service", "desc": "Hinged or lift-off panels sized to reach the belt, coupling or fill point during a change." },
+      { "title": "Ventilation", "desc": "Bored or louvred openings where the component generates heat and needs air through the cover." }
+    ],
+    "limits": [
+      { "title": "Hot running components", "detail": "A gearbox or bearing housing running above about 60 °C will soften nearby PMMA panels. We keep a standoff from the hot surface or move to a different material for that face." },
+      { "title": "Rotating clearance", "detail": "Any cover over a moving shaft has to leave clearance for thermal growth and for material shedding. Too tight and the panel rubs; too loose and it stops doing its job." },
+      { "title": "Chemical exposure", "detail": "PMMA is attacked by solvents, alcohol and some degreasers. A cover sitting over a machine that is washed down with solvent cleaner will craze and go cloudy." }
+    ],
+    "applications": [
+      "Shielding a belt drive from dust and grit in a workshop",
+      "Containing spray from a pump seal or a lubricated shaft",
+      "Reducing noise from a gearbox in a machine room",
+      "Keeping fines off an adjacent sensor or optical device"
+    ],
+    "faqs": [
+      { "q": "How do you decide how much clearance a moving part needs?", "a": "We work from the swept envelope of the component plus a running clearance for thermal growth. If you have a drawing or a CAD file, send it and we can take the dimensions straight from there. Otherwise measure the shaft end, the belt path and the widest point." },
+      { "q": "Can the cover open for a routine belt or coupling change?", "a": "Yes, and we usually plan for it. A hinged panel with a knurled handle or a lift-off panel with captive thumbscrews lets a technician reach the part without dismantling the cover. Tell us how often the cover has to be opened." },
+      { "q": "Will the cover get hot enough to distort the acrylic?", "a": "It depends on the component. A gearbox running hot will transfer heat into the nearest panel, and PMMA softens near 100 °C. We set the panel standoff from the hot surface and can quote the cooling margin once we know the running temperature." },
+      { "q": "Is acrylic suitable around solvent or oil?", "a": "Around oil and grease it is fine. Around isopropyl alcohol, acetone, aerosol degreasers and some hydraulic fluids, PMMA will craze and go cloudy, and the panel needs replacing. Tell us what is sprayed inside the enclosure." },
+      { "q": "How is the cover attached to the machine frame?", "a": "Most are bolt-on, with countersunk fixings into tapped holes on the machine casting, or a clamp bracket where tapping is not allowed. A separate support frame is also possible if the machine has no suitable mounting face." }
+    ]
+  },
+  "protective-cover": {
+    "intro": "This is the general-purpose clear cover for a single item that needs to stay visible and undusted: an instrument, a small control unit, a display model, a machine component, a pump. It is a box, a dome or a tube depending on what is going inside it, and the material choice is nearly always cast PMMA because the whole point is that you can see through it.\n\nThe generic name covers a lot of shapes, so the first question we ask is what the cover has to protect against. Dust and handling calls for a simple box with open ends. Finger contact on a control panel calls for a hinged door. A display piece on a counter calls for a low dome. Weight and impact calls for a thicker panel, and impact really calls for a different material entirely.\n\nTell us the item, its dimensions and what it does, and whether the cover stays on or comes off. If you can send a photo with a scale reference in the frame, that is usually faster than a drawing.",
+    "customization": [
+      { "title": "Cover style", "desc": "Box, dome, tube, hinged door or a fitted cover over an existing flat surface. We pick the shape from the item." },
+      { "title": "Panel thickness", "desc": "Commonly 2 to 5 mm PMMA. We go thicker where the cover is handled, mounted or reachable." },
+      { "title": "Door and access", "desc": "Hinged door, lift-off lid, or a fixed panel with a cut-out so controls stay operable." },
+      { "title": "Mounting", "desc": "Free-standing, wall-mounted with a bracket, or a bolt-on panel with counter-sunk fixings." },
+      { "title": "Print or etch", "desc": "Laser-etched labels, icons or warning text on the face panel, or UV-printed artwork on a base." }
+    ],
+    "limits": [
+      { "title": "Impact", "detail": "PMMA is rigid and hard, but it is brittle and will shatter into sharp fragments if it takes a hard blow. A cover over something that gets knocked should be thicker, or made in polycarbonate." },
+      { "title": "Heat and direct sunlight", "detail": "Standard PMMA softens near 100 °C and yellows under prolonged UV. A cover over a warm item or in a window needs a standoff or a UV-stabilized grade." },
+      { "title": "Chemical cleaning", "detail": "Alcohol, ammonia window cleaner and solvents craze PMMA. Clean with a soft cloth and mild detergent, and keep solvent wipes off the panels." }
+    ],
+    "applications": [
+      "Covering an instrument or meter on a workbench",
+      "Enclosing a small control unit on a machine",
+      "Keeping dust off a display model on a counter",
+      "Shielding a pump or valve assembly in a plant room"
+    ],
+    "faqs": [
+      { "q": "What is the difference between a clear box and a clear dome cover?", "a": "A box suits items with a definite footprint and gives you flat sides for labeling or mounting holes. A dome suits a rounded or sculptural item and looks better on a counter. Send the shape and dimensions and we will recommend one." },
+      { "q": "Can you cut holes for connectors, cables and buttons?", "a": "Yes. We cut round holes, slots, cable pass-throughs and mounting slots to your drawing. Tell us the connector thread or the panel size of the item and we can work from a measurement." },
+      { "q": "Does the cover come apart for cleaning?", "a": "We can make it fully screw-together, with captive thumbscrews, or split it into a lift-off lid and a body. A hinged door with a simple catch is usually the easiest to wipe down each shift." },
+      { "q": "Will an acrylic cover get scratched in normal use?", "a": "Polished PMMA shows fine marks quickly, especially on the face. We ship each piece bagged and can quote a frosted face or a hard film for handling environments where the panels get wiped down repeatedly." },
+      { "q": "Can the cover be tinted to reduce glare?", "a": "We work in tinted and mirrored acrylic as well as clear. A light smoke tint reduces reflections on a screen behind the panel without hiding it. Send a reference and we will confirm what is available in the sheet we can source." }
+    ]
+  },
+  "safety-screen": {
+    "intro": "A safety screen is a rigid panel used to separate people from a hazard area: a workshop bay, a machine cell, a conveyor run, a workbench with a hot process beside it. The panel stands in a frame or is fixed to a structure, and its job is to stop a person reaching in while still letting the operator see what is happening on the other side.\n\nThe material decision is the one that trips people up. Acrylic is the right choice for a screen you need to see through and wipe down, and it is far more scratch-resistant than a general-purpose plastic. It is the wrong choice where something can fly at it, because PMMA is brittle and a fragment from a struck panel is sharper than the panel was to begin with. Where impact is possible, we quote polycarbonate instead and we will say so.\n\nSend the height of the hazard zone, the opening you need for access, and how the screen will be fixed. That gives us the frame section and the panel thickness, and tells us whether we build the frame or supply panels for an existing one.",
+    "customization": [
+      { "title": "Panel material", "desc": "Cast PMMA for clarity and scratch resistance, or polycarbonate where impact or flying debris is possible." },
+      { "title": "Screen size", "desc": "Made to the hazard zone: full-height bay screens, bench screens, or a small operator panel." },
+      { "title": "Frame and fixings", "desc": "Aluminum or steel frame with leveling feet, wall brackets, or clamp fixing to an existing post." },
+      { "title": "Access opening", "desc": "A hinged access panel, a sliding gap, or a cut-out sized for the work you need to do through the screen." },
+      { "title": "Viewing window", "desc": "A framed clear aperture in a frosted panel, so the operator can watch a process without seeing the whole area." }
+    ],
+    "limits": [
+      { "title": "Impact, chips and sparks", "detail": "PMMA is brittle. A struck panel can shatter and leave sharp edges. Where grinding, chipping or hot work happens inside the screened area, polycarbonate or a metal mesh panel is the correct specification." },
+      { "title": "It does not lock out the machine", "detail": "A screen is a physical barrier, not an interlocked guard. It does not stop a machine starting while someone is inside. Any safeguarding assessment still applies to the machine itself." },
+      { "title": "Heat and solvents", "detail": "Panels near a hot process soften, and panels wiped with solvent cleaner craze and turn cloudy. Keep the screen clear of radiant heat and use mild detergent." }
+    ],
+    "applications": [
+      "Separating an operator from a conveyor or packaging line",
+      "Screening a grinding or cutting bench from the walkway",
+      "Fencing off a robot or automated cell on a shop floor",
+      "Containing sparks and dust at a welding or brazing station"
+    ],
+    "faqs": [
+      { "q": "Acrylic or polycarbonate for a safety screen?", "a": "Acrylic if the hazard is low-energy and you need clarity, easy cleaning and scratch resistance. Polycarbonate if there is any chance of impact, flying chips or sparks. We will quote whichever fits the risk, and can also frame a mesh panel if that is better." },
+      { "q": "How do you work out the height and size of the screen?", "a": "We size to the hazard zone and the reach envelope of the task, not to a standard panel size. Send the machine dimensions, the working position and how much clearance the operator needs at the front." },
+      { "q": "Can the screen be fixed to an existing post or machine frame?", "a": "Yes. We supply clamp brackets, counter-sunk fixings or a leveling-foot frame depending on the substrate. Tell us whether the screen is fixed to the floor, a post or the machine itself, and whether it has to be repositioned." },
+      { "q": "How do you stop the panels getting scratched in a workshop?", "a": "Edges are polished rather than left sharp, every panel ships in a bag, and hard film can be applied for handling environments. A frosted panel with a clear window also shows far fewer marks than a fully polished face." },
+      { "q": "Do the panels need to be flame retardant?", "a": "PMMA is combustible and we do not market these panels as flame retardant. Where fire performance matters, tell us what is required for the site and we will discuss the panel material and any documentation that applies." }
+    ]
+  },
+  "protective-shield": {
+    "intro": "An antistatic protective cover is a clear shield for equipment that is sensitive to electrostatic discharge: a PCB assembly, a test bench, a display module, a sensor head, a metrology instrument. Standard cast acrylic is an electrical insulator, so the antistatic version is a different grade of PMMA with controlled surface resistivity rather than a coating we add afterwards.\n\nThe application that matters is an electronics or metrology area where parts get handled inside the covered zone. A dissipation grade PMMA is typically specified in the 10^9 to 10^12 ohm per square surface resistivity range, and the value depends on the grade and on how the panel is finished. A hard film, an ionizing gun and humidity control all affect the result, and the cover is only one part of the static-control program.\n\nSend the item being protected, the room conditions, and the target resistivity your process or customer documentation calls for. We will quote the grade and the panel thickness that suits it.",
+    "customization": [
+      { "title": "Dissipative grade", "desc": "Static-dissipative PMMA specified to a target surface resistivity; the grade is confirmed against your process spec." },
+      { "title": "Panel thickness", "desc": "Commonly 2 to 6 mm. Thicker panels stiffen a large cover so the frame does not distort the sheet." },
+      { "title": "Shield form", "desc": "Enclosure, hinged front shield, bench screen, or a fitted cover over a console or instrument." },
+      { "title": "Grounding point", "desc": "A bonded stud or grounding tab on the frame so the cover can be tied into the room's ground." },
+      { "title": "Surface protection", "desc": "Hard film for handling areas, or a frosted face with a clear viewing window to reduce glare." }
+    ],
+    "limits": [
+      { "title": "A cover is not an ESD program", "detail": "Dissipative PMMA bleeds charge slowly across its surface. It does not replace grounding wrist straps, an ionizing gun, ESD-safe flooring or humidity control in a working area." },
+      { "title": "Grade and finish change the numbers", "detail": "Surface resistivity varies with the grade, the polish and any film applied afterwards. A hard film in particular can change the surface behavior, so we confirm the combination rather than quoting a number in isolation." },
+      { "title": "Heat, solvents and abrasion", "detail": "The same PMMA limits apply: it softens near 100 °C, crazes under alcohol and solvent cleaners, and shows fine scratches on a polished face. Wipe with a dry or lightly dampened ESD-safe cloth." }
+    ],
+    "applications": [
+      "Shielding a PCB assembly bench in an electronics facility",
+      "Covering a test or metrology instrument in a calibration room",
+      "Guarding a sensitive sensor head during handling",
+      "Enclosing a display module that must not attract dust or charge"
+    ],
+    "faqs": [
+      { "q": "What makes an acrylic cover antistatic?", "a": "It is the PMMA grade itself, not a surface coating. Static-dissipative PMMA is formulated to bleed charge slowly across the surface, typically in the 10^9 to 10^12 ohm per square range. We confirm the grade against the resistivity your process calls for." },
+      { "q": "Does the cover need to be grounded?", "a": "Grounding the frame is good practice, because a grounded conductive path lets charge leave the panel faster than it dissipates across the surface. We can bond a stud or tab to the frame so you can tie it into the room ground." },
+      { "q": "Will a hard film change the antistatic performance?", "a": "It can. A hard film sits on the surface and alters the way charge behaves on the face you touch. If you need a specific resistivity, tell us and we will confirm the film and grade combination before quoting rather than adding it afterward." },
+      { "q": "How do you clean an antistatic acrylic shield?", "a": "Use an ESD-safe cleaning wipe or a cloth lightly dampened with water. Isopropyl alcohol and ammonia cleaners craze PMMA and will cloud the panel. Never use a solvent cleaner near the cover." },
+      { "q": "Can you supply material documentation for the grade?", "a": "Yes. RoHS and REACH material documents are available on request for specific grades, along with the grade datasheet. Tell us which grade you need and we will send the documentation for it." }
+    ]
+  },
+  "machine-guard": {
+    "intro": "A machine guard is a shaped enclosure that keeps an operator's hands out of a moving part while still showing what the machine is doing. Unlike a general cover, a guard has to be designed around a specific hazard: a rotating spindle, a pair of pinch points, a blade, a hot surface.\n\nThe material choice comes down to how hard the guard might be hit. Cast PMMA is the right pick for visibility, for guarding a machine where the risk is contact rather than impact, and anywhere the panel gets wiped down every day. Polycarbonate is the pick where the guard could take a stray part, a tool or a chip. Where the hazard is severe enough for a certified safeguard, a mesh panel or a fabricated metal guard is the specification, and we will say so rather than quote acrylic into it.\n\nSend the machine make and model, the hazard points, and the access you need for loading and unloading. That is enough for us to lay out the panels, hinges, interlocks and fixings around the actual machine.",
+    "customization": [
+      { "title": "Material selection", "desc": "Cast PMMA for visibility and cleaning, polycarbonate for impact risk, or a mesh panel for severe chip hazards." },
+      { "title": "Guard layout", "desc": "Panels laid around the hazard: front door, side panels, roof panel and back panel as the machine requires." },
+      { "title": "Doors and interlocks", "desc": "Hinged access door with a handle and a switch mounting provision, so an interlock can be fitted." },
+      { "title": "Feet and mounting", "desc": "Bolt-on brackets, leveling feet, or a frame that stands clear of the machine base." },
+      { "title": "Sight window", "desc": "A clear panel or framed aperture for watching the process, set to suit the guarding standard you work to." }
+    ],
+    "limits": [
+      { "title": "Not a certified safeguard", "detail": "We build guards to the layout you give us and to the material you specify. A risk assessment, the guarding standard and any certification of the finished guard are your responsibility, and we do not certify or mark these products." },
+      { "title": "Brittleness under impact", "detail": "PMMA is rigid but brittle. A struck guard panel can shatter into sharp fragments. In a zone with flying swarf, grinding sparks or dropped tooling, polycarbonate is the safer specification." },
+      { "title": "Heat and dust clearance", "detail": "Guards around a hot process need ventilation and a standoff, since PMMA softens near 100 °C. Fine dust that settles between a panel and a seal will also scratch both surfaces as the guard moves." }
+    ],
+    "applications": [
+      "Guarding the spindle and table of a router or machining center",
+      "Enclosing a conveyor drive and its pinch points",
+      "Shielding a welding bay from sparks and arc light",
+      "Containing a blade or cutter on production equipment"
+    ],
+    "faqs": [
+      { "q": "Can a machine guard include a hinged door with an interlock switch?", "a": "Yes. We build the door hinge, the handle and a mounting provision for the switch, and we can machine the cut-out for a specific switch body if you send the part. The interlock itself is usually supplied and set up by your safety integrator." },
+      { "q": "How do you make sure the guard actually fits the machine?", "a": "Send the machine model or a dimensioned drawing with the hazard points marked. We build the layout around the real machine rather than a standard box, which is what usually causes a panel to foul a moving part." },
+      { "q": "Should I use acrylic or polycarbonate for a machine guard?", "a": "Acrylic for a machine where the risk is accidental contact and the panel gets cleaned often. Polycarbonate where a part, tool or chip could strike it. For grinding and heavy chip hazards, a mesh panel is normally specified instead of any clear sheet." },
+      { "q": "Can the guard be removed for maintenance?", "a": "Yes, and most guards are built to come apart. Panels can be bolted rather than permanently bonded so a guard can be taken off for servicing, then refitted without re-machining. We can supply the panels with serial numbering for reassembly." },
+      { "q": "How do the panels handle dust and swarf?", "a": "Keep the joint lines tight and the panels easy to wipe. Swarf trapped between two panels will scratch both faces the first time the guard moves, which is why sealed or gasketed joints and regular cleaning matter more here than anywhere else." }
+    ]
+  },
+  "sneeze-guard": {
+    "intro": "A sneeze guard is a counter barrier: an upright clear panel that separates a customer from food, a service counter, or a person working with open product. It sits on a base, bolts to a counter, or hangs from a frame, and it has to be tall enough to cover the face of the person being served.\n\nThe height is the main decision, and it is governed by the customer and the staff member facing each other. A cafe pick-up counter usually needs less height than a face-to-face service counter. The second decision is how the panel is held, because a free-standing panel that is knocked sends a sheet of acrylic across a counter, and a heavy base is the cheapest way to stop that happening.\n\nSend the counter length, the height of the staff member, and whether the guard is fixed or free-standing. If there is a pass-through hatch for orders, tell us the size of it and we will cut it into the panel.",
+    "customization": [
+      { "title": "Height and width", "desc": "Cut to cover the face of the person being served, in single panels or joined sections." },
+      { "title": "Mounting", "desc": "Counter-clamps, a bolted base plate, a free-standing base with a channel, or a hanging frame with a top rail." },
+      { "title": "Pass-through hatch", "desc": "A cut-out for order handoff, with a sliding panel or an open gap sized to the items." },
+      { "title": "Edge treatment", "desc": "Polished, rounded edges throughout so the panel is comfortable to touch and safe to wipe." },
+      { "title": "Graphics", "desc": "Printed branding on the panel, or a frosted band with your message at eye level." }
+    ],
+    "limits": [
+      { "title": "Not an airflow barrier", "detail": "An acrylic panel stops a droplet traveling straight at a face. It does not stop airborne particles already in the air, and it does not seal the counter. Air movement and ventilation still matter." },
+      { "title": "Cleaning and solvents", "detail": "Panels in food service get wiped with sanitizer daily. Alcohol and solvent cleaners craze PMMA and turn it cloudy over time. Mild detergent and a soft cloth keep the panel clear." },
+      { "title": "Heat at a hot counter", "detail": "A guard sitting against a heat lamp or a hot pass will soften and bow. Keep the panel off the hot surface and out of the radiant heat path." }
+    ],
+    "applications": [
+      "Separating customers from food at a cafe or bakery counter",
+      "Screening a service desk or pharmacy counter",
+      "Protecting open product at a deli or market stall",
+      "Guarding a reception counter during a busy period"
+    ],
+    "faqs": [
+      { "q": "What height should a sneeze guard be?", "a": "It has to cover the face of the person on the far side, so it is usually set from the counter surface to roughly the top of a standing adult's head, typically 600 to 900 mm above the counter. Tell us the height of the staff member and we will size to them." },
+      { "q": "Is a sneeze guard a food safety requirement?", "a": "Barriers and spacing are common controls in food service environments, but the rules come from your local authority and your own food safety program. We make the barrier to the dimensions you need; the compliance call is yours." },
+      { "q": "How do you stop a free-standing guard from being knocked over?", "a": "Weight and fixings. A free-standing panel needs a base heavy enough that a brush with a customer will not tip it, and a bolted base plate is better still. We can quote the base weight once we know the panel width." },
+      { "q": "Can a pass-through hatch be cut into the panel?", "a": "Yes, with a sliding panel over it if you want it closed when not in use. Give us the width, the height and the position of the hatch, and whether the item passing through needs a ledge under it." },
+      { "q": "How do you keep the panels clear and scratch-free?", "a": "Polish the edges, ship the panels bagged, and specify a hard film for high-traffic counters. For cleaning, use mild detergent and a soft microfiber cloth. Alcohol and ammonia cleaners will craze the acrylic and leave it permanently cloudy." }
+    ]
+  },
+  "wall-shelf": {
+    "intro": "An acrylic wall shelf is a clear shelf fixed to a wall, used for products, plants, books or equipment where you want the wall to stay visible. Because the shelf is clear, it disappears visually and the items on it appear to float, which is the reason most people ask for one.\n\nThe real engineering is the bracket and the fixing, not the shelf. A clear sheet has far less visible stiffness than a wooden one, so a long span that would look fine in timber will droop and creep under a static load in acrylic. Creep matters more here than deflection: PMMA under a constant load will keep moving a small amount each week, so a shelf that is level on day one can end up noticeably out of level by the end of a year.\n\nSend the wall material, the shelf length and depth, and what will sit on it. We will work out a bracket spacing and a thickness that hold without permanent sag, and tell you what the wall needs for the fixings.",
+    "customization": [
+      { "title": "Shelf dimensions", "desc": "Length, depth and thickness to your dimensions, with the edges polished so the shelf reads as a clean slab." },
+      { "title": "Bracket type", "desc": "Clear acrylic knife-edge brackets that vanish visually, or metal L-brackets in brushed stainless or black." },
+      { "title": "Wall fixing", "desc": "Fixing method matched to the substrate: studs, masonry, drywall anchors, or a bonded system." },
+      { "title": "Edge profile", "desc": "Straight polished edges, a eased front edge, or a shallow lip on the front to stop items sliding off." },
+      { "title": "Cable and light routing", "desc": "A cut-out at the rear for power and lighting, or a channel formed into the shelf for cable runs." }
+    ],
+    "limits": [
+      { "title": "Long spans deflect and creep", "detail": "Clear PMMA spans further than it looks like it should, but deflection under load is visible and the material keeps creeping under a constant weight. Above roughly 600 mm we increase thickness and reduce the bracket spacing." },
+      { "title": "The wall has to take the load", "detail": "The bracket is only as strong as the substrate. Into hollow drywall a heavy shelf needs proper anchors or a stud line, and we will ask what is behind the wall before quoting." },
+      { "title": "Heat and sunlight", "detail": "Standard PMMA yellows under long UV exposure and softens near 100 °C. A shelf in a window or above a radiator needs a UV-stabilized grade and a standoff from the heat source." }
+    ],
+    "applications": [
+      "Displaying products on a retail wall with the graphics still visible",
+      "Holding small plants and stock on a salon or spa wall",
+      "Storing books or folders in a home office or studio",
+      "Mounting equipment or supplies on a workshop wall"
+    ],
+    "faqs": [
+      { "q": "How much weight can an acrylic wall shelf hold?", "a": "It depends on the span, the thickness and the bracket spacing, so we quote it once we know those and what you intend to put on it. A short shelf on solid walls takes considerably more than a long one on drywall, and we will tell you which is the governing factor." },
+      { "q": "Will a long clear shelf sag over time?", "a": "PMMA creeps under a sustained load, so a shelf can settle a little in the first weeks and then continue slowly. We control that with thickness and bracket spacing rather than by making the sheet thinner, which only makes it worse." },
+      { "q": "What brackets keep the shelf looking like it is floating?", "a": "Knife-edge brackets cut from clear acrylic and bonded or screwed to the back of the shelf. They are nearly invisible against a light wall, though they need a flat substrate to sit well. On a textured wall, stainless L-brackets look more deliberate." },
+      { "q": "Can the shelf be fixed to drywall?", "a": "It can, but the fixings have to suit. On a hollow partition we use proper load-rated anchors or a mounting rail fixed back to a stud. Send us what the wall is made of and we will specify the anchor." },
+      { "q": "Is a clear shelf safe in a bathroom or kitchen?", "a": "It suits both, provided it is not left in direct sunlight and cleaned with mild detergent. Shelf brackets need a substrate to hold; tile and glass need a bonded fixing or a separate support frame." }
+    ]
+  },
+  "display-shelf-2": {
+    "intro": "An acrylic display shelf panel is the flat sheet that becomes a tier inside a display cabinet, a wall unit or a countertop riser. It is the part that carries the products and sets the spacing between them, and it is usually drilled or notched to lock into the cabinet's standoffs or into a slot system.\n\nBecause a display panel is a visible flat surface, the finish matters as much as the structure. A polished edge reads as a finished retail piece; a saw-cut edge reads as a workshop offcut. Panels that sit at eye level also show fingerprints and fine scratches faster than the vertical panels around them, and a frosted or colored tier is sometimes used precisely to hide wear.\n\nSend the cabinet you are fitting the panel into, whether it drops onto standoffs or slides into a channel, and the tier height you need. We will cut the holes or slots to the standoff pattern so the panel actually drops in and cannot slide forward.",
+    "customization": [
+      { "title": "Tier size and thickness", "desc": "Cut to the cabinet opening, commonly 3 to 6 mm so the panel holds weight without flexing under the display." },
+      { "title": "Standoff pattern", "desc": "Holes drilled to the exact spacing and diameter of your standoffs so the panel sits level and does not slide." },
+      { "title": "Channel or slot fit", "desc": "The panel edge shaped to slide into a 3 mm or 4 mm channel, with a front lip if the cabinet needs one." },
+      { "title": "Edge finish", "desc": "Polished edges for a retail finish, or a frosted front lip to mask scuffs and hide the shelf line." },
+      { "title": "Backdrop printing", "desc": "UV-printed artwork or a solid color backing on the reverse, so the tier reads as a display panel rather than a sheet." }
+    ],
+    "limits": [
+      { "title": "It needs a support system", "detail": "A display panel is a shelf, not a structure. It needs standoffs, a channel or a frame underneath, and it needs the load distributed. A panel spanning open between two supports will bow in the middle." },
+      { "title": "Not a locked or secure display", "detail": "A panel sitting in open channels can be lifted out by a customer, and a flat sheet on top of a counter is simply removable. If it has to resist handling, it needs a lip, a clip or a fixed frame." },
+      { "title": "Heat, sunlight and solvents", "detail": "Standard PMMA softens near 100 °C, yellows under UV, and crazes under alcohol and solvent cleaners. Display panels near a window or in a warm shopfront need a UV-stabilized grade." }
+    ],
+    "applications": [
+      "Forming the tiers inside a retail display cabinet",
+      "Raising a second level of products on a countertop riser",
+      "Holding items in a wall-mounted acrylic display unit",
+      "Separating stock levels in a shopfront window display"
+    ],
+    "faqs": [
+      { "q": "How do I know what size holes to drill for the standoffs?", "a": "Send the standoff diameter and the spacing from the cabinet manufacturer, or a photograph with a ruler against it. We drill to that pattern and cut the panel so it drops straight in and sits level." },
+      { "q": "What thickness should a display shelf panel be?", "a": "It depends on the span and the load. A short tier with a few light items is fine at 3 mm; a wider panel carrying heavier stock needs 5 or 6 mm, and we will specify it once we know the width and the load." },
+      { "q": "How do I stop the panel from sliding forward?", "a": "A front lip cut into the panel, or a raised edge on the channel. If the cabinet uses standoffs with a front stop, we cut the panel to sit behind it. Send a photo of the cabinet so we can match what it already has." },
+      { "q": "Can the panel have a printed backdrop behind the products?", "a": "Yes. We UV-print artwork or a solid color on the reverse of the panel so it reads as a display piece. Keep in mind the print sits on the face, so it needs a slightly larger panel than the plain version." },
+      { "q": "Will the panel scratch in a shop and show fingerprints?", "a": "Polished PMMA marks easily, and it shows fingerprints on a horizontal tier because that is where hands go. A frosted or tinted panel hides fine marks, and a hard film helps where the panel gets handled during restocking." }
+    ]
+  }
+}

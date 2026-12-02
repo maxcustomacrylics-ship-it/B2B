@@ -1,0 +1,121 @@
+{
+  "acrylic-&-wood-trophy": {
+    "intro": "An acrylic and wood trophy is built from two materials with different jobs: a laser-cut acrylic plate stands in front, a solid timber base or backboard carries it. The acrylic face is where the name, the year and the event get engraved, and it takes polish to a glass edge. The wood does the holding and sets the tone: walnut reads formal, maple and birch read light, oak reads corporate. Most buyers choose this style when the award has to stay on a desk for years rather than get filed away the week after.\n\nTwo decisions do most of the work. First, how the acrylic meets the wood: in a routed groove on a silicone bed, on metal standoffs that leave a shadow gap between plate and timber, or in a mortise cut into the base. Standoffs give the piece depth and let light pass behind the plate, which is why they turn up in most office programs. Second, how deep the engraving goes. A shallow surface cut reads as fine white text on a clear plate; a routed recess filled with dark resin makes small type legible across a room.\n\nSend us the timber species and finish, the finished dimensions, the exact wording with its line breaks, and whether the engraving is read at arm's length or from a stage. Past roughly 200 mm of plate width we usually step up to a stiffer acrylic and a thicker base, because a long span will look bowed under gallery lighting.",
+    "customization": [
+      { "title": "Timber base or backboard", "desc": "Walnut, maple, oak, or birch plywood, stained or oiled. We work to the grain direction shown in your artwork." },
+      { "title": "Acrylic plate thickness", "desc": "6, 8, or 10 mm cast acrylic, polished to a glass edge. Thicker plate holds flatness over a longer span." },
+      { "title": "Mounting method", "desc": "Groove and bed for a flush face, metal standoffs for a shadow gap, or a mortise cut into the base." },
+      { "title": "Engraving depth", "desc": "Surface engraving with optional dark infill, or a routed recess filled with colored resin for stronger contrast." },
+      { "title": "Base profile", "desc": "Flat block, stepped plinth, or a sloped base that leans the plate toward the viewer." }
+    ],
+    "limits": [
+      { "title": "Unsupported plate span", "detail": "A clear plate much over 200 mm wide can look bowed under strong top lighting. We add a stiffener or move to thicker acrylic at those sizes." },
+      { "title": "Wood movement", "detail": "Solid timber expands and contracts with humidity and can check or split in a very dry workshop. We seal the base and recommend keeping the award out of radiators and direct sun." },
+      { "title": "Engraving vs. remaining material", "detail": "A deeply routed and filled cut needs material left behind it. Below about 6 mm we keep the marking shallow so the plate does not weaken." }
+    ],
+    "applications": [
+      "Service awards presented in a corporate office",
+      "Employee recognition plaques on a workshop floor",
+      "Graduation gifts handed out at a school ceremony",
+      "Retirement gifts for long-serving staff",
+      "Annual award nights where recipients keep the award on display"
+    ],
+    "faqs": [
+      { "q": "What thickness of acrylic do you use for the plate on an acrylic and wood trophy?", "a": "6 mm is the standard for plates up to about 150 mm wide, and we move to 8 or 10 mm above that. Cast acrylic is the default because it machines and polishes cleaner than extruded sheet and holds a flat edge over a longer span." },
+      { "q": "How is the acrylic attached to the wood?", "a": "Three ways. A routed groove with a silicone bed for a flush face, metal standoffs for a shadow gap and visible depth, or a mortise cut into the base so the plate sits inside the timber. Standoffs are the most common choice for office awards." },
+      { "q": "How deep does the engraving go, and will it show color?", "a": "Surface engraving cuts about 0.5 mm into the face and reads as bright white on clear acrylic. A routed recess filled with colored resin gives deeper contrast and is easier to read across a room, but it costs more and needs more material behind the cut." },
+      { "q": "Can you match a specific wood color?", "a": "We stain and oil solid timber to your reference, but the result depends on the species and on the batch. Send an RGB or Pantone reference and we will confirm the finish on a sample before you commit to a production run." },
+      { "q": "How are the trophies protected during shipping?", "a": "Every plate ships with edge protection film and in an individual sleeve. For an award program sending to a branch or a field sales team, we can quote a boxed set so the polished faces do not get marked between the workshop and the recipient." }
+    ]
+  },
+
+  "square-acrylic-trophy-with-metal-edging": {
+    "intro": "A square acrylic trophy with metal edging is a picture-frame construction applied to an award: a square acrylic panel set into a border of metal, with the border covering the panel edges. The result is heavier and more formal than a clear block, and it answers the one complaint people have about acrylic awards, which is that you can see the cut edges of the sheet. The metal hides those edges and puts a hard machined line around the name.\n\nThe first decision is the metal. Aluminum and stainless steel read neutral and industrial, brass and bronze read traditional, and a black powder-coated frame recedes so the engraving carries all the attention. The second decision is the panel: clear for maximum contrast against the metal, frosted for a softer, harder-to-read surface, or tinted. Corners matter as well, square with mitred joints or softened with a radius.\n\nSend the finished outer size, the metal finish, and the exact text with its line breaks. We build the frame to the outside dimension you want on the shelf, and the panel sits a few millimeters inside the metal line. If the panel is large we add a backing plate so it does not flex when it is picked up.",
+    "customization": [
+      { "title": "Metal and finish", "desc": "Aluminum, stainless steel, brass, or bronze in polished, brushed, satin, or black powder coat. Plated tones vary by lot." },
+      { "title": "Panel thickness", "desc": "8, 10, or 12 mm acrylic, polished to a glass edge and set into a rebate routed in the frame." },
+      { "title": "Panel clarity", "desc": "Clear, frosted, or tinted acrylic. Frosted softens the engraving so the text reads as tone rather than line." },
+      { "title": "Corner profile", "desc": "Square with mitred corners, a small radius, or a full radius for a softer, more modern outline." },
+      { "title": "Backing and mounting", "desc": "Solid backing plate, or a hanging slot with stand-off hardware behind the panel for wall or shelf mounting." }
+    ],
+    "limits": [
+      { "title": "Weight", "detail": "This is the heaviest of the acrylic award styles. A 200 mm panel in a stainless frame runs past 1 kg, which matters if the award is mailed to a recipient or handed out on a stage." },
+      { "title": "Mitred corners", "detail": "On a square frame a gap at the mitre shows as a line running out of the corner. We fit each frame so the joint closes, but the joint stays visible in the finished piece." },
+      { "title": "Differential movement", "detail": "Metal expands faster than acrylic with heat, so the rebate is cut slightly loose. That protects the panel from cracking but means the panel is never rigidly clamped." }
+    ],
+    "applications": [
+      "Long-service awards presented at an annual dinner",
+      "Trophy cabinets in a corporate headquarters lobby",
+      "Sales contest awards for a regional sales team",
+      "Graduation awards for a private school",
+      "Retrospective displays of past winners at a club or association"
+    ],
+    "faqs": [
+      { "q": "What metal can the edging be made from?", "a": "Aluminum, stainless steel, brass, and bronze are the usual choices. Polished and brushed finishes stay consistent between runs, while plated and painted finishes can shift slightly between lots, so we show you a sample before a production order." },
+      { "q": "Is the acrylic panel glued into the metal frame?", "a": "No. The panel is set into a routed rebate on a clear silicone bed so it can be removed for cleaning or replaced, and the joint stays flexible as the materials move with temperature." },
+      { "q": "Can the metal edging be gold?", "a": "We use brass and bronze and then plate or coat them to a gold tone. The exact shade depends on the plating process and the base metal, so treat a gold reference as an approximation unless we have run a sample for it." },
+      { "q": "How large can a square acrylic trophy with metal edging get?", "a": "Around 300 mm on the outer frame is comfortable to handle and ship. Larger frames get heavy and the rebate machining slows down, so we would normally suggest two joined panels rather than one oversized piece." },
+      { "q": "Can this trophy be wall mounted or displayed on a shelf?", "a": "Both. We can add a hanging slot with a stand-off fitting behind the panel, or a foot at the bottom so it stands on a shelf. Tell us which surface it will sit on and we will quote the right hardware." }
+    ]
+  },
+
+  "custom-shaped-acrylic-trophy": {
+    "intro": "A custom-shaped acrylic trophy is cut to the outline of something that matters to the recipient: a product silhouette, a tool, a logo, a stylized letter, a mountain. Instead of a rectangular block you get a flat acrylic form with the same profile as the thing being recognized, which is why these are usually run for a single program rather than as a bulk award order.\n\nThe first decision is whether the piece is flat or dimensional. Flat means a 2D outline cut from sheet, typically 3 to 10 mm thick, with the artwork engraved or printed onto the face: cheap to produce in volume and stable in the hand. Dimensional means the outline is sculpted or stepped so light catches different planes, which needs CNC work and reads far better under a spotlight, but costs several times more per piece.\n\nThe second decision is the artwork. We can trace a supplied vector file, or work from a raster image and redraw the outline, which is slower and adds cost. Send a vector at any scale and tell us the largest dimension you want in millimeters, because the detail the outline can hold depends on it.",
+    "customization": [
+      { "title": "Shape source", "desc": "From your vector artwork, or from a raster image we redraw as a cutting path. Simple outlines work best at small sizes." },
+      { "title": "Thickness", "desc": "3, 5, 8, or 10 mm flat sheet for a cut shape, or a CNC-formed piece with a thicker stepped section." },
+      { "title": "Engraving or print", "desc": "Laser engraving, UV printing of full color artwork on the face, or both: engraving for text, print for a logo or photo." },
+      { "title": "Dimensional detail", "desc": "Stepped or sculpted relief so the outline has depth and catches light from the side." },
+      { "title": "Base or mount", "desc": "A separate acrylic or wood base the shape sits into, a recessed tab that lets it stand alone, or a hanging hole." }
+    ],
+    "limits": [
+      { "title": "Minimum feature size", "detail": "Very fine detail in the outline cannot survive the edge polish. Features under roughly 0.8 mm will chip, so those shapes are simplified or scaled up before cutting." },
+      { "title": "Depth against material", "detail": "A flat shape has no depth to hold a thick engraving, and a 3 mm plate takes only a shallow mark. Deep relief on a thin panel weakens it, so it needs thicker material or a separate base." },
+      { "title": "Large outlines", "detail": "Anything over about 250 mm across needs a stiffness check. A wide cut shape sags when lifted by one edge, so we add a base or a thicker section." }
+    ],
+    "applications": [
+      "Product awards for a hardware or software launch",
+      "Trade show giveaways cut in the shape of the product",
+      "School and club sports trophies in a team shape",
+      "Recognition panels cut to a company logo",
+      "Commemorative pieces for a company anniversary"
+    ],
+    "faqs": [
+      { "q": "Can you cut a trophy into any shape we send?", "a": "Almost. We need a closed outline, and we prefer a vector file such as AI, EPS, DXF, or SVG. Points, hairlines, and very fine internal detail get adjusted, because the cutter and the edge polisher cannot hold them." },
+      { "q": "What is the smallest detail you can cut?", "a": "Features down to roughly 0.8 mm can be held, and we simplify anything finer. Small internal holes are the other problem: a 2 mm hole tends to close up during polishing, so it is best avoided or moved to a printed element." },
+      { "q": "How do you stop a large flat cut shape from bending?", "a": "We either step the material up to a thicker plate or give the shape a base. A cut shape over about 250 mm across in 3 mm sheet will visibly bow when lifted by one edge, so it is worth settling at the drawing stage rather than after the first sample." },
+      { "q": "Can the shape carry full-color artwork?", "a": "Yes, by UV printing onto the face, which is how we handle logo panels and printed product artwork. Engraving and printing together also work, and we will say which surface takes which finish better based on the geometry of the shape." },
+      { "q": "What file format do you need from us?", "a": "A vector outline is best, in AI, EPS, DXF, or SVG. If you only have a PNG or JPG, send the largest version you have and we will redraw the outline, but that adds drawing time and is quoted separately from production." }
+    ]
+  },
+
+  "custom-acrylic-trophy": {
+    "intro": "A custom acrylic trophy is the general form factor: a cast acrylic body with a flat base, standing upright, carrying engraved text on the front face. Most of the trophies we make are this shape: a column, a wedge, a lens, a stepped block. The design work goes into the silhouette, the proportions, and how the name sits on the face.\n\nAcrylic suits this because it takes a polished edge that reads as glass, machines accurately, and weighs little enough to mail. The body is usually 10 to 20 mm thick with a flat foot wider than the body so it does not tip when the recipient lifts it. Translucent white acrylic lit from behind behaves nothing like a clear block lit from the front, and that choice changes how the engraving reads on the piece.\n\nThe decisions worth settling early are the overall height, whether the piece is clear or colored, and how the text is arranged. Send the wording and the line breaks you want, and whether the award is read at a table or projected on a screen, and we can lay the text out to fit rather than squeezing a long company name onto one line.",
+    "customization": [
+      { "title": "Form and proportions", "desc": "Column, wedge, lens, stepped block, or a form developed from your own outline, sized to the dimensions you specify." },
+      { "title": "Acrylic body", "desc": "Clear, frosted, translucent white, or tinted cast PMMA. Cell-cast for optical clarity, extruded where the shape is simple." },
+      { "title": "Engraving", "desc": "Laser-engraved text and logos, optionally with a contrasting infill so pale marking reads at a distance." },
+      { "title": "Base", "desc": "A flat foot, a stepped plinth, or a separate wood or metal base that the acrylic body drops into." },
+      { "title": "Branding", "desc": "A printed front panel, an engraved logo at the top of the body, or a base finished in your organization colors." }
+    ],
+    "limits": [
+      { "title": "Engraved legibility", "detail": "Marking on clear acrylic reads bright white against a dark background and dark against a light one. On a frosted or colored body the contrast drops, so we deepen the mark or change the finish to suit the text." },
+      { "title": "Base stability", "detail": "The foot has to be wider than the body or the trophy will rock on a table. Tall narrow forms above roughly 250 mm need a heavier base than the body provides on its own." },
+      { "title": "Edge damage", "detail": "Acrylic edges chip rather than dent. A trophy knocked against a hard case or dropped shows a chip at the corner that polishing will not fully hide." }
+    ],
+    "applications": [
+      "Quarterly performance awards for a sales team",
+      "Employee of the month recognition in an office",
+      "Academic prize and scholarship awards",
+      "Trophy shelf display in a dealership or showroom",
+      "Volunteer and community service recognition"
+    ],
+    "faqs": [
+      { "q": "How thick should the acrylic be for a trophy?", "a": "10 to 20 mm is the usual range for a body that stands on its own. Thinner panel below about 8 mm works for a wall plaque or a shape with a separate base, but it will flex if the trophy is picked up by one end." },
+      { "q": "Can you put our logo on the trophy?", "a": "Yes. An engraved logo works well on a clear or frosted body, and a UV printed panel gives full color. Send vector artwork for the engraving and a high-resolution image for the print, and we will tell you which reads better at the size you have in mind." },
+      { "q": "Will the engraving be readable from the back of the room?", "a": "On a clear body the engraving reads white against a dark background and dark against a light one, so it depends on where the award is placed. If it has to read at distance, we add a contrasting infill or set the text on an opaque panel." },
+      { "q": "How do you keep the polished edges from getting scratched?", "a": "Edges are protected with film during handling and each piece ships in its own sleeve. If the trophy is going to a branch office or a sales conference, we can quote a fitted box or foam insert so the faces do not meet in transit." },
+      { "q": "Can the trophy be lit up?", "a": "Translucent white acrylic can be edge lit or back lit, which makes the engraved lines glow. It needs an external LED strip and a driver, and the wiring has to reach the base, so it is worth deciding before the body is cut." }
+    ]
+  }
+}

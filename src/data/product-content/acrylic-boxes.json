@@ -1,0 +1,466 @@
+{
+  "acrylic-pet-breeding-box": {
+    "intro": "A breeding box has to do two jobs at once: hold a clutch at a temperature the animal will sit in, and let you look in without lifting the lid every time the animal moves. Acrylic suits that because the walls are transparent and the seams can be solvent-bonded into a closed chamber.\n\nThe design decision that matters is ventilation against heat loss. Screen panels in the lid and upper sides move air without letting hatchlings escape, while solid panels low down hold warmth in. Most breeders also want a recessed water tray, a nest compartment, and a front panel that opens enough to reach in but not enough for the animal to bolt.\n\nWe build these from 3 to 5 mm cast acrylic, bonded and polished at the seams so the chamber holds humidity. Give us the species, the internal dimensions and whether the box has to drop into an existing rack, and we will lay out the panels around that.",
+    "customization": [
+      { "title": "Ventilation", "desc": "Screen panels in the lid or upper walls for airflow without letting juveniles escape." },
+      { "title": "Access panel", "desc": "Sliding or hinged front door, sized for a hand or a feeding tool." },
+      { "title": "Nest compartment", "desc": "Removable divider or recessed nest tray inside the chamber." },
+      { "title": "Moisture tray", "desc": "Recessed base pan that lifts out for cleaning." },
+      { "title": "Sheet thickness", "desc": "3 mm, 4 mm or 5 mm cast acrylic, chosen by internal span and stacking load." }
+    ],
+    "limits": [
+      { "title": "Not a heated chamber", "detail": "We supply an enclosure, not a heater. Room temperature sets the range, and a lamp or heat mat has to sit outside the box with a vent gap so it does not cook the air inside." },
+      { "title": "Ventilation against containment", "detail": "Screen keeps small juveniles in, but a determined animal can still find a gap around a door seal. We size the mesh to the species rather than to a standard." },
+      { "title": "Cleaning agents", "detail": "Alcohol and solvent cleaners haze and stress PMMA. Use warm water with mild soap and dry with a soft cloth." }
+    ],
+    "applications": [
+      "Incubation and clutch housing for small reptiles",
+      "Temporary housing for juvenile rodents and small mammals",
+      "Quarantine observation for birds, reptiles and amphibians",
+      "Breeder racks built from stackable box modules"
+    ],
+    "faqs": [
+      { "q": "What thickness of acrylic do you use for a breeding box?", "a": "3 mm is enough for a box up to roughly 30 cm on a side. Above that, or where boxes are stacked in a rack, we step up to 4 or 5 mm so the panels do not bow when they are solvent-bonded." },
+      { "q": "How is the box sealed so it holds humidity?", "a": "We solvent-bond the seams and polish them, which leaves a continuous joint with no gap for vapor to escape through. The lid then sits in a rebate so it closes flush." },
+      { "q": "Can I add a heat lamp or heat mat?", "a": "Yes, but the heat source has to be outside the box. A mat under the box works if the base is vented; a lamp inside will scorch the acrylic and drive the internal temperature past what most species tolerate." },
+      { "q": "Will the acrylic panels scratch from animal claws?", "a": "Inside surfaces pick up scratches over time. We can quote a frosted interior for harder-wearing panels, but the standard clear build shows claw marks sooner than a glass box would. Cleaning with a damp cloth keeps them from going cloudy." },
+      { "q": "Do you supply the screen mesh panels?", "a": "We can quote them as part of the build, cut and framed in the same acrylic so the vent looks part of the box. Tell us the mesh opening size for the species and we will confirm what will keep hatchlings contained." }
+    ]
+  },
+  "acrylic-gift-boxes": {
+    "intro": "A gift box has to open well and survive the trip from your packing bench to somebody's hands. That is the whole engineering problem behind acrylic gift boxes, and it is why they get ordered by companies sending a physical object rather than an e-card.\n\nThe structure splits into two families. A lidded box is a five-panel part: four walls, a base, and a lid that drops into a rebate. A clamshell or hinged box is stiffer and costs more because the hinge is a separate machined part. Both work best in cast acrylic, which takes a polished edge instead of looking milled.\n\nThe decisions a buyer makes are the internal size, whether the lid is friction-fit or a separate piece tied with ribbon, and whether the box ships flat or assembled. Send us a photo of the packaging you use now and the dimensions of the item, and we will propose a panel layout from that.",
+    "customization": [
+      { "title": "Lid style", "desc": "Drop-in friction lid, hinged clamshell, or a two-piece tray and sleeve." },
+      { "title": "Interior size", "desc": "Any inside length, width and height. We plan the panel layout from the inside out." },
+      { "title": "Decoration", "desc": "Printed sleeve, engraved message, or an inset card panel under the lid." },
+      { "title": "Insert", "desc": "Fitted foam, felt or a folded paper cradle to hold the item in place." },
+      { "title": "Assembly", "desc": "Shipped flat for volume packing, or assembled and wrapped for small runs." },
+      { "title": "Edge treatment", "desc": "Polished edges, or as-cut edges where the box sits inside an outer carton." }
+    ],
+    "limits": [
+      { "title": "Impact damage", "detail": "PMMA is brittle at the corner. A dropped box can crack on the edge even when the panels themselves are sound, so we thicken the corners of the base and ship in sleeves." },
+      { "title": "Not a shipping carton", "detail": "An acrylic gift box belongs inside a carton or gift bag. It is not rated for parcel conveyor drops, stacking under other parcels, or compression from heavy goods on top." },
+      { "title": "Food contact", "detail": "We use general-purpose cast PMMA. Where a box will hold food for consumption, tell us at quotation so we can source a grade suited to that contact." }
+    ],
+    "applications": [
+      "Corporate gift sets shipped to clients and staff",
+      "Wedding favors and small keepsake packaging",
+      "Retail packaging for accessories and small goods",
+      "Sample kits and product launch mailing sets",
+      "Holiday gift sets with a printed sleeve"
+    ],
+    "faqs": [
+      { "q": "How thick should the panels be for a gift box?", "a": "3 mm works for most boxes up to about 25 cm on a side. Larger boxes, or ones that will be stacked in a carton, need 4 to 5 mm so the walls do not bow when the lid is fitted." },
+      { "q": "Should the lid be friction-fit or hinged?", "a": "Friction-fit lids cost less and pack flat, which matters for volume. Hinged boxes open flat for presentation and are stiffer, but need a separate hinge component and more assembly time." },
+      { "q": "Can you print our logo on the box?", "a": "Yes. We can UV print the logo directly on a panel, print a paper or plastic sleeve that wraps the box, or engrave it into the lid. Printed sleeves are the easiest to update between seasons." },
+      { "q": "Do you assemble the boxes before shipping?", "a": "Either way. Assembled boxes are convenient for small quantities and presentation. Flat-packed boxes save freight on bulk runs, so we usually quote both and let you choose per order." },
+      { "q": "How do you stop the panels scratching in transit?", "a": "Every piece ships in an individual polybag and the polished edges are protected with film during handling. For larger runs we can quote a boxed set so the units are not knocked against each other on the way to the shelf." }
+    ]
+  },
+  "acrylic-cigar-boxes": {
+    "intro": "Cigar storage is a humidity problem dressed up as a furniture problem. An acrylic cigar box has to hold a stable atmosphere inside while it sits on a counter where it gets picked up and put down, and it has to look right every time it does.\n\nThe interior volume decides everything. We build the base sealed and set the lid into a shallow rebate so it closes without a light gap, and the cavity is sized to the cigar count and ring gauge rather than to a generic rectangle. A 20-count box and a 50-count box are not the same part scaled up.\n\nSpanish cedar lining is optional and it does help, because the wood buffers humidity swings and softens the smell of a fresh box. We can also engrave a brand or monogram into the lid. Tell us the cigar dimensions and the interior depth you want, and we will lay out the panels and the rebate around that.",
+    "customization": [
+      { "title": "Interior layout", "desc": "Single tray, divided rows, or a stepped two-tier floor for different ring gauges." },
+      { "title": "Lid fit", "desc": "Tight rebate fit for storage, or a hinged lid with a piano hinge for display." },
+      { "title": "Lining", "desc": "Spanish cedar veneer on floor and walls, or bare polished acrylic interior." },
+      { "title": "Branding", "desc": "Engraved monogram, printed logo, or a small plaque inset into the lid." },
+      { "title": "Color", "desc": "Clear, frosted, tinted or mirrored panels, with the choice driven by what the box sits among." }
+    ],
+    "limits": [
+      { "title": "Not a humidor", "detail": "PMMA is not a humidity barrier. A sealed acrylic box slows moisture exchange, but holding a set reading needs a hygrometer inside and a humidification source outside it." },
+      { "title": "Heat and sunlight", "detail": "A box on a window sill or under a halogen spot will heat up and dry the contents. Acrylic deflects noticeably above 60 °C and cigars need a cool, shaded shelf." },
+      { "title": "Surface marks", "detail": "Polished acrylic shows fingerprints and scuffs at handling height. Tinted or frosted panels disguise them better than clear." }
+    ],
+    "applications": [
+      "Counter display for a cigar retailer or lounge",
+      "Presentation case for a single cigar",
+      "Travel case for a small group of cigars",
+      "Collector storage for a personal rotation",
+      "Gifting set that arrives assembled and ready to hand over"
+    ],
+    "faqs": [
+      { "q": "Do I need a Spanish cedar liner in an acrylic cigar box?", "a": "It helps. Cedar absorbs and gives back moisture, which slows swings inside the box, and it takes the edge off the smell of new cigars. It is not required, and we can build the box with a polished acrylic interior if you want the clearer look." },
+      { "q": "Can the box hold a specific number of cigars?", "a": "Yes, give us the cigar length and ring gauge and we will size the interior so the cigars sit in a single row or in rows without gaps. That is usually the whole difference between two boxes that look the same and one that actually works." },
+      { "q": "Is an acrylic cigar box a humidor?", "a": "No. Acrylic slows the exchange of moisture but does not hold a humidity reading on its own. If you need a stable environment, use a lined humidor and use the acrylic box for presentation, travel, or retail display." },
+      { "q": "How do you engrave a logo on the lid?", "a": "We laser engrave shallow into the outer lid surface, which leaves a frosted mark in clear acrylic and a lighter one in tinted sheet. Deep engraving on thicker sheet gives a stronger contrast and a more substantial feel to the touch." },
+      { "q": "Will the box survive being sat on a shop counter?", "a": "The panels will, but the edges will not take a knock from a corner. We thicken the base and ship each box in a sleeve. For retail display we can quote a fitted base tray that holds the box upright and takes the handling." }
+    ]
+  },
+  "acrylic-watch-boxes": {
+    "intro": "A watch box earns its place by doing two things at once: keeping dust and fingers away from a movement, and putting a watch on display the moment the lid comes off. Acrylic handles the second job better than almost anything else you could use, because the whole case can be clear.\n\nThe decision that shapes the quote is what goes inside. A single-watch case has one padded slot and a pillow. A multi-watch case has a row of slots, or a drawer that lifts out on a finger pull, or a tiered riser for a collection. The interior hardware is usually the expensive part of the job, not the acrylic.\n\nWe cut the shell from cast acrylic so the lid edges take a polish and the case reads as an object. The cushions can be in black, gray or a color to match the brand. Tell us how many watches the case holds and whether it should sit on a counter, travel in a safe, or go into a display window, and we will build the interior around that.",
+    "customization": [
+      { "title": "Capacity", "desc": "One slot per watch, or a multi-watch layout with dividers and a lift-out tray." },
+      { "title": "Interior hardware", "desc": "Padded pillow slots, a tiered riser, a drawer on a finger pull, or open flat space." },
+      { "title": "Closure", "desc": "Drop-in lid, magnetic catch, or a hinged lid with a strap or hinge detail." },
+      { "title": "Cushion finish", "desc": "Suede or microfiber pillows in black, gray, brown, or a brand color." },
+      { "title": "Engraving", "desc": "Logo or text engraved on the lid, base edge, or an internal nameplate." }
+    ],
+    "limits": [
+      { "title": "Dust, not sealed", "detail": "A fitted lid keeps dust out during handling but the case is not hermetic. For long-term storage, put the watch in its own dust bag or sleeve inside the box." },
+      { "title": "Oils and solvents", "detail": "Do not clean the cushions with alcohol or solvent cleaner. It will strip the suede and can haze the acrylic lid at the same time." },
+      { "title": "No built-in watch winder", "detail": "We build housings, not watch winders. A winder unit needs a motor, a power source and a specific shaft size, which is a different product from the box." }
+    ],
+    "applications": [
+      "Retail counter presentation for a watch brand",
+      "Single watch presentation case for an engagement or anniversary",
+      "Collector case for a personal watch rotation",
+      "Travel case for taking watches on a trip",
+      "Bespoke gift set for a dealer or client"
+    ],
+    "faqs": [
+      { "q": "What thickness do you use for a watch box?", "a": "3 mm for the body and lid of a case up to about 20 cm long, and 4 to 5 mm for larger multi-watch cases where the lid spans further and needs to stay flat when closed." },
+      { "q": "Can the case have a glass front instead of a solid lid?", "a": "Yes, we can build the front panel as clear acrylic so the watches are visible without opening, and the case still has a fitted acrylic lid or door. The trade is that the front panel needs more support than a solid end wall." },
+      { "q": "Do you supply the watch pillows?", "a": "We can quote cushions in black, gray, brown, or a specified color. Standard foam pillows are the usual choice for retail; suede or microfiber costs more but takes a better surface finish for a presentation case." },
+      { "q": "Will the acrylic lid scratch when the case is handled?", "a": "It will, and the marks show on a polished edge. We ship each case in a bag, protect the edges with film during handling, and can quote a lid in frosted acrylic if the case will be handled more than it will be displayed." },
+      { "q": "Can you engrave a logo on the box?", "a": "Yes, laser engraving on the lid surface or on the front edge of the base. On tinted acrylic the engraving shows as a lighter mark; on clear acrylic it reads as a frosted area, so depth matters for contrast." }
+    ]
+  },
+  "acrylic-shoe-boxes": {
+    "intro": "A shoe box is a size problem more than a style problem. It has to take a shoe without crushing the toe box or leaving the heel loose, survive a stack in a closet or a back room, and still open flat enough for a customer to look inside.\n\nAcrylic works here because the box can be transparent, so the size of the shoe is visible without a label, and because the panels take a clean edge at 3 mm without needing a corrugated outer shell. The typical build is a five-panel box with a separate lid and a shallow recess in the base that keeps the shoe off the bottom surface.\n\nThere are two versions of this product and they are not the same order. A stacking storage box is built in pairs and loaded from the top, with no lid opening needed. A retail display box has a lid that lifts off and a printed card inside. Tell us the shoe sizes in the run and how the boxes will be used, and we will recommend which one to build.",
+    "customization": [
+      { "title": "Size range", "desc": "One fixed size, or stepped sizes for a full size run in the same footprint." },
+      { "title": "Lid", "desc": "Separate lift-off lid, drop-in friction lid, or a hinged lid for retail presentation." },
+      { "title": "Base detail", "desc": "Recessed foot that keeps the shoe off the panel, or a flat base for folding." },
+      { "title": "Stackability", "desc": "Interlocking or flat-tops designed for vertical stacks in a closet or rack." },
+      { "title": "Branding", "desc": "Printed insert card, engraved size marker, or a printed sleeve around the base." }
+    ],
+    "limits": [
+      { "title": "Not a shipping carton", "detail": "Acrylic panels do not carry the load of a parcel conveyor drop or a stack of cartons on top. Use the box for display and storage after the shoe reaches the shelf." },
+      { "title": "Heat in a car or storeroom", "detail": "Acrylic deflects at around 60 to 70 °C and a closed box in a hot car or an unventilated storeroom can reach that. Shoe boxes should be stored away from direct sun and hot pipes." },
+      { "title": "Dirt and scuffing", "detail": "Clear panels show every scuff. If boxes live in a busy stockroom, a frosted or tinted shell hides handling marks better than clear." }
+    ],
+    "applications": [
+      "Sneaker collection storage in a home closet",
+      "Shoe retail display on a showroom wall or table",
+      "E-commerce packing for a footwear brand",
+      "Boutique floor stock for limited releases",
+      "Travel packing case for a pair of dress shoes"
+    ],
+    "faqs": [
+      { "q": "What size should an acrylic shoe box be for a size 10 shoe?", "a": "A US size 10 sneaker is roughly 30 cm long and 12 cm wide at the ball, so the inside needs about 31 by 13 cm. We add 2 cm of length for the toe and 1 cm of width so the box is not a tight fit." },
+      { "q": "Can the boxes stack on top of each other?", "a": "Yes, when the base is flat or the corners are keyed. We design the footprint so a full stack does not lean, which is the usual failure with acrylic boxes that were not planned for storage." },
+      { "q": "Do I need a lid for a storage shoe box?", "a": "Not if the boxes are stacked. A stack of open boxes takes less room and the shoe is still visible through the clear walls. Retail boxes need a lid so the customer can open it and handle the shoe." },
+      { "q": "Are clear shoe boxes strong enough for daily use?", "a": "The panels are strong but the corners are where they fail, and acrylic does not dent the way a cardboard box does, it cracks. We thicken the base corners on storage boxes and can quote a tinted shell for stockroom use." },
+      { "q": "Can I order different sizes in the same order?", "a": "Yes. We can build a stepped range, for example small, medium and large, that share a footprint so the set nests or stacks as one column. Give us the size run and we will work out the step." }
+    ]
+  },
+  "acrylic-suggestion-box": {
+    "intro": "A suggestion box is a piece of furniture that has to be looked at and a container that has to be emptied. That combination is what decides the design, and it is why an acrylic suggestion box works in a lobby or a front desk where a metal box would not.\n\nThe lock is the first question. A box on a counter in a public building needs a key or a coin slot so the forms do not walk away, and that has to be drilled and fitted rather than glued on. The second question is how the slips get out. A lift-off lid over a slot is enough for paper, but a hinged door with a separate emptying flap suits a box that gets emptied several times a day.\n\nWe build these as a wall or post mounted box or as a counter-top version with a low-profile base. The panels are 4 to 5 mm because they have to carry a lock and a hinge. Tell us where it goes, what goes in it, and how often it will be emptied, and we will work out the panel layout.",
+    "customization": [
+      { "title": "Lock", "desc": "Cam lock with two keys, a tubular lock, or a coin-operated turn lock." },
+      { "title": "Mounting", "desc": "Wall plate, post bracket, or a counter-top base with a non-slip foot." },
+      { "title": "Opening", "desc": "Lift-off lid, hinged door, or a top slot with a separate emptying flap." },
+      { "title": "Header panel", "desc": "Printed or engraved sign panel above the drop slot." },
+      { "title": "Capacity", "desc": "Sized to the number of slips or forms you expect between emptying." }
+    ],
+    "limits": [
+      { "title": "No fire rating", "detail": "These boxes are not fire-rated or tamper-evident. In a school or courthouse lobby, check what the building authority requires for a receptacle before you commit to a finish." },
+      { "title": "Paper and card only", "detail": "The drop slot and internal volume suit paper slips and forms. Do not plan to take a laptop, a cash tin, or items larger than the slot opening." },
+      { "title": "Cleaning", "detail": "Alcohol-based cleaners haze PMMA. Wipe with a damp cloth and mild soap, and dry immediately so water does not sit on a panel and leave marks." }
+    ],
+    "applications": [
+      "Customer comment drop at a hotel or restaurant reception",
+      "Employee suggestion box in an office or workshop",
+      "Ballot collection at a school or community meeting",
+      "Survey forms collected at a retail counter",
+      "Feedback box at an exhibition or trade show booth"
+    ],
+    "faqs": [
+      { "q": "Can the suggestion box be locked?", "a": "Yes. We fit a cam lock with two keys, a tubular lock, or a coin-operated turn lock depending on how often the box is emptied and who should be able to open it." },
+      { "q": "How are the slips removed?", "a": "Three ways: a lift-off lid over a wide slot, a hinged door on the front, or a top slot with a separate flap for emptying. Hinged doors suit a box emptied several times a day, slots suit one that is emptied weekly." },
+      { "q": "Will a wall-mounted box come with the fixings?", "a": "We can quote the box with a wall plate and screws, or with a post bracket for a free-standing post. Tell us what it is mounted to and we will include the right fixings in the quotation." },
+      { "q": "Can we print our logo and the word Suggestion on it?", "a": "Yes. A header panel above the drop slot takes a printed or engraved sign, which reads better than a sticker because it is part of the build and does not peel at the corners." },
+      { "q": "Is acrylic the right choice in a public area?", "a": "It depends on what you are protecting. Acrylic shows its contents clearly and does not dent, but it is scratch-prone at the edges and it will not stop someone determined. Tell us the environment and we will say honestly how it will wear." }
+    ]
+  },
+  "acrylic-raffle-box": {
+    "intro": "A raffle box has a deadline attached to it. Tickets go in during an event, somebody has to draw them at a set time, and the whole thing has to be visibly honest to everyone watching. That is why the draw mechanism, not the box, is the interesting part of the order.\n\nThere are two common builds. A drum-style box has a rounded or angled bottom that a raffle ticket rides up into a drum on top, and the draw is made by rotating that drum. A slot-and-drum box is a rectangular box where tickets drop through a slot into a drum you turn by hand, which is what most events actually use because it is simple and it counts out visibly.\n\nAcrylic suits the job because you can see the tickets inside, which removes the argument about whether the draw was fair. We build in 4 to 6 mm panels with the drum and slot machined as one piece so the ticket path has no dead space to trap a ticket. Tell us the ticket size, the number of entries you expect, and how the draw will be done, and we will propose the mechanism.",
+    "customization": [
+      { "title": "Draw mechanism", "desc": "Angled ticket feed into a rotating drum, or a flat box with a hand-turned drum inside." },
+      { "title": "Ticket size", "desc": "Sized to the ticket stock you use, from small printed slips to folded A6 cards." },
+      { "title": "Capacity", "desc": "Drum volume sized to the expected number of entries, with a stated overflow figure." },
+      { "title": "Seal", "desc": "Padlock hasp, screw-down lid, or a chained lid tab for event use." },
+      { "title": "Branding", "desc": "Printed event panel, engraved title band, or a card holder on the front face." }
+    ],
+    "limits": [
+      { "title": "Not a certified device", "detail": "We build raffle boxes as display and collection equipment. Some jurisdictions require registered gaming devices for certain prize draws, so check the rules for the event before you rely on this for a formal draw." },
+      { "title": "Ticket jams", "detail": "Tickets that are curled, torn, or smaller than the specified size can bridge in the feed. We size the slot to the actual ticket stock you will print, not to a standard guess." },
+      { "title": "Heat and sunlight at an outdoor event", "detail": "Acrylic deflects in direct sun. A box sitting in a hot marquee can bow enough to stick, so bring it into shade between draws." }
+    ],
+    "applications": [
+      "Fundraising draw at a charity event",
+      "Prize draw at a trade show or product launch",
+      "Retail promotion with purchase tickets",
+      "School or community raffle night",
+      "Holiday gift draw in a shopping center"
+    ],
+    "faqs": [
+      { "q": "How do the tickets get drawn?", "a": "Tickets drop through a slot into a drum that you turn by hand, and the drum separates them so only one comes out at a time. Angled-feed designs let the ticket ride up into a top drum. Both are visible to the audience, which is the point of a clear box." },
+      { "q": "How many tickets will the box hold?", "a": "We size the drum from the ticket dimensions and a stated entry count, and we tell you the overflow figure in the quotation. Winning numbers are usually picked well below that figure." },
+      { "q": "What size tickets can I use?", "a": "Anything from a small business-card-sized slip to a folded A6 card. Send us a sample ticket and we will set the slot to suit, including the thickness of the card stock." },
+      { "q": "Can it be locked while it is on display?", "a": "Yes, we fit a padlock hasp or a screw-down lid so the box can be locked before the draw and secured afterward. Tell us if it travels between venues, since a chained lid tab works better in that case." },
+      { "q": "Does the draw need to look fair to the audience?", "a": "That is the reason to use a clear box at all. The ticket path, the drum and the remaining tickets are all visible. We can also engrave a panel explaining the draw method for the event signage." }
+    ]
+  },
+  "acrylic-donation-boxes": {
+    "intro": "A donation box lives in a public place and gets handled by strangers, so the questions are mechanical ones. How does it lock, how do the cash and coin get out without the box being turned over, and what happens to the slot when the box sits in a bus shelter in July.\n\nThe standard build is a clear front box with a narrow slot, a locked lower compartment, and a removable or flip-out cash tray. That split is the important part. The donor sees a slot, the collection is sealed behind a lock, and the person emptying it opens a door rather than pulling the whole box off its plinth.\n\nWe work in 4 to 6 mm panels with the lock drilled into the door panel rather than surface-mounted. Acrylic suits a public box because it shows that there is money in it, which is worth more to a donor than a printed number. Give us the cash you expect to collect, the currency or coin mix, and whether it stays indoors or goes outside, and we will specify the box.",
+    "customization": [
+      { "title": "Locking", "desc": "Cam lock with keys, a tubular lock, or a coin-operated turn lock for unattended sites." },
+      { "title": "Collection door", "desc": "Lower hinged door with a removable tray, or a lift-out liner inside the box." },
+      { "title": "Mounting", "desc": "Counter base, wall plate, floor stand, or a post bracket for a fixed site." },
+      { "title": "Coin handling", "desc": "Funnel insert that separates coins, or a mixed cash and coin compartment." },
+      { "title": "Signage", "desc": "Printed header panel, engraved purpose text, or a changeable card slot for a campaign name." }
+    ],
+    "limits": [
+      { "title": "Not a safe", "detail": "A cam lock on a 4 mm panel deters casual handling, not a determined thief. For high-value sites, use a fixed anchor, a floor stand, or a steel-bodied collection box instead." },
+      { "title": "Outdoor heat", "detail": "A clear box in direct sun can exceed 60 °C, which is enough to bow a panel and shrink the slot. We quote thicker panels and a vented gap for outdoor installations." },
+      { "title": "No sealed cash compartment", "detail": "The collection area is open enough to be serviced, so it is not moisture-proof or fire-resistant. Cash should be removed on the collection schedule, not left overnight." }
+    ],
+    "applications": [
+      "Counter donation point in a retail store",
+      "Collection box at a church or community hall entrance",
+      "Tip collection at a cafe or food counter",
+      "Charity box at an exhibition or festival stand",
+      "Ballot and contribution box at a school event"
+    ],
+    "faqs": [
+      { "q": "How do we get the cash out?", "a": "The box separates into a locked upper section and a collection compartment. You unlock the lower door and lift out a tray or liner. The donor never sees the money, and it does not have to leave the plinth to be emptied." },
+      { "q": "What thickness of acrylic do you use?", "a": "4 mm for the walls and 5 to 6 mm for the lock panel, since that panel carries a drilled lock and takes the most load. Outdoor boxes on a stand are usually built a step heavier because of wind and handling." },
+      { "q": "Can the box be locked and still show that it is not empty?", "a": "Yes. The front wall is clear and the collection compartment sits behind it, so donors can see there is money in the box without being able to reach it. That visibility is often what persuades someone to give." },
+      { "q": "Can we change the campaign name on the box?", "a": "We can engrave a fixed purpose or fit a card slot in the header panel for a changeable insert. A printed header is cheaper to replace and easier to update between campaigns." },
+      { "q": "Is it OK to leave the box outside?", "a": "It can be, but it needs to be out of direct sun and properly anchored. Heat can bow the panels and shrink the slot, and an unanchored box on a stand can be walked off. We can quote a heavier build for outdoor sites." }
+    ]
+  },
+  "acrylic-candy-boxes": {
+    "intro": "Candy packaging is a food-contact job and a giveaway job at the same time. The box has to protect confectionery from heat, light and handling, and it has to look like a gift when it is handed over, often without a outer carton around it.\n\nThe structural choice is a rigid clear tray with a printed sleeve, or a full clear clamshell. The tray-and-sleeve build is what most confectionery and cookie brands use because the printed sleeve carries the branding and the clear tray keeps the product visible above the sleeve line. A full clear clamshell shows more but leaves nothing for artwork, and it costs more to make.\n\nAcrylic is a good fit because it is tasteless, odour-free and does not absorb oils the way some plastics do. One caution matters more than any other on this product: general-purpose PMMA sheet is not a food-grade material, so if the candy touches the panel, say so at quotation and we will source a grade intended for that contact. Give us the product dimensions, the fill depth and how it will be displayed.",
+    "customization": [
+      { "title": "Structure", "desc": "Clear tray with a printed sleeve, or a full clear clamshell with printed panels." },
+      { "title": "Interior", "desc": "Flat base, moulded recess, or a divider for individual chocolates or bars." },
+      { "title": "Closure", "desc": "Tied ribbon, snap-fit lid, hinged clamshell, or a shrink-wrap compatible profile." },
+      { "title": "Decoration", "desc": "Printed sleeve artwork, UV printed base, or a gold-foil style printed lid insert." },
+      { "title": "Fill clearance", "desc": "Headspace sized for the product so nothing presses against the lid." }
+    ],
+    "limits": [
+      { "title": "Food contact needs the right grade", "detail": "Standard PMMA sheet is not a food-contact material. Where the candy touches the panel, we source a grade intended for food contact and confirm it in the quotation." },
+      { "title": "Heat and direct sun", "detail": "Chocolate and filled confectionery melt around 30 °C and a clear box in a window works as a greenhouse. Keep display units out of direct sun." },
+      { "title": "Impact and abrasion", "detail": "Dropped clear candy boxes crack at the corners, and fingerprints show on every panel. We can quote a frosted lid to disguise handling marks on high-traffic displays." }
+    ],
+    "applications": [
+      "Wedding favor boxes for candy and sugared almonds",
+      "Retail confectionery display for a chocolate brand",
+      "Hotel welcome amenity tray for wrapped treats",
+      "Corporate gift box of sweets for clients",
+      "Seasonal market stall packaging for handmade candy"
+    ],
+    "faqs": [
+      { "q": "Is the acrylic safe for food contact?", "a": "Not in the standard grade. General-purpose PMMA sheet is not a food-contact material, so if the candy sits against the panel we source a grade intended for food contact and confirm it on the quotation." },
+      { "q": "What is the minimum order for printed candy boxes?", "a": "Samples and prototypes run from one piece. Bulk production starts at 50 pieces per design, and the final minimum is set in the quotation, which depends on the print method and the number of colors." },
+      { "q": "How do you stop the lid frosting or the box looking scratched?", "a": "Individual polybags protect the panels in transit, and edges are film-protected during handling. For market stalls where boxes are handled constantly, a frosted lid hides marks better than a polished clear one." },
+      { "q": "Can the boxes hold chocolates without them touching the panel?", "a": "We can set the base recess so the confectionery sits on a molded floor with clear space around it, which protects the product and stops it picking up marks from the panel." },
+      { "q": "Do you print the sleeve artwork for us?", "a": "Yes, we can supply print-ready artwork or work from your files. UV printing suits short runs and small batches; for volume, a printed paper or plastic sleeve around a clear tray is usually the more economical route." }
+    ]
+  },
+  "acrylic-food-boxes": {
+    "intro": "An acrylic food box is a display case for something edible, which brings a different set of constraints from other boxes in this range. It sits on a counter, it gets opened, and what is inside has to stay fresh and presentable for the length of a service.\n\nFreshness is a function of the lid. A box that is closed and sitting still loses moisture slowly. A box on a counter with the lid propped open is a different object entirely, because it is no longer a closed chamber. For bakery items that need to be sold within hours, the vent pattern and the choice of whether the panel is solid or perforated decide how the product holds.\n\nWe build these as counter-top or refrigerated display boxes, in 3 to 5 mm panels with polished edges so the front reads clean next to the food. Tell us the product, the dimensions, whether the box goes in a refrigerated cabinet, and how long the goods will sit in it, and we will propose the vent and closure arrangement.",
+    "customization": [
+      { "title": "Vent pattern", "desc": "Solid lid for a closed chamber, or drilled and slotted panels for a display unit." },
+      { "title": "Access", "desc": "Lift-off lid, hinged lid on a stay, or a sliding front panel over the product." },
+      { "title": "Riser", "desc": "Internal tray at an angle for bakery items, or a flat floor for packaged goods." },
+      { "title": "Refrigerator build", "desc": "Lower profile and tighter joints for a chilled cabinet, or a counter-top version." },
+      { "title": "Branding", "desc": "Printed front decal panel, engraved logo, or a menu card holder at the front." }
+    ],
+    "limits": [
+      { "title": "Food contact grade", "detail": "Standard PMMA is not a food-contact material. Where the product touches the panel, we source a grade intended for food contact and confirm it in the quotation." },
+      { "title": "Not a cold store", "detail": "An acrylic box does not hold a temperature. Inside a refrigerated cabinet it takes the cabinet's conditions; on a counter it takes the room's, and condensation forms on the outside of the panel when the contents are cold." },
+      { "title": "Cleaning and sanitizing", "detail": "Alcohol and solvent sanitizers haze PMMA and will not be wiped off cleanly. Wash with warm water and mild soap, then dry the panels to avoid water spots." }
+    ],
+    "applications": [
+      "Bakery counter display for pastries and cakes",
+      "Chilled cabinet for prepared salads and sandwiches",
+      "Hotel breakfast counter for bread and fruit",
+      "Grab-and-go station for wrapped snacks",
+      "Buffet service for plated items and rolls"
+    ],
+    "faqs": [
+      { "q": "Can I put the box in a refrigerated display cabinet?", "a": "Yes, but tell us at quotation so we can build a tighter, lower profile with joints sized for a cold environment. The box itself does not hold temperature, it takes the cabinet's conditions." },
+      { "q": "How do I stop condensation on the outside?", "a": "Condensation forms when cold contents meet warm humid air, and it sits on the outside of the panels. Wipe the outside regularly, and keep the cabinet doors closed so the room air does not wash over the box every time someone serves." },
+      { "q": "Is the acrylic safe to use with food?", "a": "Only if we source a food-contact grade, which we do when the food touches the panel. Say so on the enquiry and it goes on the quotation, because general-purpose PMMA is not a food-contact material." },
+      { "q": "Should the lid be solid or vented?", "a": "A solid lid slows moisture loss and is right for goods that will sit for hours. Vented panels keep a bakery item looking fresh on a busy counter, but they let moisture out, so the product dries faster." },
+      { "q": "How do you clean these boxes?", "a": "Warm water and mild soap, then a soft cloth, and dry the panels so no water marks remain. Alcohol and solvent sanitizers haze acrylic permanently, which is a problem in a food service environment." }
+    ]
+  },
+  "acrylic-cosmetic-box": {
+    "intro": "A cosmetic box is asked to do two opposing things. It has to protect a bottle or a jar from being knocked over and from light, and it has to show the product off, because the reason it is clear rather than a printed carton is that the color of the product is the selling point.\n\nThat makes the interior the decision that matters. A clear box with a flat floor puts the bottle in a puddle of its own label and looks cheap. Most cosmetic counters we supply use a recess or a riser that holds the bottle at a set height, keeps the base clean, and lets light pass behind the label. Layered boxes that hold a bottle on top of a cream jar are the other common pattern.\n\nWe build these from 3 to 5 mm cast acrylic with polished edges and a fitted drawer or a lift-off door. The same drawer that holds a retail tester can hold a refill pack in a display at the back of the store. Tell us the bottle dimensions, whether the product is light-sensitive, and whether the box sits on a counter or in a wall fixture, and we will design the interior.",
+    "customization": [
+      { "title": "Interior", "desc": "Recessed floor, riser, drawer insert, or a tiered shelf for a bottle and a jar together." },
+      { "title": "Closure", "desc": "Lift-off lid, hinged door on a piano hinge, or a sliding front panel." },
+      { "title": "Color", "desc": "Clear, frosted, tinted, or mirrored panels, chosen against the bottle color." },
+      { "title": "Branding", "desc": "Printed insert card, engraved logo on the front, or a logo panel under the base." },
+      { "title": "Size", "desc": "Sized to the bottle and its cap, with clearance so the bottle lifts straight out." }
+    ],
+    "limits": [
+      { "title": "Not light-tight", "detail": "A clear box does not block UV. For a fragrance or a light-sensitive serum, we can fit a lid with an opaque panel or use frosted sheet, which reduces but does not eliminate exposure." },
+      { "title": "Liquid leakage", "detail": "Acrylic will not absorb a leak, so a broken bottle sits on the panel and can be drawn into the box's seams. Wipe it out immediately; solvent-based cleaners haze the plastic." },
+      { "title": "Surface finish", "detail": "A clear box in front of a lit counter shows fingerprints and fine scratches. Frosted or tinted panels hide handling marks but soften the view of the product." }
+    ],
+    "applications": [
+      "Counter display for a skincare range",
+      "Tester station for a perfume or makeup brand",
+      "Travel and sampler box for a new launch",
+      "Vanity organizer for a home dressing table",
+      "Gift set for a beauty retailer"
+    ],
+    "faqs": [
+      { "q": "What thickness of acrylic do you use for a cosmetic box?", "a": "3 mm for small boxes up to about 15 cm, 4 mm for counter displays, and 5 mm where the box carries a hinged lid that gets opened and closed all day. Thicker panels also take a better polish on the visible edges." },
+      { "q": "Will clear acrylic damage the product inside?", "a": "No, PMMA does not off-gas into a product the way some plastics can, which is why it is used for displays around cosmetics. The concern is light, not contact, so sensitive products want an opaque or frosted lid." },
+      { "q": "Can the box have a drawer?", "a": "Yes, and a drawer is the usual way to turn a display box into a tester unit. We fit a finger pull and size the drawer so a refill pack fits below the tester." },
+      { "q": "How do I keep fingerprints off the panels?", "a": "Frosted or tinted panels disguise them. On a clear box we can quote a satin face on the panels most likely to be handled, and the panels ship with a protective film that should stay on until the display is in place." },
+      { "q": "Can you match the color of our product line?", "a": "We work in tinted and mirrored acrylic rather than pigment-matched solid colors, so the shade depends on the sheet we can source. Send a reference and we will confirm what is available before you order." }
+    ]
+  },
+  "acrylic-storage-box": {
+    "intro": "A storage box is bought for one thing, which is making a mess look organized, and the question a buyer asks first is not about the material. It is about whether the thing they are storing will fit and stay visible.\n\nSo the useful specifications are the inside dimensions, the wall thickness, and whether the box opens from the top, the front, or by pulling a drawer out. Drawers are the most convenient and the least efficient, because a drawer needs a runner or a finger recess cut into the panel and that space is lost to the mechanism.\n\nWe build storage boxes in 3 to 5 mm cast acrylic, with polished edges, as open-front boxes, lift-lid boxes, drawer units, or as modular units that stack and interlock. Clear is the default because the point is to see what is inside. For a bathroom or a closet where dust matters, a frosted or tinted panel does a better job visually. Tell us what you are storing and where the box will live, and we will size it around that.",
+    "customization": [
+      { "title": "Access", "desc": "Open-front shelf box, lift-off lid, hinged lid, or a pull-out drawer." },
+      { "title": "Internal dimensions", "desc": "Sized to the item, with clearance for fingers so it can be lifted out." },
+      { "title": "Dividers", "desc": "Removable partitions for sorting, or a single undivided cavity." },
+      { "title": "Stacking", "desc": "Flat-topped or keyed corners so boxes stack without leaning." },
+      { "title": "Finish", "desc": "Clear, frosted, tinted, or mirrored panels, with polished visible edges." }
+    ],
+    "limits": [
+      { "title": "Load and deflection", "detail": "A long span in 3 mm sheet will bow once it is loaded, and acrylic creeps a little under sustained weight. Above roughly 40 cm on a side we step up to 5 mm or add a folded edge for stiffness." },
+      { "title": "Not dust-tight", "detail": "A lift-lid box slows dust but does not seal it. For a wardrobe or attic, expect to wipe the box out a few times a year." },
+      { "title": "Cleaner restrictions", "detail": "Alcohol, ammonia-based glass cleaner, and solvent wipes will haze and craze PMMA. Use mild soap and water, and dry the panels." }
+    ],
+    "applications": [
+      "Jewelry and accessory storage in a bedroom",
+      "Makeup and skincare organization on a vanity",
+      "Stationery and paper storage in a home office",
+      "Collectible display in a cabinet or alcove",
+      "Shoe and accessory storage in an entryway closet"
+    ],
+    "faqs": [
+      { "q": "How much weight can a storage box hold?", "a": "A 4 mm panel spanning 30 cm is good for about 2 to 3 kg of evenly distributed load, less if the load sits on one side. We can quote 5 mm or a folded flange when the box carries heavier items." },
+      { "q": "Should the box have a lid or be open-front?", "a": "Open-front boxes are quicker to reach into and show the contents best, which suits a display shelf. A lid keeps dust off and stops things falling out, and it matters more in a wardrobe than on a desk." },
+      { "q": "Can you make dividers for sorting?", "a": "Yes, removable partitions in the same material so the box still reads as one object. They can be fixed with a small tab or left loose so the layout changes as the contents do." },
+      { "q": "Will acrylic storage boxes scratch?", "a": "They will, mostly on the edges, and unlike a scratched plastic tub a scratch in acrylic stays visible. We ship each box in a polybag and can quote a frosted finish for boxes that live in a busy room." },
+      { "q": "Can the boxes stack?", "a": "Yes. We design the footprint and corners so a full stack sits square, which is usually the problem with storage boxes that were not planned for it. Tell us how many you plan to stack and we will size for that." }
+    ]
+  },
+  "acrylic-business-card-holder": {
+    "intro": "A business card holder is the smallest box in this range and it has the least tolerance for sloppiness, because it lives on a counter at eye level and it is read at close range by the person you want to impress.\n\nThe structure is simple on purpose. A flat holder that leans back is one bent panel with a lip at the bottom, and that is the format that reads best because the cards face the visitor at an angle. A stepped or tiered holder shows more cards at once and suits a counter where several people will take one. A drawer box keeps the stock out of sight until it is wanted.\n\nWe build these from 3 to 4 mm cast acrylic, polished at the edges so the front of the holder does not show a raw cut line, and we can print or engrave the company name on the face. The width and the pocket depth are set by the card size you actually use, which in the US is 3.5 by 2 inches. Tell us the card size, the quantity on display, and whether it stands on a counter or bolts to a wall, and we will work out the geometry.",
+    "customization": [
+      { "title": "Format", "desc": "Single leaning pocket, tiered step display, or a drawer box that hides the stock." },
+      { "title": "Card size", "desc": "Cut to the card you use, from the US 3.5 by 2 inch card to A6 or a custom size." },
+      { "title": "Capacity", "desc": "Pocket depth set to the number of cards you want showing at once." },
+      { "title": "Branding", "desc": "Printed front panel, engraved company name, or a printed insert behind the cards." },
+      { "title": "Mounting", "desc": "Counter stand with a weighted foot, or a wall plate with a screw fixing." }
+    ],
+    "limits": [
+      { "title": "Card weight", "detail": "A pocket is sized for standard 300 to 350 gsm stock. Heavier card or a stack of cards over roughly 15 mm tall will lean forward and fall out of the holder." },
+      { "title": "One card size per holder", "detail": "A holder cut for 3.5 by 2 inch cards will not hold DL or business-card-sized European cards well. We can quote a wider pocket or a separate holder for a second card size." },
+      { "title": "Surface marks at hand level", "detail": "The front panel is handled constantly, so it takes fingerprints and fine scratches. A frosted face hides them better than polished clear if the holder sits in a busy area." }
+    ],
+    "applications": [
+      "Reception counter at a design studio or office",
+      "Checkout counter in a retail store",
+      "Trade show booth for handing out contact cards",
+      "Front desk of a hotel or clinic",
+      "Meeting room table for a sales team"
+    ],
+    "faqs": [
+      { "q": "What size card holder do I need?", "a": "For US cards, the holder is cut around 3.5 by 2 inches with a couple of millimeters of tolerance so the card slides without being loose. If you use a different card size, send us a sample and we will cut to it." },
+      { "q": "How many cards should the holder show?", "a": "A shallow pocket showing around 10 to 15 mm of card is the usual balance. Any deeper and the front cards bow forward, which looks untidy and lets people take several at once." },
+      { "q": "Can you print our logo on the holder?", "a": "Yes. UV printing on the front panel gives a full-color logo, and engraving works well for a single-color mark on clear acrylic. On frosted panels, engraving reads more clearly than print." },
+      { "q": "Does it stand up on a counter on its own?", "a": "Yes, a leaning holder is built with a foot or a weighted base so it does not slide when someone takes a card. On a busy counter we can quote a rubber-footed base that grips the surface." },
+      { "q": "Can it be mounted on a wall?", "a": "We can quote a wall-mounted version with a screw fixing and a short pocket. Wall holders sit at hand height and hold fewer cards, so tell us the quantity you want visible when you order." }
+    ]
+  },
+  "colored-acrylic-box": {
+    "intro": "A colored acrylic box is chosen for the color before the structure, and that changes how it has to be built. Pigment is mixed into the sheet, so a colored panel is opaque to the depth of its tint, and the edges of a cut panel show the color more strongly than the flat face does.\n\nThe decision that shapes the quote is whether you want the color through the whole panel or only on the face. A fully colored sheet gives a solid object. A mirror or metallic-effect sheet gives a reflective face with a colored edge. Frosted colored sheet diffuses light and hides what is inside, which is a different product again from a clear tinted box.\n\nWe work in tinted, mirrored, frosted and solid-colored PMMA, and we can mix panels within one box so a lid is clear while the body is colored. That combination is often the strongest: the product stays visible, the object still reads as a colored box. Send us a reference image or a Pantone and a sample, and we will confirm what we can source before we quote.",
+    "customization": [
+      { "title": "Sheet type", "desc": "Solid color, translucent tint, mirror, metallic effect, or frosted colored sheet." },
+      { "title": "Color mix", "desc": "One color throughout, or a clear lid and lid frame against a colored body." },
+      { "title": "Structure", "desc": "Lidded box, clamshell, drawer unit, tray, or open-front display box." },
+      { "title": "Finish", "desc": "Polished edges, or a frosted face on the panels most likely to be handled." },
+      { "title": "Decoration", "desc": "Printed artwork on the face, engraved logo, or a cut-out shape in the front panel." }
+    ],
+    "limits": [
+      { "title": "Color matching", "detail": "We can match a Pantone reference approximately, but pigment in acrylic is not paint and no two casts are identical. Send a physical sample and we will quote the closest sheet we can source." },
+      { "title": "Appearance changes with light", "detail": "A translucent tinted sheet looks different under a warm bulb than under daylight, and mirror sheets reflect whatever is in front of them. A solid colored sheet is the safest option when the lighting varies." },
+      { "title": "Thickness and color depth", "detail": "Tints get denser with thickness, so a 5 mm panel in the same color will look much stronger than a 3 mm one. We adjust the tint choice to the panel thickness rather than forcing one sheet across the job." }
+    ],
+    "applications": [
+      "Retail packaging where the color has to match a brand palette",
+      "Decoration box for a gift that is part of the room",
+      "Product line packaging for a coordinated range of colors",
+      "Event giveaways in a chosen colorway",
+      "Counter display riser matched to a fixture"
+    ],
+    "faqs": [
+      { "q": "Can you match our brand color?", "a": "Approximately. Acrylic sheet is pigmented, not painted, so we match to the closest available tint and confirm it against a physical sample before production. Solid colored sheet is more predictable than translucent tint." },
+      { "q": "What is the difference between tinted, frosted and mirrored acrylic?", "a": "Tinted sheet is translucent with a color through it. Frosted sheet is diffusing, so contents are hidden but light passes. Mirrored sheet has a reflective coating on one face and behaves like a mirror." },
+      { "q": "Does the thickness change how the color looks?", "a": "Yes, and quite a lot. A translucent tint deepens noticeably from 3 mm to 5 mm. We pick the tint and thickness together so the finished box matches your reference rather than matching the sheet in isolation." },
+      { "q": "Can we mix clear and colored panels in one box?", "a": "That is often the best result: a clear lid or front panel with a colored body. The product stays visible and the object still reads as a colored box. We can also edge a clear panel with a colored frame." },
+      { "q": "Will the color scratch more visibly than clear acrylic?", "a": "Scratches show on any polished panel, but a darker solid color hides them better than clear does. A frosted face in the same color hides them best, and it also takes fingerprints less readily." }
+    ]
+  },
+  "acrylic-baseball-display-case": {
+    "intro": "A baseball display case exists because a signed ball is worth more than the shelf it sits on, and the case has to do three things at once: hold the ball in a fixed position, seal it against dust and handling, and present it legibly.\n\nThe hold is the part that is often done badly. A ball is a sphere, so it needs a cradle or a ring that resists rolling without pressing into the leather. That can be a pair of acrylic saddles, a slot in a riser, or a bored hole in a block. The right choice depends on whether the ball is autographed, whether it has a tag or a certificate hanging from it, and whether the case sits on a shelf or hangs on a wall.\n\nWe build these in 4 to 6 mm panels with polished edges, and the glazing on a wall-mounted case is a separate pane so the front can be dust-sealing. Baseballs are about 9 cm across and 7 cm tall, which is the number most of the layout is built around. Tell us whether the ball is signed, whether the case is freestanding or wall-mounted, and whether the certificate comes with it, and we will design the cradle.",
+    "customization": [
+      { "title": "Ball support", "desc": "Acrylic saddles, a bored block, or a ring riser that holds the ball without pressure." },
+      { "title": "Case style", "desc": "Freestanding cube, wall-mounted box, or a riser on a base for a shelf." },
+      { "title": "Base", "desc": "Solid plinth, a two-tier base for a second ball, or an open base for a nameplate." },
+      { "title": "Engraving", "desc": "Name, date, or a short inscription engraved on the base plate." },
+      { "title": "Glazing", "desc": "Sealed front pane for wall cases, or an open-front design for a shelf." }
+    ],
+    "limits": [
+      { "title": "The ball can move", "detail": "A sphere in a closed case can shift as the case is moved, and a signed ball can rub against acrylic and dull the ink. A fitted cradle with a close tolerance is what keeps it in one position." },
+      { "title": "Not airtight", "detail": "A sealed pane slows dust but a screw-on front is not a hermetic seal. For a long-term collection we recommend keeping the ball in its own protective shell inside the case." },
+      { "title": "A baseball is not a paperweight", "detail": "An official ball is about 7 cm tall. The case is built around that, so a case sized for a different ball will hold the wrong object and the cradle will not support it." }
+    ],
+    "applications": [
+      "Display of a signed game-worn baseball",
+      "Retail presentation of a replica ball at a club shop",
+      "Autograph display in a memorabilia shop window",
+      "Collection storage of a numbered set of balls",
+      "Gift case for a first autograph"
+    ],
+    "faqs": [
+      { "q": "How do you hold a baseball so it does not roll?", "a": "With a fitted cradle: two acrylic saddles, a bored block, or a ring riser sized to the 9 cm diameter. The support is sized to the ball, so it sits in one position and does not rub against the case when the case is moved." },
+      { "q": "What size should the case be for a standard baseball?", "a": "An official ball is roughly 9 cm in diameter and 7 cm tall, so the inside cavity needs about 11 by 11 cm with 2 cm of depth for the cradle. The case itself is then sized to that cavity plus the panel thickness." },
+      { "q": "Can the case hold a ball and its certificate together?", "a": "Yes, we add a shelf in the base for a flat certificate, or a card slot on the side for a hanging tag. Tell us the certificate size and we will set the internal height around it." },
+      { "q": "Is it better to wall mount or stand the case on a shelf?", "a": "Wall mounting keeps it out of reach and out of the way of cleaning, and the front pane can be sealed to keep dust off. A freestanding case is easier to move and needs a flat, stable surface." },
+      { "q": "Can you engrave the player's name on the base?", "a": "Yes, engraving on the base plate is the usual place for a name, number, or date. It reads clearly on a solid base and is easier to clean than print, which can lift if the case is handled with damp hands." }
+    ]
+  },
+  "acrylic-pet-enclosure-box": {
+    "intro": "An acrylic pet enclosure is a small room made of a material that is transparent, which sounds ideal until you think about what an animal needs: a heat source, ventilation that does not let it escape, and surfaces it can grip.\n\nAcrylic covers the first two well and the third less so. A reptile or amphibian enclosure made from acrylic holds humidity and heat better than a screen-topped glass tank, and it is light and cheap to move. What it does not provide is a textured surface for the animal's feet, and a smooth acrylic floor can cause problems for animals that need grip. Most builders end up adding a paper substrate, a slate tile, or a textured liner on top of the base.\n\nWe build these as fully closed chambers with vent grilles in the lid, cable pass-throughs for heating, and a door on one end, typically from 3 to 6 mm panels depending on the span. Tell us the species, the internal dimensions and what heating you are running, and we will specify the venting and panel thickness around that.",
+    "customization": [
+      { "title": "Ventilation", "desc": "Grilles in the lid, a rear vent strip, or adjustable vents on the end panel." },
+      { "title": "Heating", "desc": "Cable pass-through ports for a heat mat or lamp, with a grommet at each opening." },
+      { "title": "Door", "desc": "Hinged end door with a catch, or a sliding panel in a track on the front." },
+      { "title": "Base", "desc": "Flat acrylic base, a raised tray, or a recess for a substrate layer." },
+      { "title": "Feeding ports", "desc": "Cut-out access for a feeding tong or a removable feeding hatch." }
+    ],
+    "limits": [
+      { "title": "Grip on smooth floors", "detail": "Acrylic is a smooth, hard surface and it does not give an animal anything to grip. Most keepers put down paper, slate, or a textured liner, and we can quote the base with a recessed tray to make that easier." },
+      { "title": "Heat sources must be external", "detail": "A lamp inside a closed acrylic chamber will overheat it. Heat mats sit under or outside the enclosure and connect through a cable port, and the wall thickness affects how much heat passes through." },
+      { "title": "Not escape-proof by default", "detail": "Doors, vents and cable ports are all escape routes for a small animal. We size vent grilles and door gaps to the species you give us, and the glass thickness to the animal that might push against it." }
+    ],
+    "applications": [
+      "Housing for a gecko, snake or other small reptile",
+      "Insect or amphibian rearing chamber with controlled humidity",
+      "Quarantine enclosure for a newly acquired animal",
+      "Temporary hospital pen for a small pet",
+      "Rack module built for a reptile breeder"
+    ],
+    "faqs": [
+      { "q": "Is a fully acrylic enclosure safe for a reptile?", "a": "It is a common way to build one, and the panel is a poor conductor so heat stays where you put it. The real issue is that the surface is smooth and glossy, so you need a substrate or textured floor for the animal, and the heat source has to sit outside the chamber." },
+      { "q": "How do you run the heat mat cable through?", "a": "Through a bored port in the side or base panel, fitted with a rubber grommet so the cable cannot be chewed or pulled. Tell us the cable diameter and which panel the mat sits against and we will size the port." },
+      { "q": "What thickness of acrylic do I need?", "a": "3 mm for small enclosures up to about 30 cm, 4 to 5 mm for medium sizes, and 6 mm for a large chamber or a stack. Thickness keeps the panel from bowing when it is fixed to a frame, which is what makes a panel look wavy." },
+      { "q": "How do you ventilate a closed acrylic box?", "a": "With grilles in the lid or a vent strip, sized to the animal so it cannot escape through the mesh. The airflow rate has to match the heat load, so a bigger animal in the same box needs more vent area than the panel alone provides." },
+      { "q": "Can the enclosure be cleaned?", "a": "Yes, with warm water and mild soap. Alcohol and solvent cleaners haze and craze PMMA permanently, and they are the ones most often used on a reptile enclosure, so they are worth keeping away from the panels." }
+    ]
+  }
+}

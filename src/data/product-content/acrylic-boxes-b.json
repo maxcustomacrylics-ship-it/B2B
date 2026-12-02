@@ -1,0 +1,422 @@
+{
+  "acrylic-medicine-storage-box": {
+    "intro": "An acrylic medicine storage box is a clear, lidded container with a latch, built so a household, a clinic, or a childcare center can keep prescriptions locked away while keeping the contents visible at a glance. The decision that shapes the quote is access. A box a small child can open on their own is a different product from one that needs a key, and the two use different hardware and different panel thicknesses.\n\nFor clinical settings the box is often wall-mounted or set on a counter in a supply room. For home use the buyer usually wants a portable unit that fits on a high shelf. We build in PMMA, and the common configuration is a 3 mm body with a 5 mm base and a hinged lid, optionally with a keyed cam lock or a slotted lid that accepts a padlock hasp.\n\nSend us the internal volume you need, what has to go in it, and whether it locks or only clips, and we will come back with a layout and a price.",
+    "customization": [
+      { "title": "Internal volume", "desc": "Sized to the contents: a week of blister packs, single-dose cabinets, or a set of vials." },
+      { "title": "Lock type", "desc": "Snap latch, sliding hasp, or a keyed cam lock with keys supplied." },
+      { "title": "Body thickness", "desc": "3 mm standard; 5 mm where the box carries weight or sits low and gets knocked." },
+      { "title": "Divider layout", "desc": "Fixed shelves, removable dividers, or one open compartment." },
+      { "title": "Label panel", "desc": "A frosted strip on the lid or front face for handwritten or printed labels." },
+      { "title": "Mounting", "desc": "Free-standing, wall bracket fixing points, or a rubber foot base." }
+    ],
+    "limits": [
+      { "title": "Not a controlled-drug safe", "detail": "An acrylic enclosure is not a substitute for a rated safe when the requirement is theft resistance or tamper evidence in a regulated setting." },
+      { "title": "Heat and sunlight", "detail": "PMMA softens near 100 °C and yellows under long UV exposure, so keep the box off a windowsill or a radiator." },
+      { "title": "Weight", "detail": "A fully stocked 5 mm box is heavy enough to slide on a smooth counter. Tell us the surface and we will quote the base or the fixing method." }
+    ],
+    "applications": [
+      "Locking away household prescriptions on a high shelf",
+      "Organizing clinic supply drawers and treatment rooms",
+      "Storage of daily medication in a childcare setting",
+      "Travel first-aid kit for home caregivers",
+      "Medication handoff at a home health agency"
+    ],
+    "faqs": [
+      { "q": "What size medicine storage box should I order?", "a": "Work from the volume you need rather than the footprint. A typical household box for a week of blister packs holds roughly 2 to 3 liters. Give us the number of items and the largest pack size and we will return a dimensioned drawing with the internal clearance." },
+      { "q": "Does the box come with a lock?", "a": "It depends on the level you specify. A snap latch is standard, a sliding hasp accepts a padlock you supply, and a keyed cam lock comes with keys cut to one key number so a set of boxes can be managed together." },
+      { "q": "Can I label the compartments?", "a": "Yes. We can leave a frosted strip on the lid or front panel so you can write on it, or cut a slot so printed labels slide in and can be changed when the medication changes." },
+      { "q": "What disinfectants can I use on it?", "a": "Mild detergent and a soft cloth are the safest option. Alcohol-based wipes and solvent cleaners will dull and eventually craze acrylic, so keep them off the panels and rinse with plain water after a wipe-down." },
+      { "q": "Will the acrylic yellow over time?", "a": "Clear PMMA discolors gradually with prolonged ultraviolet exposure, and the effect is faster in thin sections near a window. Stored indoors away from direct sun, it holds its clarity for years. We can quote a UV-stabilized grade for cabinets near glazing." }
+    ]
+  },
+  "acrylic-candy-box": {
+    "intro": "An acrylic candy box is a clear lidded container with a shallow insert, used by confectioners to sell loose candy, gummies, and chocolates. The real constraint is not the box but the sheet. PMMA is not automatically suitable for food contact, so for a box that holds product people eat, we work from grades we can document and confirm the source of the sheet before we cut it.\n\nMost buyers are doing one of two jobs. A retail counter box has a hinged lid and a cut-out so the customer can see the product without opening it. A shipping or subscription box is flatter, with a fitted tray and a closure that survives a courier.\n\nTell us what goes in it, how it will be sold, and whether it gets wiped down between customers, and we will recommend the construction.",
+    "customization": [
+      { "title": "Food contact sheet", "desc": "Cast or extruded PMMA chosen for the grade; material documents available on request for specific grades." },
+      { "title": "Closure", "desc": "Hinged lid on a small block hinge, or a friction-fit lid for take-away and shipping." },
+      { "title": "Insert", "desc": "Shallow tray, compartment divider, or an open cavity sized to the candy." },
+      { "title": "Display cut-out", "desc": "A circular or rectangular opening in the lid, or a fully clear lid." },
+      { "title": "Decoration", "desc": "Printed lid, engraved logo on the front, or a frosted brand band." },
+      { "title": "Tamper evidence", "desc": "A numbered seal band for subscription boxes where the customer must see it is unopened." }
+    ],
+    "limits": [
+      { "title": "Food contact must be verified", "detail": "Sheet grade and any coating have to be checked against your own contact standard. We can supply material documents for specific grades, but we do not make a general food-safe claim for every acrylic we cut." },
+      { "title": "Not for hot filling", "detail": "Candy poured at temperature will distort the walls and stress the corners. Fill after the product has cooled to room temperature and let it set before the lid goes on." },
+      { "title": "Deep boxes bow", "detail": "A cavity deeper than roughly 150 mm built from 3 mm sheet will deflect when it is filled. Past that we step the wall thickness up or add a corner rib." }
+    ],
+    "applications": [
+      "Counter display of loose gummies and wrapped sweets",
+      "Subscription candy boxes shipped to subscribers",
+      "Sample flavor boxes for a bakery or chocolatier",
+      "Hotel welcome amenity box for candies",
+      "Wedding and party favor boxes in clear acrylic"
+    ],
+    "faqs": [
+      { "q": "Is acrylic safe for food contact?", "a": "Not every grade automatically. PMMA is widely used in food and beverage applications, but the sheet we cut has to be a documented grade for the contact you intend. We work from that documentation and can send the material papers for the specific grade we quote." },
+      { "q": "How deep can the box be before the walls bow?", "a": "Around 150 mm internal depth in 3 mm sheet is the practical limit for a filled box on a flat surface. Below that it stays straight. Deeper boxes are built in 5 mm sheet, or with a rib at the corners, and we can quote either." },
+      { "q": "Do you supply lids that stay shut in transit?", "a": "A friction-fit lid with a lip around the rim travels well for subscription boxes and candy shipments. A hinged lid with a small block hinge is better for a counter box the customer opens and closes many times a day. Tell us which one you need." },
+      { "q": "Can the candy be seen without opening the lid?", "a": "Yes. We cut a circular or rectangular window in the lid, or leave the lid fully clear. A window with a printed ring around it reads more deliberately than a bare hole, and it keeps the product in the middle of the box." },
+      { "q": "What thickness do you normally use for a candy box?", "a": "3 mm for the walls and lid, with a 5 mm base on counter boxes so they do not tip when the customer reaches in. Shipping boxes are commonly 2.5 to 3 mm all round because they sit inside an outer carton." }
+    ]
+  },
+  "acrylic-ballot-box": {
+    "intro": "An acrylic ballot box is a clear-sided container with a slot or a lid, made for votes, raffle entries, survey responses, and suggestion slips. Two properties pull against each other and the buyer has to pick one. Transparency means the count is visible and everyone can see the slips inside. Security means the slips stay hidden and cannot be read or removed.\n\nTransparency is why acrylic appears here at all. A clear box turns a closed-container problem into a visible one, which is what clubs, associations, and school boards tend to want. Security is the reason many of them still use a metal box for anything contested.\n\nThe other decisions are the slot geometry, whether the box is portable with a carry handle, and whether you want a seal to show the box was not opened between filling and counting.",
+    "customization": [
+      { "title": "Transparency", "desc": "Clear walls with a frosted lid, or a frosted body with a clear viewing panel." },
+      { "title": "Slot and opening", "desc": "A wide slot for folded slips, a narrow slot for one ballot at a time, or a hinged lid." },
+      { "title": "Security seal", "desc": "A numbered seal band or a locking hasp that accepts a padlock." },
+      { "title": "Carry handle", "desc": "A folding handle for moving between rooms, or a fixed handle for a fixed station." },
+      { "title": "Ballot marking", "desc": "Printed instructions, a logo, and a numbered slot plate around the opening." },
+      { "title": "Capacity", "desc": "Sized to a stated number of slips or cards so the slot depth matches." }
+    ],
+    "limits": [
+      { "title": "Not a validated voting system", "detail": "An acrylic box has no tamper-evident seal, no audit trail, and no chain of custody. For a binding public election, use equipment designed and tested for that purpose." },
+      { "title": "Visibility cuts privacy", "detail": "A fully clear box shows onlookers what is inside and who put it there. For anonymous ballots use frosted panels and keep the slot plate narrow." },
+      { "title": "Slot geometry", "detail": "A slot wider than the box depth lets a folded slip stand proud and be read from outside. Keep the slot shallow relative to the interior so slips fall flat." }
+    ],
+    "applications": [
+      "Club and association elections in a meeting hall",
+      "Raffle ticket collection at an event entrance",
+      "Anonymous suggestion box in a school or clinic waiting room",
+      "Survey responses collected at a conference booth",
+      "Silent auction bid sheet collection at a gala"
+    ],
+    "faqs": [
+      { "q": "Do you make the ballot box tamper-evident?", "a": "Not to the standard a counted election requires. We can add a numbered seal band or a hasp for a padlock, which is enough to show that a casual observer has not opened it, but it is not a validated tamper-proof system." },
+      { "q": "Should the box be clear or frosted for a secret vote?", "a": "Frosted, for the body at least. A clear panel makes anonymity pointless because the stack of slips is visible and so is the handwriting on the top one. Many buyers keep one clear side as a viewing window so an observer can watch the count." },
+      { "q": "What slot size do I need for folded ballots?", "a": "A folded A5 or A6 slip is roughly half the sheet width, so a 60 to 80 mm slot takes it cleanly while keeping it from being read from the side. Narrower slots suit single cards. Send us a sample and we will cut to it." },
+      { "q": "Can the box be moved after it is sealed?", "a": "Yes, and for a count to be credible it needs to be. A carry handle and a flat base make the box portable, and the seal stays broken until the count is done. Wall-mounted boxes are fixed permanently and are not intended to be carried." },
+      { "q": "How many slips does the box hold?", "a": "It depends on the slip size and whether they lie flat or stand on edge. As a rule of thumb, 100 to 120 folded A5 slips fit in a box of about 300 by 220 by 100 mm. We will confirm the count against your actual slip size." }
+    ]
+  },
+  "acrylic-jewelry-box": {
+    "intro": "An acrylic jewelry box protects rings, earrings, necklaces, and watches in a clear shell that a customer can look into without opening it. Retail buyers often order them for two different jobs at once, and the split shows up in the build. A display box wants an uninterrupted front with the piece on a riser. A shipping box wants padding, a close fit, and a lid that will not pop open in a courier bag.\n\nThe third version is the one on the counter at a trade show or a pop-up: an open-front tray the vendor reaches into. Same sheet, completely different box.\n\nJewelry is small and hard, and it scratches metal and dulls a polished edge quickly. Give us the piece dimensions and we set the insert to them, then talk about the film and packaging that protect the acrylic on the way to the customer.",
+    "customization": [
+      { "title": "Interior", "desc": "Open cavity, a fitted foam or flocked insert, or a stepped riser for a single hero piece." },
+      { "title": "Closure", "desc": "Friction lid, a hinged lid on a small block hinge, or a magnet catch." },
+      { "title": "Shape", "desc": "Rectangular, square, a round hatbox form, or a tiered stackable tray." },
+      { "title": "Branding", "desc": "Engraved logo on the lid, a printed ribbon, or a frosted band around the base." },
+      { "title": "Edge finish", "desc": "Polished on all edges, or polished on visible edges only to keep cost down." },
+      { "title": "Wall thickness", "desc": "3 mm walls with a heavier base, or a full 5 mm shell where boxes get stacked." }
+    ],
+    "limits": [
+      { "title": "Not jewelry-safe without an insert", "detail": "Bare acrylic is a hard surface and will scratch metal and dull plating. The insert is what stops that. A box with no insert is a display shell, not a protective one." },
+      { "title": "Edges scuff in transit", "detail": "Polished edges pick up scratches when boxes are nested or stacked in a carton. Film protection and a boxed set reduce it, but a scratched edge cannot be polished back out once it is deep." },
+      { "title": "Not a moisture barrier", "detail": "Acrylic keeps dust out but not humidity. It is not a safe for plated costume jewelry in a humid storeroom, and it is not a humidity-controlled case for a collection." }
+    ],
+    "applications": [
+      "Counter display of rings and earrings in a jewelry store",
+      "Shipping box for a watch or necklace sold online",
+      "Brand giveaway box for a jewelry launch event",
+      "Presentation case for a wedding or anniversary gift",
+      "Trade show tray for a jewelry line"
+    ],
+    "faqs": [
+      { "q": "How do you stop the jewelry scratching the acrylic?", "a": "With an insert. A closed-cell foam or flocked insert, cut to the piece profile, holds the jewelry away from the panel. A bare acrylic box is for pieces that are already in a sleeve, such as a packaged necklace." },
+      { "q": "Can you make the box fit a specific watch or ring size?", "a": "Yes, and you should give us the piece dimensions rather than the standard size, because a large watch or a wide ring changes the internal cavity. Send the outer dimensions and we will return a dimensioned drawing with the internal clearance." },
+      { "q": "Is a hinged lid better than a friction lid for shipping?", "a": "No. A friction-fit lid with a lip is the better shipping closure because it will not hinge open if the box is dropped. A hinged lid with a block hinge is better for a counter box that is opened and closed many times a day." },
+      { "q": "What thickness do you use for a jewelry box?", "a": "3 mm is the usual choice for the walls with a heavier base, which is enough for a small piece. If the boxes will be stacked or shipped in a tall carton, we build the whole shell in 5 mm." },
+      { "q": "Can the boxes be stacked with other units?", "a": "Only if they are built for it. A stacking box gets a flat base with a lip that sits into the lid of the box below, and thicker walls so the load does not bow the side panels. A standard gift box is not a stacker." }
+    ]
+  },
+  "acrylic-makeup-organizer": {
+    "intro": "An acrylic makeup organizer is a clear tray or tiered caddy that holds bottles, palettes, brushes, and jars in separate compartments. The buyer's decision is how it stands and how it divides. A drawer insert is a flat tray that slides into a cabinet. A countertop caddy stands on its own and leans back. A tiered riser puts lipsticks and tall bottles on the back row so you can see them past the short ones.\n\nThe material drives part of it. Acrylic gives you a see-through wall, which matters on a crowded vanity, but it is rigid, so a compartment meant for round jars has to be cut for the jar rather than for the nominal bottle diameter.\n\nGive us the products you want it to hold and the space it has to live in, and we will lay out the compartments to fit.",
+    "customization": [
+      { "title": "Format", "desc": "Drawer insert, standalone caddy with a back panel, or a stepped tier riser." },
+      { "title": "Compartments", "desc": "Any number of rectangular, round, or slotted cells cut to your product sizes." },
+      { "title": "Divider material", "desc": "Clear dividers, or frosted dividers so the product stays visible from the front." },
+      { "title": "Base and back", "desc": "Flat base for a shelf, or a sloped back panel so the caddy stands on a counter." },
+      { "title": "Trim", "desc": "Frosted rim, a mirrored base, or a color band on the front edge." },
+      { "title": "Matching set", "desc": "A single unit, or a tray per product label for a range or a kit." }
+    ],
+    "limits": [
+      { "title": "Alcohol and solvents attack acrylic", "detail": "Nail polish remover, alcohol-based toner, and solvent cleaners will craze and dull acrylic. Keep them off the surface and wipe with a damp cloth instead." },
+      { "title": "Scratching on contact", "detail": "Makeup compacts and palettes with metal edges will scuff a clear panel over time. Expect a caddy in daily use to need replacing rather than assuming it stays clear." },
+      { "title": "Tipping when freestanding", "detail": "A tall caddy loaded only in the top row will tip. We can quote a wider base, a sloped back panel, or rubber feet when it stands free on a counter." }
+    ],
+    "applications": [
+      "Vanity top storage for daily skincare and daily makeup",
+      "Insert for a bathroom cabinet drawer",
+      "Salon trolley caddy for tools and color",
+      "Travel kit case for a carry-on bag",
+      "Counter display riser in a beauty store"
+    ],
+    "faqs": [
+      { "q": "Will alcohol-based products damage the acrylic?", "a": "Yes, this is the most common mistake with acrylic organizers. Nail polish remover and alcohol-based toners leave a permanent stress whitening that no amount of polishing removes. Keep them in a separate tray or off the acrylic, and clean with a mild detergent." },
+      { "q": "How do you decide the compartment sizes?", "a": "Send the actual base diameter and height of each product you want to store, not the marketing dimensions. We add a small clearance so the item lifts out rather than having to be pried, and we check that the tallest item still clears the front lip." },
+      { "q": "Can this go in a drawer?", "a": "Yes, but only as a flat tray insert. The drawer front becomes the face of the organizer, so the tray is built no taller than the clear height under the drawer front with the runner fully open." },
+      { "q": "What is the difference between a caddy and a tiered riser?", "a": "A caddy has upright dividers and holds products side by side. A tiered riser is a set of steps, so short items sit at the front and tall ones at the back. A riser shows more product and takes less counter width, but it cannot hold tall bottles." },
+      { "q": "Can you add a branded insert or divider card?", "a": "Yes. A printed card can sit under the dividers to label each section, or be printed directly on the base so the brand shows through the clear panel. The card can be replaced without replacing the organizer." }
+    ]
+  },
+  "1": {
+    "intro": "An acrylic shoe box is a clear, rigid container made to hold a pair of sneakers or heels and keep dust and scuffs off them. The thing that decides the build is the shoe, because a box for a low-top sneaker and a box for a pair of boots are different objects. The height has to clear the collar, the internal length has to clear the toe, and the walls have to be stiff enough that stacking a full box does not look like a soft-sided bin.\n\nVentilation is the second question. A closed clear box around a leather shoe traps moisture, and the answer is usually not to seal the shoe in a tight box for months. Many buyers add a perforated lid, a vent slot, or a silica pack, or they take the front panel off so the shoe can be shown on a riser.\n\nSend us the shoe dimensions, the quantity per order, and whether the box is for storage, shipping, or counter display, and we will quote the sheet thickness and closure to suit.",
+    "customization": [
+      { "title": "Internal size", "desc": "Sized to the shoe plus clearance for the toe box and the collar." },
+      { "title": "Style", "desc": "Full-lid box, drop-lid box, or an open-front display box on a base." },
+      { "title": "Ventilation", "desc": "Perforated lid, vent slots in the side panel, or a solid lid." },
+      { "title": "Stacking", "desc": "A base with a lip that seats into the lid of the box below, or a flat base." },
+      { "title": "Interior", "desc": "Clear cavity, or a soft flocked or velvet-lined interior." },
+      { "title": "Branding", "desc": "Printed lid, printed side panel, or a hang tab and label sticker." }
+    ],
+    "limits": [
+      { "title": "Long-term storage of leather", "detail": "A sealed clear box around leather or suede traps moisture and can cause mildew or discoloration. Do not store footwear in a closed acrylic box for extended periods without conditioning." },
+      { "title": "Wall stiffness", "detail": "Below about 3 mm the long panels flex when a box is stacked or stood on end. We step up to 5 mm for stacked or shipping configurations." },
+      { "title": "Not a shipping carton", "detail": "Acrylic is not drop tested. Ship the shoe inside a corrugated carton and use the acrylic box for presentation and storage." }
+    ],
+    "applications": [
+      "Retail shelf display of sneakers in a shoe store",
+      "Collector storage for limited-edition pairs",
+      "E-commerce presentation box for an online footwear order",
+      "Dust cover for boots in a closet or entryway",
+      "Presentation box for a custom or handmade shoe order"
+    ],
+    "faqs": [
+      { "q": "What thickness does a shoe box need?", "a": "3 mm is enough for a single shoe sitting on a shelf with no load on the lid. 5 mm is the usual choice for boxes that get stacked, stood on end, or shipped, because the long panels bow under their own weight below that." },
+      { "q": "Will the box stack without the sides bulging?", "a": "It stacks without bulging if it is built for it, meaning a flat base with a lip that seats into the lid of the box below and stiffer side panels. A standard box is designed to sit on a shelf and will deflect if you pile it." },
+      { "q": "Can I store leather shoes in it long term?", "a": "Not in a sealed box. Acrylic is dust-tight but not moisture-tight, and trapped humidity is what damages leather. Store leather in the box with the lid cracked or removed, add a desiccant, or leave the shoes on an open shelf." },
+      { "q": "Do you make a display box with an open front?", "a": "Yes. The open-front version is a base with a raised rim and a back panel, and the shoe sits on the base facing the customer. It shows the product better than a closed box and is easier for a shopper to pick up." },
+      { "q": "Can you print the logo on the lid?", "a": "Yes. We UV print the lid or the side panel. On a clear box a white or colored print reads through both sides, so the artwork is often reversed so it reads correctly from whichever face is up." }
+    ]
+  },
+  "directional-sign": {
+    "intro": "A directional sign answers a question a person is standing there asking: which way. That sounds simple, and then the sign has to be readable from an angle, in a lit corridor, at a distance, without being confused with the half-dozen other signs on the same wall. Acrylic earns its place in a wayfinding system because it takes light, holds a clean edge, and can carry an arrow as cut geometry rather than as ink.\n\nThe two decisions are how it is mounted and how it reads at night. A flag-style panel that projects from a wall reads from both sides of a corridor, while a flat plate on a wall reads only head-on. And a sign that is only read in daylight can simply be printed, while one that has to read after dark carries an LED edge, an internal light box, or a reflective face.\n\nSend us the corridor width, the viewing angle, and the distance the sign has to work at, and we will propose the mounting and the material.",
+    "customization": [
+      { "title": "Format", "desc": "Wall plate, projecting flag sign, or a free-standing pylon panel." },
+      { "title": "Legend", "desc": "Arrow cut as geometry, or arrow and text printed on the face." },
+      { "title": "Mounting", "desc": "Standoff screws, a hidden channel, adhesive, or a structural bracket." },
+      { "title": "Lighting", "desc": "Unlit, LED edge lighting, or an internally lit face." },
+      { "title": "Face finish", "desc": "Clear, frosted, mirrored, or a color-tinted sheet." },
+      { "title": "Branding", "desc": "Logo panel, house colors, or a full printed directional graphic." }
+    ],
+    "limits": [
+      { "title": "Readability at distance", "detail": "Lettering sized for a 3 m viewing distance is not readable at 10 m. Give us the real distance and we will size the legend and the arrow to it." },
+      { "title": "Not load-bearing", "detail": "Acrylic sign faces are not structural. A projecting sign carries its own weight through a bracket, not through the panel." },
+      { "title": "Adhesive needs a flat surface", "detail": "Adhesive fixings will not hold on brick, textured plaster, or dusty concrete. Those walls need mechanical fixings or a standoff frame." }
+    ],
+    "applications": [
+      "Wayfinding arrows in a hospital or clinic corridor",
+      "Direction signs in an office lobby and elevator lobby",
+      "Floor-level wayfinding in a transit concourse",
+      "Wayfinding at a conference center or exhibition hall",
+      "Directional signage at the entrances of a store"
+    ],
+    "faqs": [
+      { "q": "How do you decide how large the lettering should be?", "a": "From the viewing distance and the angle. As a rule of thumb, 25 mm of cap height reads at about 4 m, 50 mm at about 8 m, and 100 mm at about 16 m. Signs read from an angle need to be larger than the same sign read head-on." },
+      { "q": "Can the sign be lit?", "a": "Yes, in three ways: an LED edge that lights the panel from the perimeter, an internal light box where the acrylic face is the diffuser, or a face-lit channel. Edge lighting suits a directional arrow because the arrow itself glows." },
+      { "q": "How is a projecting sign fixed to the wall?", "a": "With a bracket, not with the panel. The flag panel sits on a concealed arm or a visible standoff bracket, and the fixings carry the weight. We need the wall material and the sign weight to specify the anchors." },
+      { "q": "What thickness do you use for a wall-mounted sign?", "a": "3 to 5 mm for a flat plate on a wall, with the thickness driven by panel size and whether it is lit. Larger panels get thicker sheet so they do not ripple, and lit panels often step up to 8 to 10 mm." },
+      { "q": "Can you match our brand colors?", "a": "We work in tinted acrylic rather than pigment-matched solid colors, so the shade depends on the sheet we can source. Send us a reference and we will confirm what is available, and a printed face is an alternative when the color has to be exact." }
+    ]
+  },
+  "table-sign": {
+    "intro": "A table sign is the small acrylic panel that stands on a table and tells the people sitting at it what that table is for. Restaurant table numbers, meeting seat names, a wedding place card, the badge in front of a conference speaker. The working conditions decide the build more than the wording does. A restaurant table sign gets moved every service and wiped down fifty times a week. A conference table sign sits still for two days and gets photographed.\n\nThat difference comes down to weight and to how the sign is held. A flat plate leaning against nothing slides. A sign with a heavier base, or a slot at the bottom that clips onto the table edge, stays where it is put.\n\nThe other decision is the insert. A table number printed directly on acrylic has to be changed by replacing the whole sign. A table number on a paper or acrylic card in a slot gets changed in a second.",
+    "customization": [
+      { "title": "Holder format", "desc": "Upright plate in a base, a slot-fed card holder, or a tent-style double-sided sign." },
+      { "title": "Base weight", "desc": "A weighted base, a flat wedge base, or a table-edge clip." },
+      { "title": "Insert", "desc": "Paper card, acrylic card, or direct printing on the panel." },
+      { "title": "Text finish", "desc": "Laser engraving, UV print, or a frosted panel with dark text." },
+      { "title": "Dimensions", "desc": "Sized to the table space and the reading distance from the seat." },
+      { "title": "Sheet finish", "desc": "Clear, frosted, mirrored, or a tinted sheet in your color." }
+    ],
+    "limits": [
+      { "title": "Table footprint", "detail": "A sign whose base overhangs the edge of a round table will fall. Keep the base smaller than the table area and centered on it." },
+      { "title": "Heat sources", "detail": "A table sign near a hot plate or under a heat lamp will soften. Acrylic loses stiffness at elevated temperature well before it melts." },
+      { "title": "Outdoor use in full sun", "detail": "Long UV exposure yellows clear acrylic and weakens the surface. For a permanent outdoor table sign, specify a UV-stabilized sheet or a different material." }
+    ],
+    "applications": [
+      "Table numbers in a restaurant dining room",
+      "Place cards at a wedding reception",
+      "Seat name cards on a conference table",
+      "Table signs at a banquet or catering function",
+      "Check-in table signs at a retail counter"
+    ],
+    "faqs": [
+      { "q": "How do you keep the sign from sliding on the table?", "a": "Weight and geometry, not friction. A flat plate in a wedge base still creeps, so the base is weighted or the holder clips over the table edge. A rubber foot on the base also helps on a smooth or glass surface." },
+      { "q": "Can the number be changed without replacing the sign?", "a": "Yes, if the number sits in a slot as a card. The sign stays in place and only the printed or written card changes. Direct printing on the panel is cheaper but means a new sign for every number, so it suits a fixed name or a permanent message." },
+      { "q": "What thickness works for a table sign?", "a": "3 mm for a small card holder, and 5 mm for a large plate that stands on its own or gets handled. Very small table numbers can be done in 2 mm. We will confirm against the size of the panel and the text." },
+      { "q": "Will it survive being wiped down between customers?", "a": "Polished clear acrylic takes a damp cloth and a mild detergent without any issue. The parts that fail are the printed or engraved text if the sign has a solvent-based coating, and the edges if the panel gets knocked against the table." },
+      { "q": "Can it stand on a small table without tipping?", "a": "It can if the base footprint is wide enough relative to the height. A tall narrow plate on a small base will tip when someone leans on the table. Send us the table dimensions and we will size the base to keep it stable." }
+    ]
+  },
+  "menu-holder": {
+    "intro": "A menu holder is a clear acrylic frame that keeps a printed menu upright where someone can read it, and the whole design is about how the menu is held and how the holder stands. A table menu leans in a wedge, a wall menu slides into a pocket, and a lectern menu is clipped to a rail. Those are three different objects that all get called a menu holder.\n\nMost restaurant and hotel buyers order in the dozens to hundreds, so the second decision is how it holds up. A holder that gets wiped down every service wants a polished face and few seams. A holder that stays on the table for a whole meal wants a heavier base so it does not tip when someone leans on it.\n\nThere is also the cost of changing the menu. If the price list changes monthly, a holder that takes a printed card is worth more than one that has the menu printed onto it.",
+    "customization": [
+      { "title": "Hold format", "desc": "Table wedge, wall pocket, lectern rail clip, or a countertop stand." },
+      { "title": "Insert size", "desc": "Cut to your card or page size, whether A5, A4, DL, or a custom sheet." },
+      { "title": "Material thickness", "desc": "3 mm for the back panel, 5 mm for a weighted base that will not tip." },
+      { "title": "Face finish", "desc": "Polished clear, frosted, or a printed front panel carrying your menu artwork." },
+      { "title": "Numbering", "desc": "Engraved table number, an interchangeable printed card, or a separate number plate." },
+      { "title": "Cleaning profile", "desc": "Polished faces wipe down easily; frosted faces hide fingerprints but show scratches." }
+    ],
+    "limits": [
+      { "title": "Card thickness", "detail": "A slot that takes 0.3 mm paper will not hold a laminated 0.5 mm menu. Give us the finished thickness of the insert and we cut the channel to it." },
+      { "title": "Heat sources", "detail": "A holder near a hot pass, a heat lamp, or a chafing dish will soften and warp. Acrylic loses stiffness well before its melting point." },
+      { "title": "Surface and sliding", "detail": "A holder on a small table or a glass top will slide. Tell us the surface and we can quote a wider base, a rubber foot, or a rail clip instead." }
+    ],
+    "applications": [
+      "Table service menus in restaurants and bars",
+      "Countertop menus at a hotel reception or concierge desk",
+      "Menu cards on a lectern at a wedding venue",
+      "Catering and buffet menu displays at a function",
+      "Room service menus in a guest room"
+    ],
+    "faqs": [
+      { "q": "Which sheet thickness should a menu holder be built from?", "a": "3 mm for the back panel and 5 mm for the base, which is enough to stand without a wide foot. We can quote 2 mm if the holder is fixed to a vertical bracket rather than stood on a table, where weight matters more than stiffness." },
+      { "q": "Can the holder take a laminated menu?", "a": "Yes, and we build the slot to suit. A laminated 0.5 mm menu needs a slightly wider slot than plain 0.3 mm paper. Tell us the finished thickness of the insert and we cut to it." },
+      { "q": "Which format works best on a lectern?", "a": "A rail clip with a metal or acrylic bracket that grips the lectern edge. It keeps the menu at reading height and stops it sliding forward, which a weighted base cannot do on a sloped lectern top." },
+      { "q": "How do I change the menu when the prices change?", "a": "Use a holder that takes a card. The card slides in and out, so a price update takes seconds and you do not need a new holder. Direct printing on the panel is cheaper per unit but means replacing the whole holder each time." },
+      { "q": "Can you print our menu artwork on the holder?", "a": "We can UV print your artwork on the reverse of the face panel so it reads as part of the holder, or print a separate card that slides in. The second option is easier to change when the menu is re-priced." }
+    ]
+  },
+  "name-plate": {
+    "intro": "An acrylic name plate is a flat panel that carries a person's name and title, and it sits on a desk, a counter, or a lectern in front of the person it belongs to. It is a small object with a narrow job: it has to be readable from two or three meters, it has to look like it belongs on that desk, and it has to survive being moved when the desk gets cleared at the end of the day.\n\nThe choice that comes up most often is engraved versus printed. Engraving cuts the letters into the panel, which gives depth, a permanent result, and text that will not rub off, but the panel has to be thick enough to engrave without distortion. Printing gives full color and a cheaper panel, and it needs a film or coat to keep it from wearing through.\n\nThe second choice is the base. A plate that stands on its own needs a foot or an angle. A plate that screws or clamps to a surface does not need one at all, and it will not get knocked over.",
+    "customization": [
+      { "title": "Engraving depth", "desc": "Surface engraving on 3 mm, or a deeper cut on 5 mm for letters you can feel." },
+      { "title": "Text layout", "desc": "Name and title on one line, name above title, or a logo beside the name." },
+      { "title": "Base", "desc": "Weighted stand, an inclined wedge, a metal holder, or a flat plate for adhesive mounting." },
+      { "title": "Sheet finish", "desc": "Clear, frosted, mirrored, or a tinted sheet in your color." },
+      { "title": "Print option", "desc": "Full-color UV print under a protective film where color logos are needed." },
+      { "title": "Panel size", "desc": "Desk size, or a larger letter-size plate for a reception wall." }
+    ],
+    "limits": [
+      { "title": "Engraving needs thickness", "detail": "Engraving deeper than about 0.5 mm needs a 5 mm panel. Thinner panels give soft letter edges that read as blurred at a distance." },
+      { "title": "Base stability", "detail": "A tall narrow plate on a light base will tip when the desk is bumped. Specify the base and we will match the footprint to the panel." },
+      { "title": "Cleaning", "detail": "Alcohol-based cleaners and repeated solvent wiping will dull the surface and can craze the panel. Use a soft cloth and a mild detergent." }
+    ],
+    "applications": [
+      "Desk name plate in a reception area",
+      "Speaker name card on a conference lectern",
+      "Name plate on an office door or window",
+      "Restaurant host stand with the manager's name",
+      "Name plate for a school or clinic front desk"
+    ],
+    "faqs": [
+      { "q": "Should the name plate be engraved or printed?", "a": "Engraved if the plate has to last years and is handled often, because the letters are cut in and cannot wear off. Printed if you need color, a logo in full color, or a low unit cost for a short-term event. Printed plates need a protective film." },
+      { "q": "What thickness do you need for engraving?", "a": "3 mm for a surface engraving to about 0.3 mm deep. 5 mm if you want a deeper cut with a shadow in the letter. Below 3 mm the cut goes too far into the panel and the letters start to look soft rather than sharp." },
+      { "q": "Can it stand on its own?", "a": "Yes, with a base. We offer a weighted stand, an inclined wedge that reads well from above, or a metal holder that takes the panel in a slot. A flat plate on its own will not stand, so it is supplied with a fixing for the surface." },
+      { "q": "How do I keep the text from fading?", "a": "Engraving does not fade, because there is no surface layer to wear off. A printed plate fades with light and wear, so it should carry a protective film, and it should not be cleaned with solvent. We can also supply the panel in a tinted sheet so the text is cut through to the color." },
+      { "q": "Can you match the acrylic to our office colors?", "a": "We work in tinted acrylic rather than pigment-matched solid color, so the shade depends on the sheet we can source. Send a reference and we will confirm what is available. A frosted panel with dark printed text is another way to hit a color scheme." }
+    ]
+  },
+  "wall-sign": {
+    "intro": "An acrylic wall sign is a panel mounted flat on a vertical surface, and it lives or dies on the wall it is fixed to. Whether it is a building identification panel, a reception logo wall, a room number, or a wayfinding panel in a corridor, the mounting detail decides whether it looks like part of the building or like a piece of tape that got bigger.\n\nThere are three ways to fix acrylic to a wall and each looks different. Structural adhesive or VHB tape gives a clean face with no visible fixings, which is the right look for a logo wall, but it needs a flat, clean, painted surface and it is hard to remove. Standoff screws push the panel off the wall and let it cast a shadow, which is the classic backlit look. Channels and clips let a panel drop in and be changed without tools.\n\nThe other decision is whether the sign is lit, and if it is, the LED driver gets specified and quoted with the sign.",
+    "customization": [
+      { "title": "Mounting", "desc": "Structural adhesive, standoff screws, or a channel and clip system for changeable panels." },
+      { "title": "Panel thickness", "desc": "3 to 5 mm for a face-mounted panel, thicker where a channel is cut into the edge." },
+      { "title": "Lighting", "desc": "Unlit, LED edge-lit, or face-lit with the driver specified." },
+      { "title": "Sheet finish", "desc": "Clear, frosted, mirrored, or a color-tinted sheet with a printed or engraved face." },
+      { "title": "Fixings", "desc": "Countersunk holes, machined slots, or a clean face with no penetrations." },
+      { "title": "Edge treatment", "desc": "Polished exposed edges, or a matte bead-blasted face to cut glare." }
+    ],
+    "limits": [
+      { "title": "Adhesive needs a clean surface", "detail": "Tape and adhesive fixings will not hold on brick, textured plaster, or dusty concrete. Those walls need mechanical fixings or a standoff frame." },
+      { "title": "Flatness over a large span", "detail": "Acrylic panels bow slightly over a large unsupported span. Above roughly 1 m, use a stiffer panel with a frame or a mounting channel rather than a single sheet." },
+      { "title": "Not for outdoor exposure", "detail": "Clear acrylic yellows under long UV exposure. For a facade, specify a UV-stabilized sheet or an aluminum-faced sign instead." }
+    ],
+    "applications": [
+      "Reception logo wall in an office lobby",
+      "Building identification panel at an entrance",
+      "Room number and door signage in a clinic or hotel",
+      "Branded wall panel in a retail store",
+      "Directional panel in a parking garage or stairwell"
+    ],
+    "faqs": [
+      { "q": "How is the sign fixed to the wall?", "a": "Three options. Structural adhesive for a flush face with no visible fixings, standoff screws that hold the panel off the wall and let it cast a shadow, or a channel and clip system where the panel drops into a frame and can be swapped without tools." },
+      { "q": "Can you make the sign lit?", "a": "Yes. LED edge lighting runs around the panel, a face-lit channel puts a diffuser behind the acrylic, or we can cut the graphic into the panel so it lights up. The driver is quoted with the sign because its size depends on the panel dimensions." },
+      { "q": "What happens on a brick or textured wall?", "a": "Adhesive fixings will not hold there. We would use a standoff frame with mechanical anchors drilled into the wall, which leaves a small visible fix point or lets the panel sit on a continuous rail with no penetrations in the face." },
+      { "q": "How large can a wall sign be without a frame?", "a": "Roughly 1 m in the longest direction for a flat-mounted panel before the sheet is stiff enough to bow visibly. Larger panels need a stiffer sheet or a frame around the edge, and we will tell you which we recommend once we have the size." },
+      { "q": "Will the panel warp over time?", "a": "A well-supported panel does not. Warping comes from a long unsupported span or from mounting it with the sheet clipped hard at a few points, which shows as bowing. A frame, a channel, or a full-area adhesive mount avoids both." }
+    ]
+  },
+  "logo-sign": {
+    "intro": "An acrylic logo sign is a panel cut or printed to carry a brand mark, and it exists to put a logo somewhere a flat printed banner cannot go. Backlit at a trade show, mounted at a reception desk, engraved into a wall, or raised as a dimensional mark at a storefront, the sign is the logo. That makes accuracy of reproduction the deciding factor, not the shape of the panel.\n\nDimensional logos are the hardest case and the most interesting one. A logo has to be translated from a flat file into a shape that can be cut, and the file has to survive that translation. Thin strokes, tight counters, small gaps between elements, and lettering below a few millimeters all behave differently once they are cut from sheet and stood off the surface. If the artwork does not survive, the fix is in the drawing, not in the acrylic.\n\nFor flat versions, a printed face gives the closest color match, and engraved or routed marks give depth and a harder surface.",
+    "customization": [
+      { "title": "Mark style", "desc": "Flat printed logo, surface-engraved logo, or a dimensional cut logo stood off a backer." },
+      { "title": "Logo color", "desc": "Tinted sheet in your color, a mirrored finish, or full-color print on clear." },
+      { "title": "Backing", "desc": "Standalone panel, a clear backer behind a dimensional mark, or a wall plate." },
+      { "title": "Lighting", "desc": "Unlit, LED backlit for a halo effect, or face-lit." },
+      { "title": "Size and ratio", "desc": "Cut to your artwork's proportions, or set to a fixed panel size." },
+      { "title": "Edge finish", "desc": "Polished edges, or a frosted face with a polished logo window." }
+    ],
+    "limits": [
+      { "title": "Artwork resolution", "detail": "Small type and thin strokes do not survive a cut or an engrave. Below about 3 mm, use a printed mark rather than a cut one." },
+      { "title": "UV exposure", "detail": "Clear acrylic yellows with long sunlight exposure. For outdoor signage, specify a UV-stabilized sheet or a metal-faced sign." },
+      { "title": "Dimensional marks and cleaning", "detail": "A raised logo collects dust in the gap behind it and is harder to wipe than a flat print. Deep relief needs a diffuser in the gap." }
+    ],
+    "applications": [
+      "Backlit logo sign at a trade show booth",
+      "Reception desk logo panel in an office",
+      "Dimensional store logo at a showroom entrance",
+      "Acrylic logo award or gift for a partner",
+      "Logo sign on a reception wall or partition"
+    ],
+    "faqs": [
+      { "q": "What file format should I send?", "a": "Vector is best, as an AI, EPS, or PDF file with the text converted to outlines. Send the artwork in the color you want and add a note of the panel size you have in mind. We will tell you if any part of the mark is too small to cut." },
+      { "q": "Can the logo be cut out and stood off the panel?", "a": "Yes. The mark is cut in acrylic and bonded to a clear backer with a standoff gap, which is what makes the edges glow under backlighting. The gap is typically 8 to 15 mm depending on the size of the mark and the lighting." },
+      { "q": "How small can the lettering be?", "a": "For a cut or engraved mark, keep the smallest letter height at 3 mm or more. Below that the letter loses its shape and reads as a smudge. Under 3 mm we would print the logo instead, which holds fine detail down to about 1 mm." },
+      { "q": "Can the sign be backlit?", "a": "Yes, and a dimensional mark is where it works best, because the standoff gap behind the logo catches the light and the edges glow. A flat printed logo backlit will wash out, so a printed logo is usually lit from the front instead." },
+      { "q": "Will the printed color match my brand artwork?", "a": "It will be close, but acrylic is a glossy clear surface and screen printing is not a press, so a solid Pantone match is not guaranteed. For an exact color we cut the mark from a tinted sheet instead, and we will send a color swatch for approval before production." }
+    ]
+  },
+  "packaging-box": {
+    "intro": "An acrylic packaging box is a rigid clear shell made to hold and present a product rather than to survive a courier. That distinction matters more than it sounds. A packaging box is the last thing the customer sees before the product, and it has to look right. The transit damage is handled by an outer carton. Buyers who ask for a clear acrylic box to ship in are asking for two products, and we will quote the box and the carton separately.\n\nThe second decision is how the product sits inside. A product that needs to be seen from every angle wants an open cavity. A product that needs to be protected wants a fitted insert that holds it and keeps the lid off it.\n\nThe third is the closure and the reveal. A lift-off lid is the easiest to make and the easiest to open. A friction or magnet closure feels better in the hand. A hinged lid with a ribbon pull turns the opening into a moment, which is what a jewelry or confectionery brand is paying for.",
+    "customization": [
+      { "title": "Construction", "desc": "Lift-off lid, hinged lid, friction-fit, or a clamshell with a spine." },
+      { "title": "Interior", "desc": "Open cavity, a fitted foam or fabric insert, or a printed card platform." },
+      { "title": "Branding", "desc": "Printed wrap, an engraved lid, a ribbon pull, or a printed insert card." },
+      { "title": "Color", "desc": "Clear, frosted, tinted, or a mirrored base with a printed outer sleeve." },
+      { "title": "Corner treatment", "desc": "Square, radiused corners, or chamfered edges for a lighter look." },
+      { "title": "Outer pack", "desc": "A corrugated carton and foam surround quoted alongside the acrylic box." }
+    ],
+    "limits": [
+      { "title": "Not a shipping pack", "detail": "Acrylic is a rigid display component. It needs an outer carton and cushioning to travel, and a drop against a hard edge can craze the sheet." },
+      { "title": "Insert clearance", "detail": "A tight cavity holds the product and shows nothing. Leave 3 to 5 mm of clearance around the item so it does not rattle and the lid does not press on it." },
+      { "title": "Color consistency", "detail": "Tinted acrylic varies slightly between batches. Use a printed sleeve or an inserted card if the color has to be exact." }
+    ],
+    "applications": [
+      "Presentation box for a skincare or serum launch",
+      "Gift box for a jewelry or watch order",
+      "Branding box handed out at a trade show",
+      "Packaging for a small electronics accessory",
+      "Box for a limited-edition collectible release"
+    ],
+    "faqs": [
+      { "q": "Do I need an outer carton?", "a": "Yes, if the box is going anywhere. Acrylic has no drop performance of its own and a hard edge impact will craze it. We quote a corrugated carton with foam surround alongside the box, and it can be branded as well." },
+      { "q": "How much clearance should the product have inside?", "a": "3 to 5 mm around the item. Enough that it does not rattle in transit and the lid does not press on it, and not so much that the product floats and looks loose in the cavity. We cut the insert to the product, so send us the dimensions." },
+      { "q": "What closure options are available?", "a": "Lift-off lid, friction-fit, magnetic catch, and a hinged lid on a block hinge. A ribbon pull can be added to a hinged or lift-off lid to make the opening deliberate. Magnet closures need a separate magnet inserted into the base." },
+      { "q": "Can the box be printed all around?", "a": "Yes. We UV print on any flat face, and for a full wrap we print on a sleeve or a separate printed piece that sits in the box. A printed sleeve is the better route when the artwork covers every side." },
+      { "q": "Are tinted boxes consistent between orders?", "a": "There is a normal batch-to-batch variation in tinted sheet, usually visible side by side but rarely enough to matter on a single box. If the color has to be exact, print it on a sleeve or an inserted card rather than relying on the tint." }
+    ]
+  },
+  "storage-box": {
+    "intro": "An acrylic cosmetic display box is a clear counter unit that holds skincare bottles, creams, or makeup and lets a shopper pick something up without a staff member behind the counter. The product is the box plus the shelf it stands on, and most of the engineering is in the shelf, not in the walls.\n\nA display box is loaded and unloaded all day, so it has to open without a tool and the door has to close without trapping a bottle. Bottles are awkward: they are round, they are heavy at the bottom, and they slide. A box with a flat shelf is fine for tubes and jars. A bottle rack with a lip is what keeps a serum from walking forward when the box is turned around.\n\nThe second decision is capacity and footprint. Counter space is measured, and the buyer usually needs the box to hold a specific number of units of a specific product rather than a general volume.",
+    "customization": [
+      { "title": "Format", "desc": "Counter-top unit with a door, a riser display with an open front, or a tiered tray unit." },
+      { "title": "Capacity", "desc": "Sized to a set number of units of your product rather than a loose volume." },
+      { "title": "Interior", "desc": "Flat shelf, a bottle rack with a retaining lip, or stepped levels." },
+      { "title": "Door", "desc": "A hinged acrylic door on a small hinge, a sliding panel, or no door." },
+      { "title": "Branding", "desc": "Printed back panel, an engraved logo on the door, or a lit header sign." },
+      { "title": "Base", "desc": "Flat base, a riser base, or a raised base to bring the product up to eye level." }
+    ],
+    "limits": [
+      { "title": "Door and product clearance", "detail": "If the shelf is filled up to the door, the door will not close and the acrylic will bow. Leave clearance and do not overfill." },
+      { "title": "Counter weight and sliding", "detail": "A loaded acrylic unit is heavy and it slides on a smooth counter. Specify the surface and we can quote a rubber foot or a fixed fixing." },
+      { "title": "Cleaning", "detail": "Alcohol and solvent-based products will craze acrylic. Keep them off the panels and clean with a mild detergent and a soft cloth." }
+    ],
+    "applications": [
+      "Counter display of skincare bottles in a beauty store",
+      "Serum tester unit at a cosmetics counter",
+      "Display for makeup shades in a department store",
+      "Travel-size trial set station in a hotel spa",
+      "Product display at a beauty trade show booth"
+    ],
+    "faqs": [
+      { "q": "How many products does the box hold?", "a": "We size it to a set number of your own product rather than a volume, because a 30 ml bottle and a 50 ml jar take very different space. Send us the product dimensions and how many you want on the shelf and we will return a dimensioned drawing." },
+      { "q": "Do you make these with a hinged door?", "a": "Yes, on a small block hinge at one side, so the door swings fully clear of the shelf and the product can be taken out. Sliding panels are the alternative where the counter is against a wall and a swinging door would be blocked." },
+      { "q": "Will a bottle fit if it has a wide base?", "a": "It will, as long as the shelf is cut to the base diameter rather than the label width, which is usually narrower. A wide base also needs a lip at the front of the shelf so it does not slide forward when the box is turned around." },
+      { "q": "Can the display be printed with our brand?", "a": "Yes. The back panel is the usual place for brand graphics, so the print reads through the clear acrylic, and we can engrave a logo on the door. A lit header sign is another option if the unit sits below eye level." },
+      { "q": "How do we clean acrylic without damaging it?", "a": "A soft cloth with a mild detergent and water. Avoid alcohol-based sprays, alcohol wipes, and solvent cleaners, which leave a permanent stress whitening. Wipe the panels while they are cool and dry, and keep the printed face out of direct sun." }
+    ]
+  }
+}

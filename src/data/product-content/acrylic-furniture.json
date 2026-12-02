@@ -1,0 +1,181 @@
+{
+  "classic-acrylic-nightstand": {
+    "intro": "A classic acrylic nightstand puts a drawer and an open shelf beside the bed without adding the visual mass of a wooden cabinet. The frame is cut acrylic sheet, so the piece reads mostly as air; what actually carries the load is the drawer box, the top panel and the hardware.\n\nThe decision that shapes the quote is how the drawer opens. A sliding drawer on side runners pulls straight out and needs no clearance in front of the unit. A flip-down front opens toward the floor and is easier to reach from a seated position, but it needs knee room and a floor that stays clear. For hotel floors we usually add a keyed lock to whichever front is chosen.\n\nSend us the overall width, the height you want at the bedside, and the depth that clears both the mattress and the skirting board. From that we will tell you which sheet thickness we would use, how the drawer travels, and what the unit will realistically hold.",
+    "customization": [
+      { "title": "Drawer front", "desc": "Sliding drawer on runners, or a flip-down front. Each changes the clearance needed in front of the unit." },
+      { "title": "Storage below", "desc": "One open shelf, a second drawer, or a closed cupboard section under the top panel." },
+      { "title": "Sheet thickness", "desc": "3 mm, 5 mm or 8 mm panels, with the drawer box normally built heavier than the side panels." },
+      { "title": "Hardware", "desc": "Pulls and drawer runners in polished chrome or brushed nickel to match the room fittings." },
+      { "title": "Base style", "desc": "Recessed plinth, four separate legs, or a solid acrylic block under the cabinet body." }
+    ],
+    "limits": [
+      { "title": "Top panel deflection", "detail": "Acrylic creeps under sustained weight. A 5 mm top spanning much beyond 450 mm will bow slowly under a heavy object placed on one side. Tell us what will sit on top and we will thicken the panel or add a support rail." },
+      { "title": "Drawer capacity", "detail": "The rating comes from the runner and the box construction, not from the sheet thickness. We quote a working load per drawer once you tell us what goes in it, and it will be lower than an equivalent solid wood nightstand." },
+      { "title": "Heat and daylight", "detail": "Acrylic softens near 100 °C and yellows under sustained heat. A nightstand against a south-facing window or under a heater will discolor unevenly and the front may warp." },
+      { "title": "Cleaning", "detail": "Alcohol-based cleaners and some solvent wipes will craze the polished surface. Wipe with a soft cloth and mild soap instead." }
+    ],
+    "applications": [
+      "Hotel guest rooms with a locking bedside drawer",
+      "Bedside storage in residential bedrooms",
+      "Reading rooms and lobby seating areas",
+      "Servicing stations in salon and treatment rooms"
+    ],
+    "faqs": [
+      { "q": "Does a sliding or flip-down drawer change the nightstand dimensions?", "a": "Yes. A flip-down front occupies about 400 mm of floor space in front of the unit and needs the drawer front to clear the plinth, while a sliding drawer only needs the depth of the carcass itself. Both are usually quoted at the same overall height." },
+      { "q": "Can the drawer be locked for hotel use?", "a": "We can fit a keyed cam lock or a small latch on the drawer front. Bring your lock body or the key system specification and we will machine the front panel to suit it." },
+      { "q": "Will acrylic furniture scratch in a hotel room?", "a": "The polished edges will pick up marks from keys and luggage wheels. Every piece ships in an individual polybag, and for a full room run we can quote a boxed set so units are not scratched between the loading bay and the room." },
+      { "q": "How much weight can the top panel take?", "a": "It depends on span and thickness. A 5 mm top on a 500 mm cabinet is fine for a lamp and a book, but a heavy monitor or a stack of magazines on one corner needs an 8 mm panel or a steel rail. Send the load and the layout." },
+      { "q": "Can the drawer take a lock, a charging cable, or a USB port?", "a": "Cable routing is straightforward: we drill a rear pass-through in the back panel and notch the drawer rear so a lead reaches the outlet without pinching. A lock body can be fitted if you supply it." }
+    ]
+  },
+  "custom-acrylic-storage-cabinets": {
+    "intro": "Custom acrylic storage cabinets solve a storage problem where the buyer wants the contents on display and the dust off. That makes them a fixture for retail, museum, showroom and service-counter work, and it makes the door and shelf decision more important than the color.\n\nA glazed front needs hinges and a frame around each pane; a frameless front is cheaper and reads cleaner but has less stiffness at the top rail. Doors can be hinged on one side, sliding in a track, or removed entirely and replaced with an open face for frequently accessed stock. Interior shelves can be adjustable on drilled columns, fixed, or omitted so the inside becomes one tall volume.\n\nThe thing to settle early is whether the cabinet is free-standing, wall-fixed, or built into a run. A wall-fixed cabinet needs a fixing plan and a wall that will take the load, and it saves floor space, but a tall free-standing cabinet needs a rigid base or it will rack when doors are swung.",
+    "customization": [
+      { "title": "Front type", "desc": "Hinged glazed door, sliding door in a track, or an open front for stock that is handled often." },
+      { "title": "Interior layout", "desc": "Fixed shelves, adjustable shelves on drilled columns, a hanging rail, or one undivided volume." },
+      { "title": "Construction", "desc": "Free-standing carcass with plinth, wall-fixed panel build-up, or modules joined to a continuous run." },
+      { "title": "Back and sides", "desc": "Clear, frosted or mirrored back panel; clear sides keep the box visually open, frosted hides the wall." },
+      { "title": "Security", "desc": "Cam lock, keyed cylinder, or a magnetic catch for cabinets that are staff-reset each day." }
+    ],
+    "limits": [
+      { "title": "Weight of the contents", "detail": "Acrylic panels carry their own weight badly at span. A 5 mm shelf spanning 600 mm holding dense stock will bow, and it will keep creeping. We work out gauge and support from what you plan to store." },
+      { "title": "Racking on tall units", "detail": "A cabinet over roughly 1800 mm tall that is not fixed to a wall will rack when the doors are opened, and the doors will not sit square. We can add a wall fixing rail or a steel base frame." },
+      { "title": "Not a secure enclosure", "detail": "These are dust covers and display cabinets. Hinged acrylic doors with a light lock are not a security barrier and should not be relied on to protect high value stock." },
+      { "title": "Cleaning", "detail": "Alcohol and solvent wipes craze the polished surface and will haze the glazing. Use mild soap and a microfiber cloth." }
+    ],
+    "applications": [
+      "Displaying small products behind glazing in a retail showroom",
+      "Museum and gallery storage for textile or object collections",
+      "Back-of-house storage for service counter consumables",
+      "Holding trophies and awards in a clubhouse reception area",
+      "Sample storage in a design studio or showroom"
+    ],
+    "faqs": [
+      { "q": "Are the cabinet shelves adjustable or fixed?", "a": "Both are possible. Adjustable shelves sit in columns drilled with a hole pattern, usually at 25 mm steps, so you can change the layout as the stock changes. Fixed shelves are cheaper and hold more weight, which matters for dense items." },
+      { "q": "Can you match an existing run of cabinets in a hotel or store?", "a": "Send the existing unit so we can match the sheet thickness, door style and hinge spacing. We work from the same drawings, and a small run of prototypes is usual before a full production order." },
+      { "q": "How are tall cabinets fixed in place?", "a": "A wall-fixed cabinet uses a machined rail or keyhole slots at the top and is screwed to studs or appropriate anchors. We will need to know the wall construction so the fixing is specified correctly." },
+      { "q": "Do the doors need to stay closed to keep dust out?", "a": "They help, but a hinged acrylic door on a cam catch is a dust cover rather than a seal. For a workshop with fine dust in the air, specify a closed carcass with a rubber gasket or a metal cabinet for that zone." },
+      { "q": "Can we add lighting inside the cabinet?", "a": "Yes. A LED strip on a channel can be mounted along the top front rail with the wiring run in a rear channel, and we can cut for a driver. Specify the color temperature and we will match it." }
+    ]
+  },
+  "custom-acrylic-chair": {
+    "intro": "A custom acrylic chair is a seat built from sheet rather than a molded shell, which makes it the right answer when a project needs a particular height, a narrow footprint, a color that matches a bar front, or a stackable frame that a molded one-piece seat cannot give.\n\nThe build is a seat panel, a back panel and a frame, and the panel thickness decides how the chair feels. A 5 mm seat over a steel or aluminum frame carries a heavier person and feels solid; a 3 mm seat needs tighter screw spacing and more careful support. Back height is the other decision: a low back for a bar counter, a mid back for dining, or a full back for a lobby or a lounge.\n\nSend us the seat height, the maximum load you need it to carry, and whether the chairs will be stacked or moved by one person. That last point changes the base, because a chair designed to be carried around and a chair designed to sit still are not built the same way.",
+    "customization": [
+      { "title": "Seat height", "desc": "Fixed height from about 450 mm for a dining chair up to bar counter heights, or adjustable with a gas lift." },
+      { "title": "Back panel", "desc": "Low back, mid back, or a shaped full back; we can cut a pattern from your drawing." },
+      { "title": "Panel thickness", "desc": "3 mm, 5 mm or 8 mm seat and back, with 8 mm used where the load is highest." },
+      { "title": "Frame and fixings", "desc": "Aluminum or steel tube frame with bolted joints, or a fully acrylic frame bonded and screwed." },
+      { "title": "Surface", "desc": "Clear, frosted, tinted or mirrored panels, with edges polished or left as cut for a utilitarian look." }
+    ],
+    "limits": [
+      { "title": "Creep under load", "detail": "Acrylic is viscoelastic. A chair that carries a heavier person every day will slowly sag, and the panels will not recover their original shape. If the load is high or continuous, specify 8 mm panels or a steel frame." },
+      { "title": "Joint strength", "detail": "Acrylic screws do not thread well and can crack if overtightened. Panels are usually bonded and mechanically fixed with a wider washer and a torque-controlled driver, which limits how much preload the joint carries." },
+      { "title": "Not for outdoor use", "detail": "Clear acrylic yellows under UV exposure and the surface takes a haze over time. The chairs are for interior use unless the panels are a UV-stabilized grade." },
+      { "title": "Cleaning", "detail": "Alcohol and solvent cleaners will craze the polished edges and haze the seat. Use mild soap and a soft cloth, and avoid paper towels that can scratch." }
+    ],
+    "applications": [
+      "Seating at a hotel breakfast or lobby bar",
+      "Dining seating in a restaurant with a tight floor plan",
+      "Guest seating in a showroom or product launch space",
+      "Stackable meeting seating in a training room",
+      "Back-of-house staff seating in a service area"
+    ],
+    "faqs": [
+      { "q": "What load can a custom acrylic chair carry?", "a": "A 5 mm seat panel on an aluminum frame typically handles a working load around 120 kg. We confirm it against the actual geometry of your design, because a wide cantilever back changes the numbers. Tell us the maximum weight and how often it is used." },
+      { "q": "Can the chairs be stacked?", "a": "Only if the design allows it. Stacking needs a straight, identical seat and a back that clears the seat below, so we usually design a dedicated stackable version rather than adapting a dining shape." },
+      { "q": "How do the panels join to the frame?", "a": "Bonded with a PMMA-compatible cement and then secured with a mechanical screw through a wide washer so the joint does not work loose. The screw holes are drilled with clearance so the acrylic is not split." },
+      { "q": "Are these chairs comfortable for long events?", "a": "Acrylic is firm and cool, and it is not padded. For an event lasting several hours we would quote a thicker seat and add a removable upholstered pad in vinyl or fabric, which also protects the panel." },
+      { "q": "Can a chair be a different color from the rest of the order?", "a": "We work in tinted, frosted and mirrored sheet rather than pigment-matched solid color, so a color depends on which tint we can source. Send a reference and we will confirm what is available for the run." }
+    ]
+  },
+  "high-grade-acrylic-table": {
+    "intro": "A custom acrylic table starts with a span problem. Acrylic sheet is stiff but it is not rigid, and a clear top spanning a dining table or a boardroom conference table will show every chair that gets moved across it. So the first thing we need is the unsupported span, and the second is the load that will sit on it.\n\nThe answer is a thicker panel, a longer support rhythm, or both. A dining table around 1800 mm long is commonly built on a 10 mm top over a support frame placed every 500 to 600 mm. A large conference top is often 12 to 15 mm, or a sandwich panel with a reinforcing core, so it stays flat through its life. The base can be acrylic panels on a steel frame, or a full acrylic plinth, and that choice sets the price more than the color does.\n\nGive us the plan dimensions, whether the table is fixed or on casters, and what will be placed on it. We will come back with a thickness, a support layout and the deflection you should expect under that load.",
+    "customization": [
+      { "title": "Top thickness", "desc": "8 mm, 10 mm, 12 mm or a thicker sandwich panel, sized to the span and the load." },
+      { "title": "Edge profile", "desc": "Square cut, polished to a diamond edge, or a bullnose and radius for a softer edge." },
+      { "title": "Base construction", "desc": "Acrylic panels on a steel frame, a solid acrylic plinth, or a cantilever base with no legs in the way." },
+      { "title": "Legs or plinth finish", "desc": "Clear, frosted, tinted or mirrored on the visible base, with the structure left plain." },
+      { "title": "Under-top features", "desc": "Cable management ports, a recessed power module, or a mounting plate for a heavy display." }
+    ],
+    "limits": [
+      { "title": "Deflection and creep", "detail": "A 10 mm top spanning 900 mm without an intermediate support will move visibly under a load and will keep creeping over months. Long spans need closer supports or a stiffer panel build-up." },
+      { "title": "Uneven floors", "detail": "Acrylic furniture is not self-leveling. On a slab with a hollow or a slope, the base will rock and the top will see a twist. Specify adjustable feet and shim packs, or design for it." },
+      { "title": "Heat", "detail": "Acrylic softens near 100 °C and a hot pan will leave a permanent mark. A table should not be used as a worktop for hot equipment." },
+      { "title": "Surface care", "detail": "Alcohol and solvent wipes will craze a polished top and leave it cloudy. Use a damp cloth with mild soap, and lift rather than slide equipment across the surface." }
+    ],
+    "applications": [
+      "Dining tables in modern residential and apartment interiors",
+      "Boardroom and conference tables in offices",
+      "Lobby and reception tables in hotel buildings",
+      "Display and check-out counters in retail stores",
+      "Register and sorting tables in store back rooms"
+    ],
+    "faqs": [
+      { "q": "How thick should the acrylic top be for a dining table?", "a": "For a table around 1800 mm long, a 10 mm top over supports at 500 to 600 mm centers is a common starting point. A longer table or a heavier top calls for 12 mm or more, and we will size it once you give us the plan dimensions." },
+      { "q": "Will the top stay flat over time under a heavy load?", "a": "Acrylic creeps, so a load that stays on the table will slowly increase the deflection and it will not fully recover. That is why the support layout matters as much as the thickness. Give us the load and its position and we will work out a specification that stays within a practical tolerance." },
+      { "q": "Can the table be made to match other acrylic furniture in a room?", "a": "Send the pieces you want it to match and we will match the sheet grade, tint and edge finish so they read as one set rather than panels from different batches." },
+      { "q": "Can the top carry a heavy piece of equipment such as a monitor arm?", "a": "Yes, but the mounting point needs a thickened zone or a steel insert plate. Tell us the equipment, the fastener thread and the load, and we will detail a local reinforcement." },
+      { "q": "How is a large acrylic table delivered and installed?", "a": "Large tops are made in sections that slot together with a bonding seam, then finished on site. Each section is protected in a crate, and we quote assembly as a separate line so the installer is scheduled with the delivery." }
+    ]
+  },
+  "acrylic-movable-coffee-table": {
+    "intro": "An acrylic movable coffee table is a coffee table meant to be pushed, pulled and rolled around on a floor. That single word changes the engineering: the top has to carry a load while it is being moved, the base has to take the sideways shove of a foot, and the wheels have to be the right type for the floor.\n\nThe build decision is the top thickness. A table that gets nudged while loaded needs more panel gauge than a static one, and the stiffening usually comes from a thicker top over a steel sub-frame rather than a thicker acrylic base. The other decision is how it is moved: a cut-out handle in the top panel, a separate bar, or casters that let it be rolled without lifting.\n\nCaster selection matters more than it sounds. Soft casters grip carpet and mark hard floors; hard casters roll freely on wood and tile but can scratch. Send us the floor type, the top size and what the table has to carry, and we will specify the panel, the frame and the wheel set.",
+    "customization": [
+      { "title": "Top thickness", "desc": "5 mm, 8 mm or 10 mm, usually over a steel sub-frame so the panel stays flat while it is moved." },
+      { "title": "Moving method", "desc": "A cut-out handle in the top panel, a separate acrylic grab bar, or lockable casters for rolling." },
+      { "title": "Caster set", "desc": "Soft tread for carpet, hard tread for wood and tile, or braked casters that lock in place." },
+      { "title": "Shelf layout", "desc": "One lower shelf, a pair of shelves at different heights, or a flat open underside." },
+      { "title": "Top shape", "desc": "Rectangle, square, round or a rounded-corner plan, cut from your drawing." }
+    ],
+    "limits": [
+      { "title": "Caster loads", "detail": "A caster is rated for the load on that wheel, not the table. A four-caster table with a heavy top can exceed a small caster rating even when the table itself is fine, so the wheel size follows the load." },
+      { "title": "Moving while loaded", "detail": "The weakest point is the joint between the panel and the sub-frame when the load is off-center. A table shoved with a heavy object at one end will twist, so the frame and fixings are sized for that case." },
+      { "title": "Floor surfaces", "detail": "Hard casters roll well on tile and wood but can mark a finished floor. Soft casters protect a carpet but need more push. We can supply felt or a mat layer for a delicate floor." },
+      { "title": "Heat", "detail": "Acrylic softens near 100 °C. A mug of hot coffee leaves a ring that stays, and a hot laptop or a hot light lamp will warp the panel locally." }
+    ],
+    "applications": [
+      "Flexible living room seating in an apartment or hotel suite",
+      "Rolling service table in a cafe or lounge area",
+      "Display table that staff reposition in a showroom",
+      "Mobile meeting table in a flexible office space",
+      "Over-bed table style unit for a serviced guest room"
+    ],
+    "faqs": [
+      { "q": "What thickness of acrylic do you use for a movable coffee table?", "a": "5 mm is enough for a small table that stays under a light load, but a table that will be pushed while loaded needs 8 mm or 10 mm over a steel sub-frame. The size of the top and what sits on it decide the gauge." },
+      { "q": "Which casters work on a wooden floor?", "a": "Hard nylon or polypropylene casters roll freely on wood and tile without marking. Soft urethane casters are for carpet. If the floor is a finished or sealed surface, we can add a felt or protective mat layer between the caster and the base." },
+      { "q": "Can the table have brakes on the wheels?", "a": "Yes, we fit braked casters so the table stays put. Brakes are usually a better choice in a hotel room than a handle, because the unit is moved by a guest or a housekeeper without lifting." },
+      { "q": "How strong is the handle cut into the top panel?", "a": "The handle is a stress riser, so we keep it well away from the panel edge and round all internal corners. Pulling hard on a handle in thin sheet can crack it, so we can supply a separate bar where the unit will be dragged often." },
+      { "q": "Can this be made to match an existing living room set?", "a": "Send the pieces you want it to match and we will match the sheet grade, tint and edge finish. Matching a mirrored or tinted set means confirming the tint we can source for the run." }
+    ]
+  },
+  "acrylic-bedside-table": {
+    "intro": "A custom acrylic bedside table is the narrow table that has to sit beside a bed and hold a phone, a glass of water, a lamp and a book, and in a hotel room it also has to take the reading lamp, the telephone and the safe. Because it is narrow, the design leans on the wall rather than on the floor, which changes how it is built.\n\nTwo forms do most of the work. A wall-mounted bedside table hangs off the wall on a concealed bracket, so the floor stays clear for cleaning and the unit looks like it is floating. A slim floor-standing C-table has one upright panel and a cantilevered top, which is lighter and works where there is no wall to fix into.\n\nThe dimension that matters most is the height. The top should line up close to the mattress top so a phone and a glass are reachable from the pillow. Tell us the bed height, the space available beside it, and whether the unit can be screwed to the wall, and we will size it around those numbers.",
+    "customization": [
+      { "title": "Mounting", "desc": "Wall-hung on a concealed bracket, slim C-table on the floor, or a small plinth base." },
+      { "title": "Top shape", "desc": "Rectangle, half-round, or a rounded corner plan to clear a curved headboard." },
+      { "title": "Shelf and recess", "desc": "Lower shelf, a slot for a phone, or an open bay sized for a magazine or a tablet." },
+      { "title": "Cable routing", "desc": "A rear pass-through or notched back panel so a lamp and phone leads reach the socket." },
+      { "title": "Edge and finish", "desc": "Polished diamond edge, rounded bullnose, or frosted panels for a softer read in a bedroom." }
+    ],
+    "limits": [
+      { "title": "Wall fixing", "detail": "A wall-hung unit is only as strong as the substrate. It must be fixed into studs or a suitable anchor and the wall type has to be stated, otherwise the bracket is specified for the wrong load case." },
+      { "title": "Top span on a C-table", "detail": "A cantilevered top on a slim upright will deflect at the outer edge. Above roughly 400 mm of unsupported reach we thicken the top or add a lower stretcher, which is a visible change to the design." },
+      { "title": "Load", "detail": "Acrylic creeps, so a lamp and a phone left in the same spot over months will leave a slow dip. Keep heavy items close to the upright and off the cantilevered edge." },
+      { "title": "UV and cleaning", "detail": "The panel yellows in strong daylight over time, and alcohol-based cleaners haze the polished surface. Use mild soap and keep the unit out of a direct window." }
+    ],
+    "applications": [
+      "Guest room bedside tables in hotels and serviced apartments",
+      "Bedside surface next to a reading chair in a bedroom",
+      "Charging point table beside a bed in a residential project",
+      "Small display surface in a boutique or spa treatment room",
+      "Over-bed table style unit for a hospital or care room"
+    ],
+    "faqs": [
+      { "q": "How high should a bedside table be?", "a": "The top should sit close to the mattress top so a phone, a glass and a book are reachable without sitting up. Most hotel rooms land between 550 and 650 mm. Give us your bed height and we will size the unit to it." },
+      { "q": "Can the table be mounted to the wall?", "a": "Yes, we machine a concealed bracket into the back of the carcass. We need the wall type and the intended load, because the bracket and the anchors differ for stud, block and drywall." },
+      { "q": "Can I hide the lamp and phone cables?", "a": "We notch the rear edge of the top and cut a pass-through in the back panel, so the leads run to the socket behind the unit without being pinched by the drawer or shelf." },
+      { "q": "Will a wall-mounted unit sway when the phone is picked up?", "a": "That depends on how the bracket is fixed. On a properly anchored unit there is very little movement. If the table is freestanding, we widen the base and add a rear upright to take the sideways load." },
+      { "q": "Can you make one to match an existing bedroom set?", "a": "Send the pieces to match and we will match the sheet grade, tint and edge finish. If your set uses mirrored panels, we will confirm the tint we can source before the run." }
+    ]
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "acrylic-guide-sign": {
+    "intro": "A guide sign is the flat panel that tells a visitor where to go: which corridor holds the restroom, where the elevator bank starts, which suite a clinic sits in, which exit a fire route follows. Buyers usually order a set rather than one piece, so the two things that shape a quote are how many panels of each size the set contains and how the text has to read from across a lobby.\n\nMounting is the other decision. A guide sign can be screwed to a wall, clipped to a rail, held between two acrylic feet on a counter, or printed on the face of a thicker block. Acrylic suits all four because a 3 mm panel with polished edges stays visually quiet next to painted drywall and does not rust or swell the way metal fittings do in a humid corridor.\n\nSend us the panel sizes, the number of signs in the set, the artwork or the list of destinations, and whether each sign faces one way or two. If your specification calls for raised characters or Braille, describe it in the drawing: we machine to the drawing you send, and we do not certify code compliance ourselves.",
+    "customization": [
+      { "title": "Panel size", "desc": "From A4 up to 600 x 1200 mm; we cut to the artwork grid you set rather than to a fixed format." },
+      { "title": "Mounting", "desc": "Wall plate with stand-offs, counter foot, rail clip, ceiling hanger, or a machined slot for a pole." },
+      { "title": "Print method", "desc": "UV print on the face, laser engraving for text, or both. Engraved text keeps its mark for years." },
+      { "title": "Face finish", "desc": "Polished clear, frosted, mirrored back, or a tinted sheet matched to your brand palette." },
+      { "title": "Set numbering", "desc": "Directory numbers, room numbers, or arrow panels cut and finished as one matched run." }
+    ],
+    "limits": [
+      { "title": "Reading distance", "detail": "A guide sign viewed from more than about 3 m needs larger type than a desk sign. Below roughly 15 mm cap height the message stops reading at lobby distance, and we say so rather than shrink the copy to fit." },
+      { "title": "Panel sag", "detail": "A single 3 mm panel above roughly 600 x 1200 mm will bow under its own weight when fixed at the corners only. Larger panels get a 10 mm backer or a second bonded layer." },
+      { "title": "Sun exposure", "detail": "Printed graphics fade outdoors and the sheet can yellow in patches. Signs mounted in a window or outside need a UV-stable print film, and we flag that on the quotation." }
+    ],
+    "applications": [
+      "Wayfinding panel sets in a hospital or clinic corridor",
+      "Suite directories in an office lobby",
+      "Directional arrow panels in a shopping mall",
+      "Aisle markers at an exhibition hall"
+    ],
+    "faqs": [
+      { "q": "What thickness of acrylic should a guide sign use?", "a": "3 mm is enough for a panel up to roughly A3, and 5 mm from there to about 600 x 900 mm. Anything larger gets a 10 mm panel or a 3 mm face bonded to a 10 mm backer, because a single thin sheet that size bows when fixed at the corners." },
+      { "q": "Can you match the colors of an existing wayfinding system?", "a": "We work in tinted, frosted, mirrored and printed acrylic rather than pigment-matched solid colors, so the match depends on the sheet we can source. Send a reference chip and we will tell you what is close and what is not." },
+      { "q": "Do you engrave the text or print it?", "a": "Both are normal. UV printing suits logos and color graphics and costs less on a large set. Laser engraving burns a frosted mark into the surface, which is more durable and reads well where the sign gets handled often." },
+      { "q": "How are guide signs mounted to a wall?", "a": "The usual setup is a 5 mm plate with two or more countersunk holes and metal stand-offs, so the panel sits off the wall and the edges stay visible. We can machine slots or keyholes instead when a sign has to come off for cleaning." },
+      { "q": "Can a guide sign carry raised letters and Braille?", "a": "Yes. We cut raised characters and Braille to a drawing you supply, and we can quote a tactile layout that has already been prepared for you. We machine what the drawing shows and do not certify code compliance, so that check stays with whoever wrote the specification." }
+    ]
+  },
+  "acrylic-light-box": {
+    "intro": "An acrylic light box is a translucent panel with lighting behind it, used for a storefront fascia, a menu panel, a backlit logo wall or a directional panel above a service desk. The build is a sandwich: a graphic layer, a translucent face, and a rigid back with a channel for the LEDs. Almost everything about the quote follows from how the light gets into the panel and where the driver sits.\n\nEdge-lit and face-lit boxes are different products. In an edge-lit box the LEDs run along two edges and the light is piped through the acrylic, which suits deep letters and logo shapes and gives even brightness with almost no hot spot. In a face-lit box the LEDs sit on a back plate behind a printed panel, which suits a full rectangle of artwork and lets you change the graphic without rebuilding the box.\n\nThe part buyers forget is the power. A panel of this type is normally driven at 12 V or 24 V DC by an external driver, so a power supply has to go somewhere: in a service pocket behind the box, above a ceiling tile, or inside a plinth. Tell us where the driver can go and whether the box is plugged in or hard wired, because that changes the box depth more than the artwork does.",
+    "customization": [
+      { "title": "Lighting type", "desc": "Edge-lit pipe lighting for logo shapes, or back-lit face lighting behind a full printed panel." },
+      { "title": "Size and depth", "desc": "Any panel size; depth follows the lighting method, typically 25 mm face-lit and 40 mm edge-lit." },
+      { "title": "Graphic", "desc": "UV-printed translucent film, a laser-cut logo in solid sheet, or artwork printed on a replaceable face." },
+      { "title": "Power", "desc": "12 V or 24 V DC with an external driver, or a mains-fed version with the driver inside the housing." },
+      { "title": "Finish", "desc": "Polished clear, frosted face, tinted sheet, or a mirrored reflector behind the graphic." }
+    ],
+    "limits": [
+      { "title": "Heat inside the box", "detail": "A sealed light box can run 10 to 15 degrees above ambient at the panel, and the face of a back-lit box will feel warm. Long LED runs need spacing so the graphic does not show visible banding." },
+      { "title": "Uneven brightness", "detail": "A printed graphic on a face-lit box shows the LED spacing as faint lines. That is normal, and a diffuser sheet or dense artwork hides it better than simply raising the LED output." },
+      { "title": "Large translucent faces", "detail": "A translucent face over about 1000 x 1000 mm in 3 mm sheet sags on its own once warm. Larger faces need 5 mm sheet or a frame that holds the edges all the way round." }
+    ],
+    "applications": [
+      "Backlit menu board above a restaurant service counter",
+      "Illuminated storefront fascia sign read at night",
+      "Logo wall in a hotel lobby reception area",
+      "Directional light box over an airport or station gate"
+    ],
+    "faqs": [
+      { "q": "What voltage do the LEDs in an acrylic light box run at?", "a": "Most builds use 12 V or 24 V DC LED strips driven by an external power supply, which is the safe and serviceable choice. Mains-fed versions exist, but then the wiring and the disconnect have to meet local code, and we prefer to leave that part to your installer." },
+      { "q": "Edge-lit or face-lit, which should I choose?", "a": "Edge-lit suits letters and logo shapes because the light pipes through the solid sheet and reads evenly across the form. Face-lit suits a full graphic rectangle, since the artwork sits on the front surface and can be swapped without touching the LEDs." },
+      { "q": "Can the artwork be changed after the light box is installed?", "a": "On a face-lit box, yes. The graphic is a printed panel or film that drops into a frame, so a price change means a new print rather than a new box. On an edge-lit box the light source is usually part of the shaped piece, so changing the artwork means replacing that piece." },
+      { "q": "Will the acrylic face yellow from the LED heat?", "a": "Cast PMMA in clear grades resists yellowing well under normal indoor use. Continuous running that pushes the panel well above normal room temperature, or a sealed cabinet with no air movement, is what shortens life. We space the LEDs so the face stays within a reasonable range." },
+      { "q": "How thick should the light box be?", "a": "A face-lit box is usually 25 mm deep and an edge-lit box around 40 mm, because the edge channel has to hold the LED strip and the diffuser. Those are starting points, and we adjust them to the panel size and the output you are after." }
+    ]
+  },
+  "acrylic-barrier": {
+    "intro": "An acrylic barrier is a rigid transparent screen that stands between two people: across a reception counter, on a deli display, at a check-in desk, or between workstations. Compared with a sheet of glass it weighs about half as much, cuts without a grinder, and takes a bend that lets it wrap a corner or follow a curved counter. It is also less likely to shatter on impact, which matters where a passer-by might walk into it.\n\nThe size that works is governed by how the panel is held. A flat screen slotted into two weighted bases stays where it is put and can be wiped down quickly. A panel held by a single clamp or a post needs a footprint or a counter weight, because a tall panel behaves like a sail. Acrylic at 3 mm is common for a short screen and 5 mm for anything a customer will lean on.\n\nBe clear about what this product does. A barrier reduces droplets crossing an open counter. It is not a seal, it does not filter air, and it does not make a room a clean room. If the requirement is a temperature-controlled enclosure or an air handling specification, say so and we will tell you that a different product is called for.",
+    "customization": [
+      { "title": "Panel shape", "desc": "Flat screen, curved to wrap a counter, or cut with a pass-through notch and a slot for documents." },
+      { "title": "Mounting", "desc": "Weighted acrylic feet, a clamp-on bracket to a counter edge, a stanchion with a base plate, or a bolt fix." },
+      { "title": "Thickness", "desc": "3 mm for a desk-height screen, 5 mm for a standing counter screen, 8 to 10 mm for a fixed floor run." },
+      { "title": "Edge treatment", "desc": "Polished diamond edges, a rounded top rail, or a frosted band across the top at eye level." },
+      { "title": "Graphics", "desc": "A frosted privacy band, a logo strip, a queue-number line, or icon graphics on the front face." }
+    ],
+    "limits": [
+      { "title": "Height and deflection", "detail": "A free-standing panel above about 900 mm deflects at the top when leaned on. Taller barriers need a stanchion and a floor base, or a thicker sheet than 5 mm." },
+      { "title": "Cleaning chemistry", "detail": "Acrylic has a poor tolerance for alcohol and many solvents. Isopropyl alcohol will craze the surface over time, so use diluted soap or a plastic-compatible cleaner and never paper towels on a frosted face." },
+      { "title": "Impact damage", "detail": "A polished edge takes a hard knock without shattering, but a cracked panel cannot be repaired. Panels near a busy aisle are better framed or fitted with a top rail." }
+    ],
+    "applications": [
+      "Sneeze guard across a bakery or deli counter",
+      "Reception desk screen in a clinic or dental office",
+      "Divider between two desks in an open office",
+      "Partition at an airport or library service window"
+    ],
+    "faqs": [
+      { "q": "How do I stop an acrylic barrier from scratching?", "a": "Acrylic scratches far more easily than glass, so the finish matters as much as the handling. Each panel ships in a polybag with edge protection, and for counters we can quote a hard-coated face, which tolerates the daily wipe-down better than polished sheet." },
+      { "q": "What thickness of acrylic should a barrier be?", "a": "3 mm is enough for a screen that sits in feet and is under about 600 mm tall. We move to 5 mm for a standing counter screen and 8 to 10 mm where the panel is fixed to a frame or a floor post." },
+      { "q": "Does an acrylic barrier stop airborne particles?", "a": "No. It blocks droplets travelling in a straight line from a cough, which is what it is used for at a service counter. It does not filter air, seal a room or change the ventilation, and it should not be described as a clean-room barrier." },
+      { "q": "Can the barrier have a hole cut for a document slot or card reader?", "a": "Yes. We cut apertures and drill fixings on a CNC router, then polish the cut edge. A cut-out needs a minimum border of about 15 mm of material around it so the panel does not crack during assembly." },
+      { "q": "How is a free-standing barrier kept from tipping?", "a": "Two solid acrylic feet that slide over the bottom edge of the panel are the usual answer, and the panel is made a little wider than the gap between them. A tall panel on a single foot acts as a lever, so we add a counterweight or a stanchion base above about 900 mm." }
+    ]
+  },
+  "counter-display": {
+    "intro": "A counter display is the small unit that sits on a sales counter, a reception desk or a till: a tiered riser holding sample bottles, a tilted tray for leaflets, a caddy for sachets or cards. Because it is seen at close range and handled every day, the footprint and the finish carry more weight than the graphic does.\n\nThe first decision is whether the display carries the product or the message. A riser that holds twenty sample vials has to be stable at a low center of gravity and needs a lip so the vials do not walk off. A brochure holder for A5 sheets is mostly about the angle of the pocket and whether the sheets lean back against the panel or fall forward out of it.\n\nAcrylic works here because the display disappears when it is doing its job. A clear tiered riser does not compete with the product sitting on it, and a frosted or tinted version can carry a printed message instead. Send us the item the display has to hold, the counter space you have available, and how often the unit gets restocked.",
+    "customization": [
+      { "title": "Format", "desc": "Tiered riser, angled leaflet holder, divided caddy, or a flat platform with a printed graphic panel." },
+      { "title": "Footprint and height", "desc": "Sized to the counter space you have; 300 x 200 mm with a 150 mm riser is a common starting point." },
+      { "title": "Product retention", "desc": "A low front lip, drilled holes for a test-tube rack, dividers, or a recessed pocket for sachets." },
+      { "title": "Graphic", "desc": "A printed back panel, an engraved logo, or a frosted panel so the display stays visually quiet." },
+      { "title": "Assembly", "desc": "One-piece bent acrylic, or a flat panel that slots into a separate base for flat packing and freight." }
+    ],
+    "limits": [
+      { "title": "Tipping under load", "detail": "A riser carrying dense items such as glass perfume bottles tips when a customer lifts one out, unless the base is wider than the product footprint. Tell us the weight of a single item." },
+      { "title": "Span deflection", "detail": "An unsupported run of more than about 250 mm in 3 mm sheet bows visibly once loaded. Long tiers need 5 mm panel or a front return rib." },
+      { "title": "Heat and sunlight", "detail": "A counter next to a shop window can reach temperatures that soften a thin panel over time. Keep the display out of direct sun or move to thicker sheet." }
+    ],
+    "applications": [
+      "Sample bottle riser at a cosmetics counter",
+      "Brochure holder on a bank or insurance reception desk",
+      "Sachet and card caddy beside a point-of-sale terminal",
+      "Countertop display for a small packaged product line"
+    ],
+    "faqs": [
+      { "q": "Will the counter display tip over when a customer takes a product?", "a": "It can, if the base is narrower than the product is tall and the weight sits high. Two things fix it: a base wider than the product footprint, and a low front lip so the item does not walk to the edge. Give us the item weight and we size the base accordingly." },
+      { "q": "Should a counter display be clear or frosted?", "a": "Clear when the product on the display is what you want people to look at. Frosted or tinted when the display carries the branding and the products are incidental. Frosted also hides fingerprints, which matters on a counter wiped several times a day." },
+      { "q": "Can a counter display be flat packed for shipping?", "a": "Yes. Many units are made as a flat panel with a separate base that slots or screws together, so the whole thing ships in a small carton instead of a crate. We can quote flat pack wherever freight is a real part of the order value." },
+      { "q": "What size should a leaflet holder be?", "a": "The pocket has to match the sheet, so A5, A4, DL and US Letter are the usual formats. A4 landscape needs a wider pocket than A4 portrait, and we set the front lip 5 to 8 mm above the sheet so it does not slide out when someone pulls a copy." },
+      { "q": "Can you print our logo on the counter display?", "a": "Yes, UV print on the panel is the normal route and it reads as part of the unit rather than a sticker. Engraving suits a small logo or a number that gets handled, since the mark is in the surface and will not scuff off." }
+    ]
+  },
+  "pop-display": {
+    "intro": "A POP display is the short-lived fixture that appears where the sale happens: a tiered stand in a promotional aisle, a countertop unit with a header card, a pallet-side display at a trade show. It exists for one campaign, so the two things that matter most are how quickly it goes up in store and how quickly it comes down without leaving marks on the fixture it stood on.\n\nAcrylic POP displays get used where cardboard would not survive the handling: a busy promotional aisle, a shop floor restocked all day, a trade show stand packed and unpacked every hour. Acrylic takes a wipe-down, holds a graphic without looking like a printed card, and can be re-used for the next campaign by swapping the header.\n\nPlan the graphic as two separate layers, the permanent structure and the campaign layer. The body of the display is often the same across several campaigns while only the header changes. Send us the product dimensions and the header artwork and we will build the tiers and the shelf depth to match.",
+    "customization": [
+      { "title": "Structure", "desc": "Tiered acrylic shelves, a sloped cradle, a clip-on header panel, or a hanging hook-and-bar system." },
+      { "title": "Capacity", "desc": "Sized to a defined number of facings, from a 12-unit countertop stand to a 48-unit floor unit." },
+      { "title": "Header", "desc": "A printed header card, a laser-cut logo panel, or a slot that accepts a replaceable poster." },
+      { "title": "Base", "desc": "Non-slip foot pads, a suction base for glass fixtures, or a shelf clamp for gondola rails." },
+      { "title": "Color", "desc": "A clear structure for maximum product visibility, or tinted sheet to match a brand palette." }
+    ],
+    "limits": [
+      { "title": "Shelf deflection", "detail": "Acrylic shelves carrying tins or bottles bow across the span. A shelf over roughly 300 mm needs 5 mm sheet with a front return, or the product sits on a curve." },
+      { "title": "Stability on a retail floor", "detail": "A slim stand on a smooth floor tips easily when a customer pulls a product off the side. Light displays need a weighted base; tall ones need a floor plate rather than a narrow foot." },
+      { "title": "Campaign changeover", "detail": "Anything with a printed campaign graphic takes time to change. We quote the structure and the header separately so the header can be reprinted without buying the display again." }
+    ],
+    "applications": [
+      "Promotional stand in a supermarket seasonal aisle",
+      "Countertop display for a new product launch in a drugstore",
+      "Sampling station at an expo or roadshow booth",
+      "Fixture display for a beverage brand in a convenience store"
+    ],
+    "faqs": [
+      { "q": "How many products does a POP display hold?", "a": "That is a design decision rather than a fixed number, and it depends on the size of the item and the shelf depth. Send us the product and the number of facings, and we size the shelf so the front row sits flush with the edge and the unit does not look half empty." },
+      { "q": "Can one POP display be used for a later campaign?", "a": "Usually yes. The structure is separate from the printed layer, so a unit with a clip-on header or an insert slot can carry a new campaign without buying the base again. Ask for the header to be quoted on its own so a reprint stays cheap." },
+      { "q": "Is acrylic better than corrugated cardboard for a busy aisle?", "a": "It depends on the handling. Cardboard costs less per unit and goes straight into a recycling stream. Acrylic wins where the stand is restocked all day, gets wiped down, or is transported between trade shows, and it holds a graphic without looking like flat print." },
+      { "q": "Will a tall POP display tip over?", "a": "A slim acrylic stand on a smooth floor can tip if someone pulls a product off the side. Tall displays need a weighted base or a floor plate, and we can specify rubber feet or a suction cup for glass fixtures. Tell us the floor surface." },
+      { "q": "Can the POP display carry a printed header with our campaign artwork?", "a": "Yes. We UV print the header panel, or supply a slot so you can drop in your own printed card. Send the artwork as a vector file with 3 mm bleed and we will confirm the print area before anything is cut." }
+    ]
+  },
+  "oem-acrylic-product": {
+    "intro": "An OEM acrylic product is a part made for somebody else's brand. A cosmetics company needs an acrylic jar with their logo and their cap fit. A hardware brand needs a branded tray. An electronics maker needs a lens housing and a diffuser. We are the manufacturer behind the label rather than the seller of it.\n\nThis kind of work runs on repeatability rather than on a one-off idea. The first job is a prototype that proves fit, finish and assembly time. After that the drawings are locked, the tolerance is agreed, and production runs piece by piece against the same spec. That is the part of the conversation worth having early, because it decides whether the product stays a one-time project or becomes a supply program.\n\nSend us the drawing, the material, the annual volume and the packaging requirement. If there is no drawing yet, a sample or a hand-drawn cross section gets us started. Tell us whether the logo is molded in, printed or laser engraved, because that decision changes the tool cost and the unit price more than anything else on the spec.",
+    "customization": [
+      { "title": "Production mode", "desc": "One-off prototyping from your drawing, or a repeat program with locked drawings and scheduled runs." },
+      { "title": "Branding", "desc": "Molded-in logo, UV printed, laser engraved, or a separate printed label applied during assembly." },
+      { "title": "Material and finish", "desc": "Cell-cast or extruded PMMA in clear, frosted, tinted or mirrored sheet, machined or molded to your spec." },
+      { "title": "Tolerances and fit", "desc": "Critical dimensions agreed in the drawing and held across the run, checked against an approved sample." },
+      { "title": "Packaging", "desc": "Individually bagged, bulk packed, or packed in your own carton and labeled for your distribution." }
+    ],
+    "limits": [
+      { "title": "Tooling and the first run", "detail": "Molded parts need a tool, and the tool belongs to your design. That is an up-front cost and a lead time that only pays back at volume. CNC-machined and laser-cut parts avoid tooling but cost more per piece." },
+      { "title": "Cosmetic consistency", "detail": "Optical clarity varies between cast and extruded sheet and between batches. For a jar or a lens that has to look the same every delivery, approve a golden sample and we check against it." },
+      { "title": "Assembly fit", "detail": "A molded lid will not seal on a threaded jar that is out by a fraction. Where one part has to fit another, the fit has to be designed in and proven on the prototype." },
+      { "title": "Branding on a curve", "detail": "Printing onto a curved or textured surface is harder than it looks. A logo wrapping around a 60 mm diameter needs a pad print step rather than a flat UV print." }
+    ],
+    "applications": [
+      "Private-label acrylic jar for a cosmetics brand",
+      "Branded diffuser lens housing for an LED fixture maker",
+      "Custom tray insert for a hardware tool brand",
+      "Point-of-sale display built for a retailer under their own label"
+    ],
+    "faqs": [
+      { "q": "Can you manufacture to our drawings rather than your own designs?", "a": "Yes, and that is most of the OEM work we do. Send a drawing with dimensions and tolerances marked, or a sample with the critical features called out. We return a manufacturability note with the quotation and flag any feature that will not hold in PMMA." },
+      { "q": "What is the difference between molded and machined acrylic parts?", "a": "A molded part carries a tool cost up front and then repeats cheaply at volume, and the finish is smoother with no tool marks. A machined part made by CNC routing needs no tool and suits low volumes or one-off prototypes, but the cost per piece stays higher." },
+      { "q": "How do you keep quality consistent across a repeat order?", "a": "We approve a first-article sample with you before the run starts, then check pieces against that sample and against the dimensions on the drawing. If the drawing changes after approval, we re-quote and re-approve rather than quietly running to the old spec." },
+      { "q": "Can you put our logo on the part?", "a": "Molded-in, printed and engraved marks all work. A logo that wraps around a curve or a textured surface needs pad printing rather than a flat UV print. Send the logo as a vector file and we will tell you which method will hold on your part." },
+      { "q": "Will you sign a confidentiality agreement for OEM work?", "a": "We can work under an NDA and hold your drawings and tooling separately from other customers' jobs. Tell us at the quotation stage what you need covered so it is in place before the files arrive." }
+    ]
+  },
+  "custom-acrylic-cover": {
+    "intro": "Curved acrylic parts, whether a cover, a shell or a formed panel, are sheet that has been heated and bent into a three-dimensional form: a shallow dome over a product, a cylindrical cover down the side of a fixture, a scooped cradle a device sits in. The form is what makes them useful, and it is also what makes them a harder job than cutting a flat panel. Sheet heated unevenly, or cooled too quickly, keeps a memory of the process and comes out slightly out of shape.\n\nTwo processes cover most of the work. Thermoforming bends a single sheet over a matched male and female tool, which gives a smooth continuous curve and is the right choice for a shallow cover or a dome. Roll bending suits a large-radius curve such as a tall cylinder or a quarter-round panel.\n\nThe drawing has to describe the shape in a way the toolmaker can read, which means a section profile with radii rather than only a top view. Send the target radius, the sheet thickness, the finished height, and whether the part is a loose cover or a clipped-on shell, and we will tell you whether we can form it or whether a CNC-machined part would serve better.",
+    "customization": [
+      { "title": "Form", "desc": "Thermoformed dome or shell, roll-bent cylinder, quarter-round panel, or a compound curve with two radii." },
+      { "title": "Sheet", "desc": "Clear, frosted, tinted or mirrored PMMA; cast sheet gives the cleanest result in a compound curve." },
+      { "title": "Size and wall", "desc": "Section profile, finished height, and whether the cover is a single wall or a formed shell with returns." },
+      { "title": "Fit", "desc": "A loose cover with a locating lip, a snap-fit skirt, or a shape that mates with a fixed mounting plate." },
+      { "title": "Finish", "desc": "As-formed gloss, polished formed edges, or a printed graphic applied after the forming is done." }
+    ],
+    "limits": [
+      { "title": "Minimum radius", "detail": "A tight radius in thick sheet will crack or turn white. As a working rule, a radius no tighter than about twice the sheet thickness is safe, so 3 mm sheet curves to roughly 6 mm or more. Deeper curves need thicker sheet." },
+      { "title": "Movement after forming", "detail": "A formed part shifts as it cools and as the temperature of the building changes. Expect a couple of millimeters of movement across a large panel, which matters when the cover has to seal against a fixed frame." },
+      { "title": "Tooling for a short run", "detail": "Thermoforming needs a matched tool. For a one-off or a short run the tool cost dominates and a CNC-machined or laser-formed part is usually cheaper. For a repeat program the tool pays back quickly." },
+      { "title": "Cold bending", "detail": "Acrylic bent cold will crack along the fold, so forming always means heat. A cold sheet forced around a radius will craze rather than take the curve." }
+    ],
+    "applications": [
+      "Domed cover over a product on a countertop display",
+      "Cylindrical cover over a column or fixture in a retail space",
+      "Scooped cradle holding a control panel or an instrument",
+      "Quarter-round corner panel in a booth or exhibit build"
+    ],
+    "faqs": [
+      { "q": "Can you form a tight curve in acrylic?", "a": "Within limits. A bend radius tighter than about twice the sheet thickness tends to crack or turn white along the fold, so 3 mm sheet curves cleanly to roughly 6 mm and up, and a tighter shape needs thicker sheet. Send a section profile and we will say what is achievable." },
+      { "q": "How does a curved part get formed, thermoforming or roll bending?", "a": "Thermoforming heats a sheet and pulls it over a matched tool, which gives a smooth curve on a shallow dome or shell. Roll bending wraps the sheet around a cylinder for a large constant radius. Complex shapes with two radii are usually formed in a press tool." },
+      { "q": "Will a formed cover shrink or change shape after delivery?", "a": "A formed part keeps moving slightly as it cools and as the room temperature changes, and a large panel can shift a couple of millimeters. If the cover has to seal against a fixed frame, we design a locating lip or a compliant gap so the movement does not stress the joint." },
+      { "q": "Is a thermoformed cover cheaper than a machined one?", "a": "For a repeat run, yes, because the tool cost is spread across the pieces. For a prototype or a run of a handful, the tool can cost more than the parts themselves, and CNC machining or laser cutting from flat stock is normally the cheaper route." },
+      { "q": "What sheet thickness do you use for a formed cover?", "a": "3 to 5 mm covers most shallow covers and shells. Thicker sheet resists dents and gives a stiffer form, but it needs more heat and a more accurate tool. We settle the thickness against the radius of the curve and the span the part has to cover." }
+    ]
+  },
+  "custom-acrylic-tray": {
+    "intro": "An acrylic tray is a shallow pan with a raised lip, made to hold a defined set of parts or tools. Because the walls are one continuous piece, the tray is what lets someone lift a set of components off a bench without them sliding, keeps a small part from getting lost in the shuffle, and gives a bench a defined place for the things that live on it.\n\nThe construction choice matters more here than on most acrylic parts. A tray can be fabricated from sheet: a flat base with four walls, the corners either mitred and solvent-bonded or welded. Or it can be thermoformed in one piece from a single sheet, which has no seams and no corner joints to fail, at the cost of a tool.\n\nBring the part that goes in it. A tray that is 5 mm too narrow is a tray that comes back. Send the part dimensions, how many pieces it holds, whether they sit loose or in cut-outs, and how the tray gets cleaned between jobs.",
+    "customization": [
+      { "title": "Construction", "desc": "Thermoformed one-piece tray with no seams, or a fabricated sheet tray with bonded corners." },
+      { "title": "Layout", "desc": "A plain basin, a compartmented tray with dividers, or cut-outs that locate each part." },
+      { "title": "Lip and handling", "desc": "A low 3 mm lip, a taller 10 to 15 mm wall, or a front lip shaped for scooping and pouring." },
+      { "title": "Finish", "desc": "Polished clear, frosted, tinted, or a printed base with a legend for each compartment." },
+      { "title": "Scale", "desc": "Hand-held trays from about 150 x 100 mm up to bench trays holding several kilograms." }
+    ],
+    "limits": [
+      { "title": "Size and sag", "detail": "A clear sheet tray more than about 400 x 300 mm bows across the middle when it is picked up by two sides. Larger trays need a thicker base, a stiffening rib, or a drop edge." },
+      { "title": "Heat", "detail": "A tray near a hot part, a soldering station or an oven will soften and lose its shape. PMMA deflects noticeably above about 80 degrees, and a tray that distorts hot will not recover flat on its own." },
+      { "title": "Handling load", "detail": "A thermoformed tray is strongest at the corners. Carry a heavy tray from underneath rather than by the lip, and do not use a thin-walled tray as a tote for dense parts." }
+    ],
+    "applications": [
+      "Holding a set of components during assembly on a bench",
+      "Trays of test samples passed between lab and production",
+      "Caddy for tools at a service counter or workbench",
+      "Serving and portioning tray in a food preparation area"
+    ],
+    "faqs": [
+      { "q": "Can you make a tray with compartments?", "a": "Yes. Divider walls can be bonded into the tray, and for a repeatable production run the compartment layout can be formed straight into the sheet. Compartments need a wall height of at least 8 mm to stop small parts crossing over during handling." },
+      { "q": "What is the difference between a formed and a fabricated tray?", "a": "A thermoformed tray comes from one sheet with no seams and no corner joints, so there is nothing to crack at the corners, and it needs a tool. A fabricated tray is cut and bonded sheet, which is cheaper for small runs and lets the size change without new tooling." },
+      { "q": "How deep can an acrylic tray be?", "a": "A thermoformed tray can go to roughly 60 mm deep in one draw, and deeper walls can be added by bonding a flange to the rim. Past that you want a box rather than a tray, because the sidewall has to be tall enough to hold its own weight." },
+      { "q": "Is acrylic safe to use as a food tray?", "a": "PMMA sheet itself is inert and is widely used for food display and handling, but we only quote sheet grades suitable for food contact for the specific application, and we supply material documents on request. Edges and bonds need to be smooth and free of solvent residue." },
+      { "q": "Will the tray warp if it sits near a heat source?", "a": "Yes, and the warp is permanent. PMMA softens well below its melting point, and a tray hot enough to distort will not return to flat by itself. Keep formed trays away from soldering irons, hot plates and drying cabinets." }
+    ]
+  },
+  "custom-acrylic-sign": {
+    "intro": "A custom acrylic sign is the brand element itself: a logo plaque over a reception desk, dimensional letters on a storefront, a frosted panel carrying a statement, a backlit sign above a shop door. Unlike a wayfinding panel, this sign is the thing people photograph and remember, so the outline, the depth and the finish carry more weight than the panel size does.\n\nDepth is the first decision. A flat printed sign reads as a graphic. A dimensional sign, built from layers of acrylic stood off the wall, casts a shadow and holds up much better in daylight and at an angle. Layered signs also let you work in color without printing: one layer for the letter face, one for the return, and a spacer behind it.\n\nAcrylic is the natural material here because it machines clean, takes a polished edge, and holds a tight radius in a letterform. The limits are honest ones. A fine serif at small size fills in during polishing, and a large flat panel in direct sun fades a printed graphic long before the acrylic itself degrades.",
+    "customization": [
+      { "title": "Letter or logo", "desc": "Cut from sheet in your typeface, or a custom shape drawn from your vector logo file." },
+      { "title": "Depth and construction", "desc": "A flat printed panel, layered dimensional letters, or stand-off panels mounted on spacers." },
+      { "title": "Face finish", "desc": "Polished clear, frosted, opaque color, mirrored, or a printed graphic face." },
+      { "title": "Lighting", "desc": "Unlit, halo-lit with concealed LEDs, or a face-lit light box with a separate driver." },
+      { "title": "Fixing", "desc": "Adhesive mount, hidden stand-off bosses, or a channel track that allows single letter replacement." }
+    ],
+    "limits": [
+      { "title": "Small type and radii", "detail": "A cut letter below about 20 mm cap height has no room for a polished edge and looks blunt. Corners tighter than a 3 mm radius are hard to finish without a mark, so we simplify the outline slightly." },
+      { "title": "UV fading", "detail": "A printed graphic on a sign in direct sun or behind glass fades within a couple of seasons and can leave the sheet yellow in patches. Glazed positions need a UV-stable print." },
+      { "title": "Panel bow", "detail": "A large flat panel in 5 mm acrylic fixed only at the corners bows in the middle and shows a visible distortion in reflections and in the reflection of people standing in front of it." }
+    ],
+    "applications": [
+      "Dimensional logo letters above a storefront entrance",
+      "Reception desk sign with the company name and opening hours",
+      "Backlit sign panel above a shop or restaurant door",
+      "Frosted wall panel carrying a statement in a workplace lobby"
+    ],
+    "faqs": [
+      { "q": "Should my sign be flat or dimensional?", "a": "Flat is cheaper and works when the sign is viewed head on and lit evenly. Dimensional letters, made from layers of acrylic stood off the wall, cast a shadow and read from an angle, which matters outdoors, in daylight, or on a facade lit from the side." },
+      { "q": "Can you cut letters from my own logo file?", "a": "Yes, as long as the file is a vector outline rather than a raster image. Send an AI, EPS or PDF with the letter shapes as closed outlines, and we will tell you which details will not survive at the size you want before anything is cut." },
+      { "q": "How are dimensional acrylic letters fixed to a wall?", "a": "The usual method is an adhesive backer or a hidden screw boss with a 10 to 25 mm spacer, so the letter stands off the wall and casts a shadow. We can also supply a channel track that lets you replace one letter without taking the whole set down." },
+      { "q": "Will an acrylic sign fade outdoors?", "a": "The acrylic itself holds up better than most signage plastics, but a printed graphic in direct sun fades within a couple of seasons and can leave the sheet yellow in patches. Outdoor signs need a UV-stable print film and we flag the exposure when we quote." },
+      { "q": "Can the sign be illuminated?", "a": "Yes, in two ways. Face-lit means the whole panel glows and needs a driver with somewhere to sit. Halo-lit means the letters are held off a lit back panel so light spills around the edges, which needs a shallow cavity behind the letters and produces no visible hot spots." }
+    ]
+  },
+  "custom-acrylic-box": {
+    "intro": "A custom acrylic box is a clear enclosure made from sheet: a base and a lid, or a box with hinged or sliding panels, built to hold one specific object. It is used where the object has to stay visible the whole time it is stored or shipped, and where glass would be too heavy or too easily broken.\n\nBoxes come in two constructions and the difference shows up in the use. A bonded box has a base with four walls, the corners solvent-bonded and polished, with no visible joint. A fabricated box has separate walls, which lets you have a hinged lid, a sliding front or a wall that opens, and it costs more because every edge has to be machined square and matched.\n\nTwo questions decide whether it works: what goes in it, and how it gets closed. If the object is a small part with a tolerance, the internal clearance needs to be known so the lid never touches it in transit. If it is a collectible, the closure can be a friction-fit lid, a hinge or a magnetic catch.",
+    "customization": [
+      { "title": "Construction", "desc": "Bonded one-piece box, a fabricated box with separate walls, or a base and a separate hinged lid." },
+      { "title": "Closure", "desc": "Friction-fit lid, hinged door on a small piano hinge, sliding front panel, or a magnetic catch." },
+      { "title": "Edge treatment", "desc": "Polished and sealed corners, or exposed neat joints with the fabrication lines left visible." },
+      { "title": "Interior", "desc": "Clear throughout, a frosted base, a mirrored back, an internal riser, or a divided interior." },
+      { "title": "Presentation", "desc": "An engraved logo on the lid, a printed liner card, or a boxed set with fitted foam." }
+    ],
+    "limits": [
+      { "title": "Size and deflection", "detail": "A clear base more than about 300 x 200 mm in 3 mm sheet bows and presses on the object it holds. Larger boxes use 5 mm or a ribbed base." },
+      { "title": "Closure and transit", "detail": "A friction-fit lid works for display, not for shipping. If the box travels, a hinged lid with a latch or a taped base is what keeps the contents in place." },
+      { "title": "Cleaning", "detail": "Do not use alcohol or solvent-based cleaners. PMMA crazes under repeated alcohol contact, and the inner face of a box shows scratches first because you cannot polish it." }
+    ],
+    "applications": [
+      "Presentation case for a collectible or an award",
+      "Protective shipping case for a fragile optical or electronic part",
+      "Storage box for small components on a workshop shelf",
+      "Display case for a museum specimen or a model"
+    ],
+    "faqs": [
+      { "q": "Can you make a hinged acrylic box?", "a": "Yes. A fabricated box can have a lid on a small piano hinge or a pivot hinge with a catch, machined and polished so the gap stays even when closed. A bonded one-piece box cannot carry a hinge, so those are made as a base with a separate lid." },
+      { "q": "How do you stop the box scratching the item inside?", "a": "We can specify a frosted or matte inner face so contact marks do not show, or fit a riser so the object never touches the base. A face that is polished but under tension will pick up handling marks, so the inner surface is worth thinking about." },
+      { "q": "Can an acrylic box be used for shipping?", "a": "It can, but a loose friction-fit lid is not a shipping closure. For transit we bond or tape the base, or use a hinged lid with a latch, and we usually quote a fitted inner tray so the item cannot shift. Packing and labeling stay with you." },
+      { "q": "What thickness of acrylic should a box be?", "a": "3 mm is normal for a box up to about 300 x 200 mm and for most walls and lids. 5 mm suits a larger base or a lid that comes off often, and 2 mm is enough for a lid alone, where the fit carries the load." },
+      { "q": "Will a clear acrylic box yellow over time?", "a": "It happens with some sheet, more often in hot and humid rooms and behind south-facing glass. Cast PMMA holds its color better than extruded. We can specify a UV-stabilized grade for a box that sits in a window, and material documents are available on request for specific grades." }
+    ]
+  },
+  "custom-acrylic-display": {
+    "intro": "A custom acrylic display is the general case: a display built to your drawing, with no fixed template behind it. That might be a stepped riser for a product launch, a wall panel system for an exhibition, a plinth carrying a heavy object, or a rotating cabinet on a showroom floor. Because the geometry is open, the useful conversation starts with the object being displayed and the room it goes in.\n\nThe material choice follows three things: how big the panels are, how much weight is carried, and whether the display is handled or only looked at. Sheet is available up to about 25 mm, so a plinth can be machined from solid block rather than built up, and a large flat panel can be framed with an acrylic infill so it does not bow.\n\nSend a drawing or a sketch with the key dimensions, the weight of the object, the footprint you have, and how the display will be moved. If one person has to carry it, or it travels between shows, that changes the base and the joints more than anything else on the spec.",
+    "customization": [
+      { "title": "Geometry", "desc": "Built to your drawing, a stepped riser, a wall panel system, a plinth, or a rotating cabinet." },
+      { "title": "Material and thickness", "desc": "Sheet from 2 to 25 mm in clear, frosted, tinted or mirrored PMMA, machined or assembled." },
+      { "title": "Assembly", "desc": "Bonded permanent, or flat panels with slots and screws so it can be taken apart and carried." },
+      { "title": "Hardware", "desc": "Steel or aluminum brackets, hidden hinges, castors, or a weighted base." },
+      { "title": "Graphic", "desc": "UV printed panels, engraved text, or an etched frosted band across a face." }
+    ],
+    "limits": [
+      { "title": "Unsupported span", "detail": "Any flat acrylic panel much over 500 mm will show a bow unless it is framed or ribbed. Frame large areas, or build from 5 mm sheet with a supporting edge along the long side." },
+      { "title": "Weight and structure", "detail": "Acrylic is stiff but not strong in long spans. A plinth carrying more than about 20 kg needs a solid block core or a metal frame inside, not sheet walls." },
+      { "title": "Flat pack", "detail": "Bonded displays arrive as finished units. If the display has to ship in a small box, design it as panels and hardware assembled on site, which costs more per piece but is often the only workable option." },
+      { "title": "Outdoor use", "detail": "Sheet outdoors expands and contracts with temperature, and a panel fixed rigidly on two sides will bow. Leave a movement gap or use a frame that can move with it." }
+    ],
+    "applications": [
+      "Exhibition stand carrying product and graphics in a hall",
+      "Showroom plinth for a heavy or fragile object",
+      "Wall panel system carrying printed graphics in a reception area",
+      "Stepped display riser for a product launch installation"
+    ],
+    "faqs": [
+      { "q": "Can you build a display from a drawing I provide?", "a": "Yes. Send a dimensioned drawing or a sketch with the key sizes marked, plus the weight of whatever sits on the display. We come back with a manufacturability note if anything in the geometry will not hold in acrylic, before the quotation goes out." },
+      { "q": "How large an acrylic display can be built?", "a": "Sheet is commonly available up to about 25 mm and panels can be joined to make a larger structure. The limit is stiffness rather than sheet size: a wide unsupported span bows, so large surfaces are framed or ribbed and long runs are split into sections with visible joints." },
+      { "q": "Will a large acrylic display warp in summer heat?", "a": "It can, particularly if a panel is fixed rigidly along two edges while the middle is free. Acrylic expands with heat, and a dark display in a sunlit room moves enough to bow. We leave a movement gap or use a floating frame so the panel can expand." },
+      { "q": "Can the display be shipped flat and assembled on site?", "a": "Yes, and we design it that way whenever freight is a real cost. That means panels and hardware assembling with slots, dowels or screws instead of bonded joints. It is more expensive per piece but often the only option for a large stand travelling to an exhibition." },
+      { "q": "How much weight can an acrylic display carry?", "a": "It depends on the section rather than the area. A panel standing on edge carries very little load without a stiffener, while a plinth machined from solid block carries considerably more. Give us the load and the span and we will quote the material and section against it." }
+    ]
+  }
+}

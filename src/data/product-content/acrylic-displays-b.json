@@ -1,0 +1,394 @@
+{
+  "acrylic-creative-display-window": {
+    "intro": "A creative display window turns a flat graphic into an object worth looking at. It is built as a shallow box: a printed or engraved panel at the back, a clear sheet across the front, and the depth between them is what creates the shadow line that makes artwork read as floating rather than printed.\n\nThe decision that shapes the quote is depth. A 10 mm window reads as a shadow box, 30 mm reads as a display case, and anything past 60 mm needs a standoff mount rather than a wall screw. Buy the artwork, not the acrylic. The sheet is a commodity and the panel behind it is the part worth paying for.\n\nMost buyers arrive with a graphic file. We can UV print your artwork on the back panel, laser engrave it into the panel itself, or leave the panel clear and let the room behind show through for a light box.\n\nSend the artwork as a vector file if you have one, and tell us whether the window is fixed to a wall or carried to events. We come back with the panel size, the cavity depth and the mounting detail before anything is cut.",
+    "customization": [
+      { "title": "Panel size and shape", "desc": "Any rectangle or cut shape, scaled to your artwork with the clear sheet overlapping 5 mm on all sides." },
+      { "title": "Cavity depth", "desc": "10, 25, 50 mm or deeper. Deeper windows need a standoff mount instead of a single fixing." },
+      { "title": "Artwork method", "desc": "UV-printed back panel, laser-engraved panel, or a clear panel with the artwork applied to the front." },
+      { "title": "Lighting", "desc": "Optional internal LED strip, or no lighting so the piece reads in ambient room light." },
+      { "title": "Mounting", "desc": "Wall fixed with keyhole slots and a cleat, or a free-standing easel back for event use." }
+    ],
+    "limits": [
+      { "title": "Static and dust", "detail": "Acrylic builds static charge and pulls airborne dust to the face. In an unconditioned room you will wipe the front more often than you expect. An anti-static cloth helps." },
+      { "title": "Heat from internal lighting", "detail": "An LED strip inside a closed box makes the internal air warm, and acrylic softens near 100 °C and bows well below that. The driver has to sit outside the enclosure." },
+      { "title": "Outdoor walls", "detail": "PMMA yellows under sustained UV exposure. A window left on a sunlit exterior wall loses clarity within a season or two and the printed artwork behind it fades at the same time." }
+    ],
+    "applications": [
+      "Branded campaign panels in a trade show booth",
+      "Framed artwork in a hotel lobby",
+      "Product reveal panels at a retail launch event",
+      "Award and certificate displays in an office reception"
+    ],
+    "faqs": [
+      { "q": "What is the difference between a display window and a shadow box?", "a": "A window is a sealed front sheet over a graphic panel with a defined cavity; a shadow box is the open-fronted version of the same idea. If the panel needs to be dust free and the artwork must not be touched, the sealed window is the one you want." },
+      { "q": "How deep should the window be?", "a": "10 mm is enough to read as a shadow box and hides the back panel edges. 25 to 30 mm gives a stronger float. Past about 60 mm you are looking at a small case, so we switch to a wall standoff mount rather than fixing through the back panel." },
+      { "q": "Can you print my artwork on the back panel?", "a": "Yes, UV print on the rear face of the panel, which puts the graphic behind the front sheet and protects it from handling. We can also laser engrave it into the panel, which gives a deeper, more durable image with no ink layer." },
+      { "q": "How is the window mounted on a wall?", "a": "Through drilled keyhole slots in the back panel into a French cleat or a picture rail. Below about 1 kg we can also quote an adhesive-mounted version on smooth wall finishes. The cleat approach carries heavier panels and lets you take the window down." },
+      { "q": "Will the acrylic front scratch?", "a": "Polished PMMA marks from dust and cloth contact, and the marks show in raking light. Every panel ships with a protective film, and for a high-traffic lobby we can quote a frosted face, which hides fine scratching far better than clear." }
+    ]
+  },
+  "acrylic-specimen-display-window": {
+    "intro": "A specimen display window is a sealed glazed enclosure built to hold one specific object and let people look at it without touching it. The use that shapes the engineering is a biological, mineral or teaching specimen that has to stay in one orientation and stay clean.\n\nThe hard part is rarely the acrylic. It is the seal and the light. A dried or preserved specimen that has to stay dry needs a gasketed or bonded closure rather than a lift-off lid, and a flat mineral photographed under a lamp needs a diffuse panel behind it, because a bare source throws a hard reflection across the surface and the detail disappears.\n\nWe build to the specimen. Send us the sample dimensions, the mounting method and the environment it lives in, and we size the cavity so the object sits at a readable depth and the front sheet stands off far enough that nothing contacts it.",
+    "customization": [
+      { "title": "Cavity depth", "desc": "Sized to your specimen so the front sheet stands 10 to 20 mm clear and nothing touches the glazing." },
+      { "title": "Closure", "desc": "Bonded gasket seal, hinged door with a catch, or a lift-off lid where access is infrequent." },
+      { "title": "Backing", "desc": "White, black or frosted back panel, or a mirror for mineral and gem specimens to show depth." },
+      { "title": "Lighting", "desc": "Internal LED strip behind a diffuser, or an external spot. Internal lighting needs the driver outside the box." },
+      { "title": "Label", "desc": "Engraved title strip, printed label plate, or a UV-printed caption on the base of the unit." }
+    ],
+    "limits": [
+      { "title": "Not a controlled environment", "detail": "A specimen window keeps dust and handling out. It does not control humidity, temperature or oxygen, so it is not a substitute for a proper storage cabinet for live or humidity-sensitive material." },
+      { "title": "Condensation inside", "detail": "A sealed box with a warm object inside will fog on the inside face of the front sheet. Vent through a small sealed breather hole, or accept an unsealed design with a replaceable desiccant pack." },
+      { "title": "Load on the base", "detail": "A heavy mineral or a resin block transfers its full weight to the bottom panel. Wide bases need a thicker bottom sheet or a raised plinth so the panel does not bow under the specimen." }
+    ],
+    "applications": [
+      "Rock and mineral collections in a school classroom",
+      "Dried plant and insect specimens in a nature center",
+      "Curated shells and fossils in a visitor center case",
+      "Anatomy teaching models in a training classroom"
+    ],
+    "faqs": [
+      { "q": "Can the window be sealed airtight?", "a": "A bonded gasket closure gives a close, dust-resistant fit, which is what most specimen displays need. A true airtight or evacuated seal is not something we build in acrylic, so we would not quote one for archival storage of live material." },
+      { "q": "How thick should the front sheet be?", "a": "3 mm covers most windows up to about 400 mm across. Above that we move to 5 mm, and above roughly 700 mm we frame the front or split it into two panels, because a single sheet that size bows visibly and distorts the view." },
+      { "q": "Can the specimen sit directly on the base?", "a": "It can, but we usually specify a raised plinth or an inert mounting block. A gap under the object stops it rocking, keeps dust from settling underneath, and gives you a surface to clean without touching the specimen." },
+      { "q": "Will internal lighting damage the specimen?", "a": "LED runs far cooler than halogen or tungsten, and a low-output strip behind a diffuser is the least damaging option we can build. Where the material is light-sensitive, specify external lighting instead and leave the box unlit." },
+      { "q": "How does the specimen get in and out?", "a": "That is what decides the closure. A hinged door with a catch works for a specimen that changes often, a lift-off lid suits something on permanent display, and a fully bonded box is for items that are installed once and never moved." }
+    ]
+  },
+  "acrylic-clothing-display-window": {
+    "intro": "A clothing display window is a wall or freestanding panel that lets a garment hang or lie flat without a mannequin, and keeps it visible behind a clear front in a shop window or on an exhibition stand.\n\nThree decisions set the quote: support, access and light. A garment needs a hanger bar or a shelf bracket to carry the weight, and for heavier knitwear that load runs into the frame rather than the sheet. Access decides whether the front is fixed, on a hinge, or lifts out for restocking. Light decides whether the panel is a clear sheet lit from the shop floor or an internally lit box with its own strip. Acrylic suits this because it is light, takes a clean polished edge, and can be cut around a garment silhouette instead of boxing it in. We work to the hanger spacing and the garment drop, because a panel sized to the piece and not to the hanger leaves the fabric pressed against the front sheet.",
+    "customization": [
+      { "title": "Hanger bar", "desc": "Stainless or acrylic bar with a set drop height, sized so hems clear the base of the panel." },
+      { "title": "Front closure", "desc": "Fixed front sheet, hinged panel on a piano hinge, or a lift-out front for daily restocking." },
+      { "title": "Bottom shelf", "desc": "A full-width shelf 150 to 250 mm above the base, or a deeper ledge for folded stock." },
+      { "title": "Lighting", "desc": "Internal LED strip along the top, an edge-lit translucent panel behind the garment, or none." },
+      { "title": "Sheet finish", "desc": "Clear polished, frosted to soften glare, or a tinted sheet matched to a brand color." }
+    ],
+    "limits": [
+      { "title": "Weight on the hanger", "detail": "An acrylic panel is not a rail. A heavy coat on a single hanger concentrates the load on the hanger bar and its fixings, so we specify a stainless bar with a supported top rail and the panel carries no garment weight." },
+      { "title": "Heat from spotlights", "detail": "Spotlights aimed into a closed panel heat the trapped air. Above about 40 °C the sheet begins to bow, so leave an air path top and bottom or light the garment from outside the enclosure." },
+      { "title": "Flatness over width", "detail": "A window more than about 1200 mm wide in one direction needs a stiffening frame or a mid-rib. Otherwise the clear sheet bows and the distortion shows in every reflection in the shop window." }
+    ],
+    "applications": [
+      "Garment displays in a fashion retail shop window",
+      "Pop-up event stands showing a new collection",
+      "Uniform displays in a workwear showroom",
+      "Sportswear merchandising in a golf or surf shop"
+    ],
+    "faqs": [
+      { "q": "Can the window hold a heavy coat?", "a": "The garment hangs on the hanger bar, not on the acrylic, so weight is a question of the bar and the wall fixing rather than the sheet. For heavy knitwear we specify a stainless bar on a supported top rail and set the drop so the fabric does not bunch." },
+      { "q": "What sheet thickness do you use for a garment panel?", "a": "3 mm for panels up to about 900 mm wide, and 5 mm above that, with a frame member if the width goes much past 1200 mm. The front sheet is usually 2 mm when the panel is fixed and only there to keep dust off." },
+      { "q": "How does the garment get in and out?", "a": "A hinged front or a lift-out sheet lets you load from the front without reaching through the panel. For a window that is restocked several times a day we would not recommend a fixed face, because staff will reach in past the garment and crease it." },
+      { "q": "Can you light it from inside?", "a": "Yes, with an LED strip along the top edge and a diffuser so the light is even and you do not get a hard band across the garment. The driver is mounted outside the enclosure, because a driver inside a closed box will heat the panel." },
+      { "q": "Does the sheet stay clear in a shop window?", "a": "Clear PMMA holds up well indoors. In a shop front it sees a lot of UV and heat cycling, and the panel will yellow over a couple of years. For a permanent window we can quote a UV-stabilized grade and advise a UV-filtering interlayer." }
+    ]
+  },
+  "acrylic-jersey-display-rack": {
+    "intro": "A jersey display rack holds a folded or hung team jersey flat against a backdrop, with the name and number readable from the aisle.\n\nThe problem is the garment rather than the frame. A jersey is a soft, shaped object. Hanging it on a conventional hanger in a case lets it slump and lose its shape, so most racks use a slanted shelf or an angled back panel with a top hanger rail and a retaining lip at the bottom that the hem rests against. Where a signed jersey is the point, the face is left open or behind a very thin sheet, because any glazing reflects across the name.\n\nTell us whether the jersey is framed, how large it is, and whether it hangs or lies flat, and we will set the internal depth so the fabric does not touch the acrylic and the print reads cleanly.",
+    "customization": [
+      { "title": "Display angle", "desc": "Flat against the back panel for a framed jersey, or a 20 to 30 degree slant for a folded garment." },
+      { "title": "Hanger rail", "desc": "Stainless rail at the top with adjustable drop, for hung jerseys that need to keep their shape." },
+      { "title": "Retaining lip", "desc": "A bottom lip 20 to 40 mm high that the hem rests against, so the jersey stays flat." },
+      { "title": "Name and number", "desc": "Engraved or UV-printed name and number plate below the display area." },
+      { "title": "Unit type", "desc": "Single-bay wall panel, multi-bay wall rail, or a counter-top unit on a plinth base." }
+    ],
+    "limits": [
+      { "title": "Garment contact", "detail": "Any acrylic surface in contact with fabric will print onto it over time and can dull a logo. Specify a gap and the jersey hangs free, or we can quote a fabric-faced lip for the hem." },
+      { "title": "Fading under UV", "detail": "Acrylic blocks UV-B but not all UV-A, so a jersey in a lit window or under spotlights fades faster than it would in a dark case. A UV-filtering face sheet slows this but does not stop it." },
+      { "title": "Shelf deflection", "detail": "A shelf carrying several folded jerseys deflects and the sag is obvious in a clear unit. We thicken the shelf and reduce the unsupported span rather than letting it bow." }
+    ],
+    "applications": [
+      "Signed jersey displays in a sports merchandise shop",
+      "Team kit displays in a clubhouse or club office",
+      "Jersey and cap merchandising in a sports bar",
+      "Draft day and roster announcement displays"
+    ],
+    "faqs": [
+      { "q": "Will the jersey touch the acrylic?", "a": "Not if it is designed right. We set the internal depth so the garment hangs or rests clear of the front sheet, because a jersey resting against PMMA picks up a printed mark and a dull finish that does not come off." },
+      { "q": "How do you stop a jersey from slumping?", "a": "Three ways, and they combine: a top hanger rail with a set drop so the shoulders carry the shape, a 20 to 40 mm retaining lip at the bottom for the hem, and a slanted back panel that supports the whole garment rather than one point." },
+      { "q": "Can the rack hold a framed jersey?", "a": "Yes, and for a framed piece we cut the internal depth to the frame rather than to the fabric, so the frame sits flat against the back panel without touching the front sheet. Send the external frame dimensions, not just the jersey size." },
+      { "q": "How many jerseys does a wall unit take?", "a": "That is set by the clear width of each bay, which is driven by the jersey width plus a margin of about 20 mm each side. Send the number of jerseys, the size and the available wall width and we will lay the bays out." },
+      { "q": "Can you print the player name and number?", "a": "Yes, on a separate name plate under the display area or on the back panel behind the jersey. A separate plate is easier to change when the shop rotates players between seasons, so we usually quote that way." }
+    ]
+  },
+  "dustproof-acrylic-display-case": {
+    "intro": "A dustproof acrylic display case is a fully enclosed box with a close-fitting or sealed door, built for the objects that suffer most from a season of open air: loose collectibles, paper memorabilia, textiles, and anything with a printed surface.\n\nDust protection here is a geometry problem, not a material problem. PMMA does not shed dust. What matters is whether there is a path in. A case with a rabbeted lid traps most airborne dust because the air inside settles and there is no chimney effect. A case with a butt-jointed lid and a 2 mm gap lets dust drift in steadily and the bottom layer collects it. We set the rebate depth, the gasket channel and the door seal according to how hostile the environment is.\n\nInside the case, the second decision is the base. A raised plinth holds the object off the base panel, keeps dust from settling under it, and gives you a surface to clean without touching the object.",
+    "customization": [
+      { "title": "Seal type", "desc": "Magnetic catch, compression gasket, or a rabbeted lid with a neoprene strip for a tighter close." },
+      { "title": "Base", "desc": "Flat base, raised plinth with a clear gap, or a display deck with a felt or velvet finish." },
+      { "title": "Access", "desc": "Lift-off lid, hinged side door, or a sliding front panel that stays closed when not in use." },
+      { "title": "Interior", "desc": "Mirror back panel, frosted side panels, or a divider shelf for stacked pieces." },
+      { "title": "Panel thickness", "desc": "2, 3 or 5 mm chosen so panels do not bow at the case size you order." }
+    ],
+    "limits": [
+      { "title": "Dustproof is not humidity-proof", "detail": "Resistance to particles is what this case gives you. It does not control moisture, and a closed case in a basement or an unheated room will still develop condensation on the inside face and wave paper items." },
+      { "title": "Panel size", "detail": "Beyond roughly 450 mm on a side, a single sheet of 3 mm PMMA bows visibly. We move to 5 mm or frame the panel with a rib, and we will say so at quotation rather than after the order." },
+      { "title": "Cleaning inside", "detail": "The object has to come out to be cleaned properly. Interior corners and the rebate under the lid trap dust and are hard to reach with a swab on a large case, so plan for a soft brush rather than a cloth." }
+    ],
+    "applications": [
+      "Protective housing for loose collectibles on a display shelf",
+      "Archive storage for paper memorabilia and documents",
+      "Dust protection for textile artifacts and costume pieces",
+      "Enclosed display of model kits and miniature figures"
+    ],
+    "faqs": [
+      { "q": "How sealed does the case need to be against dust?", "a": "For a shelf in a lived-in room, a rabbeted lid with a 2 to 3 mm rebate and a magnetic catch is usually enough. For unheated storage, an archive room, or a heritage collection, we quote a compression gasket, and we will ask what is going into it before deciding." },
+      { "q": "Is this case suitable for humidity-sensitive items?", "a": "Not on its own. It controls dust but not moisture, and a closed case in a humid room can trap damp air that damages paper, textiles and leather. For those items we can quote a ventilated design with a replaceable desiccant pack and a gasket seal." },
+      { "q": "What thickness of sheet do you build the case from?", "a": "2 mm for the side panels of a small case, 3 mm for the back and top on a typical shelf-sized unit, and 5 mm where a panel runs over about 450 mm. We pick thickness to control bow rather than to the thinnest sheet that would physically fit." },
+      { "q": "Can the door be locked?", "a": "Yes. We fit a tubular lock or a small cam lock with keyed or coded access, and we size the door rebate so the lock pulls the panel tight rather than relying on magnet strength alone. Tell us who holds the key." },
+      { "q": "How is the inside of the case cleaned?", "a": "Dry dust is best lifted with a soft brush or a microfiber cloth slightly dampened with water. Do not use isopropyl alcohol or glass cleaner, because PMMA crazes under solvents and the clouding is permanent." }
+    ]
+  },
+  "acrylic-basketball-display-case": {
+    "intro": "An acrylic basketball display case is a large enclosed box, usually around 60 to 80 cm across, built to hold a regulation basketball together with the signed memorabilia that goes with it.\n\nSize here is set by the ball. A regulation basketball is about 24 cm across, so the internal cavity has to clear that plus the cradle, and the panels are built from 5 mm or thicker sheet because a 3 mm panel that size will bow under its own weight and bend the ball's outline. The second decision is what else goes in: a pair of shoes, a folded jersey, a photograph, or a small stand for the signature.\n\nWhere the ball sits also matters. Suspended on a cradle at the center of the case it is visible from every side; resting in a circular recess in the base it reads more like a trophy on a low plinth. Many buyers take both, a cradle at the center with a recess underneath for the paperwork.",
+    "customization": [
+      { "title": "Ball cradle", "desc": "Chrome-look or clear acrylic cradle, a wall-mounted half-ring, or a base recess the ball sits into." },
+      { "title": "Interior", "desc": "Felt or suede-lined deck, a mirrored back panel, or a printed backdrop with a team logo or signature graphic." },
+      { "title": "Access", "desc": "Hinged front door with a lock, a lift-off top on a cube, or a sliding panel on a wide case." },
+      { "title": "Memorabilia", "desc": "Interior shelf for shoes or a jersey, plus a nameplate holder for the player's details." },
+      { "title": "Lighting", "desc": "Internal LED strip at the top corners with a dimmer, or no lighting for a wall unit." }
+    ],
+    "limits": [
+      { "title": "UV exposure", "detail": "A signed ball and a paper photograph both fade under long UV exposure, and PMMA blocks UV-B but not all UV-A. In a sunlit location we can quote a face sheet with a UV-absorbing layer, and we will tell you where the case should not sit." },
+      { "title": "Weight of the finished case", "detail": "A large case in 5 mm sheet with a ball in it is heavy enough that a wall unit needs fixing into a stud or masonry. Plasterboard anchors are not adequate for this and we will not specify them for a unit of this size." },
+      { "title": "Heat inside a closed case", "detail": "Internal LED lighting raises the air temperature inside an enclosed box. The driver has to be mounted outside the case, and there needs to be headroom above the ball for convection, or the panels will bow in summer." }
+    ],
+    "applications": [
+      "Signed basketball display in a fan's home",
+      "Memorabilia cases in a sports museum or hall of fame",
+      "Retail display of signed balls and championship memorabilia",
+      "Player gift presentations and draft-day displays"
+    ],
+    "faqs": [
+      { "q": "What size case fits a regulation basketball?", "a": "A regulation ball is about 24 cm across, so the internal cavity needs to be at least that plus 30 to 40 mm of clearance for the cradle and for the ball to sit without touching a panel. That usually lands on a 60 cm cube internally, with the external size larger." },
+      { "q": "How is the ball held inside the case?", "a": "On a cradle at the center, so it can be seen and photographed from any angle, or in a circular recess in the base. On a cradle, a signed ball can rub against the contact point, so we set the cradle arms clear of the autograph area." },
+      { "q": "Can you add lighting inside the case?", "a": "Yes, an LED strip along the top corners or the top edge with a diffuser, driven from outside the case so the electronics do not add heat inside. A dimmer is easy to include and lets you turn it down for viewing the autograph." },
+      { "q": "Will a signed ball fade in the case?", "a": "Inside a case kept out of direct daylight, fading is slow. Placed on a sunny sill it is a different story, because the acrylic passes part of the UV-A. A UV-absorbing face sheet slows it and is worth quoting for a south-facing room." },
+      { "q": "How heavy is the finished case?", "a": "A 5 mm panel case at this size commonly runs to 25 to 35 kg before the ball is added. Tell us whether it is going on a wall or on the floor, and we will specify the fixings and the base accordingly." }
+    ]
+  },
+  "acrylic-cake-display-stand": {
+    "intro": "An acrylic cake display stand is a tiered or single-tier platform that carries a cake on a bakery counter, in a display cabinet, or at a catering table.\n\nTwo things decide it. Tier spacing has to clear your cakes, because a cake touching the tier above ruins the top surface of the lower one. And the base has to be wide enough to carry the whole assembly without tipping when a cake is placed on or lifted off it. A stand for a 30 cm cake needs a base diameter around 36 cm; go much narrower and the top tier puts the load outside the footprint.\n\nMaterial is the second question. Cast PMMA with polished edges holds its clarity and takes repeated washing; a lower-cost sheet yellows under the heat of halogen display lighting. We can quote a tiered stand, a flat riser for a single cake, or a rotating base for a counter where the customer looks from more than one side.",
+    "customization": [
+      { "title": "Tiers", "desc": "One, two, three or four, with the spacing set to the height of your tallest cake." },
+      { "title": "Base", "desc": "Solid disc base, a wider non-slip base for stability, or a low-profile tray that slides into a cabinet." },
+      { "title": "Column", "desc": "Clear acrylic column, or a stainless column with a mirror finish for a permanent fixture." },
+      { "title": "Cover", "desc": "Open tiers, or a hinged cover over the top tier to keep insects and dust off." },
+      { "title": "Decoration", "desc": "Engraved wording on the base rim, or a printed logo plaque on the front of the lowest tier." }
+    ],
+    "limits": [
+      { "title": "Heat", "detail": "Acrylic softens near 100 °C and bends well below that under sustained load. Keep the stand out of halogen display lighting and away from a warm pass, and do not put it under a heat lamp in a cabinet." },
+      { "title": "Tipping", "detail": "A tall tiered stand with a wide top tier will tip if the load sits off-center. We keep the base footprint larger than the top tier footprint and add a lip where the cake meets the tier." },
+      { "title": "Food contact rules", "detail": "PMMA is widely used for short food-contact displays, but continuous contact with oily or hot food and use inside a commercial food premises should be checked against your local requirements. Material documents are available on request for specific grades." }
+    ],
+    "applications": [
+      "Bakery counter display of a celebration cake",
+      "Catering table centerpiece at a wedding reception",
+      "Pastry display in a café and dessert shop",
+      "Hotel lobby display of a cake for an event"
+    ],
+    "faqs": [
+      { "q": "What size stand do I need for a 30 cm cake?", "a": "A 30 cm cake needs a top tier of about 36 cm so there is a visible rim, and a base of around 40 cm so the whole assembly is stable. Send the diameter and the finished height of the tallest cake and we will set the tier spacing to match." },
+      { "q": "Can the stand have a lid?", "a": "Yes, a hinged cover over the top tier keeps insects and dust off a cake that will sit for hours. We normally only cover the top tier, because a cover over every tier doubles the height and blocks the customer's view of the cake below." },
+      { "q": "Is acrylic safe to use with food?", "a": "PMMA is commonly used for food display, and we supply material documents for the specific grade on request. Because you are displaying food for sale in a commercial kitchen, check the local food premises rules and tell us if the stand will be washed down with sanitizers." },
+      { "q": "Will the tiers hold the weight of a cake?", "a": "A 10 mm tier carries a typical celebration cake comfortably as long as the cake is set down centrally. We quote 10 mm for tiered stands and 8 mm for a single flat riser, and we can go thicker if your cakes are dense or large." },
+      { "q": "Can you engrave a message on the base?", "a": "Yes, on the rim of the base, which reads well from above and is the natural place for a birthday message or a business name. Let us know the text and we will confirm what fits the available space on the diameter you order." }
+    ]
+  },
+  "acrylic-trophy-display-case": {
+    "intro": "An acrylic trophy display case is a clear cabinet, box or wall unit for holding trophies, awards, plaques and medals so they can be seen without being handled.\n\nThe fit is everything. A trophy is an awkward shape: a plinth at the bottom, a column, a bowl or a figure on top, and the widths do not stack. A case built to the bounding box of one cup has a lot of dead air around it, and a case built too tight will not close when the door swings or when the plinth is set down slightly off-center. Send the height and the base footprint of each award and we build the internal shelf positions to suit, with the door on the side that lets the heaviest piece in.\n\nThe second decision is the back and the light. Awards usually sit on a shelf against a wall, so a mirrored or frosted back panel separates the silhouette from the wall behind it. Internal LED lighting gives even light on the front face without the hard shadow a spot from above produces.",
+    "customization": [
+      { "title": "Interior shelves", "desc": "Fixed shelf positions set to your trophy heights, or slotted uprights so the case can be reconfigured." },
+      { "title": "Backing", "desc": "Mirrored, frosted, or a printed panel with your organization's logo and award titles." },
+      { "title": "Door", "desc": "Hinged with a lock, sliding, or a lift-off top for cases that are rarely opened." },
+      { "title": "Lighting", "desc": "Internal top LED strip behind a diffuser, or side lighting for a wall-mounted unit." },
+      { "title": "Mounting", "desc": "Free-standing plinth base, wall-mounted on a cleat, or a built-in cabinet frame." }
+    ],
+    "limits": [
+      { "title": "Internal clearance", "detail": "Every trophy needs room above it for the door to open and at the sides for hands. We allow at least 20 mm above the tallest piece, and more when the case has a hinged door rather than a lift-off top." },
+      { "title": "Wall fixing", "detail": "A wall unit carrying acrylic, glass and trophies needs fixings into studs or masonry. Plasterboard alone will not hold it, and we will specify anchors or a batten rather than assume a drywall plug." },
+      { "title": "Heat and finishes", "detail": "Metallic finishes and some painted surfaces change with heat. LED runs cooler than halogen, but the driver should still be mounted outside the case and the case should not sit above a radiator or in direct sun." }
+    ],
+    "applications": [
+      "Trophy cabinets in a school hall or sports club",
+      "Award displays in a corporate reception area",
+      "Medal and plaque displays at a competition venue",
+      "Perpetual award storage in a business reception"
+    ],
+    "faqs": [
+      { "q": "What size case should I order for mixed trophies?", "a": "Send the height and the base width of every piece. We set the shelf positions and the internal height to the tallest award and the door opening to the widest one, rather than quoting a standard size and hoping it fits." },
+      { "q": "Can the case have a lock?", "a": "Yes, a tubular lock or a small cam lock with keyed or coded access. On a wall unit that people walk past, a lock also stops the door being swung open and the trophies knocked." },
+      { "q": "Will the trophies scratch against the shelves?", "a": "Metal bases will mark an acrylic shelf over time, and the marks show on a clear shelf under a spotlight. We quote a shelf with a felt or EVA-felt liner and recommend 20 mm of clearance so a trophy base never sits hard against the front edge." },
+      { "q": "Do you provide the internal lighting?", "a": "We can supply an internal LED strip at the top with a diffuser and a dimmer, or leave the case unlit and use an external spotlight. Internal lighting is even and does not cast a shadow across the front face of the awards." },
+      { "q": "Can the case be wall-mounted?", "a": "Yes, on a French cleat or keyhole brackets fixed into studs or masonry. We will confirm the fixing specification once we know the finished weight, because a case full of trophies is much heavier than the empty unit." }
+    ]
+  },
+  "donation-box": {
+    "intro": "A custom acrylic donation box is a clear wall-mounted or counter-standing box with a slot or opening for cash or coins, usually at a reception, a church entrance, a gallery or a fundraising event.\n\nThe mechanism decides how it works, and acrylic handles it well because a slot can be machined in a single sheet without weakening the panel around it. A cash slot is a narrow horizontal gap, typically 60 to 70 mm wide and 4 to 5 mm tall, cut into the front or top face. A drop box takes envelopes and checks through a much larger opening and needs a deeper cabinet. Coins want a separate round hole, because a note slot narrow enough to reject coins will not take folded notes.\n\nThe other decision is how the money gets out. A coin box needs a lockable bottom or a removable tray that only staff can open, and a cash box needs a lock, a bead chain, or a tamper-evident seal. Tell us the setting and who empties the box, and we will put those two questions in front of you before we quote the mechanism, because they decide most of the cost.",
+    "customization": [
+      { "title": "Slot type", "desc": "Cash slot, coin hole, mixed slot, or a full-width drop opening for envelopes and checks." },
+      { "title": "Mounting", "desc": "Wall bracket, counter stand, or a floor-standing unit with a weighted base." },
+      { "title": "Access", "desc": "Hinged front panel, lift-off lid, a removable inner tray, or a lockable bottom." },
+      { "title": "Locking", "desc": "Tubular lock, cam lock with coded access, or a screw-fixed panel closed with a numbered seal." },
+      { "title": "Signage", "desc": "Engraved donor wording on the front, a printed insert behind the panel, or a separate sign holder." }
+    ],
+    "limits": [
+      { "title": "A slot is not a safe", "detail": "An acrylic donation box discourages casual theft and makes the level of donations visible to the next donor. It is not a safe against a determined person with a tool, and it will not survive being prised off a wall." },
+      { "title": "Not weatherproof", "detail": "An outdoor box fills with water, and coins sitting in it corrode. PMMA is UV-stable enough for outdoor use for a year or two, but the panel yellows and any internal hardware fails faster than the box." },
+      { "title": "Damp or new notes", "detail": "A slightly damp note or a polymer note will jam in a narrow slot. We specify 4 to 5 mm rather than 3 mm for exactly this reason, and we can fit a wider opening if you expect unusual currency." }
+    ],
+    "applications": [
+      "Donations collected at a gallery or museum entrance",
+      "Giving box in a church or community hall",
+      "Cash handling point at a market stall or event",
+      "Silent fundraising in a reception area"
+    ],
+    "faqs": [
+      { "q": "What size should a donation box be?", "a": "A wall-mounted cash box is usually around 200 by 200 by 80 mm, which is enough for a stack of notes and reads clearly to a donor. A floor-standing unit needs to be tall enough to read as a collection point rather than a box on the floor." },
+      { "q": "Can the box be locked?", "a": "Yes. We fit a tubular lock or a cam lock with keyed or coded access on a hinged front panel or a lockable bottom. Tell us who holds the key and how often the box is emptied, because that decides between a lock and a bead chain." },
+      { "q": "How do we get the money out?", "a": "Three options: a hinged front panel that swings open, a lift-off lid over a removable tray, or a hinged bottom. The bottom-opening design keeps the cash contained during emptying, which is why banks and churches often prefer it." },
+      { "q": "Can it be wall-mounted?", "a": "Yes, on a bracket or a stand-off plate that keeps the box clear of the wall so the slot and the front face can be cleaned. On a masonry wall we specify the anchors; on plasterboard we need a spreader plate." },
+      { "q": "Will it work outdoors?", "a": "For a covered entrance or a porch, yes, provided the box is not exposed to driven rain. It is not sealed against water ingress and it is not a safe. If the site is genuinely exposed, tell us and we will say what we cannot guarantee." }
+    ]
+  },
+  "display-box": {
+    "intro": "An acrylic display case is the generic counter or cabinet unit: clear panels, a flat base, and usually a hinged or lift-off top. It is the workhorse of this category and it is the product most often bought as a set of identical units across a retail floor.\n\nWhat makes a case look right is not the acrylic. It is the base and the top edge. A case with a plain 3 mm base and an unpainted edge reads as a box. The same case with a heavier base, a polished or chamfered top edge and a set-back shadow gap at the bottom reads as a display fixture. We build in a plinth base with a recess so the case appears to float a few millimeters off the counter, which also hides the joint line where the case meets the surface.\n\nSizes run from about 150 mm cube for a small product up to 800 mm and beyond. Past 600 mm on a side, panels need to be 5 mm or thicker, or framed, because a 3 mm sheet that size shows a curve in every reflection.",
+    "customization": [
+      { "title": "Base style", "desc": "Recessed plinth base that floats the case off the counter, a solid block base, or a flat low tray." },
+      { "title": "Top access", "desc": "Hinged top on a small chrome hinge, a lift-off top, or a sliding panel for cases wider than 500 mm." },
+      { "title": "Panel thickness", "desc": "2, 3, 5 or 8 mm, chosen so panels over 600 mm across do not bow." },
+      { "title": "Edges", "desc": "Diamond-polished, chamfered, or left as-cut. Flame polishing is limited on thin sheet and tight radii." },
+      { "title": "Interior", "desc": "Empty, a clear deck shelf, a mirror back panel, or a fabric-lined base for jewelry." }
+    ],
+    "limits": [
+      { "title": "Bow in large panels", "detail": "A clear sheet above about 600 mm across in 3 mm will bow enough to be visible in reflection. We step up the thickness or frame the panel, and we would rather tell you at quotation than after the panels are cut." },
+      { "title": "Not dustproof", "detail": "A lift-off top leaves a parting line, and dust settles on the base and the inside of the top panel over time in an open retail environment. For a sealed box, specify a gasketed or rabbeted closure instead." },
+      { "title": "UV and heat cycling", "detail": "A case on a windowsill sees a lot of thermal cycling and direct sun. PMMA yellows with UV exposure and the panel will warp with repeated heat cycles, which shows as a permanent curve in the face." }
+    ],
+    "applications": [
+      "Counter display of small retail merchandise",
+      "Showroom display of watches, jewelry or small electronics",
+      "Counter-top presentation of food items in a patisserie",
+      "Enclosed display of small objects and models"
+    ],
+    "faqs": [
+      { "q": "What sizes are available?", "a": "From about 150 mm cube for a small item up to 800 mm and larger. We build to the internal size you need and add a few millimeters per side for the wall thickness and the edge finish, so ask us for internal dimensions." },
+      { "q": "How do you stop the panels from bowing?", "a": "Above roughly 600 mm we use 5 mm or 8 mm sheet, or we split the panel with a frame member. Under that, 3 mm is rigid enough for a case that is not being leaned on, and we will state the thickness in the quotation." },
+      { "q": "Is this case dustproof?", "a": "Not as standard. A lift-off top leaves a parting line where dust collects on the base and on the underside of the top panel. If the case is for a collectible in an open shop floor, we would quote a rabbeted lid or a gasket seal as an option." },
+      { "q": "What thickness should the base be?", "a": "The base carries the product and takes the knocks, so it is usually one grade heavier than the panels: 5 mm on a case up to about 300 mm, 8 mm above that. It also sits on the counter, so a heavier base stops the case sliding when it is wiped." },
+      { "q": "Can the case be locked?", "a": "Yes. A hinged top or a hinged front panel can carry a small tubular lock. On a jewelry case, a cam lock in the front door with coded access is the usual arrangement and lets staff change the code rather than rekey the lock." }
+    ]
+  },
+  "display-riser": {
+    "intro": "An acrylic display riser is a stepped or angled platform that lifts product up toward eye level. It is the simplest product in this group, and the difference between a good one and a poor one is almost entirely in the angle and the finish.\n\nA riser does three things: it raises the item, it tips it so the front face is visible, and it groups several items into one visual block. The tilt is normally between 10 and 30 degrees. Too shallow and the front of the product is still hidden by the base; too steep and items slide or topple. For packaged goods, a 15 to 20 degree step with a small lip at the front avoids both.\n\nThe build is a folded or bonded sheet piece. A folded riser with a visible glue line at the bend will crack under a heavy item, so we make the riser from laser-cut parts that interlock at the fold, which keeps the stress in the joint rather than in the sheet.",
+    "customization": [
+      { "title": "Steps", "desc": "One, two, three or four tiers, with the rise per step set to your product height." },
+      { "title": "Tilt angle", "desc": "Commonly 10 to 30 degrees. Shallow for boxed goods, steeper for bottles and cans." },
+      { "title": "Retention", "desc": "A front lip 5 to 15 mm high, a cut-out finger notch, or a flat step with no lip at all." },
+      { "title": "Base", "desc": "Full-footprint flat base, a narrow pedestal, or a floating design with a shadow gap underneath." },
+      { "title": "Finish", "desc": "Polished clear, frosted, a tinted sheet, or a printed face carrying your artwork." }
+    ],
+    "limits": [
+      { "title": "Sliding and tipping", "detail": "On a steep riser, bottles and cans slide unless there is a lip or the face is textured. A 20 degree riser with no retention is the most common mistake in this product, and it turns a display into a mess within a day." },
+      { "title": "Length and deflection", "detail": "A long riser made from 3 mm sheet will bow along its length under a line of product, and the bow is visible in a clear unit. Longer risers need 5 mm sheet or a folded edge along the front." },
+      { "title": "Not fixed down", "detail": "A riser sits on a counter and is not anchored. On a sloping or busy counter it needs a non-slip pad underneath, and we would not load more than about 20 kg onto a single step." }
+    ],
+    "applications": [
+      "Angled display of packaged snacks at a checkout",
+      "Raising bottles on a bar or retail counter",
+      "Stepped display of cosmetics on a merchandising shelf",
+      "Presenting product samples at a trade stand"
+    ],
+    "faqs": [
+      { "q": "What angle should a display riser be?", "a": "Between 10 and 30 degrees for most packaged product. Shallow angles suit boxes where the front panel carries the message, and steeper angles suit bottles and cans where the label needs to face out. Send us the product and we will set the angle." },
+      { "q": "How do I stop products sliding off?", "a": "With a front lip, which is the simplest fix and the one we quote most often. A lip of 5 to 15 mm is enough to hold a packaged item. Where the product must be reachable, we cut a finger notch instead so a hand can get in without pushing the item back." },
+      { "q": "Which sheet thickness should a riser use?", "a": "3 mm for a short riser up to about 250 mm long carrying light items, and 5 mm beyond that. We build the riser from interlocking laser-cut parts rather than a folded sheet, so the joint takes the load instead of a glued bend." },
+      { "q": "Can you make a riser with several levels?", "a": "Yes, and a stepped riser is usually the better answer than several separate single-step risers, because it holds the items at consistent spacing and takes up less counter space. Tell us the range of product heights and we will set the rise per step." },
+      { "q": "How much weight can a riser hold?", "a": "On a single step of 3 mm sheet, treat 10 to 15 kg as the working limit and keep the load toward the back of the step. With 5 mm sheet and a full-footprint base we can go higher, and we will quote it against the actual arrangement." }
+    ]
+  },
+  "display-shelf": {
+    "intro": "An acrylic display shelf carries products at one or more levels, either fixed to a wall or standing on a base. It sounds simple, but the question that decides the build is what is holding it up and how much it is carrying.\n\nAn acrylic shelf on acrylic brackets works well for light and medium loads, and the bracket material matters. PMMA has lower creep resistance than steel, so a 5 mm acrylic bracket under a loaded shelf will slowly sag over weeks in a warm retail environment. Above a few kilograms we specify stainless or powder-coated steel brackets with an acrylic shelf plate, and the visual difference at normal viewing distance is small.\n\nThe second decision is the mounting. A wall shelf transfers its load into the wall, and plasterboard needs a spreader plate and suitable fixings rather than a single screw point. A floor-standing unit puts the load on the floor and can be as tall as you need it.",
+    "customization": [
+      { "title": "Levels", "desc": "One, two or three shelves at set heights, or slotted uprights with adjustable shelf positions." },
+      { "title": "Brackets", "desc": "Acrylic L-brackets for light loads, or stainless steel brackets with acrylic shelf plates for heavier product." },
+      { "title": "Mounting", "desc": "Wall-fixed with a spreader plate, free-standing on a base, or a gondola-style upright that clips into fixtures." },
+      { "title": "Shelf edge", "desc": "Front lip to stop product falling, a price rail along the front edge, or a plain polished edge." },
+      { "title": "Depth", "desc": "Commonly 150 to 300 mm, set by the depth of the product that sits on the shelf." }
+    ],
+    "limits": [
+      { "title": "Deflection on long shelves", "detail": "A 5 mm acrylic shelf spanning more than about 600 mm between supports will bow under load, and the bow is plainly visible in a clear unit. We add a mid bracket or move to 8 or 10 mm sheet rather than let it sag." },
+      { "title": "Acrylic brackets creep", "detail": "PMMA brackets under a constant load deform slowly, and the movement is permanent. In a warm environment the creep is faster, which is why we use steel brackets with an acrylic plate above a few kilograms." },
+      { "title": "Wall fixing", "detail": "Plasterboard needs a spreader plate or a batten screwed into studs. Without that, the fixings pull out and the shelf comes down with the product on it, so we specify the wall type before quoting the fixings." }
+    ],
+    "applications": [
+      "Wall shelving for packaged goods in a small retail space",
+      "Riser shelves above a counter for impulse purchases",
+      "Display shelving in a showroom for small equipment",
+      "Tiered product display in a pop-up store"
+    ],
+    "faqs": [
+      { "q": "Should the brackets be acrylic or metal?", "a": "Acrylic brackets for light loads, under about 3 kg, so the unit reads as one clean material. Above that we use stainless or powder-coated steel brackets carrying an acrylic shelf plate, because PMMA brackets creep under sustained load in a warm shop." },
+      { "q": "How long can an acrylic shelf be before it sags?", "a": "About 600 mm between supports in 5 mm sheet is the practical limit for a shelf carrying light product. Longer spans need a mid bracket, or 8 or 10 mm sheet, and we would rather add a bracket than a heavier panel." },
+      { "q": "How do you fix a shelf to a plasterboard wall?", "a": "With a spreader plate or a timber batten run across at least two studs, and fixings sized for the load and the wall type. Fixing straight into plasterboard with a standard plug is what causes shelves to come down." },
+      { "q": "Can the shelf height be adjusted?", "a": "Yes, with slotted uprights and shelves on pins or hooks, the height changes in steps of about 25 mm. This is worth specifying for a product range that will be re-ordered over the life of the fixture." },
+      { "q": "What sheet thickness do you use?", "a": "5 mm for a standard retail shelf up to about 600 mm long, 3 mm for short shelves under about 300 mm, and 8 or 10 mm for long spans or heavy product. Thickness follows span and load, not preference." }
+    ]
+  },
+  "brochure-holder": {
+    "intro": "An acrylic brochure holder displays printed leaflets: A5 or DL literature, folded cards, or multi-page brochures. It sits on a reception desk, in a waiting room, on a counter, or at an exhibition stand.\n\nThe design question is how the paper is held. A top-load pocket with a front lip is the simplest and it works for a single-sided leaflet, but the paper leans and the top edge curves. A stepped rack that holds several brochures at the back angle is better for a range of literature. A single-pocket wall rail is thin and holds a leaflet almost invisibly against glass, which is what museum and visitor center clients tend to want.\n\nThe other decision is the footprint. Holders are usually bought in sets and often double as desk signage, so a base that doubles as a nameplate position is worth having, and a weighted base matters more than people expect, because a holder near a door gets knocked.",
+    "customization": [
+      { "title": "Format", "desc": "DL, A6, A5 or custom, cut to the actual leaflet rather than to the nominal paper size." },
+      { "title": "Capacity", "desc": "Single pocket for one leaflet, a stepped rack for a range, or a multi-pocket wall rail." },
+      { "title": "Angle", "desc": "Back angle of 20 to 40 degrees for reading at a desk, or near-vertical for a wall." },
+      { "title": "Base", "desc": "Flat base, weighted base, or a base with a nameplate slot for a desk sign." },
+      { "title": "Print", "desc": "UV-printed logo on the base or face, a frosted face to cut glare, or clear polished sheet." }
+    ],
+    "limits": [
+      { "title": "Paper warping", "detail": "Coated or polyester leaflets in a warm spot curl and lift out of the pocket. A tight top lip holds them better than a loose one, and a vertical wall mount is more stable than a warm desk position." },
+      { "title": "Glare and reflection", "detail": "A clear panel in front of a leaflet reflects whatever is opposite it, which in a bright lobby is usually the ceiling lights. Frosting the face or angling the rack reduces it without changing the reading distance." },
+      { "title": "Not a locked dispenser", "detail": "This is a holder, not a dispenser. Literature will be taken. On a high-traffic counter, a chained or weighted unit is a better answer than a pocket that empties by lunchtime." }
+    ],
+    "applications": [
+      "Literature display in a showroom reception",
+      "Patient information leaflets in a clinic waiting room",
+      "Brochure rack at an exhibition stand",
+      "Visitor guides at a museum or heritage site entrance"
+    ],
+    "faqs": [
+      { "q": "What sizes of leaflet fit a holder?", "a": "DL, A6 and A5 are the common formats, and we cut the pocket to the finished leaflet rather than the nominal paper size, so a trimmed DL leaflet sits flush instead of rattling in the pocket." },
+      { "q": "Can the holder carry our logo?", "a": "Yes. We UV print on the base or the face, and we can engrave on the base edge for short text. A printed face panel in your brand color is also a common way to make a run of plain holders look like a set." },
+      { "q": "How do you stop the leaflets curling?", "a": "A close top lip holds the paper against the back panel, and a modest back angle reduces how much the free edge can lift. Where the leaflets are coated and the position is warm, a vertical wall mount holds them better than a desk unit." },
+      { "q": "Should I use a single pocket or a stepped rack?", "a": "A single pocket for one leaflet is cleanest on a desk and reads as a sign as well as a holder. A stepped rack is for a range of literature, and it takes more counter space, so it suits a visitor center or an exhibition stand." },
+      { "q": "How is a holder mounted on a wall?", "a": "Through-drilled with a keyhole slot or a French cleat, or a multi-pocket rail with individual holders dropping into slots. The rail approach means you can swap a leaflet without tools and add pockets as the range grows." }
+    ]
+  },
+  "display-stand": {
+    "intro": "An acrylic display stand is a countertop unit that presents product: a tiered riser, a plinth, a back panel with pockets, or a unit combining shelves with angled product faces.\n\nCountertop stands are the most-specified and most-frequently-revised product in this category, because the merchandising usually changes more often than the fixture. A cosmetics brand may reorder its range twice a year, and a stand that is glued or bent into one layout cannot be adjusted. A modular stand with slotted uprights and shelves on pins can be reconfigured in minutes with a hex key.\n\nThe second decision is the footprint. Counter space is the constraint on almost every project, and the unit has to sit within a measured area without blocking the till or the sightline across the counter. The third is stability: a tall narrow stand on a hard counter will be knocked, and it needs a base with real mass rather than a thin plate.",
+    "customization": [
+      { "title": "Configuration", "desc": "Flat riser, stepped riser, plinth with shelves, back panel with pockets, or a tiered unit with angled faces." },
+      { "title": "Adjustability", "desc": "Slotted uprights with shelves on pins, fixed-height tiers, or a fully modular rail system." },
+      { "title": "Size", "desc": "Sized to a measured counter footprint, with 20 to 30 mm of clearance at the front for picking up product." },
+      { "title": "Finish", "desc": "Clear polished, frosted, tinted in your brand color, or a mirror back panel." },
+      { "title": "Branding", "desc": "UV-printed header panel, an engraved logo on the base, or a printed graphic riser face." }
+    ],
+    "limits": [
+      { "title": "Counter sightlines", "detail": "A tall unit on a low counter blocks the view of the register and across the counter to the customer. Check the sightline before ordering a back panel, because the panel is the part that causes it." },
+      { "title": "Not a load-bearing fixture", "detail": "A display stand carries lightweight packaged product. It is not built for a customer to lean on it, and the base will not stop it tipping if weight sits high up or the counter is bumped." },
+      { "title": "Heat behind a service counter", "detail": "Heat from equipment behind a counter can reach the back panel. Acrylic softens near 100 °C and bows well below that, so keep the unit clear of hot surfaces and off a warm service counter." }
+    ],
+    "applications": [
+      "Countertop merchandising of cosmetics and skincare",
+      "Impulse purchase display at a till point",
+      "Product presentation on a reception counter",
+      "Sampling and demonstration stand at a trade show"
+    ],
+    "faqs": [
+      { "q": "Can the stand be adjusted after delivery?", "a": "Yes, if it is built on slotted uprights with shelves on pins. The height and spacing change in steps of about 25 mm with a hex key and no tools to buy. A stand with fixed glued tiers cannot be changed, and we will say which one you are buying." },
+      { "q": "How do you decide the size of a counter unit?", "a": "Measure the free counter area, then leave 20 to 30 mm at the front so product can be picked up without catching the base, and keep the unit below the sightline across the counter. Send the space and the product dimensions and we will lay it out." },
+      { "q": "Will it be stable on a hard counter?", "a": "A unit with a broad weighted base is stable in normal use, but a tall narrow stand with heavy product at the top can tip when the counter is bumped. We add mass low in the base rather than relying on a wide, light footprint." },
+      { "q": "Can you print our branding on the stand?", "a": "Yes, a UV-printed header panel, a printed graphic on the riser face, or an engraved logo on the base. Header panels are the most flexible, because they can carry a campaign message that changes between print runs." },
+      { "q": "Is acrylic the right material for a countertop display?", "a": "It suits most merchandising because it is light, clear and easy to machine to a footprint. For a heavy fixture, or one that will be handled, a metal frame with acrylic panels gives a different result, and we can quote either." }
+    ]
+  }
+}

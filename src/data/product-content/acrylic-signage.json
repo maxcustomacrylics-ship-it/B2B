@@ -1,0 +1,272 @@
+{
+  "acrylic-magnetic-signs": {
+    "intro": "Acrylic magnetic signs sit on the side of a fridge or a steel cabinet, and the decision that defines one is how often the wording changes. If the text is fixed for the season, the sign is a printed or engraved panel and the magnet is only holding it up. If staff swap the wording every day, the information sits on a printable sheet behind a clear face and the sign becomes a frame rather than a surface.\n\nThere are two builds. Flexible sheet signs are thin, roughly 0.5 to 1 mm, and bend enough to sit flat against a fridge door or a locker. Rigid panel signs use 3 to 10 mm of block with a magnetic sheet bonded to the back, and they keep a flat face, which is what you want on a wall, a glass door, or a metal cabinet.\n\nSend us the surface you are sticking to, the wording changes you expect, and whether the sign is read from a distance or handed over. That tells us whether you want a printed face, a paper insert, or a magnet strong enough to hold the panel without it creeping.",
+    "customization": [
+      { "title": "Sign format", "desc": "Flexible sheet for curved or small surfaces, or a rigid block panel that keeps a flat face." },
+      { "title": "Message surface", "desc": "Printed face, laser-engraved text, or a clear pocket holding a replaceable printed sheet." },
+      { "title": "Magnet backing", "desc": "Flexible magnetic sheet bonded to the back, or a thin steel plate for larger, heavier panels." },
+      { "title": "Shape and size", "desc": "Rectangle, radiused rectangle, or a custom die-cut outline traced from your artwork." },
+      { "title": "Corner style", "desc": "Sharp corners, rounded corners, or a radius matched to your brand template." },
+      { "title": "Color", "desc": "Clear, frosted, or tinted acrylic with white, black, or color graphics printed on it." }
+    ],
+    "limits": [
+      { "title": "Panel weight on a vertical surface", "detail": "A magnetic bond holds a light panel. Past roughly A5 on a vertical steel surface an adhesive-backed magnet can creep downward, so we switch to a thin steel backing plate with a screw or clip fixing." },
+      { "title": "Non-ferrous surfaces", "detail": "A magnet only holds to steel and other ferrous metal. On aluminum, glass, plastic, or wood you need foam tape, standoffs, or a screw fixing instead." },
+      { "title": "Heat", "detail": "Magnet adhesive is commonly rated for roughly 20 to 60 °C, so a hot car interior or an unshaded display cart can let the sheet slide." }
+    ],
+    "applications": [
+      "Changing price and promotion notices on a fridge door",
+      "Prep-area safety reminders on steel cabinets",
+      "Warehouse aisle identification on steel racking",
+      "Reusable directional notices in a reception lobby",
+      "Event signage on metal trussing and barriers"
+    ],
+    "faqs": [
+      { "q": "How thick is a magnetic acrylic sign?", "a": "Flexible magnetic signs are usually 0.5 to 1 mm of acrylic, thin enough to bend onto a fridge door. Rigid panel signs run 3 mm to 10 mm so the face stays flat and the magnet does not bow the panel. We quote to the panel size you give us." },
+      { "q": "Will a magnetic sign hold on a glass door?", "a": "A magnet needs a ferrous surface, so glass will not hold one. On glass we build the sign with an adhesive backing, double-sided foam tape, or a suction and standoff fix instead. Tell us the surface and we change the fixing method." },
+      { "q": "Can the message be replaced without buying a new sign?", "a": "Yes, and that is the usual reason to order one. We build a clear face with a rear pocket so a printed sheet slides in and can be changed as often as needed. The pocket depth is set from the thickness of your paper or card." },
+      { "q": "Do magnetic signs stay put in a busy corridor?", "a": "On a vertical steel surface a large panel can creep downward, because the magnet acts across the whole face instead of at a fixing point. Past about A5 we normally specify a steel backing plate with a screw or clip fixing, or we switch to adhesive." },
+      { "q": "Can you print our logo on the sign?", "a": "Yes. Graphics are UV printed on the face of the sheet or panel, or the logo is laser engraved into a frosted face for a single-color mark. Send the artwork as vector and we confirm the print area against your finished size." }
+    ]
+  },
+  "acrylic-seat-signs": {
+    "intro": "Acrylic seat signs start as a numbering problem, not a printing problem. A theater needs a row letter and a seat number a guest can find from the aisle. A restaurant with reserved tables needs a name that sits on the table edge. A school auditorium needs a grade band on each chair. Those are three different objects, and the fixing method is what separates them.\n\nThese are small parts in a hard environment. They get sat on, leaned on, carried in a pocket, and cleaned with whatever the venue uses on chairs. A flat glued plate on a fabric seat back will lift at the corners. A clipped or screw-fixed plate standing off the upholstery survives.\n\nWe can quote a sign that stands proud of the surface, a clip that grips a standard chair back, or a strip that numbers a whole row at once. The row strip is quicker to install and easier to read from the end of the row than individual plates.",
+    "customization": [
+      { "title": "Numbering format", "desc": "Row letter plus seat number, a seat number only, a table number, or a named reservation for hospitality." },
+      { "title": "Fixing method", "desc": "Peel-and-stick foam tape, a stainless clip that grips a chair back, or a screw-fixed plate with a stand-off." },
+      { "title": "Shape", "desc": "Rounded rectangle, a circle, or a die-cut shape that follows your venue branding." },
+      { "title": "Text layout", "desc": "Engraved and filled, UV printed in color, or a printed insert behind a clear face." },
+      { "title": "Size", "desc": "Seat signs typically run 40 to 60 mm tall; larger formats suit row-end numbering." },
+      { "title": "Finish", "desc": "Clear polished, frosted, or a color-tinted panel with graphics printed on the reverse." }
+    ],
+    "limits": [
+      { "title": "Curved or soft seat backs", "detail": "Foam tape works on a flat, firm back. On a padded or curved chair it peels at the corners within weeks, so we quote a clip or a stand-off plate instead." },
+      { "title": "Legibility from the aisle", "detail": "A seat number has to read from the aisle, not from the row. Below roughly 15 mm cap height the digits are hard to make out three rows back in a dim room." },
+      { "title": "Cleaning chemicals", "detail": "PMMA resists most alcohol-based cleaners, but solvents such as acetone and paint thinner will stress-whiten or dissolve the surface. Tell us what the cleaning contractor uses." }
+    ],
+    "applications": [
+      "Row and seat numbering in a theater or cinema",
+      "Reserved table names in a restaurant dining room",
+      "Classroom and hallway identification on school seating",
+      "Assigned seating at a conference or banquet",
+      "Accessible and companion seat designation in an auditorium"
+    ],
+    "faqs": [
+      { "q": "Are seat signs attached with adhesive or clips?", "a": "Both. Foam tape is fine on a flat, firm chair back. On a padded or curved seat the corners lift within weeks, so we quote a stainless clip or a screw-fixed stand-off plate. Send a photo of the chair and we will say which holds." },
+      { "q": "How small can a seat number be?", "a": "A cap height of about 15 mm is the practical floor for reading a number from three rows back in a dim auditorium. Below that, a row-end sign is the better answer, since it is read from the aisle and covers a whole row." },
+      { "q": "Can the seat number be changed later?", "a": "Yes, if the number is a UV-printed or engraved insert in a clear holder, a seat change is a new small insert rather than a new sign. Engraved numerals cannot be changed without replacing the plate." },
+      { "q": "What thickness do you use for seat signs?", "a": "A sign that is screwed or clipped to a chair back is usually 2 to 3 mm. A sign taped straight to upholstery can be thinner, at 1.5 to 2 mm, but it has less resistance to flex and knocks out of alignment." },
+      { "q": "Will seat signs survive a venue cleaning routine?", "a": "PMMA handles most quaternary and alcohol-based cleaners, but solvent-based ones such as acetone and paint thinner will haze or melt the surface. Send us the cleaning product and we will advise on the finish." }
+    ]
+  },
+  "acrylic-table-signs": {
+    "intro": "Acrylic table signs are usually ordered after the floor plan is set, so the count and the wording arrive late and change often. A restaurant may need twelve stands that say nothing more than a table number, then need four of them re-cut for a new menu format the week before opening.\n\nThere are two shapes in common use. A tent or A-frame sign stands on its own two legs and reads from both sides, which suits a table number that has to be seen from across the room and from the diner's own seat. A flat-standing sign rests on a thicker base panel, sits lower, and looks more like a printed card.\n\nThe decision that matters is what the sign carries. A bare table number is a small engraved plate. A menu needs a wider face, typically around 210 mm across for A5 paper, and a slot cut wide enough for the paper stock you actually print on.",
+    "customization": [
+      { "title": "Stand style", "desc": "Tent, A-frame, or a flat panel on a thick base that sits low on the table." },
+      { "title": "Insert size", "desc": "A5, A6, DL, or a custom card size; we cut the slot to the finished thickness of your card." },
+      { "title": "Table numbering", "desc": "Engraved or printed numerals, a guest name, or a blank insert for daily changes." },
+      { "title": "Base and stability", "desc": "A wide base for heavy card, a thin base for light inserts, or a weighted base for uneven tables." },
+      { "title": "Finish", "desc": "Clear polished, frosted, or a tinted panel with graphics printed on the reverse." },
+      { "title": "Accessories", "desc": "Non-slip pad under the base, a chain for a high table, or a clip-on holder for a reservation list." }
+    ],
+    "limits": [
+      { "title": "Paper thickness in the slot", "detail": "A slot cut for 0.3 mm paper will not hold a 1 mm laminated card. Specify the finished thickness of the insert so the panel grips it without bowing the front face." },
+      { "title": "Height on a table with a view", "detail": "A tent sign taller than about 150 mm blocks the view across the table. For table service where guests sit opposite each other, keep the peak below eye level." },
+      { "title": "Heat and hot plates", "detail": "A sign standing next to a hot pass or under a heat lamp will soften. PMMA deflects near 100 °C, and radiant heat distorts a sheet well before that." }
+    ],
+    "applications": [
+      "Table numbers in a casual dining room",
+      "Insertable menus on a cafe or bar counter",
+      "Reservation names on a host stand or table edge",
+      "Promotional or allergy notices during a service",
+      "Numbered tables in a hotel conference room"
+    ],
+    "faqs": [
+      { "q": "Should I use a tent sign or a flat one?", "a": "A tent sign stands on two legs and reads from both sides, which suits a table number. A flat sign on a thick base sits lower and reads more like a printed card. For a menu that changes daily, the flat style with a card slot is easier to refill." },
+      { "q": "What size card fits a table sign?", "a": "A5 is the common size for a menu card, with A6 and DL for smaller inserts. The panel width is set by the card, so send us the finished size and we confirm the slot depth against the stock thickness." },
+      { "q": "Can a table sign hold a laminated menu?", "a": "Yes, but the slot has to be cut wider. A laminated card at 0.8 to 1 mm needs a deeper slot than plain 300 gsm paper, otherwise the card sits proud and the front panel flexes. Give us the caliper and we cut to it." },
+      { "q": "How do you stop the sign sliding on a table?", "a": "The base panel does that work. A 5 mm base with a silicone or felt pad underneath grips a laminate or wood table top. On glass or a polished top we can quote a heavier base with a rubber foot." },
+      { "q": "Can the table number be changed later?", "a": "If the number is engraved or printed on the face, no, the panel has to be replaced. If it is a printed insert in a clear holder, the number can be reprinted and swapped in a minute, which is worth doing if the floor plan changes." }
+    ]
+  },
+  "acrylic-wayfinding-signs": {
+    "intro": "Acrylic wayfinding signs are judged at a fork. Someone is walking, they have three seconds, and the sign has to tell them which way before they commit to one. That is why the mounting, the height, and the lighting decide more about these signs than the font does.\n\nAcrylic suits the job because it takes clean edges at 2 to 5 mm, stays clear without a coating, and holds screen-printed graphics or a routed edge-lit channel. In a corridor a clear panel with directional arrows cut into it can sit on the wall without blocking sightlines.\n\nTwo things are worth settling early: how much of the building the system covers, and how it is fixed. A multi-tenant building needs one format repeated across floors, which means a repeatable panel size and a standard bracket. A one-off clinic needs the sign to fit an odd wall, where a surface-mounted channel or a standoff is more practical than a routed channel.",
+    "customization": [
+      { "title": "Mounting type", "desc": "Wall-mounted on standoffs, surface channel, ceiling-suspended on steel rods, or a floor-standing post." },
+      { "title": "Panel and finish", "desc": "Clear, frosted, mirrored, or tinted sheet with the graphic printed or engraved on the face." },
+      { "title": "Lettering method", "desc": "Routed edge-lit channels, screen-printed graphics, laser-engraved text, or raised applied lettering." },
+      { "title": "Arrow and icon set", "desc": "Cut arrows and pictograms in house style, or a matched set so every floor reads the same." },
+      { "title": "Tactile versions", "desc": "Raised lettering and Braille on a contrasting background; you confirm the local code requirements." },
+      { "title": "Sizes", "desc": "A repeatable system in 2 to 5 mm panels, or a one-off sized to the wall it fills." }
+    ],
+    "limits": [
+      { "title": "Edge-lit channels need a driver", "detail": "An edge-lit panel needs a constant-voltage LED strip and a driver. The driver has to sit inside the sign or in a serviceable cabinet, and a panel with no room for it will glow unevenly." },
+      { "title": "Acrylic and direct sun", "detail": "Clear acrylic blocks most UV but yellows over time in direct sun. For outdoor or atrium-facing signs, a UV-stabilized grade or a metal and vinyl build is the better choice." },
+      { "title": "Not a code-compliance package", "detail": "We build the graphic, the panel, and the fixings. Braille spacing, tactile contrast, and mounting height rules vary by jurisdiction, so confirm the requirement and get it approved before production." }
+    ],
+    "applications": [
+      "Floor directory signs in an office lobby",
+      "Corridor and floor numbering in a hospital or clinic",
+      "Shop unit and gate identification in a mall",
+      "Room identification outside classrooms",
+      "Directional signs along a campus path"
+    ],
+    "faqs": [
+      { "q": "Do you make illuminated acrylic wayfinding signs?", "a": "Yes. We route a channel into the edge of a clear or color panel and fit an LED strip with a constant-voltage driver. The driver needs to be reachable for maintenance, so tell us where the sign is mounted and we plan access into the sign body." },
+      { "q": "Can you match an existing signage system?", "a": "Send photographs and panel dimensions of the signs already in place, plus a sample of the color or finish. We match panel size, letter height, and finish as closely as the sheet we can source allows, and we tell you where the match is approximate." },
+      { "q": "How are the signs fixed to the wall?", "a": "It depends on the wall. Common methods are a surface-mounted channel with a cover, a standoff with a visible spacer for a floating look, or a through-bolt fixing into a substrate. We need to know whether the wall is drywall, masonry, or a partition." },
+      { "q": "Can the signs be brailled?", "a": "We can quote raised lettering and Braille dots. We build the panel and the graphics, but spacing, contrast, and mounting height come from your local code, so send us the requirement and have it approved before you order production." },
+      { "q": "What size should a corridor sign be?", "a": "For directional signs read while walking, a panel 150 to 300 mm tall works, with letter height scaled to the distance. At 2 to 3 m the cap height should be about 25 mm; at 5 m and beyond, larger type and a bigger panel are needed." }
+    ]
+  },
+  "acrylic-business-signs": {
+    "intro": "Acrylic business signs are usually the physical layer of a branding scheme: a logo panel, a backlit light box face, a fascia element, or a dimensional letter front. They are bought once and looked at every day, so the first job is holding a logo without drifting from it.\n\nOn a logo panel the acrylic does two things at once. It is the surface that carries the print, and it is the standoff that holds the mark off the wall so it casts a small shadow. Polished edges catch the light and give the panel a readable edge from an angle. A frosted panel with a graphic on the reverse gives a different look and hides the wall behind it.\n\nBacklit signs change the material question. A sheet that is only a frame needs a box around it, and the panel has to sit far enough from the light source that the glow spreads evenly instead of leaving a dark center. Tell us whether the sign is lit and how large it is, because both drive the panel thickness.",
+    "customization": [
+      { "title": "Sign type", "desc": "Logo panel, dimensional letter front, light box face, or a fascia and storefront element." },
+      { "title": "Thickness and edge", "desc": "Polished or as-cut edges in 3 to 20 mm, with the edge treatment specified per piece." },
+      { "title": "Graphic method", "desc": "UV printed graphic, routed or engraved relief, applied vinyl, or a mirrored or frosted face." },
+      { "title": "Fixing method", "desc": "Standoff spacers, a concealed channel, adhesive mounting, or a frame that sits against the wall." },
+      { "title": "Lighting", "desc": "Unlit panel, edge-lit channel with an LED strip and driver, or a face-lit box sized to the artwork." },
+      { "title": "Size and shape", "desc": "Cut to a die-line, a rectangle with radiused corners, or a custom outline traced from your logo." }
+    ],
+    "limits": [
+      { "title": "Acrylic outdoors", "detail": "PMMA weathers better than most plastics but is not a metal substitute. Prolonged direct sun and standing water on an outdoor sign will haze the surface and stress the edges. Confirm the grade and add UV filter film for exposed positions." },
+      { "title": "Light box uniformity", "detail": "A backlit panel lit from behind shows hot spots if the gap between the artwork and the light source is too small. We set the cavity depth for the panel size, but very large panels need a second light source." },
+      { "title": "Structural loads", "detail": "Acrylic is not a structural material. A large fascia panel carrying signage or lit letters needs a metal frame behind it, and wind-loaded outdoor elements need an engineered frame and fixing." }
+    ],
+    "applications": [
+      "Reception and entrance logo panels in an office lobby",
+      "Backlit storefront signage for a shop or cafe",
+      "Dimensional letter fronts for a company reception wall",
+      "Illuminated price panels in a retail store",
+      "Branding panels in a hotel lobby and conference area"
+    ],
+    "faqs": [
+      { "q": "How thick should an exterior logo panel be?", "a": "For a wall-mounted panel on a shopfront, 5 to 10 mm is typical, with polished edges if it will be seen from the side. A light box face is usually thinner, 3 to 5 mm, because it sits in a frame rather than standing on its own." },
+      { "q": "Can you produce a dimensional letter sign?", "a": "Yes, we cut acrylic letters and mount them on an acrylic or metal backer. Send the artwork as vector and we will advise on the minimum stroke width and the smallest letter size we can still route cleanly." },
+      { "q": "Do you supply the LED driver for backlit signs?", "a": "We can quote the sign with the LED strip and a constant-voltage driver sized to it. The driver is normally mounted inside the sign body or in a serviceable cabinet, and it has to stay reachable for maintenance." },
+      { "q": "Will the print fade on an outdoor sign?", "a": "UV printed graphics on acrylic resist fading reasonably well, but exposure varies. For south-facing or unshaded positions we specify UV-stabilized sheet and can add a filter film over the printed face. Send the orientation and we will advise." },
+      { "q": "Can acrylic be mounted flush with a wall?", "a": "Yes, with a concealed channel or a backer frame that the panel drops into. If you want the acrylic standing off the wall so it casts a shadow, we use standoffs, which also hides the fixings." }
+    ]
+  },
+  "acrylic-office-signs": {
+    "intro": "Acrylic office signs are judged as a set, not as individual pieces. A door plate, a room number, a directional panel, and a reception logo are all read in the same ten seconds by the same visitors, so what matters is that the sheet, the edge, and the finish carry through the whole floor.\n\nThe typical build is a 3 to 6 mm panel with the text engraved and filled, or screen printed on the reverse of a clear panel so the graphic floats. Wall fixings are usually hidden, either with a concealed channel or an adhesive mount on a painted wall. On painted drywall the fixing matters more than the panel, because a screw through an untaped board cracks the paint.\n\nFor anything carrying a name, tell us whether it needs to change when someone leaves. A removable holder with a printed insert takes more specifying and is cheaper to maintain than a fixed engraved plate.",
+    "customization": [
+      { "title": "Signs in the set", "desc": "Door and room name plates, floor and wall directories, reception panels, and directional plaques." },
+      { "title": "Text method", "desc": "Engraved and filled lettering, screen-printed graphics, or a printed insert for changeable names." },
+      { "title": "Fixing", "desc": "Hidden channel, standoff, double-sided foam tape on a painted wall, or a screw-fixed plate." },
+      { "title": "Material and finish", "desc": "Clear, frosted, mirrored, or tinted sheet with polished edges and one consistent finish across the set." },
+      { "title": "Size", "desc": "Standard door plates near 200 by 100 mm, or custom sizes to match an existing door grid." },
+      { "title": "Repeat production", "desc": "One reference sign followed by a repeat run, so every door in the building matches." }
+    ],
+    "limits": [
+      { "title": "Paint damage around fixings", "detail": "Screwing into painted drywall without an anchor board will crack and chip the paint around the hole. We can specify a backer plate or a foam-mounted fix where the wall cannot be drilled." },
+      { "title": "Name changes", "detail": "Engraved text cannot be updated without replacing the panel. If staff turnover is likely, plan for a printed insert in a clear holder from the start rather than paying for a new sign later." },
+      { "title": "Batch variation in tinted sheet", "detail": "Tinted and mirrored sheet is dyed or metallized in a batch, so two orders placed months apart can differ slightly. Order the full set at once, or accept a small variation between the first delivery and later batches." }
+    ],
+    "applications": [
+      "Conference room and office door name plates",
+      "Reception desk and welcome signage",
+      "Floor directories in a multi-tenant building",
+      "Department identification above workstations",
+      "Visitor and badge kiosk signage in a lobby"
+    ],
+    "faqs": [
+      { "q": "How are office door signs fixed to the wall?", "a": "Three ways are common: a hidden channel that clips onto a backer, an adhesive mount on a painted wall, or a screw-fixed plate with a standoff. On painted drywall we usually recommend an anchor board or adhesive so the paint does not crack." },
+      { "q": "Can the names be changed when someone leaves?", "a": "Yes, if the sign is built as a clear holder with a printed insert that slides in. A new name is then a reprint of a small card rather than a new panel. Engraved plates have to be replaced entirely." },
+      { "q": "What thickness do you recommend for a door plate?", "a": "3 to 5 mm is enough for a door name plate, and 5 to 6 mm if the sign stands off the door on standoffs. Thinner sheet is fine for adhesive-mounted plates but flexes, and a flexible plate on a swinging door gets knocked out of alignment." },
+      { "q": "Can we match the signage we already have?", "a": "Send photographs and a dimension, plus a sample of the current finish. We match panel size and finish as closely as the sheet available allows, and we tell you where the match is close but not exact." },
+      { "q": "Do office signs fade in a corridor?", "a": "Printed graphics on acrylic hold their color well indoors. They are affected by UV near windows and by solvent-based cleaner sprayed nearby, so we can specify UV-resistant ink for exposed positions." }
+    ]
+  },
+  "acrylic-sign": {
+    "intro": "Not every sign project needs a sign system. Some need one object on a counter that holds a product up and lets it be seen from every side. An acrylic sign used that way is a display block: a piece of PMMA, machined or built up from sheet, with the graphic on the face, doing branding and product presentation in the same part.\n\nThe material choice drives the build. A block cut from cast sheet can be CNC machined, so a recess, a bevel, or a routed channel is possible. A block bonded from layers of sheet is lighter and cheaper but cannot hold a fine edge. Heavy blocks, from around 20 mm, need a wide base and plenty of counter space, because acrylic is top-heavy for how it looks.\n\nThe first question is what the sign carries. If it is a logo or a product name, the block can be solid and heavy. If it carries information that changes, the face needs a printable or removable insert and the block becomes a frame with a pocket.",
+    "customization": [
+      { "title": "Form", "desc": "Solid block, bonded stack, or a sheet-built display block with a lighter core." },
+      { "title": "Graphic", "desc": "Engraved and filled, UV printed, a removable printed insert, or a mirrored face with the graphic on the reverse." },
+      { "title": "Machining detail", "desc": "Recessed pocket, routed channel, bevelled edges, or a flat face for large-area printing." },
+      { "title": "Size", "desc": "From a 50 mm counter block up to large display blocks, with the base sized to the height." },
+      { "title": "Base treatment", "desc": "Rubber or felt feet, a recessed base for a floating look, or a wider footprint for stability." },
+      { "title": "Finish", "desc": "Polished edges, as-cut edges, frosted, mirrored, or color-tinted acrylic." }
+    ],
+    "limits": [
+      { "title": "Weight on a counter", "detail": "A 200 mm block at 20 mm thick weighs roughly 1 kg and larger ones much more. Acrylic looks lighter than it is, so check the counter load and the carrying distance before ordering a tall block." },
+      { "title": "Machining depth in cast sheet", "detail": "Chips and internal stresses limit how deep a routed recess can go before breaking through. Deep pockets need a thicker block or a different construction with the detail on a separate face plate." },
+      { "title": "Display block versus holder", "detail": "A display block presents an object. It does not hold a stack of leaflets and it does not protect a product, so a leaf holder or a covered case is the right part for that." }
+    ],
+    "applications": [
+      "Countertop product showcases in a retail store",
+      "Brand blocks on a reception or trade show counter",
+      "Exhibition plinths and product podiums",
+      "A heavy base for a promotional presentation",
+      "Display blocks for a museum or gallery vitrine"
+    ],
+    "faqs": [
+      { "q": "What is the difference between a solid block and a stacked block?", "a": "A solid block is machined from one piece of cast acrylic, so it can be CNC routed, has a fine polished edge, and is heavy. A stacked block is bonded from layers of sheet, which is lighter and cheaper but has a visible seam and cannot take deep recesses." },
+      { "q": "How thick should an acrylic display block be?", "a": "For a small block under 100 mm, 10 to 15 mm is enough. Above 200 mm tall, 20 mm or more is needed to keep it from flexing, and the base footprint should grow with the height so it does not tip." },
+      { "q": "Can the graphic on the block be replaced?", "a": "Yes, if we build it as a frame with a pocket in the front where a printed card slides in. That suits a block carrying changing information. A fixed graphic has to be engraved or printed directly onto the block." },
+      { "q": "Will a heavy acrylic block scratch easily?", "a": "Polished edges pick up scratches from contact during handling. Each piece ships in a polybag, and we can quote a felt or foam set that keeps the faces apart when several blocks are stored together." },
+      { "q": "Do you machine recesses and channels into the block?", "a": "Yes, on cast acrylic. We CNC the recess or channel and polish the cut edges. The depth is limited by the block thickness, so deep detail needs a thicker block or a stacked construction with the detail on a separate face plate." }
+    ]
+  },
+  "branded-desktop-sign": {
+    "intro": "A branded desktop sign lives on a counter at hand height and is read by one person standing in front of it. It is small, it is in reach of hands and sleeves, and it usually carries a logo, a name, or one short line such as a list of services. The whole job is done in a footprint of about 100 by 100 mm.\n\nAcrylic suits a small piece because the panel can be laser cut with a fine polished edge, and that edge is the part a customer actually sees. A desktop sign is normally a flat plate in a bent or folded holder, a small tent form, or an engraved block. Each behaves differently: a flat plate in a folded holder can carry a printed insert, a tent reads from both sides, and an engraved block carries fixed text only.\n\nBecause these sit at a counter, the thing that usually goes wrong is not the sign, it is the base. A lightweight plate in a shallow holder slides across a polished counter and ends up on the floor, so weight and the foot detail are worth specifying.",
+    "customization": [
+      { "title": "Form", "desc": "Flat plate in a folded or bent holder, a small tent that reads from both sides, or an engraved block." },
+      { "title": "Face size", "desc": "Typical 100 by 100 mm; we can quote A6, business card, or square formats around that." },
+      { "title": "Content", "desc": "Logo and company name, a short service or opening-hours list, a name and title, or a price list." },
+      { "title": "Print method", "desc": "UV printed color, laser engraved monochrome, or a replaceable printed insert behind a clear face." },
+      { "title": "Base", "desc": "A foot folded from the same sheet, a weighted base block, or a silicone pad on the underside for grip." },
+      { "title": "Finish", "desc": "Clear polished, frosted, or tinted sheet with the graphic printed on the reverse so it reads as a solid block." }
+    ],
+    "limits": [
+      { "title": "How much text fits", "detail": "A 100 mm panel carries a logo and a line or two of text. Longer service lists or opening hours need a wider format, and type below about 3 mm cap height will not read at counter distance." },
+      { "title": "Stability on a polished counter", "detail": "Light panels slide on glass and laminate tops. We widen the foot, add mass to the base, or fit a silicone pad, but a sign that gets knocked needs fixing rather than a heavier base." },
+      { "title": "Cleaning", "detail": "Polished faces show fingerprints, and alcohol-based cleaner can haze the surface if it is left to sit. Wipe with a damp cloth and dry rather than spraying cleaner onto the sign." }
+    ],
+    "applications": [
+      "Counter signage at a reception desk in an office",
+      "Price and service cards on a bar or cafe counter",
+      "A named sign on a hotel or salon reception counter",
+      "Product information cards at a trade show counter",
+      "Check-in and welcome signs on a showroom desk"
+    ],
+    "faqs": [
+      { "q": "What size should a desktop sign be?", "a": "Around 100 by 100 mm is the common size for a counter sign carrying a logo and a name. Wider formats suit a short list of services or opening hours. Anything under about 80 mm across makes the type hard to read at arm's length." },
+      { "q": "Can the content be changed after delivery?", "a": "If the sign is built with a clear face and a rear pocket, the insert can be reprinted and swapped. A tent or block sign with the graphic printed or engraved directly on the panel cannot change without replacing the panel." },
+      { "q": "Will the sign slide around on a counter?", "a": "It can, especially on glass and laminate tops. We quote a wider foot, a base block with some mass in it, or a silicone pad on the underside. Tell us the counter surface and how often the sign gets nudged." },
+      { "q": "Do you print the logo in color?", "a": "Yes, UV printing handles color artwork on acrylic and gives a hard-wearing surface. For a single-color mark, laser engraving with paint fill is usually more economical and holds the edges more sharply." },
+      { "q": "Can the sign stand without a separate holder?", "a": "A bent or folded sheet stands on its own, and a block sign does too. A flat plate needs a holder, either folded from the same material or a separate weighted base, and we build both to match." }
+    ]
+  },
+  "acrylic-heat-bending-stand": {
+    "intro": "An acrylic heat-bending stand is defined by the process rather than by its shape: a strip of sheet is heated along a line and folded, so the stand has no joint, no fastener, and no seam. That construction is why it can be produced in volume at low cost and why it looks cleaner than a fabricated base.\n\nThe bend sets what the stand can hold. A 90 degree L with a short upstand will prop a flat brochure or a small sign at an angle. A steeply raked stand holds a thicker object upright, and the riser needs enough depth that the load does not tip the panel backward. Long stands with a deep foot are more stable but take more counter space.\n\nThickness and bend radius travel together. Thin sheet bends to a tight radius but flexes under load; thick sheet holds its shape but will crack if the bend is too sharp or the heat is applied too locally. Send us the thickness, the angle you need, and what it holds.",
+    "customization": [
+      { "title": "Bend geometry", "desc": "L, U, or a raked profile with the upstand set to the angle you specify." },
+      { "title": "Sheet thickness", "desc": "Commonly 3 to 10 mm; thicker sheet needs a wider bend radius to stay intact." },
+      { "title": "Length and footprint", "desc": "Deep, narrow and tall, or shallow and wide; the depth is what sets the stability." },
+      { "title": "Finish", "desc": "Clear polished, frosted, or a color tint, with polished or as-cut edges on the bent face." },
+      { "title": "Face graphics", "desc": "A separate printed face plate attached to the bend, or UV printing directly on the sheet." },
+      { "title": "Protective details", "desc": "Rubber feet on the contact edge, a rounded front lip, or a slot for a printed insert." }
+    ],
+    "limits": [
+      { "title": "Minimum bend radius", "detail": "A bend in 3 mm sheet needs a radius of roughly 8 to 10 mm to avoid whitening and stress cracking. Tighter radii need thicker sheet and a slower, wider heat line." },
+      { "title": "Weight and tip", "detail": "A heat-bent stand is top-heavy for its footprint. A tall upstand carrying a heavy plate needs a deeper foot or a counter fixing, otherwise it tips when the plate is loaded." },
+      { "title": "Pigmented sheet", "detail": "Dark or heavily filled sheets absorb more heat than clear sheet and scorch more easily. Those grades get a wider heated zone and a slower bend to stay clean." }
+    ],
+    "applications": [
+      "Countertop display of small acrylic products",
+      "Holding a printed card or price list at an angle",
+      "Product presentation at a trade show counter",
+      "Branding stand for a reception or service counter",
+      "Support for a light menu or a leaflet in a waiting area"
+    ],
+    "faqs": [
+      { "q": "What is the minimum sheet thickness you can heat bend?", "a": "3 mm is the practical floor, and even then the bend needs a radius of roughly 8 to 10 mm. Thinner sheet bends tighter but flexes under load and cracks more easily along the heated line." },
+      { "q": "Can you bend acrylic to a specific angle?", "a": "Yes. Common angles are 90 degrees for an L profile and around 60 to 70 degrees for a raked display. We can quote custom angles, though the more acute the fold, the thicker the sheet and wider the bend radius have to be." },
+      { "q": "How strong is a heat-bent stand compared to a glued one?", "a": "A continuous bend has no joint line, so there is nothing to separate and it usually outlasts a glued construction under handling. The weak point is the heated line itself, which is why we control the heat width and the radius rather than folding as sharply as possible." },
+      { "q": "Will the bend line go cloudy or yellow?", "a": "A properly controlled bend does not. Stress whitening appears when the radius is too tight or the heat is applied in too narrow a band. We bend within the working range of the sheet and anneal the part before finishing to clear the internal stress." },
+      { "q": "Can graphics be added to a bent stand?", "a": "Yes. We can UV print on the face of the sheet, or build the stand with a separate flat panel attached to the bent base, which is the cleaner route when the artwork needs a large flat printing area." }
+    ]
+  }
+}

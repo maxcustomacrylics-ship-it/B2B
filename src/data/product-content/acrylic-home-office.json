@@ -1,0 +1,379 @@
+{
+  "acrylic-magazine-display-shelf": {
+    "intro": "A wall shelf that holds magazines, brochures and catalogs face-out is one of the simplest things we fabricate, and also one of the easiest to get wrong. The usual failure is a pocket that is too shallow for a thick quarterly, or a bracket spacing that puts the top row out of reach of somebody sitting down to read it.\n\nWe build these as a lipped shelf: a flat panel with a front rail that stops the publication sliding forward, backed by a spacer that sets the lean. Back panels are commonly 5 mm with a 10 mm rail, or the other way round when the rail is carrying the weight of the publication. Fixings pass through drilled holes in the back panel so the unit sits flat against the wall and clears skirting and cable trunking.\n\nSend us the publication dimensions and the wall type, and the two decisions that set the quote are the pocket depth and how many tiers you need. A single shelf for one title is a different order from a four-tier unit for a whole waiting room, and the second one is where the material and the fixings matter.",
+    "customization": [
+      { "title": "Publication size", "desc": "Cut to the page size you carry, from A5 leaflets to A4 quarterly magazines. The pocket is made to fit your stock, not the other way round." },
+      { "title": "Wall fixing", "desc": "Keyhole slots, countersunk screw holes with caps, or a screw-and-hook bracket for drywall, tile and partition walls." },
+      { "title": "Tilt and pocket depth", "desc": "Lean angle from flat to roughly 30 degrees, with pocket depth matched to the thickness of the publication." },
+      { "title": "Number of tiers", "desc": "One shelf or a stacked run of two to four pockets on a shared back panel, with a divider strip between each tier." },
+      { "title": "Face finish", "desc": "Polished clear, frosted or tinted sheet, with your artwork printed on the back panel so the unit reads as part of the space." }
+    ],
+    "limits": [
+      { "title": "Load per pocket", "detail": "A 5 mm lipped panel comfortably holds one A4 magazine of about 200 gsm. Heavy catalogs need a thicker panel and a longer return on the rail." },
+      { "title": "Wall fixing", "detail": "We machine the holes but do not supply anchors. Give us the wall type so we can specify the right fixings, or send your own and let us drill to them." },
+      { "title": "Maximum width", "detail": "Above roughly 600 mm wide the panel bows in the middle under load. We add a mid brace or split the run into two panels rather than ship a wavy shelf." }
+    ],
+    "applications": [
+      "Waiting room literature wall in a dental or medical practice",
+      "Brochure display beside a hotel reception desk",
+      "House magazine rack in an apartment lobby",
+      "Customer catalog display in a car showroom",
+      "Property brochure stand in a letting agent office"
+    ],
+    "faqs": [
+      { "q": "How much weight can one magazine shelf pocket take?", "a": "One A4 magazine of about 200 gsm in a 5 mm panel with a 10 mm rail is comfortable. A stack of catalogs pushes the pocket forward and puts the load on the fixings rather than the panel, so we thicken the sheet and extend the rail return when the holding is deeper." },
+      { "q": "Can the pocket hold a catalog that is thicker than a magazine?", "a": "Yes. Tell us the thickness of the stack and we set the pocket depth to suit, which usually means a 15 mm or 20 mm rail instead of 10 mm. The lean angle also changes, because a thick publication leaning at 30 degrees will slide out." },
+      { "q": "How is the shelf attached to the wall?", "a": "We drill the back panel and cut keyhole slots or countersunk holes to your fixing specification. Drywall needs a suitable anchor, and tile needs a plug that reaches the substrate. Send us the wall type before we cut so the hole positions match." },
+      { "q": "Can the shelves be angled for a catalog display?", "a": "Yes, the spacer behind the back panel sets the lean, and we can cut it to any angle you want. Most wall literature displays sit between 10 and 30 degrees. Steeper than that and the publication needs a lip across the full width." },
+      { "q": "Do you ship the fixings and a template for drilling?", "a": "The unit ships with the holes already drilled and a printed paper template of the hole positions. Anchors are supplied by you because the correct type depends entirely on the wall construction. We can quote a fixing kit separately if you want everything in one box." }
+    ]
+  },
+  "acrylic-nail-polish-shelves": {
+    "intro": "Nail polish bottles are awkward things to display. They are round, bottom-heavy, and tall enough that a single flat shelf hides the label of every bottle behind it. That is the whole reason salon shelving is stepped instead of flat: each step stands its bottles clear of the one in front, so a customer can read the color without picking up the bottle.\n\nWe cut the steps from cast PMMA and bond them to a common back panel, or cut a one-piece stair with a polished front nose. The first number we need is the bottle diameter, because a step narrower than the base lets the bottle roll, and a much wider step wastes counter length that a salon does not have.\n\nThe second decision is access. A shelf over a manicure station collects drips, and a stepped unit is harder to wipe down than a flat tray. Plenty of buyers ask for a detachable top tier or a riser that lifts off the wall bracket so it can be taken to a sink.",
+    "customization": [
+      { "title": "Step height and count", "desc": "Two to six steps, each typically 60 to 90 mm deep, spaced so a bottle stands upright and its label stays visible." },
+      { "title": "Bottle clearance", "desc": "Steps cut to your bottle diameter plus 3 to 5 mm, so nothing sits over the edge of the nose." },
+      { "title": "Mounting", "desc": "Free-standing riser, wall-hung back panel, or a clamp that grips the edge of a manicure table." },
+      { "title": "Front retention lip", "desc": "A 10 to 15 mm lip across each step holds bottles in place. We leave it off on display-only units where nothing is handled." },
+      { "title": "color and print", "desc": "Clear polished, frosted or tinted cast sheet, with a printed logo strip along the front nose for brand work." }
+    ],
+    "limits": [
+      { "title": "Bottle size", "detail": "Standard 15 ml bottles are about 3 cm across the base. Larger refill and gel bottles need a wider step, and oversized nail art bottles will overhang the nose if the step is sized for standard stock." },
+      { "title": "Solvent contact", "detail": "Polish remover and acetone will haze the surface and can print into the material. Keep bottles capped, and clean with a damp cloth rather than a solvent cleaner." },
+      { "title": "Weight on a glass counter", "detail": "A five step unit in 5 mm cast sheet is heavier than it looks. If it sits on a glass top, tell us and we can reduce the base thickness or specify a wall-hung version instead." }
+    ],
+    "applications": [
+      "Polish wall display above a manicure station",
+      "color-sorted bottle rack at a beauty counter",
+      "Gel polish shelving next to a retail register",
+      "Shelf insert for a mobile nail technician trolley",
+      "Seasonal collection display of limited-edition shades"
+    ],
+    "faqs": [
+      { "q": "How do you stop nail polish bottles rolling off the shelf?", "a": "Each step gets a front lip, typically 10 to 15 mm high, that catches the base of the bottle. We also cut the step depth to your bottle diameter plus a few millimeters of clearance, so a full bottle sits fully on the tread instead of hanging over the nose." },
+      { "q": "Should I use cast or extruded acrylic for polish shelving?", "a": "Cast PMMA is the better choice for small stepped parts. It machines and polishes to a cleaner edge and holds the narrow radii you get at the step nose. Extruded sheet is fine for flat back panels where we are not turning a tight profile." },
+      { "q": "How many bottles fit on a single step?", "a": "Divide the step length by the bottle diameter plus 3 to 5 mm of clearance. On a 300 mm step with 30 mm bottles that works out at eight bottles. Tell us your step length and your bottle size and we will cut the layout to fit." },
+      { "q": "Can the shelves be mounted on the wall instead of standing on the counter?", "a": "Yes, we can supply a back panel with holes drilled for wall fixing, or a bracket that clamps onto the counter edge. Wall mounting frees up counter space and keeps the bottles at eye level, which is where a customer standing at the counter will look." },
+      { "q": "How do I clean polish residue off the shelves?", "a": "Use warm water with a drop of mild dish soap and a soft cloth. Never use acetone, nail polish remover or alcohol, because those solvents haze the acrylic permanently and leave a matte patch that no amount of polishing will fix." }
+    ]
+  },
+  "acrylic-cosmetic-shelves": {
+    "intro": "A skincare bottle is tall, cylindrical and mostly opaque. Put those on a flat shelf and you get a row of hidden labels, because every bottle in front blocks the one behind it. Cosmetic shelving solves this with tiered risers, where each level is set back far enough that the whole front of the bottle is visible and readable.\n\nWe build the risers as individual steps bonded to a back panel, or as a single folded unit, and the geometry is set by two numbers you should give us: the bottle diameter and the height of the label band you want visible. Height matters more than people expect. If you only need the brand name readable, a 40 mm tier is enough. If the buyer needs to compare shades or read a price on the front, the tier has to be closer to the full bottle height.\n\nSkincare also tends to be displayed next to a mirror or in a lit alcove, and that decides the back panel. A mirrored back panel bounces light into the bottles and lifts the whole product, while a frosted panel diffuses the light and hides the shelf structure behind it.",
+    "customization": [
+      { "title": "Tier height", "desc": "From a 40 mm label-height tier to a full bottle-height riser, set by how much of the packaging has to stay readable." },
+      { "title": "Back panel", "desc": "Clear, frosted, tinted or mirrored. Mirrored backs lift the display but show fingerprints and double the reflections." },
+      { "title": "Lighting provision", "desc": "A rebate along the top edge or under the top tier to take an LED strip, with the channel cut and the wire exit at one end." },
+      { "title": "Number of levels", "desc": "Single to four tiers, each deeper than the last, sized to the bottle footprints you actually stock." },
+      { "title": "Graphic panel", "desc": "Printed back graphic or a brand strip along the front edge, printed on the reverse so the print is protected." }
+    ],
+    "limits": [
+      { "title": "Label visibility", "detail": "A tier only exposes the label band, not the whole bottle. If the buyer has to read fine print or a shade code at the base, no riser arrangement solves that; move those products to a full-height shelf instead." },
+      { "title": "Weight of glass", "detail": "Filled glass bottles are heavy. A 300 mm tier holding twelve 50 ml glass bottles puts real load on the bond line, and we thicken the panel or shorten the tier when the load is high." },
+      { "title": "Mirror back panels", "detail": "A mirrored back shows every fingerprint and doubles the reflection of the room behind the camera. We can quote a protective film on the mirror face, but it is a surface that needs wiping down." }
+    ],
+    "applications": [
+      "Skincare wall display in a beauty store aisle",
+      "Serum and toner riser in a department store cosmetics hall",
+      "Fragrance display riser on a lit vanity counter",
+      "Tester presentation tier at a spa reception",
+      "Backlit product display for a brand campaign wall"
+    ],
+    "faqs": [
+      { "q": "How do I choose the right tier height for skincare bottles?", "a": "Measure the label band, not the bottle. A 40 mm tier shows a brand name and a price, a 70 mm tier shows a product name, and a full-height riser shows the whole bottle. Most cosmetic walls look better with a mix of tiers than with one height repeated." },
+      { "q": "Can you build lighting into the cosmetic shelving?", "a": "Yes. We cut a rebate for an LED strip along the top edge or under a shelf so the strip sits behind the light rather than in view, with a cable exit at one end. You supply the strip and driver, we supply the channel geometry." },
+      { "q": "Is a mirrored back panel worth the extra cleaning?", "a": "A mirror back multiplies the apparent light and makes bottles read richer on a dim wall. The cost is that every mark on the mirror is visible and shows twice. If nobody is wiping the display down daily, a frosted back is easier to keep presentable." },
+      { "q": "Will these shelves hold glass bottles of 50 ml and larger?", "a": "Yes, with the right panel thickness. Twelve 50 ml glass bottles in a row is a meaningful load on the bond line, so we step up to 6 mm sheet and keep the tier length down. Tell us the fill level and we will specify the panel." },
+      { "q": "Can I get my artwork printed on the back panel?", "a": "We UV print on the reverse face so the print sits behind the products and is protected from handling. Reverse printing on clear acrylic has a faint gray cast because of the ink, so frosted or tinted sheet is usually the better substrate for bold artwork." }
+    ]
+  },
+  "acrylic-retail-shelves": {
+    "intro": "Retail shelving is a load question before it is a design question. A wall bay carrying boxed stock, and a small display ledge holding a bottle of serum, are the same object with completely different engineering behind them, and most disappointing acrylic shelving is a light-duty ledge asked to do a heavy-duty job.\n\nThe first thing we establish is the span and the load. Acrylic sheet deflects, and a panel that looks straight on the wall can visibly bow once it is stocked. Where the span is long or the load is heavy, we use a thicker sheet, add a front return on the panel to turn it into a channel section, or drop in a gusset under the front edge to take the bending out of the flat panel.\n\nThe second thing is how the shelf attaches. Wall-mounted units need the fixings specified against the wall type. Gondola and upright systems need the shelf to sit in or clip onto a standard slot. And floor-standing runs need a base that resists the impact of a trolley or a foot.",
+    "customization": [
+      { "title": "Load rating", "desc": "Panel thickness and front return are chosen against the expected stock weight, from a few loose items to boxed goods." },
+      { "title": "Front edge", "desc": "Straight edge, a 10 mm upstand, or a full 30 mm front return that turns the panel into a channel." },
+      { "title": "Under-shelf support", "desc": "Flat panel, or gussets and brackets underneath to carry heavier stock and stop the panel sagging." },
+      { "title": "Fixing method", "desc": "Keyhole slots and screws for walls, hook clips for slot systems, or a flat base for floor-standing runs." },
+      { "title": "Price rail", "desc": "A 20 mm clear rail on the front edge that holds shelf labels or ticket strips, or a printed label strip instead." }
+    ],
+    "limits": [
+      { "title": "Deflection", "detail": "A flat 3 mm panel spanning 400 mm will bow noticeably once stocked. We use 5 mm or 6 mm sheet, or add a front return or gusset, for anything that carries real weight. Very long spans need a mid support." },
+      { "title": "Impact", "detail": "Acrylic shelf edges chip rather than dent. In a stock area with trolleys or foot traffic, a stainless front edge is often the right call, and we can quote a hybrid build." },
+      { "title": "Fixing responsibility", "detail": "We machine the fixing holes to your specification but do not supply anchors for tile, brick or steel studs. Send the wall type, or the frame drawing for a slot system, before we cut." }
+    ],
+    "applications": [
+      "Wall bay shelving for a pharmacy or convenience store",
+      "Gondola shelf inserts in a supermarket promotional run",
+      "Product display wall in a boutique",
+      "Back wall merchandising for a mobile phone shop",
+      "Stock room racking for boxed goods"
+    ],
+    "faqs": [
+      { "q": "How much weight can an acrylic retail shelf hold?", "a": "It depends on the span and the sheet thickness rather than a single number. A 5 mm panel with a 30 mm front return spanning 400 mm will carry boxed goods comfortably; the same panel spanning 800 mm needs a gusset. Send us the load and the span and we will specify it." },
+      { "q": "Will the shelf sag when it is stocked?", "a": "That is the most common complaint we get about acrylic shelving from other suppliers. It comes from thin panel over a long span. We use a thicker sheet, a front return or under-shelf gussets depending on the load, and we would rather quote the gussets than ship a panel that bows." },
+      { "q": "Can these shelves fit into existing gondola or slot systems?", "a": "Yes. Send the frame drawing or the slot spacing and we will make the shelf to suit, with clips or a rebate so it seats rather than resting loose. Continuous shelving is easier to price and to replace when the layout changes." },
+      { "q": "Are acrylic shelves safe for a busy shop floor?", "a": "They are light and easy to handle, but the edges chip if something hits them. For stock areas we recommend a metal front edge on the most exposed shelves, or a stainless variant, and we will price that against the acrylic alternative." },
+      { "q": "Can you print our category or price labels on the shelf?", "a": "Yes. The usual approach is a separate clear label rail on the front edge that holds ticket strips, which lets you change prices without reprinting anything. Direct printing on the front edge works too but ties the shelf to one product range." }
+    ]
+  },
+  "countertop-acrylic-shelves": {
+    "intro": "A countertop shelf does one job: it turns a single counter level into three or four, so a customer can see the whole range instead of the front row only. Because it sits on an existing counter rather than on the wall, the decisions shift from fixings to footprint and stability.\n\nFootprint is the first constraint. A riser that overhangs the counter edge by more than a few millimeters looks untidy and gets knocked. We plan the base to sit inside the counter line, which on a typical 600 mm deep retail counter means a base depth of around 200 mm and a total run of 250 to 300 mm.\n\nStability is the second. A stepped acrylic riser standing on its own base is a light object with a high center of gravity, and it can be tipped by a sleeve or a bag landing on it. That is why most countertop units we build have either a wider base panel, a non-slip pad, or a rear lip that lets the unit lean against a wall or a back panel rather than standing free.",
+    "customization": [
+      { "title": "Footprint", "desc": "Base depth, total depth and run length set to sit inside your counter line without overhanging the edge." },
+      { "title": "Step profile", "desc": "Straight tiers, a continuous stair, or a curved riser that lifts the back row of bottles higher." },
+      { "title": "Base and stability", "desc": "A wider base panel, a non-slip pad underneath, or a rear lip that lets the unit lean on the wall." },
+      { "title": "Back panel", "desc": "Solid back to protect the counter and the wall, or open frame so light passes through from behind." },
+      { "title": "Print", "desc": "Brand strip on the front nose, or a full graphic across the riser face, printed on the reverse." }
+    ],
+    "limits": [
+      { "title": "Counter overhang", "detail": "The base should sit inside the counter edge. A riser that projects past the front of the counter gets hit by shopping bags and by the tail of a customer's coat." },
+      { "title": "Heat from below", "detail": "A countertop shelf near a register printer, a hot drink station or a lit window can pick up heat that softens the sheet. Acrylic deflects around 100 °C and a point source can create a local bow well before that." },
+      { "title": "Surface contact", "detail": "Polished counters show scratches from a sliding base over time. We can quote a felt or non-slip strip and a base panel that will not slide, but the base should not be dragged into position." }
+    ],
+    "applications": [
+      "Product riser on a checkout counter at a beauty store",
+      "Counter display beside a register in a phone shop",
+      "Sample display on a spa or salon front desk",
+      "Tasting counter riser for a food retail counter",
+      "Accessory display on a jewelry counter"
+    ],
+    "faqs": [
+      { "q": "What size footprint should a countertop acrylic shelf have?", "a": "Plan the base to sit inside the counter edge. On a 600 mm deep counter, a 200 mm base depth with a 250 to 300 mm total run leaves the customer side clear and stops the unit being knocked when a bag lands on it." },
+      { "q": "How do you stop the countertop shelf from tipping over?", "a": "Three options, and they can be combined. A wider base panel lowers the center of gravity, a non-slip pad grips the counter surface, or a rear lip lets the unit lean against a wall or a back panel instead of standing unsupported." },
+      { "q": "Can the countertop shelf be moved from one counter to another?", "a": "Yes, provided it is a free-standing riser rather than one fixed to the wall. Units with a rear lip that hooks over the backsplash need to be lifted, not slid, and they need a counter with a matching backsplash." },
+      { "q": "Will a riser on a polished counter scratch the surface?", "a": "It can if the base is dragged. We quote a non-slip or felt strip that grips and holds the unit in place. The strip also stops the riser sliding when someone leans on the counter, which is the more common problem." },
+      { "q": "Can you print our logo on the front of the riser?", "a": "Yes, usually on the front nose of each step so it reads from the customer side. We print on the reverse face of clear sheet, which means the print sits behind the product and is protected from scuffs." }
+    ]
+  },
+  "acrylic-jewelry-tray": {
+    "intro": "A jewelry tray is a frame for the merchandise rather than a box for it. The value sits in the compartments: rings in the small round wells, earrings on a pin board, watches and bracelets in the larger open areas. Get the layout right and a customer can browse the whole tray at a glance. Get it wrong and the tray becomes a shallow dish that mixes everything together.\n\nWe build jewelry trays from a clear base panel with polished edges and divider walls standing roughly 20 to 25 mm high. That wall height matters. It has to be tall enough to stop a ring rolling over and short enough that the jewelry is still visible from above and easy to lift out with a fingertip.\n\nThe second decision is the insert. Most jewelry trays we make have a soft lining, flocked or padded, because polished acrylic under a diamond ring is exactly where you will get scratches on the metal. We can also leave a tray unlined for costume jewelry, where the acrylic itself is the point.",
+    "customization": [
+      { "title": "Compartment layout", "desc": "Ring wells, earring slots, watch bays or open fields, set out to the pieces you actually sell rather than a generic grid." },
+      { "title": "Divider height", "desc": "Walls from 15 to 30 mm. Taller keeps pieces contained, lower keeps everything visible from a standing position." },
+      { "title": "Lining", "desc": "Flocked or padded insert to protect polished metal, or left bare for costume jewelry and acrylic designs." },
+      { "title": "Tray shape", "desc": "Rectangular, square or round, with a flat base panel or a shallow recess that keeps pieces off the table." },
+      { "title": "Branding", "desc": "Engraved logo on the front rail, a printed card insert, or a slot for your own price card." }
+    ],
+    "limits": [
+      { "title": "Divider height", "detail": "Walls around 20 to 25 mm stop a small ring from escaping but can hide a low earring stud from above. Where pieces are small and flat, we cut shallower walls and rely on a recess in the base instead." },
+      { "title": "Contact with polished metal", "detail": "Bare acrylic in direct contact with a polished ring or a polished watch case will pick up fine scratches. Where the pieces are precious, we recommend a lined insert." },
+      { "title": "Heat from a display light", "detail": "Trays under halogen or warm LED spots can pick up enough heat to distort a long panel. Keep the unit clear of the lamp and check the panel has room to expand." }
+    ],
+    "applications": [
+      "Counter tray for rings and earrings in a jewelry store",
+      "Sales tray for a jewelry trade show stand",
+      "Bespoke presentation box interior for a private viewing",
+      "Bead and loose stone sorting tray for a workshop bench",
+      "Valet tray for a watch retailer counter"
+    ],
+    "faqs": [
+      { "q": "How do you stop rings rolling out of the jewelry tray?", "a": "With ring wells milled into the base panel, or with divider walls high enough to contain the piece. A 20 to 25 mm wall is the usual working height; below about 15 mm a small ring can still find its way over the edge." },
+      { "q": "Should the jewelry tray be lined?", "a": "Lining it is worth it for precious and polished pieces. Flocking or a thin padded insert gives the metal a soft surface and prevents micro-scratching that a polished acrylic base would otherwise cause. For costume jewelry or acrylic pieces, bare is fine and easier to clean." },
+      { "q": "What thickness of acrylic do you use for a jewelry tray?", "a": "A 3 mm base panel is the usual starting point for a tray that sits flat on a counter, with 5 mm for the divider walls so they stand up without flexing. Larger trays and standing displays move to 5 mm or 6 mm for stiffness." },
+      { "q": "Can the tray be a specific shape to match my display case?", "a": "Yes, we cut the outline to fit the recess in your case or on your plinth. Send the internal dimensions and we work inside them, with the wall thickness and divider layout shown on the drawing for approval before cutting." },
+      { "q": "How do you engrave a logo on a jewelry tray?", "a": "Laser engraving on the front rail or on a corner panel, which stays clear of the compartments so it does not take space away from the merchandise. A shallow engraving is enough for a logo; deeper engraving is only needed if the logo has to be felt by touch." }
+    ]
+  },
+  "acrylic-food-tray": {
+    "intro": "Food trays are the only trays in this range that touch something people eat, and that single fact changes how the rest of the build is decided. Material choice comes first, because a sheet that has been stored next to solvents is not what you want next to a slice of cake, and we will quote a grade specifically for direct food contact when the tray is going to be used that way.\n\nThe second decision is the shape of the tray. A tray that carries a plated dessert has a rim that stops the plate sliding but stays low enough to see the food. A tray that carries pastries is often a flat board with a raised lip. A tray used for serving drinks wants a handle or a cut-out, not a lip, because it gets gripped.\n\nThe third is cleaning. An acrylic tray goes near a wash-down area, and the wrong cleaner hazes the surface permanently. We can also quote a tray with a smooth radiused rim rather than a sharp cut corner, because a sharp internal corner traps food and a soft corner is what your dishwashers and staff wipe down.",
+    "customization": [
+      { "title": "Food contact grade", "desc": "Sheet selected for direct food contact use, with material documents available on request for the specific grade." },
+      { "title": "Rim and edge", "desc": "Low 8 mm lip, a taller 20 mm containment rim, or a radiused corner that a staff member can wipe in one pass." },
+      { "title": "Handles", "desc": "Cut-out finger slots, a formed handle, or a plain edge for trays that are carried with both hands." },
+      { "title": "Non-slip base", "desc": "A recessed base panel or a rubber strip so a loaded tray does not slide on a smooth counter." },
+      { "title": "Decor and branding", "desc": "Printed rim graphic, engraved logo, or a color tint in the base panel for a menu or brand match." }
+    ],
+    "limits": [
+      { "title": "Hot food", "detail": "Acrylic is not a hot-holding surface. A tray carrying a hot dish needs to be thermal-break protected, and a tray sitting over a heat lamp or a hot pass will soften and bow. Acrylic deflects around 100 °C." },
+      { "title": "Dishwasher and solvent cleaners", "detail": "Acrylic is not dishwasher safe and alcohol or solvent cleaners haze it permanently. Clean with warm water and mild detergent, and dry with a soft cloth rather than paper." },
+      { "title": "color transfer", "detail": "Strongly colored food, ink or turmeric can stain acrylic, particularly on frosted surfaces where the surface is slightly more open. Deep color and long contact times are the worst case." }
+    ],
+    "applications": [
+      "Pastry and cake presentation at a bakery counter",
+      "Canape and finger food service in a hotel lounge",
+      "Dessert tray for a restaurant table service",
+      "Buffet and catering service tray for a plated meal",
+      "Dessert counter tray for a café displaying cakes"
+    ],
+    "faqs": [
+      { "q": "Is the acrylic food tray safe for direct food contact?", "a": "We can quote sheet selected for food contact use, and material documents for that specific grade are available on request. Note that we do not certify a finished product to any food regulation standard, so if your operation requires documented compliance, check with your quality team before ordering." },
+      { "q": "Can the acrylic food tray go in a dishwasher?", "a": "No. Acrylic is not a dishwasher safe material. The heat and the detergent will haze the sheet and the surface will never fully recover. Wash by hand with warm water and mild detergent, and rinse and dry straight away." },
+      { "q": "What thickness works for a tray carrying plated food?", "a": "3 mm with a 12 to 15 mm rim handles a plate and a glass or two. Go to 5 mm if the tray is large, carries a heavy covered dish, or will be lifted by one person, since a thin wide panel deflects visibly under a load." },
+      { "q": "Will the tray warp if it holds hot food?", "a": "A hot dish will warm the area it touches and the sheet can bow locally. Acrylic has a deflection temperature near 100 °C, so a warm plate is not a problem, but a tray sitting on a hot pass or under a heat lamp is. Use a separate heat-safe carrier for that." },
+      { "q": "How do I stop the tray sliding on the counter?", "a": "A recessed base panel or a bonded non-slip strip fixes it. This matters more than it sounds, because a sliding tray pushes food off the edge. We can also cut finger slots so the tray is lifted rather than pushed." }
+    ]
+  },
+  "acrylic-hotel-supplies-tray": {
+    "intro": "Guest amenities arrive as a kit: two small bottles, a comb, a wrapped bar of soap, a folded cloth. The tray exists so housekeeping can carry one object instead of six, and so the kit reaches the guest looking composed rather than poured onto a trolley.\n\nThat makes layout the first question. The standard amenity kit has a footprint and a height, and a tray sized to the generic idea of a bathroom tray will leave the bottles rattling in the corners. Give us the dimensions of your actual kit, the largest bottle, and we cut the compartments to fit it. In a hotel with more than one room type, that often means two or three tray sizes rather than one.\n\nThe second decision is how the tray is handled. Housekeeping picks these up one-handed while pushing a trolley, so a cut-out grip or a raised lip at one end is worth more than decoration. Rounded corners also matter here, because a square corner is the first thing to chip when a tray is put down hard.",
+    "customization": [
+      { "title": "Kit layout", "desc": "Compartments cut to the footprint of your amenity kit, from a two-bottle set to a full bath and body collection." },
+      { "title": "Handle", "desc": "Cut-out side grip, a formed lip at one end, or a plain low rim for kits carried with both hands." },
+      { "title": "Corner and edge detail", "desc": "Radiused corners and a polished rim, or square corners for a harder, more industrial look." },
+      { "title": "Stackability", "desc": "Raised feet and a nesting lip so a full set of trays stacks in a housekeeping trolley without sliding." },
+      { "title": "Property branding", "desc": "Engraved logo on the tray base, a printed brand card, or an etched room number on the front rail." }
+    ],
+    "limits": [
+      { "title": "Fixed kit sizes", "detail": "A tray built around one amenity kit will not fit the next property or the next season's bottle. If your ranges change, build the tray with a single open compartment rather than a fixed pattern." },
+      { "title": "Cleaning chemicals", "detail": "Housekeeping chemicals will haze acrylic. Acetaldehyde-based disinfectants and alcohol sprays attack the surface, and the haze cannot be polished out. Specify a cleaning protocol that avoids them." },
+      { "title": "color coding", "detail": "We work in tinted, mirrored and frosted sheet rather than pigment-matched solid color, so a specific house color depends on what we can source. Send a reference and we confirm availability." }
+    ],
+    "applications": [
+      "Room service amenity delivery to a hotel guest room",
+      "Bathroom kit presentation in a serviced apartment",
+      "Welcome amenity handover at a villa or resort check-in",
+      "Housekeeping trolley collection of used amenity items",
+      "Lobby amenity display for a conference or bridal suite"
+    ],
+    "faqs": [
+      { "q": "What size should an acrylic hotel supplies tray be?", "a": "Sized to the amenity kit, not to the bathroom. Most standard kits are around 200 to 250 mm across and 120 to 150 mm deep. Give us the footprint of your largest bottle and the number of items, and we cut the compartments around them." },
+      { "q": "Can the amenity trays stack in a housekeeping trolley?", "a": "Yes, if we add raised feet and a nesting lip so each tray sits over the one below rather than sliding across it. Plain flat trays will stack but will shift when the trolley moves, and the polished rims will scratch each other." },
+      { "q": "How do you protect the tray from cleaning chemicals?", "a": "We cannot stop the chemistry, but we can tell you which ones cause problems. Alcohol sprays and acetaldehyde-based disinfectants haze acrylic permanently. Warm water and mild detergent is safe, and we recommend that the protocol for trays is written down." },
+      { "q": "Can I have the room number or logo on the tray?", "a": "We can engrave on the front rail or the base. If the tray is reused across rooms, keep the branding on a separate printed card that slides into a slot, which is faster to change than engraving a new tray." },
+      { "q": "Do these trays need a raised lip or will items slide?", "a": "With liquid amenity bottles in a compartment, a lip of about 10 mm keeps them in place when the trolley is moved. For small solid items such as combs and wrapped soap, a shallow recess in the base does the job just as well and looks cleaner." }
+    ]
+  },
+  "acrylic-cosmetic-tray": {
+    "intro": "A cosmetic tray lives on a bathroom counter or a dressing table, and it has to do two jobs at once: keep makeup organized while it is being used, and look like it belongs there when nobody is using it. That is why cosmetic trays tend to have a defined layout rather than an open dish. Brushes go in a round well so they do not roll, lipstick and small pots go in upright slots, and the flat middle is left clear for the products you want on display.\n\nThe second decision is the finish, and it is a domestic one rather than a retail one. A brushed or frosted base hides the marks that a mirror-polished surface shows, and in a bathroom with hard water and soap, a polished base will look tired within a month. Frosted also survives being cleaned with the products that are actually sitting on it.\n\nMaterial thickness matters more than buyers expect on a small tray. At 2 mm a tray flexes when you pick it up by one edge and the contents slide, so we use 3 mm as a floor and go to 5 mm for anything with a full-height compartment wall.",
+    "customization": [
+      { "title": "Compartment plan", "desc": "Round brush wells, upright slots for lipsticks, shallow trays for powders, or an open field for a small jewelry collection." },
+      { "title": "Divider and wall height", "desc": "Walls from 10 to 30 mm, set so a lipstick stands unsupported and a brush head does not touch the base." },
+      { "title": "Surface finish", "desc": "Frosted, polished clear, tinted or mirrored base, chosen for how much the tray shows wear in daily use." },
+      { "title": "Accessories", "desc": "A lid, a sliding cover, a raised lip, or a non-slip base so it stays put on a tiled surface." },
+      { "title": "Decoration", "desc": "Engraved monogram, a printed graphic on the base, or color tinting to match a bathroom scheme." }
+    ],
+    "limits": [
+      { "title": "Cleaning near makeup", "detail": "Acrylic picks up makeup residue that is hard to shift once it sits in a micro-scratched surface. Frosted finishes clean down better than polished ones, and solvents will permanently haze any finish." },
+      { "title": "Small items and clutter", "detail": "A tray earns its space by having a place for everything. Once it is half full of loose items the layout stops working, so the compartment count should match the range the person actually owns." },
+      { "title": "Heat", "detail": "Keep it clear of a hairdryer or a radiator. Local heat on a small panel causes a visible bow that no amount of polishing will take out." }
+    ],
+    "applications": [
+      "Daily makeup storage on a bathroom counter",
+      "Brush and palette organizer on a dressing table",
+      "Perfume and skincare staging on a vanity shelf",
+      "Travel kit assembly for a weekend case",
+      "Manicure and pedicure tool tray on a home station"
+    ],
+    "faqs": [
+      { "q": "What thickness of acrylic should a cosmetic tray be?", "a": "3 mm is the practical floor. Anything thinner flexes when you lift the tray by one edge and the contents slide across. Go to 5 mm for a tray with tall compartment walls, a lid, or a long span that has to stay flat." },
+      { "q": "Which finish suits a bathroom that gets used every day?", "a": "Frosted. It hides water spots, it takes a wipe without showing streaks, and small marks do not catch the eye. A polished base shows every fingerprint and every dried makeup trace within a few weeks." },
+      { "q": "How do I clean makeup off an acrylic tray?", "a": "Warm water, mild detergent and a soft cloth, then dry immediately. Never use alcohol, acetone or polish remover, and avoid the antibacterial wipes that contain alcohol. If residue has already built up, soak it rather than scrubbing, because abrasive pads scratch." },
+      { "q": "Can the cosmetic tray have compartments for brushes and lipsticks?", "a": "Yes. Brushes usually go in a round well sized so the head clears the base without touching, and lipsticks sit in upright slots. Send a list of what needs a home and we will lay out the compartments around it." },
+      { "q": "Will the tray stay put on a tiled bathroom counter?", "a": "Not on its own. A polished base on a smooth tile will slide when you reach across it. We can quote a bonded non-slip strip or a textured base panel, both of which are simple additions to the build." }
+    ]
+  },
+  "acrylic-storage-tray": {
+    "intro": "Storage trays are the least glamorous product here and the one buyers reorder most often, because they end up in drawers and on shelves rather than on display. That changes the engineering. A display tray can be thin and open because nothing sits on it, whereas a storage tray gets loaded and dragged out of a cabinet, so it wants a thicker panel, a taller wall and often a cut-out handle.\n\nThe useful question is where the tray lives. In a drawer, the height of the wall is the whole design: too tall and the drawer will not close, too short and the contents spill every time the drawer is moved. Give us the internal drawer dimensions and we work to them.\n\nAcrylic also has a specific advantage in a storage context that it does not have in a display context: you can see what is inside. For a household client storing small parts, cables, craft supplies or cosmetics, a clear tray makes the bottom layer findable, which is the complaint that leads people to buy drawer organizers in the first place.",
+    "customization": [
+      { "title": "Wall height", "desc": "From a 15 mm shallow dish to a 60 mm deep bin, cut to the internal height of the drawer or shelf you use." },
+      { "title": "Handle", "desc": "Cut-out side grips, a formed lip, or a recessed pull on the front wall so the tray slides out easily." },
+      { "title": "Divider layout", "desc": "Adjustable dividers, fixed compartments, or a single open box for irregular items." },
+      { "title": "Base thickness", "desc": "3 mm for a light tray, 5 mm where the tray is loaded heavily or has long unsupported spans." },
+      { "title": "Stack and nest", "desc": "Stackable lips and feet so a set of trays can be nested and stacked in a cupboard." }
+    ],
+    "limits": [
+      { "title": "Drawer clearance", "detail": "Measure the internal height of the drawer, not the height of the front. A tray that is 5 mm too tall will stop the drawer closing, and the runners are rarely square enough to guess." },
+      { "title": "Deflection on a long base", "detail": "A thin wide base sags when it is loaded and lifted from one end. Above about 350 mm long we step up to 5 mm sheet, or add a stiffening flange down the length of the front wall." },
+      { "title": "UV exposure", "detail": "A clear tray left in a sunny window will yellow unevenly over time. Acrylic yellows under sustained ultraviolet exposure, and no amount of cleaning reverses it." }
+    ],
+    "applications": [
+      "Drawers for small parts and craft supplies in a workshop",
+      "Vanity storage for jewelry and makeup in a home",
+      "Cable and accessory organization in an office drawer",
+      "Under-sink or pantry sorting for a kitchen",
+      "Component trays for a small assembly bench"
+    ],
+    "faqs": [
+      { "q": "What thickness should a storage tray be?", "a": "3 mm for a light tray holding small soft items, and 5 mm once the tray is loaded with anything heavy or spans more than about 350 mm. The panel is usually not what fails first; the flex of a wide base when it is lifted by one edge is." },
+      { "q": "How do I stop a storage tray from bending when I pull it out?", "a": "Turn the front wall into a stiffening flange. Instead of a flat 20 mm lip we bend or machine the top of the front wall at a right angle, which is roughly three times stiffer in bending than a flat panel of the same thickness." },
+      { "q": "Can you add dividers to a storage tray?", "a": "Yes, either fixed compartments cut and bonded in place, or removable dividers that slide in slots in the base. Fixed is cheaper and tidier; removable lets you change the layout as the contents change." },
+      { "q": "Will acrylic storage trays yellow in a sunny room?", "a": "Acrylic yellows under sustained ultraviolet exposure, and it happens unevenly, so a tray near a window can look discolored in a way a fabric-lined box would not. For storage in a sunny spot, a tinted or mirrored sheet is less noticeable." },
+      { "q": "Can these trays be made in a frosted finish?", "a": "Yes, and frosted is often the more practical choice for storage because the contents stay visible without showing every fingerprint. We can also tint the sheet, though the color is limited to what the sheet supplier offers." }
+    ]
+  },
+  "acrylic-service-tray": {
+    "intro": "A service tray has to survive being carried at arm's length through a corridor while full. That is a different problem from a display tray, and it is where the specification that matters is the handle, the rim and the base deflection rather than the finish.\n\nThe handle is the first conversation. A tray with a lip all the way round needs a cut-out or a formed grip so it can be held one-handed without the thumb sliding off the edge. A tray carrying hot drinks needs a deeper rim, and a tray carrying glassware needs a wider base so the glasses do not tip. Some hotels specify a tray that folds or nests; others specify a rigid one that reads as part of the room service standard.\n\nOn weight, a typical room service load is a carafe of water, two glasses, a plate and a cover, which is a few kilograms over a 450 by 350 mm area. That is well within what acrylic can do structurally, but a thin panel will flex visibly as it is carried, and it will look like it. We build service trays with a thicker base and a turned-down front edge for that reason.",
+    "customization": [
+      { "title": "Handle design", "desc": "Cut-out side grip, a formed handle bar, or a raised end lip for two-handed carrying." },
+      { "title": "Rim height", "desc": "Flat edge, a 15 mm lip for drinks and small dishes, or a 30 mm rim for a covered plate or a carafe." },
+      { "title": "Base construction", "desc": "Turned-down front edge, a stiffening flange, or a 5 mm base for a rigid feel under load." },
+      { "title": "Non-slip surface", "desc": "Recessed panel or bonded non-slip strip so plates and glasses stay put while the tray is carried." },
+      { "title": "Branding", "desc": "Engraved property name on the handle area, a printed rim graphic, or a slot for an order card." }
+    ],
+    "limits": [
+      { "title": "Carrying load", "detail": "A few kilograms of crockery and a carafe is normal and works well. A tray carrying a hot metal dish pan is a different case, because the heat transfers straight into the panel and it will bow locally." },
+      { "title": "Visible flex", "detail": "A 3 mm base spanning 450 mm deflects enough to be seen under a full load, and it makes the tray feel cheap in the hand. We use 5 mm and a turned-down front edge for anything carried in public." },
+      { "title": "Drop impact", "detail": "Acrylic edges chip on a hard landing rather than denting. A chipped corner on a room service tray is visible to guests, so these are usually replaced rather than repaired." }
+    ],
+    "applications": [
+      "Room service delivery of meals and drinks to a guest room",
+      "Afternoon tea service in a hotel lounge",
+      "Catering tray for canapes at a private function",
+      "Bar and lounge drink service on a standing round",
+      "Amenity and refreshment delivery to a serviced apartment"
+    ],
+    "faqs": [
+      { "q": "How do you make a service tray comfortable to carry one-handed?", "a": "We cut a finger slot or form a handle that leaves the thumb on a defined grip, and we thicken the area around the handle so it does not flex under load. A tray with a lip all the way round and no grip has to be carried with two hands, which is awkward on a corridor." },
+      { "q": "Can an acrylic service tray carry hot drinks?", "a": "A room temperature carafe and a hot cup are fine. A tray sitting directly on a hot metal dish pan is not, because the heat goes straight into the sheet and creates a local bow. Use a separate heat-resistant carrier for hot pans." },
+      { "q": "Will glasses tip over as the tray is walked?", "a": "Not if the base is flat and not too flexible, which is another reason we use 5 mm and a stiffening flange on larger trays. A recessed base panel also helps, because it locates the base of a glass instead of letting it sit on a moving surface." },
+      { "q": "What size should a room service tray be?", "a": "450 by 350 mm covers a covered plate, a carafe and two glasses, which is the standard service load. For a full breakfast with coffee pot and toast rack, 500 by 380 mm or larger is needed. Send the items and we size to them." },
+      { "q": "Do service trays need to be stackable for storage?", "a": "Only if they will be stored between covers. Nesting requires a rim profile that lets one tray sit inside the next, which is a different geometry from a flat-lip tray. Many operators prefer a rigid flat tray and store them on a shelf instead." }
+    ]
+  },
+  "acrylic-display-tray": {
+    "intro": "A display tray in this sense is a shallow angled platform for small objects that need to be seen from a standing position, not a storage tray and not a jewelry tray. Watches, small electronics, sunglasses, collectible figures and packaged accessories all end up on one, and the shared requirement is that the product sits facing the customer rather than lying flat on the counter.\n\nThe angle is the design. Laid flat, a watch face points at the ceiling. On a tray with a shallow back panel raked back about 15 to 25 degrees, the face tips toward the eye line of somebody standing at the counter. That is usually all that is needed, and it is far cheaper and more robust than a stepped riser.\n\nThe second decision is how the objects are held. Small pieces need a stop at the front edge so they do not slide off the rake, and if the pieces are cylindrical, a shaped recess is better than a flat ramp. Everything is held on a plate that also happens to look good empty, which is what sells the display in a showroom with no stock on it.",
+    "customization": [
+      { "title": "Rake angle", "desc": "Adjustable tilt from 10 to 30 degrees, set so the product faces a standing customer rather than the ceiling." },
+      { "title": "Retention", "desc": "A front lip, a shaped recess for round pieces, or a low-friction surface for objects that are handled often." },
+      { "title": "Base and stand", "desc": "Flat base, angled integral riser, or a separate stand that holds a flat plate at the required angle." },
+      { "title": "Size", "desc": "Single item platform, a multi-item strip, or a stepped tray carrying a whole product family." },
+      { "title": "Graphic", "desc": "Printed product artwork or branding on the angled face, printed on the reverse of the panel." }
+    ],
+    "limits": [
+      { "title": "Angle versus stability", "detail": "The steeper the rake, the more the product wants to slide, so a 25 degree tray needs a real lip or recess. Above about 30 degrees a watch or a phone on the surface becomes hard to pick up without touching the display." },
+      { "title": "Small pieces and vibration", "detail": "Very small items such as earrings or loose rings need a shaped recess. On a smooth angled surface they will find their way to the low corner during handling." },
+      { "title": "Glass front cover", "detail": "A cover sheet over the angled face has to be clear and thin, and it will scratch if cleaned with anything abrasive. The scratches appear under showroom lighting directly above the display." }
+    ],
+    "applications": [
+      "Watch presentation on a retail counter",
+      "Small electronics and accessory display at a trade show",
+      "Sunglass and packaged goods display in an eyewear showroom",
+      "Collectible figure display on a plinth",
+      "Product photography platform for a small studio"
+    ],
+    "faqs": [
+      { "q": "What tilt angle should a display tray use?", "a": "Between 15 and 25 degrees for most counter displays. That is enough to tip a watch face or a label toward someone standing at the counter, without making the product awkward to pick up. Steeper angles need a proper front lip." },
+      { "q": "How do small objects stay on the angled surface?", "a": "Either a front lip of around 6 to 10 mm or a recess shaped to the product. A shaped recess works best for round items like watches and sunglasses, because it holds the piece in one place rather than letting it slide along the rake." },
+      { "q": "Can the display tray have a clear cover over the angled face?", "a": "Yes. We fit a thin clear sheet over the face so the product stays clean. It needs careful handling because scratches on a cover directly above a product are very visible under showroom lighting." },
+      { "q": "Do you make these in frosted or mirrored acrylic?", "a": "Yes. Frosted is easier to keep clean and does not distract from the product. A mirrored base doubles the light and can make small objects look larger, which works well for watches and costume jewelry." },
+      { "q": "Can one tray display a whole product range?", "a": "Yes, by stepping it. The same piece can be cut as a stepped tray with three or four levels, each one raised so the row behind is visible over the row in front. It uses more material than a single angled plate, so it is worth pricing both." }
+    ]
+  },
+  "acrylic-bookshelf": {
+    "intro": "An acrylic bookshelf has to hold books, and books are heavy, dense and arranged with their spines out. That combination is harder than it looks. A single span of shelf carrying a row of hardbacks will visibly bow in the middle unless the sheet is thick enough or the span is short enough, and a bow in a shelf looks like a defect even when it is structurally fine.\n\nThe engineering answer is usually a thicker panel, a turned-down front edge that turns the sheet into a channel section, or a center support that splits the span in two. For a low unit that sits on a desk or a credenza, a single panel with a flanged edge is often enough. For a tall floor-standing run, the deflection accumulates over several shelves and the side panels need to be properly braced rather than simply glued.\n\nThere is also the fixing question. A tall clear bookshelf on a hard floor is a tipping risk in a way that a painted wooden bookcase is not, because it has no weight low down and no opaque mass to read as stable. Most of the units we build for a client are anchored to the wall, and we would put that in the specification from the start rather than after a unit tips.",
+    "customization": [
+      { "title": "Shelf span and support", "desc": "Thicker panel, a turned-down front edge, or a center support post to halve the span on wider shelves." },
+      { "title": "Number of tiers", "desc": "From a two-tier desktop riser to a five- or six-tier floor unit, with the height set by the books it carries." },
+      { "title": "Side panel style", "desc": "Full gable sides, a narrow strut frame, or open ends with a rear cross rail for a lighter look." },
+      { "title": "Anchoring", "desc": "Wall fixing holes for tall units, a flat base with non-slip feet, or both, so the run cannot tip." },
+      { "title": "Finish", "desc": "Polished clear, frosted, tinted or mirrored panels, with optional edge lighting channel machined into the shelf." }
+    ],
+    "limits": [
+      { "title": "Shelf deflection", "detail": "A 3 mm panel spanning 600 mm will bow noticeably under a row of hardbacks. We use 5 mm or 6 mm, add a turned-down front edge, or split the span with a support. No amount of polishing will take a permanent bow out of a loaded panel." },
+      { "title": "Tall units and tipping", "detail": "A tall clear run has little weight low down and can be tipped by a pet or a child. Anything over roughly 1.2 m tall should be anchored to the wall, and we can drill the fixings to your wall specification." },
+      { "title": "Heat and sun", "detail": "A bookshelf near a window or a radiator can bow the panels and yellow the sheet unevenly. UV exposure causes yellowing that cannot be reversed, and local heat causes a bow that stays." }
+    ],
+    "applications": [
+      "Desktop and monitor riser in a home office",
+      "Book and magazine display in a studio reception area",
+      "Floor-standing run in a modern office fit-out",
+      "Reading display shelf in a library or bookshop",
+      "color sample and swatch library in a design studio"
+    ],
+    "faqs": [
+      { "q": "Will an acrylic bookshelf sag under a row of books?", "a": "It will if it is built as a flat thin panel over a long span, which is the usual complaint with cheap acrylic shelving. We use 5 mm or 6 mm sheet, add a turned-down front edge to turn the panel into a channel, or split the span with a center support for wider runs." },
+      { "q": "How tall can an acrylic bookshelf be before it needs anchoring?", "a": "There is no single figure, because it depends on the depth of the base and the panel thickness, but a run over roughly 1.2 m is usually worth anchoring. We drill the fixings to your wall specification, and we need to know the wall type before cutting." },
+      { "q": "What size shelf do I need for hardback books?", "a": "Standard hardbacks are around 230 mm deep and 150 mm tall, so a shelf 250 to 280 mm deep holds them with a small overhang. Allow more if you are storing books with the covers facing out, and remember the load goes up sharply with larger formats." },
+      { "q": "Can I add LED lighting to the shelves?", "a": "Yes. We machine a channel into the underside of a shelf so an LED strip sits behind the light rather than in view, with the cable run hidden in the side panel. You supply the strip and driver, we supply the channel geometry and the cable exit." },
+      { "q": "Can a clear bookshelf yellow over time?", "a": "Acrylic yellows under sustained ultraviolet exposure, and the effect is uneven, so a shelf near a window discolors at the window end first. It is not a defect in the sheet and it cannot be reversed. Positioning away from direct sun is the only real prevention." }
+    ]
+  }
+}

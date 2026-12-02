@@ -1,4 +1,5 @@
 import type { Product } from "@/lib/types";
+import { getProductContent } from "@/lib/product-content";
 
 const CATEGORY_LABELS: Record<string, string> = {
   "acrylic-displays": "Acrylic Displays",
@@ -16,8 +17,10 @@ export default function ProductSEOIntro({ product }: { product: Product }) {
   const catLabel = CATEGORY_LABELS[product.category] || product.category;
   const material = product.specs.find(s => s.label.toLowerCase().includes("material"))?.value || "acrylic";
 
-  // Use longDescription as the core SEO content; fall back to a short summary
-  const longDesc = product.longDescription?.trim();
+  // Hand-written copy wins; the database long_description is the fallback;
+  // the old hard-coded paragraph is the last resort. See src/lib/product-content.ts.
+  const contentIntro = getProductContent(product.slug)?.intro?.trim();
+  const longDesc = contentIntro || product.longDescription?.trim();
 
   return (
     <section className="mt-16 max-w-3xl" aria-labelledby="seo-intro">

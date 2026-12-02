@@ -16,7 +16,11 @@
 # next.js
 /.next/
 /.next-build/
+/.next-geo/
 /out/
+
+# local scratch (audit output, briefs, build logs)
+/.tmp/
 
 # production
 /build

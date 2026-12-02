@@ -1898,3 +1898,152 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
 | `npx tsc --noEmit` | ✅ 通过 |
 | `NEXT_DIST_DIR=.next-build npm run build` | ✅ 通过 |
 | 分类页 / 详情页本地渲染 | ✅ 200，class 全部为 `aspect-square` + `object-contain` |
+
+---
+
+## 2026-12-02 — 第四批 GEO 优化 · 第 3 批（105 产品页去模板化 + 19 个错位产品数据修正）
+
+**类型**：页面正文 + 结构化数据 + 线上数据修正
+**影响页面**：`/en/products/{slug}` 全部 **114 个在售产品页**
+**执行状态**：✅ 代码已提交（未推送）；✅ **线上产品数据已修正并核验**
+**动机**：用户本轮点名「先完成第 1 条 105 产品页去模板化」。
+动手前先量了一遍重复率，发现问题比预想的严重，因此本批含一个前置的数据修复。
+
+---
+
+### 0. 先量基线：重复率到底有多高
+
+新增 `scripts/check-product-duplication.mjs` —— 抓全部产品页，把可见正文切成
+8 词 shingle，算两两 Jaccard 相似度，再算「每个页面里有多少比例的 shingle
+同时出现在半数以上页面上」（即样板率）。
+
+**改前基线（本地 production build）**：
+
+| 指标 | 改前 |
+|---|---|
+| 每页可见词数 | 中位 1946 |
+| 两两相似度中位 | **0.70** |
+| 两两相似度最高 | **1.00** |
+| 样板率中位 | **83%** |
+| 样板率最高 | 85% |
+
+1.00 那一对是 `/en/products/acrylic-storage-box` 与 `/en/products/lockable-box`
+—— 两个 URL 渲染出**完全相同**的页面（后者本该 301 掉）。
+
+产品页的重复有 6 层：
+
+| 层 | 改前状态 |
+|---|---|
+| SEO 长文 | 句式骨架逐字相同，只有名词/形容词轮换 |
+| FAQ 8 条 | **6 条逐字相同** |
+| 定制选项 8 条 | **逐字相同** |
+| 适用与限制 4 条 | **逐字相同**（applications 还是 5 条通用回退，库里全空） |
+| 下单指引 / 合规 / Why Choose Us / 制造流程 | **逐字相同** |
+| 规格表 | 81 种组合 / 115 产品 |
+
+### 1. 前置修复：19 个产品的标题/H1/正文写的是另一个产品（线上已改）
+
+排查过程中发现一个比模板化更严重的问题：
+`SEO-Management/batch3-products.sql`（2026-11-28 写好，含逐行理由与人工复核记录）
+**从未被执行过**，线上 `products` 表还是原始导入的数据。而原始导入把
+name / description / long_description 写到了**错误的行**上：
+
+| URL | 改前的 H1 | 改后 |
+|---|---|---|
+| `/en/products/menu-holder` | Acrylic Tissue Box（纸巾盒） | Custom Acrylic Menu Holder |
+| `/en/products/logo-sign` | Acrylic Coin Display Box（硬币盒） | Custom Acrylic Logo Sign |
+| `/en/products/donation-box` | Acrylic Product Display Case | Custom Acrylic Donation Box |
+| `/en/products/counter-display` | Acrylic Industrial Products | Custom Acrylic Counter Display |
+| `/en/products/brochure-holder` | Acrylic Display Rack for Electronic Devices | Acrylic Brochure Holder |
+| `/en/products/display-riser` | Acrylic Wine Cabinet | Acrylic Display Riser |
+
+共 **19 个产品的整页内容属于别的产品**，另有 13 个的 category 也错位。
+URL 说菜单架、整页讲纸巾盒 —— 这类页面既拿不到「菜单架」的词，也拿不到
+「纸巾盒」的词。
+
+**处理方式**（用户已确认「我通过 admin API 应用」）：
+新增 `scripts/apply-batch3-product-data.mjs`，解析那份 SQL 的逐条修正，
+经站点自己的 admin API 写入（按行 slug upsert，不动其它列）。
+
+- **102 行**已修正：28 个 name、102 个 description、17 个 category。
+  description 全部重写为 110–160 字符、句式分组、非模板拼接（脚本原本就写好的）。
+- 线上已核验：menu-holder / logo-sign / brochure-holder / wall-sign /
+  display-riser / donation-box / counter-display 的 `<title>` 与
+  `meta description` 均已正确。
+- **仍需用户执行 SQL 的 2 行**（admin API 改不了 slug）：
+  - `products.slug = '1'` → `'acrylic-shoe-box'`（batch3 SQL 阶段 0.2）
+  - `acrylic-&-wood-trophy` 的 `&` 脏 slug（§5.1 禁止 `&`），
+    需要改名 + 配 301，且要进 sitemap 过滤规则
+
+### 2. 114 个产品页的去模板化（代码侧）
+
+**内容模型**：新增 `src/lib/product-content.ts` + `src/data/product-content/*.json`
+（11 个分类文件）。每个产品一份手写内容：
+
+| 字段 | 内容 | 改前 |
+|---|---|---|
+| `intro` | 150–250 词，2–4 段，**每页的切入角度都不同** | 库里的 long_description（句式骨架雷同） |
+| `faqs` | **5 条产品专属**（公差/材料/尺寸/承重/清洁/安装/常见错误） | 8 条里 6 条逐字相同 |
+| `customization` | 4–6 条**该产品真正可变的东西** | 8 条固定（Size/Shape/Color/Logo…） |
+| `limits` | 2–4 条**该产品的真实边界** | 4 条固定通用限制 |
+| `applications` | 3–5 条该产品的真实终端场景 | 库里全空 → 5 条通用回退 |
+
+**合并优先级**：`src/data/product-content/` > 库里 `long_description` > 旧硬编码模板。
+所以后台改描述不会把手写段落弄丢，缺条目也只是退化到可读，不会渲染空白。
+
+**公司事实与产品内容分开**：MOQ / 交期 / 打样这 3 条是**工厂属性而不是产品属性**，
+买家在 105 个页面问同一个问题就该得到同一个真实答案 —— 这 3 条由
+`SUPPLY_POLICY` 统一提供，**不再手写**。产品专属 5 条才是每个页面自己的。
+
+**未动的**（用户决定保留）：`Why Choose Max Custom Acrylics`（8 块）、
+`Our Manufacturing Process`（7 步）、`How to Order`、`Quality & Compliance`。
+
+### 3. 改后测量
+
+| 指标 | 改前 | 改后 |
+|---|---|---|
+| 每页可见词数（中位） | 1946 | 2422 |
+| 两两相似度中位 | 0.702 | **0.442** |
+| 两两相似度最高 | 1.000 | **0.515** |
+| 样板率中位 | 82.9% | **61.1%** |
+| 样板率最高 | 85.4% | **63.8%** |
+
+> 「两两相似度最高 1.000」那一对是 `/en/products/acrylic-storage-box` 与
+> `/en/products/lockable-box` —— 后者是 301，fetch 默认跟随后被算成同一个页面。
+> 度量脚本已改为 `redirect: "manual"` 并跳过 3xx，所以改后数字不再含这个假阳性。
+
+**逐段归因**（新增能力：直接定位重复在哪一块）
+
+| 板块 | 共享比例 | 说明 |
+|---|---|---|
+| Why Choose Max Custom Acrylics | 100% | 用户决定保留 |
+| Our Manufacturing Process | 100% | 用户决定保留 |
+| How to Order | 99% | 4 步通用流程 |
+| Customization Options | 39% | 只剩段落引言和结尾句，8 块磁贴已是产品专属 |
+| Frequently Asked Questions | 35% | 只剩 3 条公司事实问答 |
+
+**剩下的 61% 全部落在用户选择保留的三块公司级内容 + 3 条公司事实问答上**，
+产品正文（长文 / 定制选项 / 限制 / 应用场景 / 5 条专属 FAQ）已经基本唯一。
+若将来要继续往下压，把那三块从产品页移到首页/能力页即可。
+
+### 4. 工具
+
+| 脚本 | 作用 |
+|---|---|
+| `scripts/check-product-duplication.mjs` | 量重复率：两两相似度 + 样板率 + 逐段归因。可对任意 base URL 跑 |
+| `scripts/check-product-content.mjs` | 校验 114 份内容：结构、字数区间、**开头重复 / FAQ 问题重复 / intro 近似**（6 词 shingle Jaccard > 0.25） |
+| `scripts/apply-batch3-product-data.mjs` | 应用 pending 的产品数据修正（dry-run 默认，`--apply` 才写） |
+| `scripts/parse-batch3-products.mjs` | 把 batch3-products.sql 解析成 slug → 字段映射 |
+| `scripts/make-product-briefs.mjs` | 生成分类写作 brief |
+
+### 5. 内容写作的自我约束（写进 brief 并逐条校验）
+
+- 不得编造认证（只允许 ISO 9001:2015 + 「特定牌号的材料文件可按需提供」）
+- 不得编造性能数字（公差 / 承重 / 尺寸一律「典型值」或「按图纸报价后确认」）
+- 不得编造客户名、案例、专利
+- 禁用词：premium / perfect / high quality / superior / exceptional /
+  state-of-the-art / world-class / top-notch / unparalleled
+- 美国拼写（扫描发现 6 处 centre → 已改 6 处）
+- 不写「不是 X，而是 Y」这类 AI 腔
+
+最终扫描：**违禁词 0、英式拼写 0、内容里无链接**。

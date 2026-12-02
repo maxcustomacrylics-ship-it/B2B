@@ -1,4 +1,5 @@
 import type { Product } from "@/lib/types";
+import { getProductContent } from "@/lib/product-content";
 
 /**
  * "Applications & Limitations".
@@ -7,6 +8,10 @@ import type { Product } from "@/lib/types";
  * does the opposite: it reads as engineering competence, and it filters out
  * enquiries that could never have produced a good order. The material
  * limitations below are properties of PMMA itself, not of this factory.
+ *
+ * These four are facts about acrylic that hold on every product page, so they
+ * stay as the floor. The product-specific limits written in
+ * `src/data/product-content/` are prepended to them.
  */
 const LIMITATIONS = [
   {
@@ -32,17 +37,25 @@ const LIMITATIONS = [
 ];
 
 export default function ProductApplications({ product }: { product: Product }) {
+  const content = getProductContent(product.slug);
+
   // Applications come from the product record when present; the fallback list
   // covers the common end uses for acrylic display products.
   const applications = product.applications?.length
     ? product.applications
-    : [
-        "Retail & boutique merchandising",
-        "Trade show & exhibition displays",
-        "Museum & gallery presentation",
-        "Office & corporate branding",
-        "Hospitality & retail environments",
-      ];
+    : content?.applications?.length
+      ? content.applications
+      : [
+          "Retail & boutique merchandising",
+          "Trade show & exhibition displays",
+          "Museum & gallery presentation",
+          "Office & corporate branding",
+          "Hospitality & retail environments",
+        ];
+
+  // Product-specific limits first — they are what a buyer of *this* product
+  // needs to know — then the four facts that hold for all acrylic.
+  const limitations = [...(content?.limits ?? []), ...LIMITATIONS];
 
   return (
     <section className="mt-16" aria-labelledby="applications-heading">
@@ -81,7 +94,7 @@ export default function ProductApplications({ product }: { product: Product }) {
             Worth knowing before you order
           </h3>
           <dl className="space-y-3">
-            {LIMITATIONS.map((l) => (
+            {limitations.map((l) => (
               <div key={l.title}>
                 <dt className="text-sm font-medium text-[#0F2744]">{l.title}</dt>
                 <dd className="mt-0.5 text-xs leading-relaxed text-gray-600">

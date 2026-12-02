@@ -1,0 +1,394 @@
+{
+  "acrylic-jewelry-display-stand": {
+    "intro": "A jewelry display stand is a small clear acrylic platform that keeps rings, earrings and necklaces visible while they sit on a counter or inside a case. The buyer is usually a jeweler ordering a mixed set for one counter, so the question is rarely size but how each piece is held: a ring sits in a slot, a stud earring hangs from a card, a necklace drapes from a post or a bust.\n\nBecause the same stand often carries several categories of stock, we build them as separate pieces that share a footprint rather than one unit with every possible attachment. A stepped riser, a flat base with drilled holes, an earring card holder, a necklace T-bar and a curved finger shelf can be combined under one quote and share the same footprint.\n\nThe material decision is about weight and wear as much as looks. Cast PMMA gives the polished edges that make a jewelry tray read as a jewelry tray, and it machines to a tight slot tolerance more easily than extruded sheet. Send us the piece types you sell, the counter space you have, and whether the stand has to travel between cases.",
+    "customization": [
+      { "title": "Holder types", "desc": "Ring slots, earring card tabs, necklace T-bars, finger rolls and upright risers, laid out on one shared footprint." },
+      { "title": "Base footprint", "desc": "Sized to your counter or case shelf, with a flat base or a soft-grip underside so it does not slide." },
+      { "title": "Sheet thickness", "desc": "2–5 mm for guide panels, 5–8 mm where a ring slot or a post has to hold its shape under load." },
+      { "title": "Edge finish", "desc": "Diamond-polished edges on visible faces, or a flame-polished alternative where the piece is handled a lot." },
+      { "title": "Logo or price card", "desc": "Laser-engraved logo on the base panel, or a printed insert card that slots in for prices." }
+    ],
+    "limits": [
+      { "title": "One necklace per post", "detail": "A neck post is sized to carry a single necklace. Several strands on one post will tip the base, so add posts or widen the foot instead." },
+      { "title": "Slot width", "detail": "Ring slots are cut for bands up to about 3 mm thick. Cuff bangles and watches need a separate well or a wider slot cut to size." },
+      { "title": "Chemical exposure", "detail": "Acrylic is damaged by alcohol and solvent cleaners. Keep perfume and nail polish remover off the surface and wipe with a damp cloth." }
+    ],
+    "applications": [
+      "Counter presentation of rings, studs and pendants in a jewelry store",
+      "Travel case trays for market traders and jewelry sales reps",
+      "Window display of a single collection during a launch",
+      "Photo and catalog shoots of small jewelry pieces"
+    ],
+    "faqs": [
+      { "q": "Can one stand hold rings and necklaces together?", "a": "Yes. We often build a single footprint with a flat ring field at the front and a stepped riser with posts at the back. The posts take one necklace each, so tell us how many strands you want on show and we set the spacing and post positions." },
+      { "q": "What thickness of acrylic is used for the base?", "a": "5–8 mm for the base so it does not flex under a full tray of stock, and 2–3 mm for panels that only guide or hold a piece. We can quote heavier gauges when the base is small or the stand is cantilevered off a case shelf." },
+      { "q": "Will the polished edges get scratched in transit?", "a": "Every piece ships in an individual polybag and the polished edges are masked with film during handling. For travel cases we can quote a fitted foam insert so the stands do not knock against each other inside the case." },
+      { "q": "Can the stand carry an engraved logo or prices?", "a": "We can laser engrave a logo into the base panel or print an insert card. Engraving is cut into the surface and will not wear off, while printed inserts cost far less to replace when you re-price inventory." },
+      { "q": "How do you stop items sliding off the tilted surface?", "a": "We can quote a suede or soft PVC strip along the front lip, or leave the panel flat if the pieces should not appear tilted to the customer. It depends on how the stock is normally viewed at the counter." }
+    ]
+  },
+  "acrylic-ladder-display-stand,-multi-layer-display-stand": {
+    "intro": "A ladder display stand is a set of flat shelves held apart by side frames so every shelf has its own level, like a small staircase. It is the workhorse of counter merchandising: books, jars, packets and toys all sit on it, and the shopper sees every tier at once instead of only the front row.\n\nThe build is a stepped side profile, usually two identical side pieces with a series of shelves spanning between them. That construction is what decides the useful load. The lower shelves carry the bulk and the upper shelves carry lighter items, so the depth of each shelf and the step rise should follow the goods rather than a standard template.\n\nBecause a ladder stand is usually loaded in public, the side frames are the part that has to be thick enough. The common failure is not a broken part but a bowed lower shelf, so give us the depth and the expected load per tier and we will tell you whether a solid shelf or a lower gauge with a stiffening lip is the right build.",
+    "customization": [
+      { "title": "Tier count and rise", "desc": "From 3 to 8 shelves, with the step height set to the products rather than to a fixed spacing." },
+      { "title": "Shelf depth", "desc": "Standard depths from 60 to 300 mm, or cut to the footprint of the goods on sale." },
+      { "title": "Side frame style", "desc": "Solid stepped panels, cut-out frames to reduce weight, or a flat riser profile for narrow counters." },
+      { "title": "Base", "desc": "Full-width foot for stability, low-profile feet, or a version made to sit over a base cabinet." },
+      { "title": "Shelf signage", "desc": "Printed price strips along the front edge of each shelf, or an engraved header card at the top." }
+    ],
+    "limits": [
+      { "title": "Weight on the lower tiers", "detail": "Thin shelves flex under heavy lines. Tell us the weight per tier and we will step the gauge up or add a folded front lip to stiffen the span." },
+      { "title": "Span between the sides", "detail": "The distance between the side frames sets how much a shelf can bow. Wide spans need a stiffening edge or a center support rather than a plain flat sheet." },
+      { "title": "Upright stability", "detail": "A tall ladder stand needs a wide base or a fixing point. On a narrow counter we can quote a version that is fastened to the surface." }
+    ],
+    "applications": [
+      "Counter merchandising for packaged food and confectionery",
+      "Book and stationery display in gift shops",
+      "Stepped presentation of small household products in department stores",
+      "Trade show counters carrying sample ranges"
+    ],
+    "faqs": [
+      { "q": "How many shelves can a ladder stand carry?", "a": "From 3 up to about 8 tiers. The limit is the footprint and how much load the side frames take, not the shelf count itself. Send us the counter dimensions and we will work out a tier count that suits the space." },
+      { "q": "Will the lower shelves sag under weight?", "a": "They will if the shelf sheet is thin and the span is wide. We set the gauge from the shelf depth, the span between frames and the weight per tier, and add a folded front lip on the lower shelves where the load is heaviest." },
+      { "q": "Is the stand free-standing or does it need fixing?", "a": "Both are possible. A wide-based unit with a low center of gravity stands on its own, while a tall narrow unit is safer fastened to the counter or to a wall rail. Tell us the counter depth and whether site fixing is allowed." },
+      { "q": "Can you print price strips on the shelves?", "a": "Yes. We UV print a strip on the front edge of each shelf, which is cheaper than a separate label holder and cannot detach in the store. Send the artwork as vector files at the finished shelf width." },
+      { "q": "Do ladder stands ship already assembled?", "a": "They normally ship flat or in two parts with a simple screw or slot-together assembly, because a tall assembled unit is expensive to freight and easy to damage in transit. Assembly takes a few minutes with a hex key." }
+    ]
+  },
+  "acrylic-ornament-display-rack": {
+    "intro": "Hanging ornaments need somewhere to hang. An acrylic ornament display rack is a clear frame with rows of hooks or pegs that carries decorative ornaments at eye level, and it does the work of a wall rack without drilling into the wall.\n\nThe decision that matters is the hook. A small wire hook in a drilled acrylic tab holds a light ornament and little else. A thicker hook, or a slot cut into a stepped rail, carries heavier pieces, and the spacing has to clear the ornament's own drop so the shapes are not hidden behind each other.\n\nAcrylic suits this because the rack stays out of the way of the merchandise, and it can be lit from behind to throw the shape of each ornament onto a wall. That backlighting is a decision to make at order time, because the panel has to be cast rather than extruded to stay clear when it is edge-lit.",
+    "customization": [
+      { "title": "Hook type and load", "desc": "Wire hooks, thicker pegs or slot-cut rails, selected against the weight of the ornaments you hang." },
+      { "title": "Row count and spacing", "desc": "Rows of pegs set to clear the drop of the ornament so no shape hides the one behind it." },
+      { "title": "Frame shape", "desc": "Flat wall-hung panel, tabletop easel, or a freestanding floor rack with a base and uprights." },
+      { "title": "Base weight", "desc": "Cast acrylic blocks for small racks, or a steel base plate for large units that need ballast." },
+      { "title": "Lighting provision", "desc": "Edge-lit channel or a rear cutout sized for a standard LED strip and its driver." }
+    ],
+    "limits": [
+      { "title": "Hook load", "detail": "Small drilled acrylic tabs are for light ornaments only. Heavy or glass pieces need a thicker peg or a metal insert, which we can specify." },
+      { "title": "Sheet size", "detail": "PMMA sheet is commonly available from 0.5 mm to about 25 mm, and long panels are made in standard lengths. Very wide racks are built in sections and joined." },
+      { "title": "Heat behind the panel", "detail": "A continuous LED strip behind acrylic creates a hot spot that can distort the panel. Run the strip at a low setting and leave room behind for airflow." }
+    ],
+    "applications": [
+      "Christmas ornament displays in garden centers and craft stores",
+      "Seasonal decoration racks in department store windows",
+      "Collectible ornament merchandising at craft fairs",
+      "Hanging decor display in gift boutiques"
+    ],
+    "faqs": [
+      { "q": "What size ornaments can the rack hold?", "a": "The hook decides that, not the frame. Light ornaments hang on thin wire hooks, while glass or heavier cast pieces need a thicker peg or a steel insert. Tell us the heaviest item you plan to hang and we will size the hooks to it." },
+      { "q": "Can the rack be mounted on a wall without drilling?", "a": "Not reliably. Acrylic is rigid and can crack around a screw hole, so we would rather support it from a tabletop easel frame or a freestanding base. If it has to go on a wall, we can quote a version with a wider fixing strip along the top rail." },
+      { "q": "Will the rack fit under a shelf?", "a": "It can, provided you give us the clearance height. We size the rail and the row spacing to the space so the ornaments hang freely instead of resting on the shelf above them." },
+      { "q": "Can lighting be added to the rack?", "a": "Yes. We can machine a channel into the top or back edge to take an LED strip, which lights the ornaments and throws their shapes onto the wall. The channel is sized for standard strip widths so you can fit your own driver." },
+      { "q": "How do you keep the hooks from bending?", "a": "We use a thicker peg and a wider drilling pattern where the load is higher, and we spread the rows so the weight is not concentrated in one place. Heavier hooks also need a straight edge along the rail rather than a narrow tab." }
+    ]
+  },
+  "transparent-acrylic-inclined-display-rack,-multi-layer-display-rack": {
+    "intro": "A transparent acrylic inclined display rack leans its shelves back so products face upward and toward the shopper. That angle is the reason to choose it: on a flat counter a row of bottles or tubes shows only its front label, while on an inclined shelf every item in the row reads at once and the tilted face keeps things from sliding forward.\n\nEach tier is a separate inclined plane, and the height of one tier sets the clearance for the row behind it. This is where the geometry has to be worked out properly, because a tier that sits too low hides the shelf above and a tier that sits too high leaves a gap the eye skips over.\n\nBeing transparent does more work here than on most products. With clear tiers the shopper sees straight through to the merchandise behind the rack, so the unit reads as a shallow wall of products. That is the point on a small counter where wall space is already taken.",
+    "customization": [
+      { "title": "Shelf angle", "desc": "Fixed inclined tiers or adjustable tilt brackets; the angle decides what the shopper can actually read." },
+      { "title": "Tier count and clearance", "desc": "Each tier sized so the row in front does not hide the row behind it." },
+      { "title": "Shelf length", "desc": "Cut to the counter run, built in sections with hidden joins when the length is long." },
+      { "title": "Front retaining lip", "desc": "A low lip or printed strip that stops items sliding off the incline during service." },
+      { "title": "Back support", "desc": "Flat back panel for leaning against a wall, or a triangular side frame for freestanding use." }
+    ],
+    "limits": [
+      { "title": "Row visibility", "detail": "The row in front blocks the row behind if the tier clearance is too small. Send us the product height and we will set the step spacing accordingly." },
+      { "title": "Load on an inclined panel", "detail": "A slope concentrates load at the lower edge of the shelf, so heavy bottles need thicker sheet or a supported rear edge to keep the panel flat." },
+      { "title": "Sliding items", "detail": "Smooth sloped surfaces let cylindrical items roll off. A front lip or a rubber strip along the face is worth specifying when you show bottles or tins." }
+    ],
+    "applications": [
+      "Angled display of bottles and jars on a beauty counter",
+      "Slanted presentation of packaged food in a deli counter",
+      "Retail display of small hardware and electronics accessories",
+      "Countertop presentation of promotional samples"
+    ],
+    "faqs": [
+      { "q": "What angle should the shelves be set at?", "a": "Commonly between 30 and 45 degrees, and the right figure depends on the product height and how far back the shopper stands. A low product on a steep incline is unreadable, and a tall product on a shallow incline stands up and hides the row behind." },
+      { "q": "Will items slide off an inclined shelf?", "a": "Round items will on a smooth face. We add a small front lip or a rubber strip along the shelf, which also stops labels catching on the edge as products are pulled off. Worth specifying if you show bottles." },
+      { "q": "Can the rack stand free of the wall?", "a": "Yes, with a triangular side frame at each end that takes the leaning load and gives a flat footprint on the counter. Against a wall, a flat back panel version is lighter and cheaper." },
+      { "q": "How many tiers fit into a given counter depth?", "a": "Each tier needs its shelf depth plus the clearance for the row behind it, so a shallow counter fits fewer tiers. Send the counter depth and we will draw the tier spacing to scale before quoting." },
+      { "q": "Is clear acrylic the right choice for an angled display?", "a": "It is usually the choice because the shopper sees the products behind the rack, which makes the counter look deeper. If you want the rack itself to disappear, a frosted back panel with clear shelves is a good compromise." }
+    ]
+  },
+  "boxed-product-acrylic-display-rack": {
+    "intro": "Boxed goods are the easiest thing to display and the easiest to display badly. A carton is a flat rectangle, so a rack of boxes presents its own edges unless the shelves are stepped or angled, and a wall of identical clear shelves can hide the packaging artwork the buyer is supposed to be looking at.\n\nA rack built for boxed product is usually a stepped unit. Each shelf sits slightly behind and above the one in front, so the front face of every carton is visible and the shelf-edge labels stay readable. Some units are built the other way, as shallow inclined shelves that show the top panel of the box, which works when the artwork is on the lid.\n\nThe size that matters is the box. Get the width, height and depth of the actual carton, including how much of it is open or on display, and the shelf geometry follows from those numbers.",
+    "customization": [
+      { "title": "Shelf geometry", "desc": "Stepped shelves for front-facing cartons, or shallow inclined shelves that show the lid artwork." },
+      { "title": "Shelf pitch", "desc": "Set from the carton height so each box is fully visible and none is hidden by the one in front." },
+      { "title": "Divider option", "desc": "Thin dividers between shelves or compartments for ranges that mix several box sizes." },
+      { "title": "Base and stability", "desc": "Full-width base, rubber feet, or a version built to sit over an existing gondola fixture." },
+      { "title": "Shelf edge labels", "desc": "Printed price and product strips along the front edge of each shelf." }
+    ],
+    "limits": [
+      { "title": "Mixed box heights", "detail": "A flat shelf only shows one row of cartons. A mixed range needs a stepped pitch, otherwise the taller boxes hide the shorter ones and the range reads as a wall of edges." },
+      { "title": "Weight on the lower shelves", "detail": "Full cartons are heavy and a thin shelf over a long span will bow. Give us the weight of a loaded carton and we will raise the gauge on the lower tiers." },
+      { "title": "Fixture fit", "detail": "A rack made for a standard gondola assumes that gondola's shelf pitch and depth. Check the existing fixture dimensions before ordering." }
+    ],
+    "applications": [
+      "Stepped display of packaged food at the end of a grocery aisle",
+      "Counter display of boxed cosmetics and gift sets",
+      "Retail display of small boxed electronics accessories",
+      "Stocking shelves in a craft and hobby store"
+    ],
+    "faqs": [
+      { "q": "Should the shelves be stepped or flat?", "a": "Stepped if the front face of the carton carries the message, which is the case for most packaged food. Flat or gently inclined if the artwork is on the top panel of the box. A flat shelf shows only the front row." },
+      { "q": "How do you work out the shelf spacing?", "a": "From the carton height plus the thickness of the shelf. Send us the finished dimensions of the box and we will set the pitch so each carton sits clear of the one in front of it." },
+      { "q": "Can the rack hold heavy boxes?", "a": "Yes, but the sheet gauge has to rise with the weight. A loaded carton sitting on a 3 mm shelf across a long span will bow, so we quote the lower tiers in thicker sheet once we know the carton weight." },
+      { "q": "Will this fit our existing gondola shelving?", "a": "Send the shelf dimensions and we will cut to them. Many units are made as a stepped insert for a standard gondola bay, where the depth has to match the gondola rather than the product." },
+      { "q": "Can we print the price along the shelf edge?", "a": "Yes. A printed strip on the front edge of each shelf costs less than a label holder and will not detach in the store. Send the artwork as vector files and we will lay it out to the finished shelf width." }
+    ]
+  },
+  "cake-acrylic-display-stand": {
+    "intro": "A cake display stand made in acrylic is a flat disc on a riser, and it exists for two reasons: to lift the cake so the underside and lower decoration are visible, and to keep the box lid from touching the frosting. On a bakery counter that sells whole cakes by the slice, it also shows a finished cake without a box sitting on top of it.\n\nThe dimensions are decided by the cake. A 12 inch cake on a 16 inch stand leaves a two inch margin, which is enough for a florist's flowers or a chocolate plaque. A stand that is much too large leaves the cake floating in the middle of it, and one that is too small means the overhang catches the box lid on the way down.\n\nMaterial choice here is about heat and cleaning rather than optics. Acrylic wipes down easily and does not absorb odors from buttercream, but it must not sit on a warm surface and it scratches if cleaned with alcohol.",
+    "customization": [
+      { "title": "Diameter", "desc": "Sized to the cake with a margin, from about 8 to 20 inches, or cut as a rectangle to fit a tray." },
+      { "title": "Riser height", "desc": "From 10 to 150 mm. A tall riser shows the underside of the cake, a low one gives a sturdier platform." },
+      { "title": "Edge profile", "desc": "Polished disc edge, a raised rim that catches condensation, or a flat edge with a drip groove." },
+      { "title": "Base treatment", "desc": "Non-slip underside, or a weighted base where the stand has to be carried around the counter." },
+      { "title": "Decoration", "desc": "Engraved wording, printed branding on the underside, or a recess that takes a message plaque." }
+    ],
+    "limits": [
+      { "title": "Heat", "detail": "Acrylic has a deflection temperature near 100 °C and will distort well below that next to an oven or a heat lamp. Do not park the stand in a warm display case." },
+      { "title": "Cleaning", "detail": "Use a damp cloth and mild detergent. Alcohol, ammonia cleaners and cake-degreasing sprays will haze the polished surface and it will not recover from that." },
+      { "title": "Tipping", "detail": "A tall riser on a large disc will topple when loaded and nudged. A weighted base or a lower riser fixes it." }
+    ],
+    "applications": [
+      "Displaying whole cakes inside a bakery display case",
+      "Presenting cut cakes on a counter for sale by the slice",
+      "Elevating wedding and event cakes for photography",
+      "Serving cake on a tiered table at a reception"
+    ],
+    "faqs": [
+      { "q": "What size stand should I buy for a cake?", "a": "Measure the cake and add a margin. A 12 inch cake usually sits on a 16 inch stand, which leaves room for a plaque or flowers without the cake looking small on it. Send us the cake diameter and the plate or box it has to fit inside." },
+      { "q": "How tall should the riser be?", "a": "Risers of 30 to 60 mm give a stable platform that is easy to lift and to slide into a display case. Taller risers of 100 mm and above are for showing the underside of a cake or for photography, and they need a weighted base." },
+      { "q": "Will the stand fit inside my display case?", "a": "Usually, if you give us the internal dimensions of the case and the height available above the shelf. Cases with a sloped front need the stand diameter checked against the opening, not only against the case depth." },
+      { "q": "Can the stand go in a dishwasher?", "a": "No. Acrylic is not suited to dishwasher heat or to the detergent, and a washed stand comes out hazed and scratched. Wipe it by hand with a damp cloth and mild detergent after each use." },
+      { "q": "Can we engrave a message on the stand?", "a": "We can engrave the top surface, but engraved areas should not touch cake, so it is better placed on the riser face or under the disc. A printed insert beneath the base is an option when the message changes." }
+    ]
+  },
+  "electronic-component-semiconductor-acrylic-magnetic-display-stand": {
+    "intro": "A semiconductor acrylic magnetic display stand pairs a flat clear face with a magnetic backing so that small electronic components are held in place for viewing, photography or inspection. The parts are light and easy to lose or mix up, so the value of the fixture is in fixing the position of each one.\n\nThe build has two parts. The visible part is a clear acrylic plate, usually 3 to 10 mm, with a recess or a shallow pocket that locates each component. The working part is the magnet, a thin sheet or a set of discs bonded to the back face, and it is what actually holds a part against the front.\n\nThe constraint worth planning around is that magnets and electronic components are not always a good combination. A strong field can affect some sensors, magnetically sensitive parts and magnetic storage. For parts that must stay in a bag or on a tray, we can quote the same layout with a friction fit and no magnet at all.",
+    "customization": [
+      { "title": "Magnet type", "desc": "Flexible magnetic sheet, thin neodymium discs, or a no-magnet friction fit for magnetically sensitive parts." },
+      { "title": "Component pockets", "desc": "Routed or drilled pockets sized to the package outline, or open positions on a plain face." },
+      { "title": "Plate size", "desc": "Sized to your parts and to the working space available on the bench or in the cabinet." },
+      { "title": "Layer thickness", "desc": "Total build-up set by the part height so the face sits flat against the magnetic backing." },
+      { "title": "Marking", "desc": "Engraved part numbers, a printed reference chart, or an index grid on the backing plate." }
+    ],
+    "limits": [
+      { "title": "Magnetic interference", "detail": "A strong field can affect magnetically sensitive parts, some sensors and magnetic media. Check with your engineering team before placing the stand near a device." },
+      { "title": "Part retention", "detail": "The magnet holds the part, the pocket only locates it. A part that does not sit flat against the face will drop when the stand is tilted past about 60 degrees." },
+      { "title": "Static", "detail": "Acrylic is an insulator and does not dissipate static. Parts that need static control are best kept in their original packaging." }
+    ],
+    "applications": [
+      "Bench-side inspection of packaged semiconductor devices",
+      "Photographic record of a set of components for documentation",
+      "Component identification board in an electronics workshop",
+      "Transport case for small component samples between sites"
+    ],
+    "faqs": [
+      { "q": "Is a magnetic display safe for semiconductor parts?", "a": "It depends on the part. Magnets affect some sensors, magnetic media and a few magnetically sensitive devices, and we cannot judge that for your device. If the parts are sensitive, we will build the same layout with a friction fit and no magnet." },
+      { "q": "How strong does the magnet need to be?", "a": "Strong enough to hold the part against gravity when the stand is tilted. For parts of a few grams, thin neodymium discs are enough, and heavier parts are held by a magnetic sheet bonded across the back of the plate." },
+      { "q": "Can the parts be removed without touching them?", "a": "That is the point of the pocket layout. Each position is routed or drilled to the outline of the package so a part can be lifted out with a fingertip or tweezers, which cuts handling damage and mislabelling." },
+      { "q": "What plate thickness should I choose?", "a": "The thickness is set by the part height so the face is flush with the magnet behind it. A part 2 mm tall needs only a 3 mm plate to locate it, while deeper parts need a thicker plate or a milled pocket." },
+      { "q": "Can you label the positions?", "a": "Yes. We can engrave part numbers next to each pocket or print a reference chart on a separate acrylic card that fits the same backing, so the chart can be swapped when a new set of parts is logged in." }
+    ]
+  },
+  "acrylic-nail-display": {
+    "intro": "An acrylic nail display is a small transparent fixture that holds nail tips, polish color samples or a set of finished manicures so a customer can see the work before booking it. It has to handle two very different things: loose tips that slide around and cured nail art that must not be touched.\n\nThe common designs are a slotted block where each tip drops into a cut groove and stands upright, and a flat easel that carries mounted samples in a row. Slotted blocks do most of the work because they are simple to produce and easy to re-label, and the groove pitch has to match the width of the tip so it stands up on its own instead of leaning.\n\nThe finish matters for this product in a way it does not for most displays. A frosted face does not show fingerprints, which counts when a customer handles a sample, and a clear face gives the truest read of the polish color against it.",
+    "customization": [
+      { "title": "Sample format", "desc": "Slotted block for loose tips, an easel for mounted samples, or a row of individual swatch holders." },
+      { "title": "Slot pitch", "desc": "Cut to the width of the tip so each one stands upright on its own without leaning." },
+      { "title": "Capacity", "desc": "From a single row for a technician's kit up to multi-row blocks that build a color wall." },
+      { "title": "Finish", "desc": "Frosted face to hide fingerprints, or clear acrylic for an accurate read on the polish color." },
+      { "title": "Branding", "desc": "Engraved studio name along the base, or a printed logo panel set into the block." }
+    ],
+    "limits": [
+      { "title": "Slot width", "detail": "Grooves cut for one brand of tip will not hold a wider or sculpted tip. Send us the tip dimensions and we cut the grooves to suit." },
+      { "title": "Cleaning", "detail": "Cured nail product does not come off acrylic with a dry wipe. Use plastic solvents sparingly, since acetone and similar products haze the surface permanently." },
+      { "title": "Heat", "detail": "A fixture near a curing lamp or a hot towel will soften or distort. Keep displays out of the immediate heat of the lamp and away from the hot towel cabinet." }
+    ],
+    "applications": [
+      "Color swatch wall in a nail salon",
+      "Customer consultation at the manicure table",
+      "Display of finished nail art at a trade show booth",
+      "Retail display of press-on nail sets"
+    ],
+    "faqs": [
+      { "q": "How many nail tips can a display hold?", "a": "It follows from the slot pitch and the block length. A single row of 10 to 12 tips covers a working set for one hand, and salon color walls are built as rows on a shared rail. Tell us how many colors you want visible at once." },
+      { "q": "Will the slots fit the tips I use?", "a": "Send us the width and thickness of the tips and we cut the grooves to suit. Standard tips vary enough that a slot cut for one brand will not hold another, and a slot that is too wide lets the tip lean over." },
+      { "q": "Can I mount finished nail art samples on it?", "a": "Yes, on an easel-style display carrying mounted samples rather than loose tips. Mounted samples need a flat face instead of a slot, and we can fit that face in clear or frosted to match the rest of the counter." },
+      { "q": "What stops the polish color reading wrong?", "a": "The backdrop behind the tip does. A frosted acrylic face softens the reflection but shifts the color slightly, and a white or colored card behind the tip gives the most accurate read. We can quote a swatch card that slots in behind the tips." },
+      { "q": "How do I clean a display that has polish on it?", "a": "Wipe with a damp cloth first and use a plastic solvent only where the polish has built up, working on a small area so the acrylic does not haze. Never use acetone or nail polish remover directly on the acrylic." }
+    ]
+  },
+  "acrylic-cosmetic-display-rack": {
+    "intro": "An acrylic cosmetic display rack is the counter fixture that carries skincare, makeup and fragrance. Unlike a jewelry tray, this product has to work on several product heights at once, and it has to survive being restocked and cleaned every day by staff who are not thinking about the surface.\n\nThat gives the rack its main structure: a base riser that lifts short items into view, and stepped shelves above it for bottles and jars. The step heights follow the product range, because a 30 ml bottle and a 200 ml pump sitting on the same shelf means one of them is always half-hidden. Behind the products there is often a mirror panel, which is where the acrylic earns its place, since it can be polished to a flat reflective surface or backed with a mirror film.\n\nPerfume and cosmetics are also sensitive to heat and to solvents, and the acrylic has to survive a counter that gets wiped with alcohol-based cleaner more often than anyone planned.",
+    "customization": [
+      { "title": "Step and riser layout", "desc": "Step heights and riser depth set to your product heights so nothing is hidden behind a taller bottle." },
+      { "title": "Mirror backing", "desc": "Polished acrylic panel, a mirror film backing, or an open back that shows the counter behind." },
+      { "title": "Shelf style", "desc": "Flat shelves for cartons, raised lips for round bottles, or pull-out drawers for testers." },
+      { "title": "Base construction", "desc": "Full base plate for stability, or an open frame that lets the counter show through for a lighter look." },
+      { "title": "Branding", "desc": "Printed brand panel at the back, engraved logo on the base, or a header card holder." }
+    ],
+    "limits": [
+      { "title": "Heat near a window", "detail": "Acrylic softens above about 100 °C, and a sunlit counter can get there. A counter in direct sun needs a gap between the display and the glass." },
+      { "title": "Solvent cleaners", "detail": "Alcohol and ammonia cleaners haze and craze acrylic. Specify a stand that can be wiped with a damp cloth and mild detergent, or supply your own cleaning routine." },
+      { "title": "Load on cantilevered shelves", "detail": "A shelf that overhangs its support will droop under a row of heavy bottles. Tell us the fill weight per shelf and we will shorten the overhang or thicken the panel." }
+    ],
+    "applications": [
+      "Skincare counter merchandising in a beauty store",
+      "Fragrance display on a department store vanity table",
+      "Tester arrangement at a salon product wall",
+      "Makeup range display at a trade show booth"
+    ],
+    "faqs": [
+      { "q": "How do you decide the step heights on a stepped rack?", "a": "From the height of your tallest and shortest products. We set each step so the front face of every product is visible from the customer's position, which usually means one step per size band rather than one step per product." },
+      { "q": "Can the back panel be a real mirror?", "a": "Yes. We can fit a mirror film to the back of a polished acrylic panel, which gives a lighter result than a framed glass mirror and keeps the fixture within one material. The mirror surface is a separate film and can be scratched by careless cleaning." },
+      { "q": "How much weight can a shelf carry?", "a": "It depends on the span and the gauge rather than on a fixed rating. Send us the fill weight per shelf and the overhang depth, and we will specify a panel thickness that holds the load without creeping over time." },
+      { "q": "Can testers be built into the rack?", "a": "They can be built in as pull-out drawers or as open-front compartments, which stops testers migrating to the back of the shelf and being forgotten. We can also add a small lip so a tester cannot be knocked off." },
+      { "q": "Will acrylic survive daily cleaning at the counter?", "a": "It will if you stay away from alcohol and ammonia. Those cleaners haze the surface permanently. A damp cloth with mild detergent is enough, and we can quote a satin or frosted finish where a polished face would show every mark." }
+    ]
+  },
+  "acrylic-color-swatch-display-rack": {
+    "intro": "An acrylic color swatch display rack is the fixture that holds the samples themselves: paint chips, laminate squares, textile cards, resin colors. A swatch rack has to do two jobs that pull against each other. It has to show the color accurately, which means a neutral backing behind the sample and light that does not shift the hue, and it has to hold a lot of samples, which makes the rack dense and the individual samples hard to find.\n\nAcrylic suits the holder because it is dimensionally stable, it does not absorb oils from a skin-toned chip, and it machines to a slot that grips a card by its edge. What it cannot do is correct the color of the sample. Under a warm shop lamp a chip that looks gray in the rack can read blue next to a white card.\n\nMost buyers arrive with a fixed sample set and a collection that changes, so the decision to make early is whether the rack holds a defined range or is built to grow.",
+    "customization": [
+      { "title": "Sample format", "desc": "Cards, chips or fan decks, with the slot cut to the sample edge rather than to a guess." },
+      { "title": "Capacity", "desc": "Fixed rows for a known range, or modular sections that can be added as the collection grows." },
+      { "title": "Backing", "desc": "Neutral white or black back panel, or an open frame that shows the shelf behind the samples." },
+      { "title": "Tier layout", "desc": "Angled tiers so the top edge of every sample is visible for fast comparison." },
+      { "title": "Indexing", "desc": "Printed index strips or engraved position numbers identifying each sample." }
+    ],
+    "limits": [
+      { "title": "Color accuracy", "detail": "No rack corrects the sample. Warm shop lighting shifts the read, and a tinted or frosted backing changes it more, so the sample face is kept clear and the backing neutral." },
+      { "title": "Sample wear", "detail": "Repeated handling wears the edges of a chip or card. Slots that grip the edge rather than the face slow that down and keep the printed area intact." },
+      { "title": "Sheet size", "detail": "Very large racks are built in sections and joined. The joint is visible on a clear panel, so frosted or printed panels are used when it would show." }
+    ],
+    "applications": [
+      "Paint and finish sample board at a trade counter",
+      "Laminate and countertop selection in a showroom",
+      "Color library for an interior design studio",
+      "Batch color review in a coatings office"
+    ],
+    "faqs": [
+      { "q": "What is the difference between a swatch holder and a swatch rack?", "a": "A holder takes one sample or a small fan. A rack is a fixture with tiers and indexing that carries a whole collection, so a buyer can compare across the range without picking every chip up." },
+      { "q": "How do you keep the colors reading accurately?", "a": "We build the rack with a neutral white or black back panel and recommend a daylight source for review. Acrylic itself is neutral, but a frosted face or a tinted sheet shifts what the eye sees, so we keep the sample face clear." },
+      { "q": "Can the rack hold larger samples such as fabric or stone?", "a": "Yes, as long as the slot and the spacing are set to the sample size and its weight. Heavier samples need thicker sheet and a wider grip, and a flexible fabric sample needs a clamp rather than a slot." },
+      { "q": "What happens when the sample range changes?", "a": "Modular tiers are the usual answer. Each section mounts to a shared rail so a new row can be added when the collection grows, rather than replacing the whole rack. It is worth specifying that way from the start." },
+      { "q": "Can the samples be labeled individually?", "a": "Yes. Index strips along the front edge of each tier carry the code or name, and we can engrave position numbers into the rack itself. Printed strips are easier to change when a code is updated." }
+    ]
+  },
+  "acrylic-figurine-display-stand": {
+    "intro": "An acrylic figurine display stand is a clear plinth or shelf that a collectible figure is set on, and it does something a wooden base cannot: it puts the figure's silhouette against whatever is behind it instead of against the shelf.\n\nThe buyer is usually a collector or a retailer with a series, and the decision is whether the figure stands on a flat riser or sits in a case with a riser and a back panel. A figure with a wide base needs only a flat riser. A figure with an awkward footprint, or one with a clear base, needs a lip to keep it in place while the shelf is dusted.\n\nScale is the other thing that gets decided here. A 1/12 scale model and a life-size statue need different stands, and riser thickness changes how the figure reads. A thicker riser lifts the figure closer to eye level, which is what makes the fine detail readable.",
+    "customization": [
+      { "title": "Riser shape", "desc": "Square, round, or cut to the outline of the figure's footprint so it sits flat." },
+      { "title": "Riser height", "desc": "From 5 mm to 50 mm, which changes how close to eye level the figure sits." },
+      { "title": "Retaining lip", "desc": "A low lip or recessed platform that keeps a figure with a narrow base in place." },
+      { "title": "Back panel", "desc": "Clear, frosted or printed back panel for a full case, or an open front for shelf display." },
+      { "title": "Text plate", "desc": "Engraved name and character line on the front face of the riser." }
+    ],
+    "limits": [
+      { "title": "Dust and static", "detail": "Acrylic holds a static charge and pulls dust onto the surface. A figure on a clear riser needs dusting more often than it would inside a glass case." },
+      { "title": "Long-term contact", "detail": "A painted or flat base can bond to acrylic in warm storage. A release film or a felt pad between the figure and the riser avoids a permanent mark." },
+      { "title": "Sunlight", "detail": "Clear acrylic blocks most UV, but a figure sitting in direct sun through a window will still fade. It is the painted figure that fades, not the stand." }
+    ],
+    "applications": [
+      "Shelf display of collectible figures in a shop",
+      "Presentation of a small sculpture in a gallery vitrine",
+      "Desk display of a character figure at a collector's desk",
+      "Merchandising of anime figures and model kits"
+    ],
+    "faqs": [
+      { "q": "Does the stand need to match the figure's base?", "a": "Not exactly, but the riser footprint should be at least as large as the base of the figure so it sits flat. If the footprint is uneven or the base is a thin pin, we cut a recess to locate it rather than relying on a flat surface." },
+      { "q": "Can you engrave the character's name on it?", "a": "Yes, on the front face of the riser, which is usually where collectors want it. We can also print a separate plate. Engraving is permanent, so it is worth checking the spelling against the packaging before production." },
+      { "q": "Will the figure mark the riser?", "a": "Only if a rough or freshly painted surface is placed straight onto acrylic with no separator. A thin felt or acetate pad between the two is enough to stop a mark transferring to the polished face." },
+      { "q": "Should I use a case or an open riser?", "a": "An open riser is enough on a shop shelf where the shelf itself is dustier than the base of the figure. A case with a back panel suits a collection, because the back panel gives the eye something to read the silhouette against." },
+      { "q": "How thick should the riser be?", "a": "5 mm suits most 1/12 and 1/24 scale figures, and 10 to 20 mm for a life-size statue or a piece that needs lifting to eye level. Thickness adds weight and cost, so it is worth setting to the size of the figure." }
+    ]
+  },
+  "acrylic-display-rack-for-electronic-products": {
+    "intro": "An acrylic display rack for electronic products is a counter or wall unit built to hold small devices and their accessories. What separates it from a general shelf is that electronics are objects people pick up, turn over and plug in, so the rack has to survive handling and, in many cases, keep a security tether attached while the product sits on display.\n\nThere are two versions. The open counter unit holds boxed stock and is judged on how well it presents the packaging. The secured unit holds working demo units and is designed around a back panel with a cable run, a power strip and a tether point at each position.\n\nAcrylic works here because it can be routed for a cable channel and it lets light through, so the device screen is not the only lit object on the counter. The drawback is that it shows fingerprints, which is why a frosted or printed back panel is often specified behind the products.",
+    "customization": [
+      { "title": "Unit type", "desc": "Open counter unit for boxed stock, or a secured wall or back-counter unit with tether points." },
+      { "title": "Device cutouts", "desc": "Recesses sized to the device outline so the product sits in the holder rather than on top of it." },
+      { "title": "Cable management", "desc": "Rear channel and a slot for a power strip so demo units stay powered without loose cable." },
+      { "title": "Security tethering", "desc": "Attachment points for a cable lock or a Kensington-style tether at each position." },
+      { "title": "Header and labeling", "desc": "Printed header card, brand panel, and price strips for each position." }
+    ],
+    "limits": [
+      { "title": "Not an electrical product", "detail": "The rack carries cables; it does not supply power. Any electrical parts are supplied and installed by the client and must meet the requirements of the site." },
+      { "title": "Static and sensitive devices", "detail": "Acrylic insulates and does not dissipate static. If the devices are sensitive, keep them in their packaging or set an anti-static mat underneath the shelf." },
+      { "title": "Wall fixing", "detail": "A wall unit must be fixed into structure, not into drywall alone. We can supply a back plate sized for stud mounting and a fixing schedule." }
+    ],
+    "applications": [
+      "Counter display of phone and tablet accessories",
+      "Demo wall for headphones and small audio devices",
+      "Launch event display for a new product line",
+      "Showroom display of smart home devices"
+    ],
+    "faqs": [
+      { "q": "Can this hold working products as well as boxed ones?", "a": "Yes, and the design changes. Working units need a rear cable channel, a power strip slot and a tether point at each position. Boxed stock only needs open shelves and a label strip, which is a cheaper build." },
+      { "q": "How are the devices secured?", "a": "For demo units we fit an attachment point behind each position for a cable lock or a Kensington-style tether. The strength depends on the fastener and the panel thickness, so tell us the weight of the device and the lock you plan to use." },
+      { "q": "Will acrylic scratch when customers handle it?", "a": "Handled faces collect fine scratches that show under counter lighting. A frosted or printed panel behind the product hides that, and the panels can be replaced individually since they are cut and screwed rather than molded." },
+      { "q": "Can the rack be wall-mounted?", "a": "Yes. Wall units ship with a flat back panel for fixing, and we can quote a wider back plate for stud mounting. It should not be fixed into drywall alone, because the load of the units and the leverage from lifting a device out will pull it out." },
+      { "q": "What about power for the demo units?", "a": "We route a channel for a power strip and leave the outlet side open, but the strip, the plugs and the wiring are supplied by the client and installed by someone qualified. The rack is a fixture, not an electrical product." }
+    ]
+  },
+  "acrylic-product-display-sign": {
+    "intro": "An acrylic product display sign is a printed or engraved panel that carries the price, the name and the message for a product. It is the piece of the counter people actually read, and the difference from a paper price ticket is that it does not curl, does not fade the way a paper sign does under a counter light, and can be any shape rather than a rectangle.\n\nThe decision is what the sign is attached to and whether the copy changes. A flat panel in a slot is the cheapest option and works when the price is stable. A panel in a frame or on a small foot is used when the message changes often, because it can be swapped in seconds.\n\nThe other choice is whether the graphics are printed on the acrylic or on a sheet that sits behind it. Printing on a separate sheet means a new sheet costs a fraction of a new sign, which matters on a counter that runs a changing promotion every week.",
+    "customization": [
+      { "title": "Format", "desc": "Flat panel, A-frame, or a sign held in a base, in the shape the counter needs." },
+      { "title": "Print method", "desc": "UV print on the face, or a printed sheet behind a clear panel when the copy is swappable." },
+      { "title": "Size", "desc": "Cut to the artwork or to a standard series so signs match across a counter run." },
+      { "title": "Mounting", "desc": "Slot-in holder, adhesive-backed plate, or a weighted base for freestanding use." },
+      { "title": "Finish", "desc": "Clear, frosted or tinted acrylic with polished edges on the visible side." }
+    ],
+    "limits": [
+      { "title": "Light fastness", "detail": "Acrylic blocks most UV, but printed ink under a strong counter light will still fade with time. Outdoor signs need a UV-stable print, which we can specify." },
+      { "title": "Adhesives", "detail": "Solvent adhesives and some cleaners attack acrylic and can haze it. Use the tape we recommend, and do not use acetone to lift old adhesive from the face." },
+      { "title": "Large panel joins", "detail": "Very large signs are built in sections and joined, and the join shows on a clear panel. A frosted or printed panel hides it better than clear sheet does." }
+    ],
+    "applications": [
+      "Price and product information at a retail counter",
+      "Promotional messaging in a shop window",
+      "Instruction and safety information beside a display unit",
+      "Table numbers and category headers in a showroom"
+    ],
+    "faqs": [
+      { "q": "Should the graphics be printed on the acrylic or on a sheet behind it?", "a": "On the acrylic for a fixed message, because there is nothing to delaminate and nothing to lose. Behind a clear panel when the copy changes often, since replacing a printed sheet costs far less than replacing a printed sign." },
+      { "q": "How do you make a sign stand up on a counter?", "a": "A slot in a base holder, or a fold-flat A-frame. A weighted base is needed for anything above about 300 mm tall on a counter that gets knocked, because a tall sign in a light holder will tip." },
+      { "q": "Can you make the sign a custom shape?", "a": "Yes, cut to a vector outline. Custom shapes cost more in setup than a rectangle, but they are usually worth it for a window display or a brand element that repeats across a store." },
+      { "q": "Will the print scratch?", "a": "Printed areas scratch more readily than bare acrylic because the ink sits on the surface. A UV print can be coated with a clear layer, and a sign handled daily is better made from a printed sheet behind a clear panel." },
+      { "q": "Can the sign be reused when the product changes?", "a": "Yes, if the frame and the graphics are separate. We can supply a printed insert that slots into a frame, so a seasonal campaign becomes a swap rather than a reprint of the whole unit." }
+    ]
+  },
+  "magnetic-acrylic-display": {
+    "intro": "A magnetic acrylic display is a clear panel with a magnetic backing, used to hold graphics, cards and small flat products on a wall or a counter without adhesives and without fixings into the surface. It is the display that can be changed in seconds: a card is held against the face and comes away with a light pull.\n\nThe build is simple and the failure modes are specific. The magnet has to be strong enough to hold the weight of the card against the acrylic, and the acrylic has to be thick enough not to bow under that same magnet. A 2 mm panel with a strong magnet will develop a visible curve over time, particularly in a warm room.\n\nThe second thing to plan is what the magnet does to what it holds. A magnetic backing behind a printed card is invisible from the front, but cards with metallic foil, some RFID tags and some anti-theft strips can be affected, and the panel should not sit right next to a card reader.",
+    "customization": [
+      { "title": "Magnet strength", "desc": "Sheet or strip magnets sized to the weight of the graphic and to the panel thickness." },
+      { "title": "Panel thickness", "desc": "3 to 10 mm, chosen so the panel does not bow under the magnet over time." },
+      { "title": "Surface", "desc": "Clear for graphic viewing, frosted for privacy, or printed as a fixed background panel." },
+      { "title": "Shape and edges", "desc": "Rectangular, rounded or cut to a shape, with polished edges on the visible side." },
+      { "title": "Backing system", "desc": "Magnetic sheet bonded to the panel, or a separate framed magnetic board that accepts graphics." }
+    ],
+    "limits": [
+      { "title": "Panel bow", "detail": "A thin panel under a strong magnet will curve, and heat makes it worse. Thicker sheet or a lighter magnet fixes it, and a panel that has already bowed does not flatten out again." },
+      { "title": "What the magnet affects", "detail": "Metallic foil, some RFID tags and anti-theft strips can be affected by a magnetic backing. Keep the panel away from magnetic media readers where that matters." },
+      { "title": "Cleaning", "detail": "The magnet layer under the acrylic traps grime at the edge, and solvent cleaner damages the face. Wipe with a damp cloth only." }
+    ],
+    "applications": [
+      "Changeable price and message board at a retail counter",
+      "Wall display of interchangeable graphics in an office lobby",
+      "Menu and promotion board in a cafe window",
+      "Planning board on a studio or showroom wall"
+    ],
+    "faqs": [
+      { "q": "How thick does the acrylic need to be for a magnetic display?", "a": "3 mm is enough for light cards, and 5 to 10 mm for heavier graphics or a large panel. The magnet pulls on the sheet continuously, so a thin panel will bow, and the bow gets worse with heat." },
+      { "q": "Will the magnet damage a printed card?", "a": "Ordinary printed card is fine. Foil printing, some RFID tags and anti-theft strips can be affected by a magnetic backing, and the holder should be kept clear of card readers if that applies to your setup." },
+      { "q": "Can a magnetic display hold the weight of a shelf?", "a": "No. Magnetic panels are for flat graphics and light objects. Anything with weight needs a mechanical fixing or a shelf bracket, and acrylic is not a structural fixing." },
+      { "q": "How do you change the graphic?", "a": "Lift the card off the face and replace it. It does not need to be glued or taped, which is the main reason to choose a magnetic display over a permanent sign." },
+      { "q": "Can the panel be mounted on a wall?", "a": "Yes, but the wall has to be flat and the magnet has to sit between the panel and the wall so both surfaces stay in contact. On a textured wall the panel will not sit flat and it will bow over time." }
+    ]
+  }
+}
