@@ -499,9 +499,40 @@ info@maxcustomacrylics.com
 
 | # | 前置 | 为什么 | 状态 |
 |---|---|---|---|
-| 1 | `git push origin master` → Vercel 部署 | 否则信里链接到的 `/en/manufacturing`（1,232 词）、`/en/materials`（900+ 词）仍是旧的薄页（313 / 239 词），对方点进来撑不住"请你引用"这句话 | ⏳ **未推送** |
-| 2 | `node --env-file=.env.local scripts/apply-blog-references.mjs --apply` | 5 篇核心博客的 References 区块与外部引用还没上线，而 2.4 的信里承诺 "we publish the process data" | ⏳ **未写入**（dry run 5/5 通过） |
+| 1 | `git push origin master` → Vercel 部署 | 否则信里链接到的 `/en/manufacturing`（1,232 词）、`/en/materials`（900+ 词）仍是旧的薄页（313 / 239 词），对方点进来撑不住"请你引用"这句话 | ⏳ **未推送**（用户要先自己看一遍 diff）|
+| 2 | `node --env-file=.env.local scripts/apply-blog-references.mjs --apply` | 5 篇核心博客的 References 区块与外部引用还没上线，而 2.4 的信里承诺 "we publish the process data" | ✅ **已完成**（5/5 写入线上并核验，2026-12-01）|
 | 3 | 配一把专用的 `RESEND_API_KEY` 到 `.env.local` | 本地目前没有发信凭据（生产站用 Vercel 上的 `111`）；**泄露待删的 `896578` 不能用来发第三方冷邮件** | ⏳ 待用户 |
+
+> **第 1 项是第 3 项的前置**：线上 `/en/manufacturing` 现在仍是 305 词、`/en/materials` 239 词（实测），
+> 外部引用为 0。**部署前不要发信** —— 对方点开链接看到的是薄页，这一轮外联就废了。
+
+### 4.1.1 配专用发信 key（用户操作，5 步）
+
+1. Resend 后台 → **API Keys** → **Create API Key**
+2. **Name**：`outreach-maxcustomacrylics`（**与生产的 `111` 分开**，这样能单独吊销）
+3. **Permission**：**Sending access** 即可 —— 本脚本只发信，不读入站。
+   ⚠️ **不要动生产的 `111`**（入站转发需要 `full_access`，见 `resend-key-and-spf-runbook.md` §3）
+4. 复制 token（**只显示一次**）
+5. 追加到 `C:\Users\82169\acrylic-b2b\.env.local`（该文件已被 `.gitignore` 忽略，不进仓库）：
+
+```
+RESEND_API_KEY=re_xxxxxxxxxxxx
+```
+
+配好后回一句「key 配好了」，我就执行发送。
+（**不要把 token 贴在对话里** —— 上一轮就是因此泄露了一把 key，runbook 里还挂着清理待办。）
+
+### 4.1.2 发送顺序（不要跳步）
+
+```
+① 等部署上线   →  线上 /en/manufacturing 变成 1,232 词、/en/materials 变成 900+ 词
+② 配好 key     →  .env.local 写入 RESEND_API_KEY
+③ 先单发一封   →  node --env-file=.env.local scripts/send-outreach.mjs --apply --only 2.4
+                 （creatorsandmakers 是本轮最佳位，先用它验证通道和送达）
+④ 确认收到    →  24 小时内看 info@maxcustomacrylics.com 有没有回信
+⑤ 再发其余 3 封 + globetv 表单
+```
+
 
 ### 4.2 四封邮件
 
