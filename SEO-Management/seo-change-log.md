@@ -1795,3 +1795,13 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
 | `POST /api/admin/outreach/send` 未带 cookie | ✅ 401 |
 | `GET /api/admin/outreach/send?id=…` | ✅ 返回投递记录 |
 | 4 封发送 | ✅ 3 delivered / 1 bounced（已定位根因） |
+
+### 5. 追加：creatorsandmakers 改投公示地址仍退信 → 该域邮件渠道已尽
+
+- 改投 `dpo@creatorsandmakers.com`（其 GDPR 公示地址）→ **同样 bounced**
+  （Resend id `01a234c2-1213-79d7-84d5-ffb4996389bc`）。
+- 两个不同信箱、同样的结果 → **不是信箱不存在，是该域整体拒收我们的发信源**。
+- 又扫了该站 4 个页面（隐私政策 / 条款 / 关于 / 目标那篇博客），
+  全站只有这两个邮箱且都在 M365 域内 → 邮件渠道无第三条路。
+- 剩余唯一入口：它自己的 Gravity Forms 表单（`gform_1`），payload 已备好
+  `SEO-Management/outreach-2026-12-01/creatorsandmakers-enquiry.json`（未授权前不提交）。

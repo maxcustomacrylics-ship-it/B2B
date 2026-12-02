@@ -296,6 +296,12 @@ info@maxcustomacrylics.com
   对真地址才返回 `554 5.7.1` —— 说明**探测法本身有效，是 M365 这个域特殊**。
   → 结论：**这封信能否落地取决于 M365 是否单独拒收这个发件源**，换公示地址再试一次即可判定；
   若仍退信，只剩它自己的 Gravity Forms 表单（见下）。
+- **改投公示地址的结果（2026-12-02）**：发到 `dpo@creatorsandmakers.com` → **同样 bounced**
+  （Resend id `01a234c2-1213-79d7-84d5-ffb4996389bc`）。
+  → **该域整体拒收我们的发信源，不是某个信箱不存在**（两个不同信箱、同样的结果）。
+  又把该站 4 个页面（隐私政策 / 条款 / 关于 / 那篇博客）全扫了一遍，
+  全站只有这两个邮箱，且都在 M365 域内 → **邮件渠道到此为止**，
+  剩下的唯一入口是它自己的 Gravity Forms 表单。
 - **无公开表单邮箱**：首页与 `/contact/` 全站无 `mailto:`；`/contact/` 只有 Gravity Forms 表单
   （Full Name / Email / Phone / Message，提交到 `/contact/`），字段是**项目询盘**用途 ——
   **不要把外链请求塞进销售询盘表单**，会被当成 spam 丢掉。走邮件。
@@ -485,7 +491,8 @@ info@maxcustomacrylics.com
 | leadmachinery.net | 邮件 `info@leadmachinery.net` | ✅ **delivered** | `01a234b8-aa74-7aa0-bef5-aa4f6a496bb6` |
 | gdmrfoundation.com | 邮件 `info@gdmrfoundation.com` | ✅ **delivered** | `01a234b8-cbf5-7d84-91c8-6c8a15e2442b` |
 | west-af.net | 邮件 `csm-chongqing@300.cn` | ✅ **delivered** | `01a234b8-ecaf-77d1-9743-c58b0cf82dcd` |
-| creatorsandmakers.com | 邮件 `joe.bloggs@creatorsandmakers.com` | ❌ **bounced** → 改投 `dpo@`，**待授权发送** | `01a234b4-e2f3-760f-90fb-a0fe4caed3a0` |
+| creatorsandmakers.com | 邮件 `joe.bloggs@creatorsandmakers.com` | ❌ **bounced**（M365 拒收外部直连 SMTP） | `01a234b4-e2f3-760f-90fb-a0fe4caed3a0` |
+| creatorsandmakers.com | 邮件 `dpo@creatorsandmakers.com`（改投公示地址） | ❌ **bounced** → 该域整体拒收我们的发信源；邮件渠道已尽 | `01a234c2-1213-79d7-84d5-ffb4996389bc` |
 
 > 完整发送记录：`SEO-Management/outreach-2026-12-01/send-log.json`
 

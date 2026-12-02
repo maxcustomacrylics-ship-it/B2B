@@ -42,5 +42,16 @@
     "status": 200,
     "error": null,
     "at": "2026-12-02T03:07:12.398Z"
+  },
+  {
+    "id": "01a234c2-1213-79d7-84d5-ffb4996389bc",
+    "to": [
+      "dpo@creatorsandmakers.com"
+    ],
+    "subject": "How to tell recycled acrylic from virgin acrylic",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "at": "2026-12-02T03:17:11.726Z"
   }
 ]
