@@ -1805,3 +1805,24 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
   全站只有这两个邮箱且都在 M365 域内 → 邮件渠道无第三条路。
 - 剩余唯一入口：它自己的 Gravity Forms 表单（`gform_1`），payload 已备好
   `SEO-Management/outreach-2026-12-01/creatorsandmakers-enquiry.json`（未授权前不提交）。
+
+### 6. 追加：creatorsandmakers 联系表单实测 —— 该表单 site-side 损坏
+
+- 用 CDP 真实浏览器填了 `gform_1`（字段 `input_1_4_3` 姓名 / `input_1_5` 邮箱 /
+  `input_1_6` 电话 / `input_1_3` 正文；honeypot `input_1_9` 留空），点真实 Submit 按钮，
+  服务端回 **`The reCAPTCHA was invalid.`**
+- **根因**：该表单的 reCAPTCHA v3 字段 `input_1_8` 渲染为
+  `data-sitekey=""`，全页 HTML 无任何 `6L…` site key，`window.gform_recaptcha` 未定义，
+  `gf_global` 里也没有 recaptcha 相关键 → **客户端生成不出 token，服务端必然拒绝**。
+  **真人访客提交同样会看到这句报错** —— 表单对所有人都是坏的，不是我们的提交方式问题。
+- 附带：本机出口 IP 被 Google 判异常流量（`www.google.com/` 返回 `/sorry/index`），
+  `api.js` 与 `recaptcha.net` 均加载失败 —— 即便有 key 也拿不到 token。
+- 全站仅此一个表单（首页 / 博客页无其他 `gform_*`），博客无评论区。
+- 提交 3 次；前 2 次脚本在 Windows GBK 控制台打印 `©` 时崩溃，
+  但 **GF 校验失败不建 entry，因此没有产生重复询盘**。
+- 处置：`scripts/send-outreach.mjs` 把 2.4 标记 `skip`（不再重发）；
+  payload 留存 `SEO-Management/outreach-2026-12-01/creatorsandmakers-enquiry.json`，
+  待对方修好 reCAPTCHA 后可直接用。
+- 脚本改动：`scripts/link-opps-submit.py` 新增 `LINK_OPPS_PROXY` 环境变量，
+  给无头 Edge 传 `--proxy-server`（本机系统代理是 `127.0.0.1:7890`，Clash）。
+  本轮结论是该代理也解决不了（Google 对该出口 IP 限流），但该开关对其它站点有用，予以保留。

@@ -302,6 +302,24 @@ info@maxcustomacrylics.com
   又把该站 4 个页面（隐私政策 / 条款 / 关于 / 那篇博客）全扫了一遍，
   全站只有这两个邮箱，且都在 M365 域内 → **邮件渠道到此为止**，
   剩下的唯一入口是它自己的 Gravity Forms 表单。
+
+- **表单实测（2026-12-02）：提交被服务端拒绝 —— `The reCAPTCHA was invalid.`**
+  该表单（`gform_1`）带一个 reCAPTCHA v3 字段 `input_1_8`，但：
+  - 该字段渲染出来是 `<div class="ginput_container ginput_recaptcha" data-sitekey="" …>`，
+    **site key 是空的**；全页 HTML 里搜不到任何 `6L…` 形式的 key，
+    `window.gform_recaptcha` 未定义，`gf_global` 里也没有任何 recaptcha 相关键。
+  - → 客户端**根本无法生成 token**，GF 的服务端校验必然失败。
+    **这不是我们的提交方式的问题 —— 真人访客提交同样会看到这句报错**（表单对所有人都是坏的）。
+  - 补充：本机出口 IP 还被 Google 判为异常流量（`https://www.google.com/` 返回
+    `/sorry/index` "检测到异常流量"），`www.google.com/recaptcha/api.js` 与
+    `www.recaptcha.net/recaptcha/api.js` 均加载失败；即使有 site key 也拿不到 token。
+  - 提交尝试 3 次（其中前 2 次因脚本在 Windows GBK 控制台打印 `©` 时崩溃，
+    未留下 entry —— GF 校验失败不建 entry，所以**没有重复提交**）。
+  - 全站只有这一个表单（首页 / 博客页都没有别的 `gform_*` 实例），博客也没有评论区。
+  - → **本轮 creatorsandmakers 不可达**：邮件被 M365 拒收，表单 site-side 损坏。
+    已在 `scripts/send-outreach.mjs` 把 2.4 标记为 `skip`，避免重复打扰。
+    payload 保留在 `SEO-Management/outreach-2026-12-01/creatorsandmakers-enquiry.json`，
+    若对方日后修好 reCAPTCHA，可直接用。
 - **无公开表单邮箱**：首页与 `/contact/` 全站无 `mailto:`；`/contact/` 只有 Gravity Forms 表单
   （Full Name / Email / Phone / Message，提交到 `/contact/`），字段是**项目询盘**用途 ——
   **不要把外链请求塞进销售询盘表单**，会被当成 spam 丢掉。走邮件。
@@ -493,6 +511,7 @@ info@maxcustomacrylics.com
 | west-af.net | 邮件 `csm-chongqing@300.cn` | ✅ **delivered** | `01a234b8-ecaf-77d1-9743-c58b0cf82dcd` |
 | creatorsandmakers.com | 邮件 `joe.bloggs@creatorsandmakers.com` | ❌ **bounced**（M365 拒收外部直连 SMTP） | `01a234b4-e2f3-760f-90fb-a0fe4caed3a0` |
 | creatorsandmakers.com | 邮件 `dpo@creatorsandmakers.com`（改投公示地址） | ❌ **bounced** → 该域整体拒收我们的发信源；邮件渠道已尽 | `01a234c2-1213-79d7-84d5-ffb4996389bc` |
+| creatorsandmakers.com | 表单 `gform_1` | ❌ 服务端 `The reCAPTCHA was invalid.` → 该表单的 reCAPTCHA v3 **没配 site key**，对所有访客都是坏的 | — |
 
 > 完整发送记录：`SEO-Management/outreach-2026-12-01/send-log.json`
 

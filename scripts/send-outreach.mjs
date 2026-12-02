@@ -52,6 +52,13 @@ const TARGETS = [
     section: "### 2.4 creatorsandmakers.com",
     to: ["dpo@creatorsandmakers.com"],
     note: "本轮最佳位；joe.bloggs@ 首投退信（M365 拒收），改投官方公示 DPO 邮箱",
+    // 2026-12-02：两个公示邮箱都 bounced，该域整体拒收我们的发信源；其
+    // /contact/ 的 Gravity Forms 表单又因为 reCAPTCHA v3 没配 site key
+    // （data-sitekey=""，全页无 6L... 键）而对**任何**提交都返回
+    // "The reCAPTCHA was invalid."。该站本轮不可达，停止重发以免刷屏。
+    skip:
+      "两个邮箱均退信（M365 拒收外部发信源），且其联系表单的 reCAPTCHA 未配 site key、" +
+      "服务端对所有提交都判 invalid —— 该站本轮不可达，详见文档 §2.4",
   },
   {
     id: "2.5",
@@ -170,6 +177,11 @@ async function main() {
 
   for (const t of TARGETS) {
     if (only && t.id !== only) continue;
+    if (t.skip) {
+      console.log(`⊘ ${t.id} ${t.section.replace(/^### /, "")} — 已跳过：${t.skip}
+`);
+      continue;
+    }
     try {
       const { subject, text } = splitSubject(extractBody(md, t.section));
       prepared.push({ ...t, subject, text });

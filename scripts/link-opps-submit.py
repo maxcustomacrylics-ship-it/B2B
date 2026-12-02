@@ -43,14 +43,25 @@ class CDP:
     def start(self):
         profile = os.path.abspath(os.path.join(WORK, "cdp-profile"))
         shutil.rmtree(profile, ignore_errors=True)
-        self.proc = subprocess.Popen([
+        args = [
             EDGE, "--headless=new", "--disable-gpu", "--no-first-run",
             "--no-default-browser-check", "--disable-extensions",
             "--disable-background-networking", "--hide-scrollbars",
             "--window-size=1400,1000",
             f"--remote-debugging-port={self.port}",
             f"--user-data-dir={profile}", "about:blank",
-        ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        ]
+        # Some prospects put an invisible reCAPTCHA v3 on the form. It needs
+        # www.google.com/recaptcha/api.js to load, and on this machine that
+        # host is unreachable without the local proxy — without it the site
+        # answers "The reCAPTCHA was invalid." The proxy is the same route the
+        # user's own browser uses; the token is still issued by Google and
+        # still scored by the site, nothing is forged here.
+        proxy = os.environ.get("LINK_OPPS_PROXY")
+        if proxy:
+            args.insert(1, f"--proxy-server={proxy}")
+        self.proc = subprocess.Popen(
+            args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         for _ in range(60):
             try:

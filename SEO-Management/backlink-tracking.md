@@ -71,7 +71,7 @@
 | 9 | leadmachinery.net | 邮件 `info@leadmachinery.net` | ✅ **delivered 2026-12-02** | 1 封信覆盖 5 个位；不批量、不付费 |
 | 10 | gdmrfoundation.com | 邮件 `info@gdmrfoundation.com` | ✅ **delivered 2026-12-02** | 机制验证位（对方读者在 Kerala） |
 | 11 | west-af.net | 邮件 `csm-chongqing@300.cn` | ✅ **delivered 2026-12-02** | 备用 `718978138@qq.com`；若索要费用直接放弃 |
-| 12 | creatorsandmakers.com | 邮件 `joe.bloggs@` → `dpo@` → 表单 | ❌ 两个邮箱**都 bounced**（M365 整体拒收我们的发信源，非信箱不存在）；全站扫过只有这两个邮箱 → **邮件渠道已尽**，只剩它自己的 Gravity Forms 表单（payload 已备好，待授权提交） | **本轮最佳位**：英国 POS 设计公司，引用 Deloitte/ONS，只缺可查的材料数据。目标页 `/en/materials`，建议锚文本 `how to verify recycled acrylic` |
+| 12 | creatorsandmakers.com | 邮件 `joe.bloggs@` → `dpo@` → 表单 | ❌ **本轮不可达**：两个邮箱都 bounced（M365 整体拒收我们的发信源）；其 Gravity Forms 表单的 reCAPTCHA v3 **没配 site key**，服务端对所有提交都判 `The reCAPTCHA was invalid.`（真人也一样）。已在脚本中标记 skip，payload 留存待对方修好后再用 | **本轮最佳位**：英国 POS 设计公司，引用 Deloitte/ONS，只缺可查的材料数据。目标页 `/en/materials`，建议锚文本 `how to verify recycled acrylic` |
 
 > 记录：`SEO-Management/outreach-2026-12-01/send-log.json`（含每封的 Resend id）
 > 草稿全文：`SEO-Management/backlink-outreach-2026-12-01.md`
