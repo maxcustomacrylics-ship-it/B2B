@@ -117,8 +117,8 @@ export default async function HomePage() {
               { title: "Custom Acrylic Products", slug: "/en/products/custom-acrylic-products", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
             ].map((cat) => (
               <Link key={cat.slug} href={cat.slug} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-all">
-                <div className={`relative overflow-hidden bg-gradient-to-br ${cat.color}`} style={{ paddingBottom: "62.5%" }}>
-                  {s[cat.imgKey] ? <img src={s[cat.imgKey]} alt={cat.title} className="absolute top-0 left-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" style={{ position: "absolute" }} /> : <div className="absolute inset-0 flex items-center justify-center"><svg className="w-12 h-12 text-gray-400/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>}
+                <div className={`relative overflow-hidden bg-gradient-to-br ${cat.color}`} style={{ paddingBottom: "100%" }}>
+                  {s[cat.imgKey] ? <img src={s[cat.imgKey]} alt={cat.title} className="absolute top-0 left-0 w-full h-full object-contain" style={{ position: "absolute" }} /> : <div className="absolute inset-0 flex items-center justify-center"><svg className="w-12 h-12 text-gray-400/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>}
                 </div>
                 <div className="p-5">
                   <h3 className="text-base font-semibold text-[#0F2744] group-hover:text-blue-700 transition-colors">{cat.title}</h3>

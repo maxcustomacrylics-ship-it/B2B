@@ -1869,6 +1869,14 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
   9 张分类封面图实测 5 张方图、4 张非方图（494×407、2000×2636、583×627、750×970）
   → 方图不变，非方图完整显示并留出底色。
 
+### 3.2 追加：首页的 9 张分类卡
+
+- 文件：`src/app/[locale]/page.tsx`（首页 Product Categories 区块）
+- 同样用 `catImg1`…`catImg10` 这 9 张分类图、同样的 `paddingBottom: "62.5%"` + `object-cover`
+  → 改成 `paddingBottom: "100%"` + `object-contain`，并去掉 hover 放大。
+- 理由：与 `/en/products` 总览页那 9 张卡是**同一批图、同一套卡片设计**，
+  两处比例不一致会明显看出来。
+
 ### 4. 未改动的图框（按用户确认）
 
 - **产品详情页主图库** `ProductGallery`：本就是 1:1，保留 `object-cover` ——
