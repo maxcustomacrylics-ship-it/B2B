@@ -242,16 +242,20 @@ FILL_JS = r"""
   // privacy policy" checkbox with no name and no id, so it cannot be addressed
   // by the field map at all.  Tick every visible required checkbox in scope.
   // Hidden ones are left alone - that is the honeypot signature.
+  //
+  // React tracks a checkbox through its onClick/onChange handler, not through
+  // the DOM `checked` property: setting `c.checked = true` and dispatching a
+  // change event leaves the component state untouched, and the server then
+  // rejects the form with "the privacy acknowledged field must be accepted".
+  // A real click() is what a person does and it updates React's state.
   const consented = [];
   scope.querySelectorAll('input[type=checkbox][required]').forEach(c => {
     if (c.checked) return;
     const r = c.getBoundingClientRect();
     if (r.width === 0 && r.height === 0) return;
     if (c.getAttribute('aria-hidden') === 'true') return;
-    c.checked = true;
-    c.dispatchEvent(new Event('input',  {bubbles:true}));
-    c.dispatchEvent(new Event('change', {bubbles:true}));
-    consented.push(c.id || c.name || '(unnamed consent)');
+    c.click();
+    consented.push((c.id || c.name || '(unnamed consent)') + (c.checked ? '' : ' (click did not stick)'));
   });
   if (consented.length) report.filled.push('consent checkbox: ' + consented.join(', '));
   return report;

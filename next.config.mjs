@@ -4,6 +4,13 @@ import { getLegacyRedirects } from "./src/lib/legacy-redirects.mjs";
 const withNextIntl = createNextIntlPlugin();
 
 const nextConfig = {
+  // A running `next dev` writes to the same .next directory, and a
+  // `next build` running alongside it corrupts the build output
+  // ("Cannot find module './NNNN.js'"). Setting NEXT_DIST_DIR builds into a
+  // scratch directory instead, so a production build can be verified without
+  // disturbing a dev server that is still running. Unset (as on Vercel) this
+  // is the default .next.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
     formats: ["image/avif", "image/webp"],
     // Images uploaded from the admin area live in the public Supabase

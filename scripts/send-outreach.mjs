@@ -3,8 +3,15 @@
  *
  * Why parse the markdown instead of keeping the copy in JSON: the markdown is
  * what gets reviewed and what gets amended, so it has to be the only copy.
- * This script reads it, splits the `Subject:` line off the body, and sends
- * through the Resend HTTP API.
+ * This script reads it, splits the `Subject:` line off the body, and sends it.
+ *
+ * Two send paths, picked automatically:
+ *
+ *   1. RESEND_API_KEY in the environment  -> send straight through Resend.
+ *   2. ADMIN_PASSWORD in the environment  -> log into the site's own admin
+ *      API and ask it to send, because the production Resend key lives in
+ *      Vercel and there is no reason to copy it onto this machine.
+ *      (POST /api/admin/outreach/send — admin-gated, server-side.)
  *
  * Dry run by default. `--apply` sends.
  *
@@ -12,14 +19,14 @@
  *   node --env-file=.env.local scripts/send-outreach.mjs --apply    # send
  *   node --env-file=.env.local scripts/send-outreach.mjs --apply --only 2.4
  *
- * Requires RESEND_API_KEY in the environment. Do NOT use the leaked key
- * (896578): it is pending deletion and its `last_used_at` would pollute the
- * audit trail for the key that production actually uses.
+ * Do NOT use the leaked Resend key (896578): it is pending deletion and its
+ * `last_used_at` would pollute the audit trail for the key production uses.
  */
 import fs from "fs";
 
 const DOC = "SEO-Management/backlink-outreach-2026-12-01.md";
 const LOG = "SEO-Management/outreach-2026-12-01/send-log.json";
+const SITE = process.env.SITE_URL || "https://www.maxcustomacrylics.com";
 const FROM = process.env.RESEND_FROM || "Max Custom Acrylics <info@maxcustomacrylics.com>";
 const REPLY_TO = process.env.RESEND_REPLY_TO || "info@maxcustomacrylics.com";
 
@@ -101,15 +108,62 @@ async function sendOne(target, { from, replyTo }) {
   return { ok: res.ok, status: res.status, id: parsed.id, error: parsed.message || parsed.name, raw: parsed.raw };
 }
 
+/** Log into the site's admin API and get the session cookie. */
+async function adminLogin() {
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password) throw new Error("ADMIN_PASSWORD is not set");
+  const res = await fetch(`${SITE}/api/admin/auth`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ password }),
+  });
+  if (!res.ok) throw new Error(`admin login failed: HTTP ${res.status}`);
+  const cookie = res.headers.get("set-cookie");
+  if (!cookie) throw new Error("admin login returned no session cookie");
+  return cookie.split(";")[0];
+}
+
+/** Send through the site's own endpoint, which holds the production key. */
+async function sendViaSite(target, cookie) {
+  const res = await fetch(`${SITE}/api/admin/outreach/send`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Cookie: cookie },
+    body: JSON.stringify({
+      to: target.to,
+      subject: target.subject,
+      text: target.text,
+    }),
+  });
+  const body = await res.text();
+  let parsed;
+  try {
+    parsed = JSON.parse(body);
+  } catch {
+    parsed = { raw: body.slice(0, 300) };
+  }
+  return {
+    ok: res.ok && parsed.ok !== false,
+    status: res.status,
+    id: parsed.id ?? null,
+    error: parsed.error ?? null,
+    raw: parsed.raw,
+  };
+}
+
 async function main() {
   const apply = process.argv.includes("--apply");
   const onlyIdx = process.argv.indexOf("--only");
   const only = onlyIdx !== -1 ? process.argv[onlyIdx + 1] : null;
 
-  if (apply && !process.env.RESEND_API_KEY) {
-    console.error("RESEND_API_KEY is not set. Nothing sent.");
+  const hasKey = Boolean(process.env.RESEND_API_KEY);
+  const canRelay = Boolean(process.env.ADMIN_PASSWORD);
+  if (apply && !hasKey && !canRelay) {
+    console.error(
+      "Neither RESEND_API_KEY nor ADMIN_PASSWORD is set. Nothing sent.",
+    );
     process.exit(1);
   }
+  const via = hasKey ? "resend (local key)" : "site relay (production key on Vercel)";
 
   const md = fs.readFileSync(DOC, "utf8");
   const prepared = [];
@@ -141,15 +195,23 @@ async function main() {
     return;
   }
 
+  console.log(`sending via ${via}\n`);
+  let cookie = null;
+  if (!hasKey) cookie = await adminLogin();
+
   const results = [];
   for (const p of prepared) {
-    const r = await sendOne(p, { from: FROM, replyTo: REPLY_TO });
+    const r = hasKey
+      ? await sendOne(p, { from: FROM, replyTo: REPLY_TO })
+      : await sendViaSite(p, cookie);
     results.push({ id: p.id, to: p.to, subject: p.subject, ...r, at: new Date().toISOString() });
     console.log(`${r.ok ? "✓" : "✗"} ${p.id} ${p.to.join(",")} — HTTP ${r.status}${r.id ? ` id=${r.id}` : ""}${r.error ? ` ${r.error}` : ""}`);
-    // A cold email that bounces immediately or errors is worth stopping on.
     if (!r.ok) {
       console.log(JSON.stringify(r.raw || "", null, 2).slice(0, 500));
     }
+    // Space the sends out a little: four cold emails to four different
+    // domains inside one second looks like a script, not a person.
+    await new Promise((r2) => setTimeout(r2, 4000));
   }
 
   const log = fs.existsSync(LOG) ? JSON.parse(fs.readFileSync(LOG, "utf8")) : [];
