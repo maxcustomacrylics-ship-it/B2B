@@ -81,6 +81,31 @@
 > 名录收录类机会（KokoQuest / POPAI / ThomasNet / Europages / Kompass / Sourcify）见
 > `SEO-Management/backlink-directory-submissions.md` —— 需账号与真实工商信息，由用户本人提交。
 
+### 5.3 2026-12-02 回链核查（两轮全部目标站）
+
+发信后逐站抓取，核对是否已出现指向 `maxcustomacrylics.com` 的链接。
+
+| 轮次 | 站点 | 抓取页数 | 回链 |
+|---|---|---|---|
+| 12-01/12-02 | globetv.app | 40 | 0 |
+| 12-01/12-02 | leadmachinery.net | 37 | 0 |
+| 12-01/12-02 | gdmrfoundation.com | 61 | 0 |
+| 12-01/12-02 | www.west-af.net | 37 | 0 |
+| 12-01/12-02 | www.creatorsandmakers.com | 40 | 0 |
+| 11-30 | kingscope.com | 39 | 0 |
+| 11-30 | acrylicfabworks.com | 40 | 0 |
+| 11-30 | toplinktec.com | 40 | 0 |
+| 11-30 | clearmaxpro.com | 38 | 0 |
+| 11-30 | longwindisplay.com | 首页 | 0 |
+| 11-30 | customacrylicproduct.com | 40 | 0 |
+| 11-30 | apacrylic.com | 39 | 0 |
+| **合计** | **12 个站** | **≈451 页** | **0** |
+
+- 搜索引擎反查 `"maxcustomacrylics.com"` 无任何第三方站点提及（只有自站页面）。
+- 说明：本轮 5 封邮件是 **2026-12-02 当天**发出（UTC 03:02–03:17），核查在发出后数小时内完成，
+  尚在对方正常处理周期内。11-30 轮已过 3 天。首次回复窗口按 §5.2 设定在 **2026-12-09** 之后复查。
+- 结论：截至 2026-12-02，**已获得回链 0 条**。`§3 已获得外链表` 保持为空。
+
 ### 5.1 ⚠️ 提交名录前的前置修复
 
 线上 `/en/contact` 目前仍公布占位联系方式：`info@acrylicb2b.com`（旧品牌域名）、
