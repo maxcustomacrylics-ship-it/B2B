@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import SchemaOrg from "@/components/shared/SchemaOrg";
-import { generateOrganizationSchema, generateWebSiteSchema } from "@/lib/schema";
+import { generateOrganizationSchema, generateWebSiteSchema, generateFAQSchema } from "@/lib/schema";
 import { getBlogPosts, getCaseStudies, getSettings } from "@/lib/data-store";
 import { blogPath } from "@/lib/urls";
 
@@ -28,9 +28,19 @@ export default async function HomePage() {
   const orgSchema = generateOrganizationSchema(s);
   const webSiteSchema = generateWebSiteSchema();
 
+  // The FAQ list is defined once and used twice: the visible accordion below
+  // and the FAQPage schema. Keeping them on the same array is what stops the
+  // structured data from drifting away from the text on the page.
+  const faqs = [
+    { q: s.faq1Q || "Can all products be customized?", a: s.faq1A || "Yes. Every product can be customized in dimensions, material, color, finish, and branding." },
+    { q: s.faq2Q || "What is your MOQ?", a: s.faq2A || "MOQ starts from 1 piece. Prototypes and small batches are welcome — scale up when you're ready." },
+    { q: s.faq3Q || "Can you manufacture from drawings?", a: s.faq3A || "Absolutely. Send us your CAD files, sketches, or reference samples." },
+    { q: s.faq4Q || "What is your lead time?", a: s.faq4A || "Standard lead time is 10–18 business days depending on complexity and quantity." },
+  ];
+
   return (
     <>
-      <SchemaOrg data={[orgSchema, webSiteSchema]} />
+      <SchemaOrg data={[orgSchema, webSiteSchema, generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a })))]} />
       <div className="bg-white text-slate-900">
 
       {/* ========== 1. HERO ========== */}
@@ -279,12 +289,7 @@ export default async function HomePage() {
             <h2 id="faq-heading" className="text-3xl font-bold tracking-tight text-[#0F2744] sm:text-4xl">Frequently Asked Questions</h2>
           </div>
           <div className="max-w-3xl grid gap-4 sm:grid-cols-2">
-            {[
-              { q: s.faq1Q || "Can all products be customized?", a: s.faq1A || "Yes. Every product can be customized in dimensions, material, color, finish, and branding." },
-              { q: s.faq2Q || "What is your MOQ?", a: s.faq2A || "MOQ starts from 1 piece. Prototypes and small batches are welcome — scale up when you're ready." },
-              { q: s.faq3Q || "Can you manufacture from drawings?", a: s.faq3A || "Absolutely. Send us your CAD files, sketches, or reference samples." },
-              { q: s.faq4Q || "What is your lead time?", a: s.faq4A || "Standard lead time is 10–18 business days depending on complexity and quantity." },
-            ].map((faq, i) => (
+            {faqs.map((faq, i) => (
               <details key={i} className="group rounded-xl border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden">
                 <summary className="cursor-pointer px-5 py-4 text-sm font-semibold text-[#0F2744] list-none flex items-start justify-between gap-3">
                   <span>{faq.q}</span>

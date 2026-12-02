@@ -3,6 +3,9 @@ import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { getSettings } from "@/lib/data-store";
 import { sanitizeHtml } from "@/lib/sanitize-html";
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import { generateBreadcrumbSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +20,12 @@ export default async function TermsPage() {
   const content = s.termsContent || "";
   return (
     <Container className="py-12">
+      <SchemaOrg
+        data={generateBreadcrumbSchema([
+          { name: "Home", url: SITE_URL },
+          { name: title, url: `${SITE_URL}/en/terms` },
+        ])}
+      />
       <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: title }]} />
       <div className="mt-6 max-w-3xl">
         <h1 className="text-4xl font-bold text-[#0F2744]">{title}</h1>

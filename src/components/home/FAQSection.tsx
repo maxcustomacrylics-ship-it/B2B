@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { Upload, MessageCircle } from "lucide-react";
+import { SUPPLY_POLICY } from "@/lib/supply-policy";
 
 const faqs = [
   {
@@ -9,7 +10,7 @@ const faqs = [
   },
   {
     q: "What is your minimum order quantity (MOQ)?",
-    a: "MOQ is flexible and depends on the product type. Prototypes and small batches are welcome — typical MOQ starts from 10–50 units. We accommodate both small custom orders and large production runs.",
+    a: `MOQ is flexible and depends on the product type. ${SUPPLY_POLICY.moq.full}. We accommodate both small custom orders and large production runs.`,
   },
   {
     q: "Can you help improve our design before production?",

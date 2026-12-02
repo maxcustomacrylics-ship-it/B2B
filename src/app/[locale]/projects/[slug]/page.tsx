@@ -8,6 +8,7 @@ import InquiryForm from "@/components/products/InquiryForm";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
+import { productPath } from "@/lib/urls";
 import { getCaseBySlug, getCaseStudies, getProductBySlug } from "@/lib/data-store";
 import { LINKABLE_SERVICES, sectionIdByHeading } from "@/lib/case-sections";
 import { ArrowRight, Check, ArrowLeft } from "lucide-react";
@@ -231,7 +232,7 @@ export default async function ProjectDetail({ params }: Props) {
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {validProducts.map((prod) => (
                     <li key={prod.slug}>
-                      <Link href={`/en/products/${prod.slug}`} className="inline-flex rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm text-[#0F2744] hover:border-blue-300 hover:text-blue-700 transition-colors">
+                      <Link href={productPath(prod.slug)} className="inline-flex rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-sm text-[#0F2744] hover:border-blue-300 hover:text-blue-700 transition-colors">
                         {prod.name}
                       </Link>
                     </li>

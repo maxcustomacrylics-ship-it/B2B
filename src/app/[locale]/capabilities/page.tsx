@@ -3,15 +3,53 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { ArrowRight } from "lucide-react";
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import {
+  generateBreadcrumbSchema,
+  generateCollectionPageSchema,
+  generateItemListSchema,
+} from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Our Capabilities",
   description: "Custom acrylic fabrication capabilities under one roof — laser cutting, CNC machining, bonding, polishing, UV printing and OEM support.",
 };
 
+// One list, used for the visible links and for the ItemList schema, so the
+// structured data can never point at a process the page does not mention.
+const capabilityPages = [
+  { href: "/en/services/laser-cutting", anchor: "laser cutting for acrylic parts", note: "CO2 laser, 1–25 mm, ±0.1 mm, flame-polished edge" },
+  { href: "/en/services/cnc-machining", anchor: "CNC machining for acrylic parts", note: "Routing and milling to 50 mm, 3D contours and V-grooves" },
+  { href: "/en/services/diamond-polishing", anchor: "diamond edge polishing", note: "Optical-grade edges, progressively finer abrasives" },
+  { href: "/en/services/uv-printing", anchor: "UV printing on acrylic", note: "CMYK plus white, 1440 dpi, no lamination needed" },
+  { href: "/en/services/bonding-assembly", anchor: "acrylic bonding and assembly", note: "Solvent bonding, hardware fitting, kitting, retail packaging" },
+  { href: "/en/services/oem-project-support", anchor: "quality control for acrylic parts", note: "Four inspection gates from sheet to carton" },
+];
+
 export default function CapabilitiesPage() {
   return (
     <Container className="py-12">
+      <SchemaOrg
+        data={[
+          generateCollectionPageSchema({
+            name: "Our Capabilities",
+            description:
+              "Custom acrylic fabrication capabilities under one roof — laser cutting, CNC machining, bonding, polishing, UV printing and OEM support.",
+            url: `${SITE_URL}/en/capabilities`,
+          }),
+          generateItemListSchema(
+            capabilityPages.map((c) => ({
+              name: c.anchor,
+              url: `${SITE_URL}${c.href}`,
+            }))
+          ),
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Capabilities", url: `${SITE_URL}/en/capabilities` },
+          ]),
+        ]}
+      />
       <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Capabilities" }]} />
       <div className="mt-6">
         <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Our Capabilities</h1>
@@ -38,14 +76,7 @@ export default function CapabilitiesPage() {
           states the tolerance the process holds and where it stops being the right choice.
         </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { href: "/en/services/laser-cutting", anchor: "laser cutting for acrylic parts", note: "CO2 laser, 1–25 mm, ±0.1 mm, flame-polished edge" },
-            { href: "/en/services/cnc-machining", anchor: "CNC machining for acrylic parts", note: "Routing and milling to 50 mm, 3D contours and V-grooves" },
-            { href: "/en/services/diamond-polishing", anchor: "diamond edge polishing", note: "Optical-grade edges, progressively finer abrasives" },
-            { href: "/en/services/uv-printing", anchor: "UV printing on acrylic", note: "CMYK plus white, 1440 dpi, no lamination needed" },
-            { href: "/en/services/bonding-assembly", anchor: "acrylic bonding and assembly", note: "Solvent bonding, hardware fitting, kitting, retail packaging" },
-            { href: "/en/services/oem-project-support", anchor: "quality control for acrylic parts", note: "Four inspection gates from sheet to carton" },
-          ].map((item) => (
+          {capabilityPages.map((item) => (
             <li key={item.href} className="rounded-xl border border-border bg-white p-5">
               <Link href={item.href} className="font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
                 {item.anchor}

@@ -5,6 +5,9 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import SectionHeading from "@/components/ui/SectionHeading";
 import InquiryForm from "@/components/products/InquiryForm";
 import { services } from "@/data/services";
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Custom Acrylic Fabrication",
@@ -14,6 +17,21 @@ export const metadata: Metadata = {
 export default function FabricationPage() {
   return (
     <Container className="py-12">
+      <SchemaOrg
+        data={[
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Custom Solutions", url: `${SITE_URL}/en/custom-solutions` },
+            { name: "Fabrication", url: `${SITE_URL}/en/custom-solutions/fabrication` },
+          ]),
+          generateServiceSchema({
+            name: "Custom Acrylic Fabrication",
+            description:
+              "Full in-house acrylic fabrication — laser cutting, CNC machining, diamond polishing, UV printing, hot bending, bonding, assembly, and packaging.",
+            path: "/en/custom-solutions/fabrication",
+          }),
+        ]}
+      />
       <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Solutions", href: "/en/custom-solutions" }, { label: "Fabrication" }]} />
       <SectionHeading as="h1" title="Custom Acrylic Fabrication" subtitle="Complete in-house manufacturing capabilities. Every process under one roof — faster turnaround, better quality control, lower cost." />
 

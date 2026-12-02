@@ -8,9 +8,11 @@ import SchemaOrg from "@/components/shared/SchemaOrg";
 import {
   generateItemListSchema,
   generateBreadcrumbSchema,
+  generateCollectionPageSchema,
 } from "@/lib/schema";
 import { getBlogPosts, getGuides } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
+import { blogPath } from "@/lib/urls";
 
 export const dynamic = "force-dynamic";
 
@@ -26,10 +28,12 @@ export default async function BlogPage() {
   const posts = await getBlogPosts();
   const guides = await getGuides();
 
+  // blogPath() applies the pending-rename table and keeps the mandatory
+  // locale prefix, so the list always points at the URL the article lives at.
   const itemListSchema = generateItemListSchema(
     posts.map((p) => ({
       name: p.title,
-      url: `${SITE_URL}/blog/${p.slug}`,
+      url: `${SITE_URL}${blogPath(p.slug)}`,
     }))
   );
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -39,7 +43,18 @@ export default async function BlogPage() {
 
   return (
     <>
-      <SchemaOrg data={[itemListSchema, breadcrumbSchema]} />
+      <SchemaOrg
+        data={[
+          generateCollectionPageSchema({
+            name: "Knowledge Center",
+            description:
+              "Practical guides, design ideas, material knowledge and manufacturing insights for custom acrylic projects.",
+            url: `${SITE_URL}/en/blog`,
+          }),
+          itemListSchema,
+          breadcrumbSchema,
+        ]}
+      />
 
       {/* ========== HERO ========== */}
       <section className="relative bg-white" aria-labelledby="knowledge-hero">

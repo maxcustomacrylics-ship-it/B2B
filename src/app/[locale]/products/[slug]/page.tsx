@@ -4,11 +4,12 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
-import { generateBreadcrumbSchema, generateItemListSchema, generateProductSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateCollectionPageSchema, generateItemListSchema, generateProductSchema } from "@/lib/schema";
 import { buildOpenGraph } from "@/lib/opengraph";
 import { getProductBySlug, getProducts, getSettings } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
 import { productPath } from "@/lib/urls";
+import { PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductSEOIntro from "@/components/products/ProductSEOIntro";
@@ -246,16 +247,24 @@ export default async function ProductPage({ params }: Props) {
     // ItemList tells search engines this page is a collection of specific
     // products. Products whose slug the route cannot decode are left out:
     // they are redirected, and a redirect inside a list of real products is
-    // noise rather than a listing entry.
+    // noise rather than a listing entry. Slugs that are mid-rename are listed
+    // under the URL they will live at, not the one the database still holds.
     const itemListSchema = generateItemListSchema(
       products
-        .filter((p) => !p.slug.includes("&"))
-        .map((p) => ({ name: p.name, url: `${SITE_URL}/en/products/${p.slug}` }))
+        .map((p) => ({ ...p, slug: canonicalSlug(p.slug, PRODUCT_SLUG_RENAMES) }))
+        .filter((p) => !p.slug.includes("&") && !p.slug.includes(","))
+        .map((p) => ({ name: p.name, url: `${SITE_URL}${productPath(p.slug)}` }))
     );
+
+    const collectionPageSchema = generateCollectionPageSchema({
+      name: cat.title,
+      description: cat.desc,
+      url: `${SITE_URL}/en/products/${slug}`,
+    });
 
     return (
       <>
-        <SchemaOrg data={[bcSchema, itemListSchema]} />
+        <SchemaOrg data={[bcSchema, itemListSchema, collectionPageSchema]} />
         <section className="relative bg-white" aria-labelledby="cat-hero">
           <Container className="py-12 lg:py-16">
             <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Products", href: "/en/products" }, { label: cat.title }]} />
@@ -395,7 +404,7 @@ export default async function ProductPage({ params }: Props) {
     ...(categoryTitle
       ? [{ name: categoryTitle, url: `${SITE_URL}/en/products/${categorySlug}` }]
       : []),
-    { name: product.name, url: `${SITE_URL}/en/products/${product.slug}` },
+    { name: product.name, url: `${SITE_URL}${productPath(product.slug)}` },
   ]);
 
   const productSchema = generateProductSchema(

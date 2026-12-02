@@ -35,6 +35,13 @@ export const PRODUCT_SLUG_RENAMES: Record<string, string> = {
   "1": "acrylic-shoe-box",
   // Batch 2, phase 4.1 — a raw "&" in the URL splits it into path + query.
   "acrylic-&-wood-trophy": "acrylic-and-wood-trophy",
+  // Batch 4, phase 1 — a raw "," in the URL. Commas are legal in a path but
+  // they are never quoted in a link, they get truncated by some feeds and
+  // they are not a valid slug character under SEO-RULES §5.1.
+  "acrylic-ladder-display-stand,-multi-layer-display-stand":
+    "acrylic-ladder-display-stand-multi-layer-display-stand",
+  "transparent-acrylic-inclined-display-rack,-multi-layer-display-rack":
+    "transparent-acrylic-inclined-display-rack-multi-layer-display-rack",
 };
 
 /** The slug a record should be reachable at once the migration has run. */

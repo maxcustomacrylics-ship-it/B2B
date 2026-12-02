@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import SchemaOrg from "@/components/shared/SchemaOrg";
-import { generateBreadcrumbSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateGuideSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
@@ -26,6 +26,16 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <>
+      <SchemaOrg
+        data={[
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Knowledge Center", url: `${SITE_URL}/en/blog` },
+            { name: guide.title, url: `${SITE_URL}/en/blog/guides/${guide.slug}` },
+          ]),
+          generateGuideSchema(guide),
+        ]}
+      />
       <section className="relative bg-white" aria-labelledby="guide-hero">
         <Container className="py-12 lg:py-20">
           <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Knowledge Center", href: "/en/blog" }, { label: guide.title }]} />

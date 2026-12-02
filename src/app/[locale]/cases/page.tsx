@@ -31,12 +31,12 @@ export default async function CasesPage() {
   const itemListSchema = generateItemListSchema(
     allCases.map((c) => ({
       name: c.title,
-      url: `${SITE_URL}/cases/${c.slug}`,
+      url: `${SITE_URL}/en/projects/${c.slug}`,
     }))
   );
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: SITE_URL },
-    { name: t("title"), url: `${SITE_URL}/cases` },
+    { name: t("title"), url: `${SITE_URL}/en/projects` },
   ]);
 
   return (

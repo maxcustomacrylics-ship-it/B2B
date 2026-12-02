@@ -1,4 +1,5 @@
-import type { Product, BlogPost, CaseStudy } from "@/lib/types";
+import type { Product, BlogPost, CaseStudy, Guide } from "@/lib/types";
+import { PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/utils";
 
 export function generateOrganizationSchema(settings?: Record<string, string>) {
@@ -137,15 +138,19 @@ export function generateProductSchema(
     .filter(Boolean)
     .slice(0, 5);
 
+  // The schema must advertise the URL the product will live at, not the slug
+  // the database still carries while a rename migration is pending.
+  const slug = canonicalSlug(product.slug, PRODUCT_SLUG_RENAMES);
+
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.description,
-    sku: product.slug,
-    mpn: product.slug,
+    sku: slug,
+    mpn: slug,
     category: categoryLabel || product.category,
-    url: `${SITE_URL}/en/products/${product.slug}`,
+    url: `${SITE_URL}/en/products/${slug}`,
     ...(imageUrl ? { image: imageUrl } : images.length > 0 ? { image: images } : {}),
     brand: {
       "@type": "Brand",
@@ -233,6 +238,38 @@ export function generateArticleSchema(post: BlogPost | CaseStudy) {
       ? new Date(published).toISOString()
       : undefined,
     author: "author" in post ? { "@type": "Person", name: post.author } : undefined,
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+    },
+  };
+}
+
+/**
+ * Article schema for the long-form guides under /en/blog/guides.
+ *
+ * A guide is an article, but the data model carries no author and no
+ * publication date for it — so only the fields we can actually back up are
+ * emitted. Claiming a date we cannot verify is worse than omitting it.
+ */
+export function generateGuideSchema(guide: Guide) {
+  const image = guide.image
+    ? guide.image.startsWith("http")
+      ? guide.image
+      : `${SITE_URL}${guide.image.startsWith("/") ? "" : "/"}${guide.image}`
+    : undefined;
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: guide.title,
+    description: guide.desc,
+    ...(image ? { image } : {}),
+    author: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
     publisher: {
       "@type": "Organization",
       name: SITE_NAME,

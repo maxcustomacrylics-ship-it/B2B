@@ -4,7 +4,11 @@ import Image from "next/image";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
-import { generateBreadcrumbSchema } from "@/lib/schema";
+import {
+  generateBreadcrumbSchema,
+  generateCollectionPageSchema,
+  generateItemListSchema,
+} from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 import { getCaseStudies } from "@/lib/data-store";
 
@@ -21,7 +25,26 @@ export default async function ProjectsPage() {
       {/* ========== HERO ========== */}
       <section className="relative bg-white" aria-labelledby="projects-hero">
         <Container className="py-12 lg:py-16">
-      <SchemaOrg data={[generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Projects", url: `${SITE_URL}/en/projects` }])]} />
+      <SchemaOrg
+        data={[
+          generateCollectionPageSchema({
+            name: "Featured Projects",
+            description:
+              "Explore a selection of custom acrylic projects developed for retail, hospitality, commercial and industrial applications.",
+            url: `${SITE_URL}/en/projects`,
+          }),
+          generateItemListSchema(
+            projects.map((p) => ({
+              name: p.title,
+              url: `${SITE_URL}/en/projects/${p.slug}`,
+            }))
+          ),
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Projects", url: `${SITE_URL}/en/projects` },
+          ]),
+        ]}
+      />
           <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Projects" }]} />
           <div className="mt-6 max-w-3xl">
             <h1 id="projects-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Projects</h1>

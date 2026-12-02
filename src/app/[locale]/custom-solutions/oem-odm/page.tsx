@@ -3,6 +3,10 @@ import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SectionHeading from "@/components/ui/SectionHeading";
 import InquiryForm from "@/components/products/InquiryForm";
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
+import { SUPPLY_POLICY } from "@/lib/supply-policy";
 
 export const metadata: Metadata = {
   title: "OEM & ODM Acrylic Manufacturing",
@@ -13,7 +17,9 @@ const steps = [
   { title: "Private Label", desc: "Manufacture acrylic products under your brand. We handle production while you focus on sales and marketing." },
   { title: "Custom Design", desc: "Our engineering team works from your sketches, CAD files, or reference samples to create production-ready designs." },
   { title: "Prototyping", desc: "Fast-turn prototyping lets you evaluate design, material, and finish before committing to full production." },
-  { title: "Low MOQ", desc: "Start with as few as 10–50 units. We accommodate small batch orders while offering volume pricing for scale." },
+  // The MOQ statement comes from the single source of truth so this page can
+  // never contradict the homepage, the product spec tables and the FAQs.
+  { title: "Low MOQ", desc: SUPPLY_POLICY.moq.full },
   { title: "Mass Production", desc: "Full-scale production with consistent quality across thousands of units. Automated processes ensure repeatability." },
   { title: "Quality Control", desc: "Multi-stage QC inspection — incoming materials, in-process checks, and final inspection with detailed reports." },
   { title: "Packaging", desc: "Custom packaging solutions from individual retail boxes to bulk export crating with your branding." },
@@ -23,6 +29,21 @@ const steps = [
 export default function OEMODMPage() {
   return (
     <Container className="py-12">
+      <SchemaOrg
+        data={[
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Custom Solutions", url: `${SITE_URL}/en/custom-solutions` },
+            { name: "OEM & ODM", url: `${SITE_URL}/en/custom-solutions/oem-odm` },
+          ]),
+          generateServiceSchema({
+            name: "OEM & ODM Acrylic Manufacturing",
+            description:
+              "Private label acrylic manufacturing — custom design, prototyping, low MOQ, mass production, quality control, and global shipping.",
+            path: "/en/custom-solutions/oem-odm",
+          }),
+        ]}
+      />
       <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Solutions", href: "/en/custom-solutions" }, { label: "OEM & ODM" }]} />
       <SectionHeading as="h1" title="OEM & ODM Manufacturing" subtitle="Your manufacturing partner for custom acrylic products. From concept to container, we deliver quality at scale." />
 

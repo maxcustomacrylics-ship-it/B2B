@@ -106,6 +106,14 @@ const LEGACY_REDIRECTS = [
   // URL once the slug is encoded in the database.
   ["/products/acrylic-&-wood-trophy", "/products/acrylic-and-wood-trophy"],
 
+  // ── The slug contains a raw "," ──
+  // Commas are legal in a path segment but they are not a valid slug
+  // character (SEO-RULES §5.1): they are dropped by some feeds and are
+  // never written into a link by a human. The product name keeps the comma;
+  // only the URL is cleaned up.
+  ["/products/acrylic-ladder-display-stand,-multi-layer-display-stand", "/products/acrylic-ladder-display-stand-multi-layer-display-stand"],
+  ["/products/transparent-acrylic-inclined-display-rack,-multi-layer-display-rack", "/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack"],
+
   // ── Blog slugs that no longer match the article title ──
   // Each article's body matches its title; only the slug was left over from an
   // earlier draft. The old URLs are redirected so the ranking signal follows.

@@ -5,6 +5,9 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import InquiryForm from "@/components/products/InquiryForm";
 import { servicePages } from "@/data/service-pages";
 import { ArrowRight } from "lucide-react";
+import SchemaOrg from "@/components/shared/SchemaOrg";
+import { generateBreadcrumbSchema, generateCollectionPageSchema } from "@/lib/schema";
+import { SITE_URL } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Custom Acrylic Services",
@@ -14,6 +17,20 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <Container className="py-12">
+      <SchemaOrg
+        data={[
+          generateCollectionPageSchema({
+            name: "Custom Acrylic Services",
+            description:
+              "Complete custom acrylic fabrication services — laser cutting, CNC machining, diamond polishing, UV printing, bonding & assembly, and OEM project support.",
+            url: `${SITE_URL}/en/services`,
+          }),
+          generateBreadcrumbSchema([
+            { name: "Home", url: SITE_URL },
+            { name: "Services", url: `${SITE_URL}/en/services` },
+          ]),
+        ]}
+      />
       <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Services" }]} />
       <div className="mt-6">
         <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Custom Acrylic Services</h1>

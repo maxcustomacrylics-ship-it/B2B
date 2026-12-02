@@ -1,7 +1,7 @@
 # SEO Change Log — Max Custom Acrylics
 
 > 所有 SEO 相关改动的记录。**每次改动后必须追加一条。**
-> 最后更新：2026-11-30
+> 最后更新：2026-12-02
 
 ---
 
@@ -1494,3 +1494,140 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
 2. **无重试**：Vercel 从本机连接会随机超时（`ConnectTimeoutError`），第一次执行写到第 3 篇就断了。
    新增 `fetchRetry()`（10 次重试、递增退避）。
 3. 修好后重跑已是**幂等的**（再跑一次 5 篇全部 0 变化）。
+
+---
+
+## 2026-12-02 — 第四批 GEO 优化 · 第 1 批（llms.txt 动态化 + 结构化数据补齐 + 逗号 slug 清理）
+
+**类型**：技术 SEO + 结构化数据 + 技术 SEO（URL 规范化）
+**影响页面**：`/llms.txt`、`/robots.txt`、首页、`/en/capabilities`、`/en/services`、
+`/en/custom-solutions/{fabrication,oem-odm}`、`/en/{privacy,terms,refund,shipping}`、
+`/en/blog/guides/[slug]`、9 个产品分类页、`/en/blog`、`/en/projects`、2 个产品页 URL
+**执行状态**：⏳ 代码已完成并本地验证，**未部署**（等用户审阅后提交）
+**动机**：用户「我的网站能进行GEO优化吗」评估后批准的第 1 批：3 条零依赖、纯代码的改动。
+
+---
+
+### 1. `/llms.txt` 从静态文件改为动态路由
+
+- **文件**：`src/app/llms.txt/route.ts`（新增）、`src/lib/llms-txt.ts`（新增）、
+  `public/llms.txt`（**删除**）、`public/robots.txt`（改）
+- **为什么必须删掉 `public/llms.txt`**：Next.js 的路由解析顺序是
+  `publicFolder` → `appFile`（`node_modules/next/dist/server/lib/router-utils/filesystem.js`
+  的 `itemsToCheck`）。同路径下 `public/` 里的静态文件会**遮蔽** app 路由，
+  dev 模式还会直接抛 `A conflicting public file and page file was found`（HTTP 500）。
+  所以动态路由和静态文件只能二选一。
+- **动态化的价值**：静态文件里的 17 篇文章、7 个案例、4 篇指南全是手写的，
+  每次改 slug 都会漂移。现在这三段直接从 `data-store` 取数生成 ——
+  案例页的 `meta_description`、指南的 `desc`、文章的 `excerpt` 全部用真实内容，
+  文章 URL 走 `canonicalSlug()`，**改名后 llms.txt 自动跟着变**。
+- **补上的内容**（原来静态文件里缺的）：
+  | 段落 | 原来 | 现在 |
+  |---|---|---|
+  | 案例页 | 6 个（缺 Amphenol 那篇） | **7 个**（含 `robot-shaped-acrylic-connector-sample-boards-for-amphenol`） |
+  | 文章 | **0 个** | **17 个**（每条带真实标题 + 摘要） |
+  | 指南 | 4 个（手写描述） | 4 个（用 `guide.desc` 真描述） |
+  | Optional | 1 个 | 3 个（补 fabrication、oem-odm 两个定制方案页） |
+- **robots.txt**：加 llms.txt 指针
+  ```
+  # AI agents and LLM crawlers are welcome on every page above. For a curated,
+  # machine-readable index of our key pages, see:
+  # https://www.maxcustomacrylics.com/llms.txt
+  ```
+  **刻意不用 `Sitemap:` 指令** —— `Sitemap:` 是给 XML sitemap 用的，
+  指向非 XML 的 llms.txt 会在 Search Console 里报「无效的站点地图」。
+  （llmstxt.org 官方并未规定 robots.txt 里必须写什么，实践中两种写法都有。）
+- **验证**（本地 dev）：
+  - `GET /llms.txt` → `200`，`content-type: text/plain; charset=utf-8`，13251 字节 ✅
+  - 文件里不含任何带逗号的 slug ✅
+  - `next build` 通过，路由清单里有 `ƒ /llms.txt` ✅
+- **⚠️ 中间件不拦它**：`src/proxy.ts` 的 matcher 是
+  `"/((?!api|_next|_vercel|.*\..*).*)"`，**任何带点的路径都被排除**，
+  所以 `/llms.txt` 不会被 locale 重定向劫走，直接以根路径返回 —— 这正是
+  llms.txt 规范要求的（不带 `/en` 前缀）。
+
+---
+
+### 2. 结构化数据补齐（9 个零 schema 页 + 1 个只 import 不渲染的 bug）
+
+- **文件**：`src/lib/schema.ts`、`src/app/[locale]/page.tsx`、
+  `src/app/[locale]/blog/guides/[slug]/page.tsx`、`src/app/[locale]/capabilities/page.tsx`、
+  `src/app/[locale]/services/page.tsx`、`src/app/[locale]/custom-solutions/{fabrication,oem-odm}/page.tsx`、
+  `src/app/[locale]/{privacy,terms,refund,shipping}/page.tsx`、
+  `src/app/[locale]/products/[slug]/page.tsx`、`src/app/[locale]/{blog,projects}/page.tsx`
+
+| 页面 | 改前 | 改后 |
+|---|---|---|
+| 首页 | Organization, WebSite | Organization, WebSite, **FAQPage** |
+| `/en/blog/guides/[slug]` | **0 条**（`SchemaOrg` 只 import 没渲染） | **Article, BreadcrumbList** |
+| `/en/capabilities` | **0 条** | CollectionPage, ItemList(6), BreadcrumbList |
+| `/en/services` | **0 条** | CollectionPage, BreadcrumbList |
+| `/en/custom-solutions/fabrication` | **0 条** | Service, BreadcrumbList |
+| `/en/custom-solutions/oem-odm` | **0 条** | Service, BreadcrumbList |
+| `/en/{privacy,terms,refund,shipping}` | **0 条** | BreadcrumbList |
+| 9 个产品分类页 | BreadcrumbList, ItemList | BreadcrumbList, ItemList, **CollectionPage** |
+| `/en/blog` | ItemList, BreadcrumbList | ItemList, BreadcrumbList, **CollectionPage** |
+| `/en/projects` | 只有 BreadcrumbList | BreadcrumbList, **CollectionPage, ItemList** |
+
+- **首页 FAQPage 的做法**：把原来内联在 JSX 里的 4 条 FAQ **提升成一个数组**
+  （`const faqs = [...]`），可见列表和 schema **共用同一个数组**。
+  这样后台改 FAQ 文案，schema 自动跟着变，两边不可能不一致。
+  （注意：首页可见 FAQ 来自 settings 的 `faq1Q/faq1A … faq4Q/faq4A`，
+  **不是** `src/components/home/FAQSection.tsx` —— 那个组件是死代码，
+  没有任何页面引用它，它有 12 条 FAQ。）
+- **顺带修掉的 schema URL bug**：
+  - `/en/blog` 的 ItemList 用 `${SITE_URL}/blog/${slug}` —— **少了 `/en` 前缀**，
+    而且用的是数据库里的老 slug（7 篇改过名的文章全部列错）。已改走 `blogPath()`。
+  - `/en/cases` 的 ItemList 用 `${SITE_URL}/cases/${slug}` —— `/cases/{slug}`
+    本身就是 301 到 `/projects/{slug}`。已改为 `/en/projects/{slug}`。
+  - `generateProductSchema()` 的 `url`/`sku`/`mpn` 用的是数据库原始 slug，
+    改名期间会指向旧 URL。已改走 `canonicalSlug()`。
+
+---
+
+### 3. 逗号脏 slug 清理 + 301（SEO-RULES §5.1）
+
+- **文件**：`src/lib/slug-renames.ts`、`src/lib/legacy-redirects.mjs`、`src/lib/schema.ts`、
+  `src/app/[locale]/products/[slug]/page.tsx`、`src/app/[locale]/projects/[slug]/page.tsx`、
+  `src/lib/enquiry-notify.ts`、`SEO-Management/batch4-comma-slugs.sql`（新增）
+- **对象**（2 个产品）：
+  | 老 URL | 新 URL |
+  |---|---|
+  | `/en/products/acrylic-ladder-display-stand,-multi-layer-display-stand` | `/en/products/acrylic-ladder-display-stand-multi-layer-display-stand` |
+  | `/en/products/transparent-acrylic-inclined-display-rack,-multi-layer-display-rack` | `/en/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack` |
+- **商品名里的逗号保留不动** —— 只洗 URL。
+- **数据层兜底**：改名映射在 `PRODUCT_SLUG_RENAMES` 里，
+  所以**即使 SQL 还没跑**，新旧两个 URL 都能正常出页面
+  （`getProductBySlug()` 的 `pendingSlug()` 反查）。
+- **验证**（本地 dev）：
+  - 旧 URL → `301`，`Location` 指向新 slug ✅
+  - 新 URL → `200`，`rel=canonical` 自指新 URL ✅
+  - 分类页 ItemList 里已无逗号 URL ✅
+- **⏳ 待用户手动执行**：`SEO-Management/batch4-comma-slugs.sql`
+  （Supabase Dashboard → SQL Editor；按约定不直接改生产数据）
+
+---
+
+### 4. MOQ 口径统一（`/en/custom-solutions/oem-odm`）
+
+- **文件**：`src/app/[locale]/custom-solutions/oem-odm/page.tsx`、
+  `src/components/home/FAQSection.tsx`（死代码，一并对齐）
+- **改前**：OEM/ODM 页写「Start with as few as **10–50 units**」，
+  与全站口径「**从 1 件起**（样品与打样）/ 批量每款 50 件」矛盾。
+- **改后**：该段直接读 `SUPPLY_POLICY.moq.full`（单一事实源），
+  以后不可能再漂。
+- **动机**：SEO-RULES §6.1「给具体数字」+ 全站口径一致性；
+  一个页面的 MOQ 与主页、规格表、FAQ 对不上，AI 答案引擎会当成两个事实。
+
+---
+
+### 5. 已知问题 / 待办（本次未做）
+
+| # | 问题 | 状态 |
+|---|---|---|
+| 1 | `/en/services` 9 张卡片里有 2 张指向 301 目标；`/en/custom-solutions/fabrication` 10 张里有 6 张指向 301 目标 | **待批准**，已登记 `internal-link-approved.md` P-011 |
+| 2 | 产品页 105 个 FAQ 仍有 6/8 条模板化雷同 | 第四批主体，单独立项 |
+| 3 | Organization schema 缺 `sameAs` / `foundingDate` / `areaServed`，logo 还是 SVG | 需要用户提供真实值 + PNG logo，第二批 |
+| 4 | 案例页只有 1 张实拍图 | 需要用户补 4–8 张，第三批 |
+| 5 | 部分博客的 `excerpt` 与标题主题不符（标题讲 A，摘要讲 B） | 数据库内容问题，需人工逐篇核对 |
+| 6 | 3 篇文章的 `excerpt` 为空（llms.txt 已用正文首段兜底） | 数据库内容问题 |

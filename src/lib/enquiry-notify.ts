@@ -4,6 +4,8 @@ import { getSettings } from "@/lib/data-store";
 import { escapeHtml } from "@/lib/sanitize-html";
 import { SPEC_FIELD_LABELS } from "@/lib/spec-options";
 import { createSignedUrl, ENQUIRY_BUCKET } from "@/lib/storage";
+import { SITE_URL } from "@/lib/utils";
+import { productPath } from "@/lib/urls";
 
 /**
  * Enquiry notification.
@@ -118,9 +120,7 @@ function buildHtml(input: NotifyInput, drawingUrl: string | null): string {
       : "";
 
   const productLine = input.productSlug
-    ? `<tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666">Product Page</td><td style="padding:8px;border-bottom:1px solid #eee"><a href="https://www.maxcustomacrylics.com/en/products/${encodeURIComponent(
-        input.productSlug
-      )}">${escapeHtml(input.productSlug)}</a></td></tr>`
+    ? `<tr><td style="padding:8px;border-bottom:1px solid #eee;color:#666">Product Page</td><td style="padding:8px;border-bottom:1px solid #eee"><a href="${SITE_URL}${productPath(input.productSlug)}">${escapeHtml(input.productSlug)}</a></td></tr>`
     : "";
 
   return `

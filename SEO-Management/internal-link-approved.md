@@ -408,6 +408,40 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 
 ---
 
+### A-026 ✅ 逗号脏 slug 清理 + 配 301（2026-12-02，第四批 GEO）
+
+- **来源页**：`/en/products/{分类页}`、`/en/projects/{案例页}`、sitemap、llms.txt
+- **目标页**：
+  - `/en/products/acrylic-ladder-display-stand,-multi-layer-display-stand`
+    → `/en/products/acrylic-ladder-display-stand-multi-layer-display-stand`
+  - `/en/products/transparent-acrylic-inclined-display-rack,-multi-layer-display-rack`
+    → `/en/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack`
+- **改动内容**：
+  1. `src/lib/slug-renames.ts` 加 2 条 `PRODUCT_SLUG_RENAMES`（老 slug → 新 slug）
+  2. `src/lib/legacy-redirects.mjs` 加 2 条 301（`getLegacyRedirects()` 自动展开带/不带 `/en` 两个变体）
+  3. `src/lib/schema.ts` `generateProductSchema()` 的 `url` / `sku` / `mpn` 改走 `canonicalSlug()`
+  4. 分类页 ItemList 改走 `canonicalSlug()` + `productPath()`
+  5. `SEO-Management/batch4-comma-slugs.sql` —— **待用户在 Supabase SQL Editor 手动执行**
+- **理由**：SEO-RULES §5.1 明确禁止 slug 出现非法字符；逗号在 path 里虽然合法，
+  但邮件 / RSS / CSV 导出 / 聊天工具都会在不同环节把它吃掉或截断，
+  AI 答案引擎引用这种 URL 时同样不可靠。商品名里的逗号保留不动，只洗 URL。
+- **验证**（本地 dev，已起服务）：
+  - 旧 URL → `301`，`Location` 指向新 slug ✅
+  - 新 URL → `200`，`rel=canonical` 自指新 URL ✅
+  - 分类页 ItemList 里已无逗号 URL ✅
+- **风险**：低。SQL 未执行前，靠 `pendingSlug()` 兜底新旧 URL 都能出页面。
+
+### A-027 ✅ 案例页「Products Used」链接改走 `productPath()`（2026-12-02）
+
+- **来源页**：`/en/projects/{slug}`（7 个案例页）
+- **改动内容**：`src/app/[locale]/projects/[slug]/page.tsx` 的产品链接由模板串
+  `` `/en/products/${prod.slug}` `` 改为 `productPath(prod.slug)`
+- **理由**：`productPath()` 会套用改名表 + 补 `/en` 前缀。改之前，案例页会链到
+  数据库里还没迁移的老 slug（带逗号、带 `&`、数字），那些 URL 全部要再走一次 301。
+  SEO-RULES §3.1 规则 1 与规则 5。
+- **同步**：`src/lib/enquiry-notify.ts`（询盘通知邮件里的产品页链接）同样改走 `productPath()`
+- **风险**：低（URL 形态变化，最终落点不变）
+
 ## 待批准（Pending Approval）
 
 > 以下为审计建议，**未获批准前不得实施**。
@@ -482,6 +516,23 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 - **风险**：低
 
 ---
+
+### P-011 清理指向 301 目标的内链（`/en/services`、`/en/custom-solutions/fabrication`）
+
+- **来源页**：`/en/services`、`/en/custom-solutions/fabrication`
+- **现状**（2026-12-02 复核）：
+  - `/en/services` 的 9 张工艺卡片里，`flame-polishing`、`thermoforming`
+    指向的是 **301 目标**（→ `/en/services/diamond-polishing`、`/en/services/bonding-assembly`）
+  - `/en/custom-solutions/fabrication` 的 10 张卡片里，
+    `flame-polishing`、`silk-screen-printing`、`hot-bending`、`bonding`、`assembly`、`packaging`
+    **6 个都是 301 目标**
+- **建议改法**（二选一，等批准）：
+  1. **删卡片**：只保留 6 个真实存在的工艺页（laser-cutting / cnc-machining /
+     diamond-polishing / uv-printing / bonding-assembly / oem-project-support）
+  2. **改指向**：把每个 301 目标的卡片改成指向它的落点（工艺与落点一一对应，改完 URL 全部 200）
+- **理由**：SEO-RULES §3.1 规则 5「链接目标不得已 301」。
+  现在这些链接把权重和爬虫预算丢在跳转上，案例页和工艺页都拿不到。
+- **风险**：中。属于改动现有页面可见链接 + 减少卡片数量，需要用户拍板。
 
 ## 已拒绝（Rejected）
 

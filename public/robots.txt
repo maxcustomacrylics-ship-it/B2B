@@ -8,3 +8,10 @@ Disallow: /api
 Disallow: /en/api
 
 Sitemap: https://www.maxcustomacrylics.com/sitemap.xml
+
+# AI agents and LLM crawlers are welcome on every page above. For a curated,
+# machine-readable index of our key pages, see:
+# https://www.maxcustomacrylics.com/llms.txt
+# It is deliberately not declared with a "Sitemap:" directive — that directive
+# is reserved for XML sitemaps and a non-XML URL would be reported as an
+# invalid sitemap in Search Console.
