@@ -530,6 +530,28 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 - **风险**：低。新内容全部有产品专属信息，无编造认证与性能数字；
   数据修正用的是 2026-11-28 就已人工复核过的既有修正。
 
+### A-032 ✅ 69 条产品描述改写（去掉与站点口径冲突的交期）（2026-12-02）
+
+- **用户批准**：「全部 66 条重写」，随后追加授权另外 3 条长度不合规的
+- **来源页**：`/en/products/{slug}` 69 个产品页的 **meta description + H1 下方可见描述**
+- **改动内容**：
+  - 66 条去掉「Flexible MOQ, N-M-day lead time」从句，改成该产品真正特有的信息
+    （抽屉类型 / 槽宽 / 挂衣间距 / 灯箱驱动方式 / 热弯成形 …）
+  - 3 条长度不合规的（101–104 字符，低于 §5.2 的 110 字符下限，
+    且同一个词组重复两次）重写为合规长度
+  - 全部经站点 admin API 逐条 PUT，只写 `description` 一个字段
+- **理由**：这批描述渲染在 H1 正下方，买家看得见。
+  66 条里 60 条写的交期（15–20 天、7–15 天、25–30 天…）与页面 FAQ 引用的
+  `SUPPLY_POLICY`（Samples 3–5 days · Production 10–18 business days）直接矛盾；
+  另有 4 条写了「MOQ N pieces」，与「从 1 件起订」矛盾。
+  改后交期只留在页面 FAQ 一处，全站描述里不再有第二个数字。
+- **内链影响**：无
+- **核对**：69 条全部按预期写入，其余 47 个产品一字未动，
+  `name` / `category` / `long_description` / `specs` / `images` / `featured`
+  全部未变；69 条互不重复，长度全部在 110–160，违禁词 0
+- **脚本**：`scripts/apply-description-rewrite.sh`（经 admin API 写，
+  写前存全量线上表用于逐行比对）
+
 ## 待批准（Pending Approval）
 
 > 以下为审计建议，**未获批准前不得实施**。

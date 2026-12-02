@@ -2089,21 +2089,46 @@ sitemap.xml 里已经是两个干净 URL。缺的只是数据库这一步。
 —— 两边永远匹配不上，整条语句静默不做任何事。已改成不带引号比较、
 带引号输出。
 
-**6.4 ⚠ 发现一处内容与事实冲突（待用户决定）**
+**6.4 发现内容与事实冲突 —— 已修正（69 条描述）**
 
-今天应用的 batch3 文案里，有 **19 个产品**的 meta description 带了
-「N-M-day lead time」，与站点统一口径（`SUPPLY_POLICY`：
-Samples 3–5 days · Production 10–18 business days）对不上：
+今天应用的 batch3 文案里，有 **66 个产品**的描述带了「N-M-day lead time」，
+与站点统一口径（`SUPPLY_POLICY`：Samples 3–5 days · Production 10–18 business days）
+对不上：
 
-| 写法 | 产品数 | 冲突 |
+| 描述里写的交期 | 产品数 | 与 10–18 是否冲突 |
 |---|---|---|
+| `15-20-day lead time` | 52 | 冲突（上限 20 > 18） |
 | `10-18-day lead time` | 6 | 一致 |
-| `15-20-day lead time` | 4 | 上限超过 18 |
-| `7-15-day lead time` | 4 | 下限低于 10 |
-| `10-15-day lead time` | 1 | 下限低于 10 |
-| `10-20-day lead time` | 1 | 上限超过 18 |
-| `25-30-day lead time` | 2 | 整段对不上 |
+| `7-15-day lead time` | 4 | 冲突（下限 7 < 10） |
+| `25-30-day lead time` | 2 | 冲突 |
+| `10-20-day lead time` | 1 | 冲突 |
+| `10-15-day lead time` | 1 | 冲突 |
 
-同一个页面的 meta description 说 25–30 天、页面上的 FAQ 说 10–18 个工作日，
-买家会看到自相矛盾的数字。建议把这 19 条描述里的交期从句去掉
-（交期由页面 FAQ 统一说明），但改法要用户拍板。
+这条描述**不是只在 meta 里** —— 它渲染在 H1 正下方，买家看得见。
+于是同一个页面上，描述说 15–20 天、FAQ 说 10–18 个工作日。
+另有 4 条描述写了「MOQ 10 pieces / 20 pieces / 50 pieces」，与
+「从 1 件起订」的站端口径冲突。
+
+**已全部改写**（用户确认后执行）：69 条描述全部重写 ——
+66 条去掉交期从句，换成该产品真正特有的信息（定制项里的具体参数：
+抽屉类型、槽宽、挂衣间距、灯箱的驱动方式、热弯成形…），
+另 3 条是长度不合规的（101–104 字符，低于 §5.2 的 110 字符下限，
+且同一个词组重复两次）。
+
+- 每条都在 110–160 字符内，**互不重复**（机器核对）
+- 描述里不再出现任何交期数字 —— 交期只留在页面 FAQ 一处，
+  与 SUPPLY_POLICY 同一个口径
+- 违禁词 0，无「&」堆砌
+
+改写脚本 `scripts/apply-description-rewrite.sh`：
+经站点自己的 admin API 逐条 PUT，只写 `description` 一个字段
+（admin API 做 merge，其余列不碰）。写前把线上全量产品表存一份用于逐行比对。
+
+**写后核对**：69 条全部按预期写入，其余 47 个产品一字未动，
+`name` / `category` / `long_description` / `specs` / `images` / `featured`
+全部未变；全站描述里已无任何交期声明。
+
+修完后全站描述长度：min 79 / median 137 / max 222，
+仍不合规的 3 条正好是 `fix-product-slugs.sql` 会处理的那 3 条
+（`1` 79 字符、`acrylic-&-wood-trophy` 222 字符、`lockable-box` 184 字符）——
+跑完那个脚本就全部合规了。
