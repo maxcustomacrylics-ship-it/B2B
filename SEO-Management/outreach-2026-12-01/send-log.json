@@ -1,0 +1,46 @@
+[
+  {
+    "id": "01a234b4-e2f3-760f-90fb-a0fe4caed3a0",
+    "to": [
+      "joe.bloggs@creatorsandmakers.com"
+    ],
+    "subject": "How to tell recycled acrylic from virgin acrylic",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "at": "2026-12-02T03:02:47.807Z"
+  },
+  {
+    "id": "01a234b8-aa74-7aa0-bef5-aa4f6a496bb6",
+    "to": [
+      "info@leadmachinery.net"
+    ],
+    "subject": "A data set your acrylic buyer guides could cite — plus a listing request",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "at": "2026-12-02T03:06:55.362Z"
+  },
+  {
+    "id": "01a234b8-cbf5-7d84-91c8-6c8a15e2442b",
+    "to": [
+      "info@gdmrfoundation.com"
+    ],
+    "subject": "The three checks in your Kerala guide — our answers",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "at": "2026-12-02T03:07:03.942Z"
+  },
+  {
+    "id": "01a234b8-ecaf-77d1-9743-c58b0cf82dcd",
+    "to": [
+      "csm-chongqing@300.cn"
+    ],
+    "subject": "The acrylic answer to your small-batch MOQ paragraph",
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "at": "2026-12-02T03:07:12.398Z"
+  }
+]

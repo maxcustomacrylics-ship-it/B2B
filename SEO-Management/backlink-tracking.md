@@ -63,6 +63,20 @@
 | 6 | customacrylicproduct.com | linking-opportunities #8 | **已外联，待回复** | 2026-11-30 已送达，服务端回执 "Thanks for contacting us!"。请求引用其工程师指南 |
 | 7 | apacrylic.com | linking-opportunities #6 | **未发出 · 环境受阻** | CF7 字段校验已全部打通，但 reCAPTCHA v3 的 token 拿不到（本机到 www.google.com 不通），CF7 判为 spam。**未绕过验证码** —— 需用户在真实浏览器手动提交，正文见 `backlink-outreach-2026-11-30.md` |
 
+### 5.2 2026-12-01 / 12-02 轮次（5 个站，9 个位）
+
+| # | 站点 | 通道 | 状态 | 备注 |
+|---|---|---|---|---|
+| 8 | globetv.app | 联系表单（"Editorial enquiry"） | ✅ **已提交 2026-12-01**（服务端 201，回执 "Thank you. Your message was received and is available to our administrators."） | 影响位：其采购指南。对方自述邮件转发已禁用，消息进后台 → 可能无人查看 |
+| 9 | leadmachinery.net | 邮件 `info@leadmachinery.net` | ✅ **delivered 2026-12-02** | 1 封信覆盖 5 个位；不批量、不付费 |
+| 10 | gdmrfoundation.com | 邮件 `info@gdmrfoundation.com` | ✅ **delivered 2026-12-02** | 机制验证位（对方读者在 Kerala） |
+| 11 | west-af.net | 邮件 `csm-chongqing@300.cn` | ✅ **delivered 2026-12-02** | 备用 `718978138@qq.com`；若索要费用直接放弃 |
+| 12 | creatorsandmakers.com | 邮件 `joe.bloggs@` → `dpo@` | ❌ 首投 **bounced**（M365 拒收外部直连 SMTP）→ 改投公示 DPO 地址**待授权发送**；其 Gravity Forms 表单 payload 已备好待授权提交 | **本轮最佳位**：英国 POS 设计公司，引用 Deloitte/ONS，只缺可查的材料数据。目标页 `/en/materials`，建议锚文本 `how to verify recycled acrylic` |
+
+> 记录：`SEO-Management/outreach-2026-12-01/send-log.json`（含每封的 Resend id）
+> 草稿全文：`SEO-Management/backlink-outreach-2026-12-01.md`
+> 跟进节奏：同一站点最多跟进 2 次，间隔 ≥7 天 → **首次回复窗口 2026-12-09 之后**。
+
 > 跟进节奏：同一站点最多跟进 2 次，间隔 ≥7 天。首次回复窗口设在 **2026-12-07** 之后。
 > 名录收录类机会（KokoQuest / POPAI / ThomasNet / Europages / Kompass / Sourcify）见
 > `SEO-Management/backlink-directory-submissions.md` —— 需账号与真实工商信息，由用户本人提交。

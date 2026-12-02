@@ -280,11 +280,28 @@ info@maxcustomacrylics.com
 
 ### 2.4 creatorsandmakers.com — 1 个位（**渠道已找到**）
 
-- **收件人**：`joe.bloggs@creatorsandmakers.com`
+- **收件人（当前）**：`dpo@creatorsandmakers.com`
+  —— 官方公示的 DPO 地址（GDPR 页 / 隐私政策页都有）。改成它的原因见下方「投递实测」。
+- **原收件人（已退信）**：`joe.bloggs@creatorsandmakers.com`
   —— 从其隐私政策页 (`/privacy-policy/`) 找到，原文写作 `joe.bloggs@creatorsandmakers.co.m`（疑为笔误，
   站点主域是 `.com`）。Joe 应是该博客的作者/编辑（用户名就是 "bloggs"）。
-- **备用收件人**：`dpo@creatorsandmakers.com`（DPO Iain Johnstone，GDPR 公示地址，
-  可作为「找不到对的人时的兜底」）
+  2026-12-02 首发到此地址 → **bounced**（Resend id `01a234b4-e2f3-760f-90fb-a0fe4caed3a0`）。
+- **投递实测（2026-12-02）**：该域 MX 是 Microsoft 365
+  （`creatorsandmakers-com.mail.protection.outlook.com`），**M365 拒绝一切未认证的外部直连 SMTP**：
+  用 SMTP `RCPT TO` 探测 `joe.bloggs@` / `dpo@` / 一个必然不存在的地址，
+  三者返回**完全相同**的 `550 5.4.1 Recipient address rejected: Access denied`
+  —— 即该探测**无法区分信箱是否存在**，只能说明 M365 拦直连。
+  Resend 的首发退信与此一致（它同样是直连 M365）。
+  对照组：Zoho（leadmachinery.net）对假地址返回 `550 5.1.1 User does not exist`，
+  对真地址才返回 `554 5.7.1` —— 说明**探测法本身有效，是 M365 这个域特殊**。
+  → 结论：**这封信能否落地取决于 M365 是否单独拒收这个发件源**，换公示地址再试一次即可判定；
+  若仍退信，只剩它自己的 Gravity Forms 表单（见下）。
+- **无公开表单邮箱**：首页与 `/contact/` 全站无 `mailto:`；`/contact/` 只有 Gravity Forms 表单
+  （Full Name / Email / Phone / Message，提交到 `/contact/`），字段是**项目询盘**用途 ——
+  **不要把外链请求塞进销售询盘表单**，会被当成 spam 丢掉。走邮件。
+  （表单本身结构已探明：`gform_1`，字段 `input_1_4_3` 姓名 / `input_1_5` 邮箱 /
+  `input_1_6` 电话 / `input_1_3` 正文，外加一个名为 "Facebook" 的 honeypot `input_1_9`，
+  reCAPTCHA 的 sitekey 为空 → 无验证码。作为兜底方案保留，提交前需用户单独授权。）
 - **无公开表单邮箱**：首页与 `/contact/` 全站无 `mailto:`；`/contact/` 只有 Gravity Forms 表单
   （Full Name / Email / Phone / Message，提交到 `/contact/`），字段是**项目询盘**用途 ——
   **不要把外链请求塞进销售询盘表单**，会被当成 spam 丢掉。走邮件。
@@ -311,7 +328,10 @@ info@maxcustomacrylics.com
 ```text
 Subject: How to tell recycled acrylic from virgin acrylic
 
-Hi Joe,
+Hello,
+
+I'm writing from Max Custom Acrylics, an acrylic fabrication plant in Hefei, China —
+we supply custom acrylic parts to UK retailers and to POS production teams.
 
 "Visual Merchandising Trends 2026: UK Retail Guide" is the piece I would expect a
 UK retailer to actually keep open, because it treats visual merchandising as a
@@ -445,26 +465,44 @@ info@maxcustomacrylics.com
 
 ---
 
-## 3. 本轮口径
+## 3. 本轮口径（2026-12-02 更新：已实际执行）
 
 | 项 | 值 |
 |---|---|
 | 目标站点 | 5 个（对应 9 个链接位） |
 | 草稿完成 | 5 / 5 |
-| **已发送** | **0** |
-| **已提交表单** | **0** |
+| **已发送** | **4**（3 封 **delivered**，1 封 **bounced** → 见下表） |
+| **已提交表单** | **1**（globetv.app，服务端 201 确认） |
 | **已付费** | **0** |
-| 已修改网站源码 | 5 个页面（已本地 commit `404f4e3`，**未推送**） |
-| 已写生产博客正文 | **0**（脚本已备好，等授权） |
+| 已修改网站源码 | 5 个页面 → **已推送并上线**（commit `404f4e3` 及其后） |
+| 已写生产博客正文 | **5 / 5 已写入生产并核验** |
 
-### 发送前必须先完成的两件事
+### 实际投递结果（2026-12-02，来源：Resend `recentSends`）
 
-1. **部署**（`git push origin master` → Vercel）—— 否则信里链接到的
-   `/en/manufacturing`（1,232 词）与 `/en/materials`（902 词）仍是旧的薄页，
-   对方点进去看到的是 313 词 / 239 词，内容撑不住"请你引用"这句话。
-2. **写入 5 篇博客正文的外部引用**（`scripts/apply-blog-references.mjs --apply`）——
-   否则 `/en/blog/a-complete-guide-to-acrylic-cutting-methods` 等仍是无外部引用的旧文，
-   与信里"we publish the process data"不一致。
+| 站点 | 通道 | 结果 | Resend id |
+|---|---|---|---|
+| globetv.app | 联系表单（"Editorial enquiry"） | ✅ **201**，服务端回执 "Thank you. Your message was received and is available to our administrators." | — |
+| leadmachinery.net | 邮件 `info@leadmachinery.net` | ✅ **delivered** | `01a234b8-aa74-7aa0-bef5-aa4f6a496bb6` |
+| gdmrfoundation.com | 邮件 `info@gdmrfoundation.com` | ✅ **delivered** | `01a234b8-cbf5-7d84-91c8-6c8a15e2442b` |
+| west-af.net | 邮件 `csm-chongqing@300.cn` | ✅ **delivered** | `01a234b8-ecaf-77d1-9743-c58b0cf82dcd` |
+| creatorsandmakers.com | 邮件 `joe.bloggs@creatorsandmakers.com` | ❌ **bounced** → 改投 `dpo@`，**待授权发送** | `01a234b4-e2f3-760f-90fb-a0fe4caed3a0` |
+
+> 完整发送记录：`SEO-Management/outreach-2026-12-01/send-log.json`
+
+### 前置条件（已全部完成）
+
+1. ✅ **部署**（`git push origin master` → Vercel）—— `/en/manufacturing`（1,222 词）、
+   `/en/materials`（964 词）、9 个分类页与 `/en/capabilities`、`/en/contact` 已上线并核验
+   （13 个页面全 200、143 条内链目标全 200 且无跳转、19 条新增权威外链）。
+2. ✅ **5 篇博客正文写入外部权威引用**（`scripts/apply-blog-references.mjs --apply`），
+   生产核验每篇恰好 1 个 References 段、astm.org / ecfr.gov / iso.org / plexiglas.de 引用齐全。
+
+### 发送前必须先完成的两件事 —— ✅ 均已完成（2026-12-02）
+
+1. ✅ **部署**（`git push origin master` → Vercel）—— `/en/manufacturing`（1,222 词）、
+   `/en/materials`（964 词）、9 个分类页与 `/en/capabilities`、`/en/contact` 已上线并核验。
+2. ✅ **写入 5 篇博客正文的外部引用**（`scripts/apply-blog-references.mjs --apply`），
+   生产核验每篇恰好 1 个 References 段、astm.org / ecfr.gov / iso.org / plexiglas.de 引用齐全。
 
 ### 通道与风险
 
@@ -473,13 +511,20 @@ info@maxcustomacrylics.com
 | leadmachinery.net | 邮件 `info@leadmachinery.net` | 批量生成内容站，收录位可能付费性质 → **只发 1 封，不批量，不付费** |
 | globetv.app | 联系表单（选 "Editorial enquiry"） | 站点自述"邮件转发已禁用"，消息进其后台 → **可能无人查看** |
 | gdmrfoundation.com | 邮件 `info@gdmrfoundation.com` | 读者在 Kerala，市场匹配中等 → 机制验证位 |
-| creatorsandmakers.com | 邮件 `joe.bloggs@creatorsandmakers.com`（隐私政策页找到，疑为博客作者）；备用 `dpo@creatorsandmakers.com` | **本轮最佳位**：英国 POS 设计公司，引用 Deloitte/ONS，只缺可查的材料数据 |
+| creatorsandmakers.com | 邮件 `dpo@creatorsandmakers.com`（官方公示 DPO 地址）；**表单已备好未交**（`gform_1`，见 §2.4） | **本轮最佳位**：英国 POS 设计公司，引用 Deloitte/ONS，只缺可查的材料数据。⚠️ 该域 MX 为 M365，**拒收一切外部直连 SMTP** → 首发退信，改投公示地址再试；仍退信则只剩它自己的询盘表单（需用户单独授权） |
 | west-af.net | 邮件 `csm-chongqing@300.cn`（备用 `718978138@qq.com`） | 重庆展会策划公司的英文内容博客；引用是 Wikipedia/Shopify 填充式；**排第 5**；若索要费用直接放弃 |
 
-> ⚠️ **邮件发送通道目前不可用**：本地 `.env.local` **没有** `RESEND_API_KEY`（生产站用 Vercel 上的 `111`），
-> 而被泄露的 `896578` 是待删除的 key，**不应拿它发第三方冷邮件**（会污染审计线索，且 `noreply@` 发件人不适合外联）。
-> → 需用户决定：① 给本地配置一个专用发信 key；② 由用户自己从 `info@maxcustomacrylics.com` 发出；
-> ③ 只走对方的联系表单（globetv）。
+### ✅ 邮件通道已打通（2026-12-02）
+
+本地 `.env.local` **没有** `RESEND_API_KEY`（生产站用 Vercel 上的 `111`），
+而被泄露的 `896578` 是待删除的 key，**不应拿它发第三方冷邮件**（会污染审计线索，且 `noreply@` 发件人不适合外联）。
+
+**解法**：新增 `POST /api/admin/outreach/send` —— 一个 admin 鉴权的发信中继，
+**生产 Resend key 始终留在 Vercel**，本地只用 `ADMIN_PASSWORD` 登录后请求中继，全程未接触任何密钥。
+`GET /api/admin/outreach/send?id=…` 可查单封的投递记录。
+
+发件人固定为 `Max Custom Acrylics <info@maxcustomacrylics.com>`，`replyTo` 同址；
+中继自带护栏：不发本域收件人、单封最多 10 个收件人、主题与正文均不可为空。
 >
 > ✅ **发送侧 DNS 已就绪**（2026-12-01 实测 nslookup）：
 > - 根域 SPF：`v=spf1 include:amazonses.com ~all`（Resend 的标准记录，Resend 底层走 SES）

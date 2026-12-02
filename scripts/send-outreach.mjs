@@ -50,8 +50,8 @@ const TARGETS = [
   {
     id: "2.4",
     section: "### 2.4 creatorsandmakers.com",
-    to: ["joe.bloggs@creatorsandmakers.com"],
-    note: "本轮最佳位；收件人取自其隐私政策页",
+    to: ["dpo@creatorsandmakers.com"],
+    note: "本轮最佳位；joe.bloggs@ 首投退信（M365 拒收），改投官方公示 DPO 邮箱",
   },
   {
     id: "2.5",

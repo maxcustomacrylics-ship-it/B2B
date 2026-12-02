@@ -1735,3 +1735,63 @@ leadmachinery 的 3 个「供应商名录位」都需要一个"公司 + 能力"�
 | 2 | Organization schema 缺 `sameAs` / `foundingDate` / `areaServed`，logo 还是 SVG | 需要用户提供真实值 + PNG logo |
 | 3 | 案例页只有 1 张实拍图 | 需要用户补 4–8 张 |
 | 4 | `how-to-choose-acrylic-thickness-for-your-project` 的 category 为空 | 小问题，未处理 |
+
+---
+
+## 2026-12-02 — 外联执行：5 个站点已实际发出（3 封 delivered + 1 封表单 201 + 1 封退信改投）
+
+**类型**：外链 / 外联执行（无页面改动）
+**影响页面**：无页面改动；新增 1 个 API 路由 + 1 处构建配置
+
+### 1. 发信中继（新增 `src/app/api/admin/outreach/send/route.ts`）
+
+- **动机**：本地没有 `RESEND_API_KEY`，生产 key 在 Vercel 上；
+  被泄露的 `896578` 是待删除的 key，不能拿它发第三方冷邮件。
+- **做法**：admin 鉴权的中继路由，**生产 Resend key 始终留在 Vercel**，本地只用 `ADMIN_PASSWORD` 登录后请求。
+  全程未接触任何密钥。`GET ?id=…` 可查单封投递记录（`last_event` / `to` / `subject`）。
+- **护栏**：拒绝本域收件人、单封最多 10 个收件人、主题与正文均不可为空。
+- **执行状态**：✅ 已上线（commit `81b4b48`，投递查询 `d33b8ab`）
+
+### 2. 实际投递结果
+
+| 站点 | 通道 | 结果 | Resend id |
+|---|---|---|---|
+| globetv.app | 联系表单（"Editorial enquiry"） | ✅ **201** 服务端回执 | — |
+| leadmachinery.net | 邮件 `info@leadmachinery.net` | ✅ delivered | `01a234b8-aa74-7aa0-bef5-aa4f6a496bb6` |
+| gdmrfoundation.com | 邮件 `info@gdmrfoundation.com` | ✅ delivered | `01a234b8-cbf5-7d84-91c8-6c8a15e2442b` |
+| west-af.net | 邮件 `csm-chongqing@300.cn` | ✅ delivered | `01a234b8-ecaf-77d1-9743-c58b0cf82dcd` |
+| creatorsandmakers.com | 邮件 `joe.bloggs@creatorsandmakers.com` | ❌ bounced → 改投 `dpo@`（待授权） | `01a234b4-e2f3-760f-90fb-a0fe4caed3a0` |
+
+- 发件人统一 `Max Custom Acrylics <info@maxcustomacrylics.com>`，`replyTo` 同址。
+- 记录：`SEO-Management/outreach-2026-12-01/send-log.json`。
+
+### 3. creatorsandmakers 退信的根因（M365 拒收外部直连 SMTP）
+
+- 该域 MX = `creatorsandmakers-com.mail.protection.outlook.com`。
+- SMTP `RCPT TO` 探测：`joe.bloggs@` / `dpo@` / 一个**必然不存在**的地址，
+  三者返回**完全相同**的 `550 5.4.1 Recipient address rejected: Access denied`
+  → 该探测**无法区分信箱是否存在**，只能说明 M365 拦直连。
+- **对照组**（证明探测法本身有效）：Zoho（leadmachinery.net）对假地址返回
+  `550 5.1.1 User does not exist`，对真地址才返回 `554 5.7.1`。
+- → 结论：该域特殊。改投其官方公示的 `dpo@creatorsandmakers.com` 再试一次即可判定；
+  若仍退信，只剩它自己的 Gravity Forms 表单（结构已探明，payload 已备好，
+  `SEO-Management/outreach-2026-12-01/creatorsandmakers-enquiry.json`），提交前需用户单独授权。
+
+### 4. `next.config.mjs`：`distDir` 改为可由 `NEXT_DIST_DIR` 覆盖
+
+- **动机**：本机有多个 `next dev` / `next start` 常驻进程，与 `next build` 共用 `.next`，
+  并发构建会把产物写坏（`Cannot find module './1682.js'`，`rm -rf .next` 后仍复现）。
+- **做法**：`distDir: process.env.NEXT_DIST_DIR || ".next"`。
+  本地验证构建走 `NEXT_DIST_DIR=.next-build npm run build`，**不碰运行中的 dev server**；
+  Vercel 上该变量未设置 → 仍用默认 `.next`，行为不变。
+- **执行状态**：✅ 已上线（commit `81b4b48`）
+
+### 验证
+
+| 项 | 结果 |
+|---|---|
+| `npx tsc --noEmit` | ✅ 通过 |
+| `NEXT_DIST_DIR=.next-build npm run build` | ✅ 通过 |
+| `POST /api/admin/outreach/send` 未带 cookie | ✅ 401 |
+| `GET /api/admin/outreach/send?id=…` | ✅ 返回投递记录 |
+| 4 封发送 | ✅ 3 delivered / 1 bounced（已定位根因） |
