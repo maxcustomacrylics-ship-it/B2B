@@ -2266,15 +2266,23 @@ two materials…" 同样不在页面上。
 | 产品页 schema | Product ✓ FAQPage ✓ |
 | 回归：`/` `/products` 两个分类页 `/blog` `/projects` `/services` `/contact` `/quote` `/sitemap.xml` `/robots.txt` | 全部 200 ✓ |
 
-**另发现一个 P0（不在本批范围，已写进 SEO-Management/apex-domain-dns-fix.md）**：
-**apex 域名 `maxcustomacrylics.com` 完全不可达** —— 它的 A 记录指向
-`76.76.21.21`，而这个 IP 的 443 端口 TCP 超时（裸 TCP 探测 20 秒无响应）。
-把 apex 主机名绑到另外 3 个 Vercel IP（76.76.21.164 / 66.33.60.129 / 66.33.60.34）
-都能正常返回 308 → www；同一个坏 IP 上 www 也连不上 —— **坏的是 IP，不是主机名**。
-说明 Vercel 项目里的 apex 域名是挂好的，只是 DNS 指错了。
+**另有一个发现，同日自查后推翻（见 SEO-Management/apex-domain-reachability.md）**：
+从中国网络看，`maxcustomacrylics.com`（不带 www）完全超时 —— 它的 A 记录指向
+`76.76.21.21`，而这个 IP 的 443 端口从这边 TCP 超时。
 
-修法：在 Spaceship 把 apex 的 A 记录从 `76.76.21.21` 改成 Vercel 控制台
-Domains 页给出的 IP（实测 76.76.21.164 可用）。只改 DNS，不用动代码、不用重新部署。
+上午据此判断为 P0 并写了 `apex-domain-dns-fix.md`，建议改 A 记录。
+**下午用境外取样点复核后推翻了这个判断**：
+- W3C Nu HTML Checker（服务器在境外）抓 apex 首页拿到 2 errors / 80 infos，
+  与抓 www 的结果完全一致；抓 apex 产品页拿到 2 errors / 49 infos
+  （不同的页面，info 数不同）。对照组（不存在的域名）只有 0 errors / 0 infos
+  —— 证明抓失败只会得到 0/0
+- Vercel 官方文档 `vercel.com/docs/domains` 里 `76.76.21.21` 就是给 apex
+  域名的示例值
+
+**结论：apex 在境外完全正常，DNS 配置本来就是对的，不用改。**
+超时只发生在中国网络到这一个 anycast 地址的路由上，影响面是运营者自己测试，
+不影响目标市场（美英加澳欧）。原 `apex-domain-dns-fix.md` 已删除，
+换成 `apex-domain-reachability.md` 记录完整实测与更正过程。
 
 ### 6.9 线上复测（干净口径，115 个真实产品页）
 
