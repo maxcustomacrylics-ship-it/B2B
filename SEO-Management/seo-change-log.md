@@ -2249,3 +2249,29 @@ two materials…" 同样不在页面上。
 
 **另修**：`src/proxy.ts` 补旧 `&` slug 的 `%26` 编码形式 301（见 6.6）。
 两处都需要**部署**才上线。
+
+### 6.8 已部署（2026-12-03）
+
+推送 `e8049ce` → `d558ce3` 共 9 个提交到 master，Vercel 自动部署，约 60 秒上线。
+部署后逐项核对：
+
+| 项 | 结果 |
+|---|---|
+| 4 个改过名的产品，手写 intro + customization | **全部回来了** ✓ |
+| `/en/products/acrylic-%26-wood-trophy` | **301** → `acrylic-and-wood-trophy` ✓ |
+| `/en/products/acrylic-&-wood-trophy`（字面） | 301 ✓ |
+| `/products/acrylic-%26-wood-trophy`（裸路径） | 301 → `/en/...` ✓（不再多一跳 307） |
+| `/en/products/1` | 301 → `acrylic-shoe-box` ✓ |
+| 旧逗号 slug | 301 → 新 slug ✓ |
+| 产品页 schema | Product ✓ FAQPage ✓ |
+| 回归：`/` `/products` 两个分类页 `/blog` `/projects` `/services` `/contact` `/quote` `/sitemap.xml` `/robots.txt` | 全部 200 ✓ |
+
+**另发现一个 P0（不在本批范围，已写进 SEO-Management/apex-domain-dns-fix.md）**：
+**apex 域名 `maxcustomacrylics.com` 完全不可达** —— 它的 A 记录指向
+`76.76.21.21`，而这个 IP 的 443 端口 TCP 超时（裸 TCP 探测 20 秒无响应）。
+把 apex 主机名绑到另外 3 个 Vercel IP（76.76.21.164 / 66.33.60.129 / 66.33.60.34）
+都能正常返回 308 → www；同一个坏 IP 上 www 也连不上 —— **坏的是 IP，不是主机名**。
+说明 Vercel 项目里的 apex 域名是挂好的，只是 DNS 指错了。
+
+修法：在 Spaceship 把 apex 的 A 记录从 `76.76.21.21` 改成 Vercel 控制台
+Domains 页给出的 IP（实测 76.76.21.164 可用）。只改 DNS，不用动代码、不用重新部署。
