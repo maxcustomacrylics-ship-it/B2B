@@ -106,6 +106,33 @@
   尚在对方正常处理周期内。11-30 轮已过 3 天。首次回复窗口按 §5.2 设定在 **2026-12-09** 之后复查。
 - 结论：截至 2026-12-02，**已获得回链 0 条**。`§3 已获得外链表` 保持为空。
 
+### 5.4 2026-12-03 复查（发信后 1 天）
+
+同一套脚本、同一批站点再跑一遍，扫描深度从 451 页提到 606 页：
+
+| 站点 | 扫页数 | 回链 |
+|---|---|---|
+| globetv.app | 60 | 0 |
+| leadmachinery.net | 59 | 0 |
+| gdmrfoundation.com | 60 | 0 |
+| www.west-af.net | 60 | 0 |
+| www.creatorsandmakers.com | 59 | 0 |
+| kingscope.com | 60 | 0 |
+| acrylicfabworks.com | 60 | 0 |
+| toplinktec.com | 60 | 0 |
+| clearmaxpro.com | 32 | 0 |
+| longwindisplay.com | 36 | 0 |
+| customacrylicproduct.com | 60 | 0 |
+| apacrylic.com | 3（sitemap 仅 5 条，站点首页读取超时） | 0 |
+| **合计** | **606 页** | **0** |
+
+- 搜索引擎反查 `"maxcustomacrylics.com" -site:maxcustomacrylics.com` → 无任何站外提及，
+  索引里只有自站页面（`max-plus.ae` / `maxartsign.com` / `maxartpro.com` 等是同类站，非提及）。
+- 我们自己站的出站引用仍是 **29 条**（astm.org 23 / plexiglas.de 3 / ecfr.gov 2 / iso.org 1），
+  本轮未变。
+- 结论：发信后 1 天，**回链仍为 0**。11-30 轮已 3 天，12-02 轮 1 天，均在正常处理周期内。
+  下次复查 **2026-12-09**（§5.2 设定的首次回复窗口）。
+
 ### 5.1 ⚠️ 提交名录前的前置修复
 
 线上 `/en/contact` 目前仍公布占位联系方式：`info@acrylicb2b.com`（旧品牌域名）、
