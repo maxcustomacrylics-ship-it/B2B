@@ -2175,3 +2175,40 @@ v1 里那句是 `)` 换行 `)` 两层，v2 改写时把 `jsonb_set(` 的那层�
 语法错会在跑到那条语句时才报，同样会让整段回滚。
 已补上，并把两个脚本逐条语句做了括号平衡检查
 （fix-product-slugs.sql 19 条、batch4-comma-slugs.sql 11 条，全部平衡）。
+
+### 6.6 fix-product-slugs.sql v2 已执行 + 补一条 %26 编码形式的 301（2026-12-03）
+
+**v2 已跑，线上核对全部通过**：
+
+| 检查 | 结果 |
+|---|---|
+| products 行数 | 115（备份 116 − 删掉的 lockable-box）✓ |
+| `acrylic-shoe-box` / `acrylic-and-wood-trophy` | 各 1 行，描述 142 / 134 字符 ✓ |
+| 旧 slug `1` / `acrylic-&-wood-trophy` / `lockable-box` | 全部清除 ✓ |
+| 全表非法 slug（数字 / `&` / `meta-description` / `he-`） | 0 个 ✓ |
+| 逗号 slug | 2 个（归 batch4-comma-slugs.sql）✓ |
+| 描述长度 | min 110 / median 137 / max 159，全部落在 §5.2 的 110–160 ✓ |
+| slug 重复 | 0 组 ✓ |
+| 描述里残留交期字样 | 0 条 ✓ |
+| sitemap.xml | 124 条 products，两个新 slug 各 1 条，脏 slug 0 条 ✓ |
+| 分类页网格里的 lockable-box 卡片 | 已消失 ✓ |
+| 旧 URL 301 | `/en/products/1` → 301 → `acrylic-shoe-box` ✓；`/en/products/acrylic-&-wood-trophy` → 301 → `acrylic-and-wood-trophy` ✓；`/en/products/lockable-box` → 301 → `acrylic-storage-box` ✓ |
+
+**顺带发现并修掉一个漏网的 404**：旧 slug 里的 `&` 在真实链接里有**两种写法** ——
+字面 `&`（分类页网格当年输出的那种）和 **`%26`**（邮件客户端、RSS 阅读器、
+CSV 导出转义路径时产生的那种）。`next.config` 的 301 规则按**原始 pathname**
+匹配，而 `%26` 不是 `&`，所以字面形式 301 正常、编码形式 404。
+
+先试过在 `next.config` 的 `redirects()` 里加一条 `%26` 规则 —— **不生效**
+（本地 build 实测仍 404）。改为在 `src/proxy.ts`（middleware）里处理：
+`new URL(request.url).pathname` 会原样保留百分号编码，而 `request.nextUrl.pathname`
+不会 —— 这个差别正是这条规则需要的。
+
+**本地 build 实测（3105 端口，全新 server）**：
+`/en/products/acrylic-%26-wood-trophy` → 301 → `/en/products/acrylic-and-wood-trophy` ✓
+`/products/acrylic-%26-wood-trophy`（裸路径）→ 301 → `/en/products/acrylic-and-wood-trophy` ✓（直接落到 /en 形式，不再多一跳 307）
+`/en/products/acrylic-&-wood-trophy`（字面）→ 301 ✓（next.config 原规则，未受影响）
+无关页面（acrylic-boxes-2 / acrylic-sign / custom-acrylic-trophy）全部 200，未误伤 ✓
+不匹配的编码路径仍 404 ✓
+
+⚠️ 这一条**需要部署才生效**（改的是 middleware）。
