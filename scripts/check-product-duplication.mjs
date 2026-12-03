@@ -72,10 +72,17 @@ async function productUrls() {
   const categories = [...listing.matchAll(/href="\/en\/products\/([a-z0-9-]+)"/g)]
     .map((m) => m[1])
     .filter((s) => s !== "");
-  for (const cat of new Set(categories)) {
+  const categorySlugs = new Set(categories);
+  for (const cat of categorySlugs) {
     const html = await (await fetchWithRetry(`${BASE}/en/products/${cat}`)).text();
     for (const m of html.matchAll(/href="\/en\/products\/([a-z0-9-]+)"/g)) {
-      if (m[1] !== cat) seen.add(`/en/products/${m[1]}`);
+      // A category page links to its siblings in the nav as well as to its
+      // products, and both sit at /en/products/{slug} — the same depth, so
+      // the href alone cannot tell them apart. Excluding every known
+      // category slug keeps category pages out of the measurement; they are
+      // a different page type with a different template, and counting them
+      // here would put a ~470-word page into a set of ~2400-word pages.
+      if (!categorySlugs.has(m[1])) seen.add(`/en/products/${m[1]}`);
     }
   }
   return [...seen].sort();
@@ -97,6 +104,12 @@ for (const u of urls) {
       continue;
     }
     const html = await res.text();
+    // Second guard: a product detail page carries Product JSON-LD. Anything
+    // without it is not a product page and must not enter the measurement.
+    if (!html.includes('"@type":"Product"')) {
+      console.log(`  — ${u} — skipped (no Product schema)`);
+      continue;
+    }
     const text = stripHtml(html);
     pages.push({ url: u, html, words: text.split(" ").length, shingles: shingles(text) });
   } catch (e) {
