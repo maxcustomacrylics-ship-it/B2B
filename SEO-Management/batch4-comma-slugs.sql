@@ -22,7 +22,25 @@
 --     这条 SQL 只是把"迁移中"变成"迁移完成"。
 --
 -- ⚠️ 执行方式：整段复制到 Supabase Dashboard → SQL Editor → Run。
---    本脚本尚未在任何环境执行过（按约定不直接改生产数据）。
+--
+-- 📌 v2（2026-12-03）：v1 有一处会白跑的错误，已修。
+--    v1 的阶段 2.1/2.2 查的是 `case_studies.related_products` —— 那张表没有这一列，
+--    查它报 ERROR 42703 column "related_products" does not exist，
+--    而 PostgreSQL 把整段多语句查询当**一个隐式事务**，报错就把全段回滚了。
+--    关联产品实际在 `case_documents.content` 这个 JSONB 里。
+--    v1 里还有一处「静默空转」：CASE 比较的两侧都带了引号，
+--    而 `jsonb_array_elements_text` 的输出是不带引号的纯文本，所以永远匹配不上，
+--    那条 UPDATE 实际上什么都没改（也不报错）。
+--    v2 两处都修了，并把 `jsonb_set(` 少的那层右括号补上（v2a 之前的版本漏了，
+--    会让脚本在阶段 2.2 才报语法错，同样整段回滚）。
+--
+-- ✅ 上线前已核对（2026-12-03）：
+--    · 本脚本用到的每个列名都对着线上库逐个探测过，全部存在
+--      （`products` 10 列、`case_documents` 5 列）
+--    · 11 条语句逐条做了括号平衡检查，全部平衡
+--    · 两个目标 slug 在库里**都不存在**（slug 有 UNIQUE 约束，撞了会直接报错）
+--    · 线上案例文档里**没有**引用这两个旧 slug，所以阶段 2.2 预期影响 0 行
+--    · 旧 slug 各 1 行，都在 acrylic-displays 分类
 -- ═══════════════════════════════════════════════════════════════════════════
 
 
@@ -154,19 +172,28 @@ SELECT 'products' AS t,
 -- 阶段 4：跑完之后要做的三件事
 -- ═══════════════════════════════════════════════════════════════════════════
 --
--- 1. 提交并部署本仓库的这批代码（301 规则 + slug 映射 + schema/llms.txt 改动）。
---    301 在 next.config.mjs → src/lib/legacy-redirects.mjs：
---      /products/acrylic-ladder-display-stand,-multi-layer-display-stand
---        → /products/acrylic-ladder-display-stand-multi-layer-display-stand
---      /products/transparent-acrylic-inclined-display-rack,-multi-layer-display-rack
---        → /products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack
---    getLegacyRedirects() 会自动展开成带 /en 和不带 /en 两个变体。
+-- 1. **提交并部署代码。** 这次部署带上三个已经改好的东西：
+--    a) 301 规则（src/lib/legacy-redirects.mjs）：
+--         /products/acrylic-ladder-display-stand,-multi-layer-display-stand
+--           → /products/acrylic-ladder-display-stand-multi-layer-display-stand
+--         /products/transparent-acrylic-inclined-display-rack,-multi-layer-display-rack
+--           → /products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack
+--       getLegacyRedirects() 会自动展开成带 /en 和不带 /en 两个变体。
+--    b) **手写内容的键改成新 slug**（src/data/product-content/acrylic-displays.json）。
+--       这条特别重要：手写内容文件是按 slug 作键的，而这 4 个改过名的产品
+--       （`1`、带 `&` 的、这两个带逗号的）原来都是按**旧 slug** 作键的。
+--       改名之后 `getProductContent()` 直接查就查不到，页面会静默退回共享模板 ——
+--       正好是去模板化要消灭的那种雷同。
+--       已经改成新 slug，并且 `src/lib/product-content.ts` 里加了双向别名兜底
+--       （改名映射的任一方向都能查到），以后再改名也不会静默丢内容。
+--    c) 旧 `&` slug 的 **%26 编码形式**的 301（src/proxy.ts）。
 --
 -- 2. 线上抽查（部署后）：
 --      curl -I https://www.maxcustomacrylics.com/en/products/acrylic-ladder-display-stand,-multi-layer-display-stand
 --         → 301，Location 指向新 slug
 --      curl -I https://www.maxcustomacrylics.com/en/products/acrylic-ladder-display-stand-multi-layer-display-stand
 --         → 200，rel=canonical 自指新 URL
+--      页面正文里应能看到该产品专属的开头段（不是通用模板那版）
 --    （旧 URL 在 SQL 跑之前也能 200，因为数据层有 pendingSlug 兜底；
 --      301 是给外部链接和 sitemap 里的历史 URL 用的。）
 --

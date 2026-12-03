@@ -11,6 +11,7 @@ import acrylicTrophies from "@/data/product-content/acrylic-trophies.json";
 import acrylicAccessories from "@/data/product-content/acrylic-accessories.json";
 import type { Product } from "@/lib/types";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
+import { PRODUCT_SLUG_RENAMES, pendingSlug } from "@/lib/slug-renames";
 
 /**
  * Per-product editorial content.
@@ -72,7 +73,24 @@ export const PRODUCT_CONTENT: Record<string, ProductContent> = Object.assign(
 );
 
 export function getProductContent(slug: string): ProductContent | undefined {
-  return PRODUCT_CONTENT[slug];
+  const direct = PRODUCT_CONTENT[slug];
+  if (direct) return direct;
+
+  // The database slug and the key in the content file can drift apart: the
+  // Batch 2/3/4 migrations rename the slug in the database, while the
+  // content file is keyed by whatever the slug was when it was written. When
+  // that happens the lookup misses and the page silently falls back to the
+  // shared template — which is exactly the duplication the de-templating
+  // removed. So resolve both directions of every known rename before
+  // giving up. (This bit four products on 2026-12-03: the numeric slug
+  // "1", the "&" slug, and the two comma slugs.)
+  const renamed = PRODUCT_SLUG_RENAMES[slug];
+  if (renamed && PRODUCT_CONTENT[renamed]) return PRODUCT_CONTENT[renamed];
+
+  const preRename = pendingSlug(slug, PRODUCT_SLUG_RENAMES);
+  if (preRename && PRODUCT_CONTENT[preRename]) return PRODUCT_CONTENT[preRename];
+
+  return undefined;
 }
 
 /** How many product slugs have hand-written content. */

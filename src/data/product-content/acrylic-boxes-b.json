@@ -149,7 +149,7 @@
       { "q": "Can you add a branded insert or divider card?", "a": "Yes. A printed card can sit under the dividers to label each section, or be printed directly on the base so the brand shows through the clear panel. The card can be replaced without replacing the organizer." }
     ]
   },
-  "1": {
+  "acrylic-shoe-box": {
     "intro": "An acrylic shoe box is a clear, rigid container made to hold a pair of sneakers or heels and keep dust and scuffs off them. The thing that decides the build is the shoe, because a box for a low-top sneaker and a box for a pair of boots are different objects. The height has to clear the collar, the internal length has to clear the toe, and the walls have to be stiff enough that stacking a full box does not look like a soft-sided bin.\n\nVentilation is the second question. A closed clear box around a leather shoe traps moisture, and the answer is usually not to seal the shoe in a tight box for months. Many buyers add a perforated lid, a vent slot, or a silica pack, or they take the front panel off so the shoe can be shown on a riser.\n\nSend us the shoe dimensions, the quantity per order, and whether the box is for storage, shipping, or counter display, and we will quote the sheet thickness and closure to suit.",
     "customization": [
       { "title": "Internal size", "desc": "Sized to the shoe plus clearance for the toe box and the collar." },

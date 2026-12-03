@@ -2212,3 +2212,40 @@ CSV 导出转义路径时产生的那种）。`next.config` 的 301 规则按**�
 不匹配的编码路径仍 404 ✓
 
 ⚠️ 这一条**需要部署才生效**（改的是 middleware）。
+
+### 6.7 改过 slug 的 4 个产品，静默丢了手写内容（2026-12-03）
+
+**问题**：`src/data/product-content/*.json` 是**按 slug 作键**的。
+这 4 个产品的手写内容当初是按**旧 slug** 写的：
+
+| 旧 slug（内容文件的键） | 新 slug（库里的） | 状态 |
+|---|---|---|
+| `1` | `acrylic-shoe-box` | 今天跑完 SQL 就丢了 |
+| `acrylic-&-wood-trophy` | `acrylic-and-wood-trophy` | 今天跑完 SQL 就丢了 |
+| `acrylic-ladder-display-stand,-multi-layer-display-stand` | `…-multi-layer-display-stand` | 跑 batch4 就会丢 |
+| `transparent-acrylic-inclined-display-rack,-multi-layer-display-rack` | `…-multi-layer-display-rack` | 跑 batch4 就会丢 |
+
+`getProductContent()` 是一次普通查表，改名后查不到就返回 `undefined`，
+页面于是**静默退回**共享模板 —— 正好是去模板化要消灭的那种雷同。
+没有任何报错，日志里也看不出来。
+
+**线上实测（今天跑完 SQL 后）**：
+`/en/products/acrylic-shoe-box` 的页面上找不到手写的那句
+"An acrylic shoe box is a clear, rigid container…"，
+`/en/products/acrylic-and-wood-trophy` 的 "An acrylic and wood trophy is built from
+two materials…" 同样不在页面上。
+
+**修法（两层）**：
+1. 把 4 个 JSON 的键改成新 slug（与库里的 slug 对齐）——
+   `acrylic-boxes-b.json` / `acrylic-trophies.json` / `acrylic-displays.json`
+   改完 11 个内容文件合计仍是 115 个唯一 slug
+2. `src/lib/product-content.ts` 的 `getProductContent()` 加**双向别名兜底**：
+   查不到时，先试改名映射的**正向**（旧 → 新），再试**反向**（新 → 旧），
+   两个方向都落空才返回 undefined。以后再改名，也不会静默丢内容。
+
+**本地实测（全新 build @3107，读线上库）**：
+5 个 URL 拼写（4 个产品）全部渲染出手写 intro + customization + FAQ ✓
+随机抽 24 个产品页回归，28/28 通过 ✓
+
+**另修**：`src/proxy.ts` 补旧 `&` slug 的 `%26` 编码形式 301（见 6.6）。
+两处都需要**部署**才上线。

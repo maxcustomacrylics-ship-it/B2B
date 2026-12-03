@@ -27,7 +27,7 @@
       { "q": "How do you stop items sliding off the tilted surface?", "a": "We can quote a suede or soft PVC strip along the front lip, or leave the panel flat if the pieces should not appear tilted to the customer. It depends on how the stock is normally viewed at the counter." }
     ]
   },
-  "acrylic-ladder-display-stand,-multi-layer-display-stand": {
+  "acrylic-ladder-display-stand-multi-layer-display-stand": {
     "intro": "A ladder display stand is a set of flat shelves held apart by side frames so every shelf has its own level, like a small staircase. It is the workhorse of counter merchandising: books, jars, packets and toys all sit on it, and the shopper sees every tier at once instead of only the front row.\n\nThe build is a stepped side profile, usually two identical side pieces with a series of shelves spanning between them. That construction is what decides the useful load. The lower shelves carry the bulk and the upper shelves carry lighter items, so the depth of each shelf and the step rise should follow the goods rather than a standard template.\n\nBecause a ladder stand is usually loaded in public, the side frames are the part that has to be thick enough. The common failure is not a broken part but a bowed lower shelf, so give us the depth and the expected load per tier and we will tell you whether a solid shelf or a lower gauge with a stiffening lip is the right build.",
     "customization": [
       { "title": "Tier count and rise", "desc": "From 3 to 8 shelves, with the step height set to the products rather than to a fixed spacing." },
@@ -83,7 +83,7 @@
       { "q": "How do you keep the hooks from bending?", "a": "We use a thicker peg and a wider drilling pattern where the load is higher, and we spread the rows so the weight is not concentrated in one place. Heavier hooks also need a straight edge along the rail rather than a narrow tab." }
     ]
   },
-  "transparent-acrylic-inclined-display-rack,-multi-layer-display-rack": {
+  "transparent-acrylic-inclined-display-rack-multi-layer-display-rack": {
     "intro": "A transparent acrylic inclined display rack leans its shelves back so products face upward and toward the shopper. That angle is the reason to choose it: on a flat counter a row of bottles or tubes shows only its front label, while on an inclined shelf every item in the row reads at once and the tilted face keeps things from sliding forward.\n\nEach tier is a separate inclined plane, and the height of one tier sets the clearance for the row behind it. This is where the geometry has to be worked out properly, because a tier that sits too low hides the shelf above and a tier that sits too high leaves a gap the eye skips over.\n\nBeing transparent does more work here than on most products. With clear tiers the shopper sees straight through to the merchandise behind the rack, so the unit reads as a shallow wall of products. That is the point on a small counter where wall space is already taken.",
     "customization": [
       { "title": "Shelf angle", "desc": "Fixed inclined tiers or adjustable tilt brackets; the angle decides what the shopper can actually read." },
