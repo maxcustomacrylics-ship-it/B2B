@@ -2407,7 +2407,29 @@ src/app/[locale]/admin/about/page.tsx
 首页 `why*` 恢复的是污染前的原文案。净效果 = 修复「后台改不动」+ 撤销误伤，
 没有引入新的文案。
 
-### 7. 待办
+### 7. 数据迁移已执行（2026-12-08）
 
-- ⏳ 用户在 Supabase SQL Editor 跑 `SEO-Management/migrate-about-settings.sql`
+用户已在 Supabase SQL Editor 执行 `SEO-Management/migrate-about-settings.sql`。
+执行后直接查库核对（anon key 只读 SELECT）：
+
+| 核对项 | 期望 | 实测 |
+|---|---|---|
+| `about*` 键数 | 30 | **30** ✓ |
+| `about*` 空值键 | 无 | 仅 `aboutHeroImg`（图片键，本就为空，正确） |
+| 20 个 About 专用裸键残留 | 0 | **0** ✓ |
+| 首页 8 个 `why*` 键 | 恢复为 fallback 文案 | 8/8 一致 ✓ |
+| 后台表单键 vs 库键 | 1:1 | 30 ↔ 30，无缺无余 ✓ |
+
+线上首页实测（`https://www.maxcustomacrylics.com/en`）：
+`Fully Customized` / `Premium Materials` / `OEM & ODM Support` / `Worldwide Delivery`
+已回到页面上 —— 12-07 的串写污染已撤销。
+
+线上 About 页**仍是旧文案**（`About Max Custom Acrylics` / `Engineering Support`）：
+代码尚未部署，前台 About 页的硬编码还在跑。
+（`Your Reliable Partner…` 与 `Small-Batch Prototyping` 在线上 HTML 里只出现在
+RSC flight payload 的 settings 数据中，不是可见正文。）
+
+### 8. 待办
+
+- ⏳ 部署 `86d1263`（推 master 会触发 Vercel 自动部署）
 - ⏳ 部署后后台改一次 About 文案，确认前台同步（端到端闭环）
