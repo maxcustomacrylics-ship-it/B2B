@@ -1,0 +1,13 @@
+{
+  "url": "https://globetv.app/contact",
+  "form_field": "contact-email",
+  "shot": ".work/outreach/globetv-followup.png",
+  "wait": 20,
+  "fields": {
+    "contact-name": "Max Custom Acrylics",
+    "contact-email": "info@maxcustomacrylics.com",
+    "contact-category": "editorial",
+    "contact-subject": "Follow-up: two changes since 2 December - the tolerance table, and a more specific page to cite",
+    "contact-message": "Hello Globe TV Editorial Desk,\n\nI wrote on 2 December about \"Custom Retail Display Stands: A Procurement Guide for Retail Buyers\", and about the two questions it raises - the load rating in writing, and the difference between volumetric and actual weight.\n\nTwo things have changed since then that make the answer easier to give.\n\nFirst, our manufacturing page no longer describes capability in general terms. It now states the tolerance each process actually holds, the material grades, and the QC gates from sheet to carton:\nhttps://www.maxcustomacrylics.com/en/manufacturing\n\nSecond, the display category page we pointed you to has been expanded, and there is now a more specific page for the cosmetic display rack your guide describes:\nhttps://www.maxcustomacrylics.com/en/products/acrylic-cosmetic-display-rack\n\nOn the wording: your guide's second reference to a supplier already carries the plain-language phrase \"custom display stand\", so that is what we would suggest for any link you add - the description rather than the brand name.\n\nOn load rating, we issue it in writing for the specific design before production, with the fixture geometry and the fixings stated, rather than a generic figure for the material. On freight, we send export packing dimensions with the quote, because with acrylic the carton dimensions often decide the bill rather than the weight inside it.\n\nWe are a fabricator rather than an editorial outlet, so we would fully understand if the answer is no. This is the second and last time we will use the form.\n\nThanks for the guide - it is the kind of piece that makes the category easier to buy from.\n\nBest regards,\nMax Custom Acrylics\nCustom acrylic manufacturing - Hefei, China\ninfo@maxcustomacrylics.com"
+  }
+}

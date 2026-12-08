@@ -201,6 +201,12 @@ globetv（明示不要邮件，其联系页写明邮件转发已关闭）。
 **状态**：⏳ 8 封全部起草完毕并通过 dry-run 校验；
 **发送需用户逐条点名批准**（auto-mode 分类器拦截，见会话记录）。
 
+**globetv.app 的表单二次提交也已备好**：`outreach-2026-12-08/globetv-editorial-enquiry-followup.json`
+（字段与 12-02 首投一致，内容为跟进版：补 `/en/manufacturing` 公差表、
+补 `/en/products/acrylic-cosmetic-display-rack` 落点、锚文本建议用对方原有的
+plain-language "custom display stand"、并声明这是最后一次用表单）。
+同样被分类器拦下，待批准。
+
 ### 5.1 ⚠️ 提交名录前的前置修复
 
 线上 `/en/contact` 目前仍公布占位联系方式：`info@acrylicb2b.com`（旧品牌域名）、
