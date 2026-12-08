@@ -133,6 +133,39 @@
 - 结论：发信后 1 天，**回链仍为 0**。11-30 轮已 3 天，12-02 轮 1 天，均在正常处理周期内。
   下次复查 **2026-12-09**（§5.2 设定的首次回复窗口）。
 
+### 5.5 2026-12-08 复查（发信后 6 天 / 11-30 轮 8 天）
+
+| 项 | 结果 |
+|---|---|
+| 12 个目标站全站抓取 | **642 页**，发现回链 **0** |
+| 9 个目标页逐一核查 | 全部 HTTP 200 可达，**无一条指向 maxcustomacrylics.com** |
+| 投递状态 | 3 delivered / 2 bounced，与 12-02 一致，**无新增退信** |
+| 搜索引擎反查 `"maxcustomacrylics"` | 无任何站外提及 |
+| 我们自己的出站引用 | 仍是 **29 条**（astm 23 / plexiglas.de 3 / ecfr.gov 2 / iso.org 1），未变 |
+| 入站回复通道 | `configured: true` —— `RESEND_API_KEY` + `RESEND_WEBHOOK_SECRET` 均已在 Vercel 配好，对方回信到 info@ 会被转至 maxcustomacrylics@gmail.com（该信箱不在我可访问范围，需用户自查） |
+
+**目标页现状**（我们希望对方加链接的那些页面，目前均未加）：
+
+| 目标页 | HTTP | 指向我们的链接 | 该页现有外链数 |
+|---|---|---|---|
+| leadmachinery `/acrylic-vs-plastic-for-b2b-buyers-smart-sourcing/` | 200 | 0 | 205 |
+| leadmachinery `/top-acrylic-manufacturing-compare/` | 200 | 0 | 209 |
+| leadmachinery `/top-10-acrylic-manufacturers/` | 200 | 0 | 201 |
+| leadmachinery `/top-acrylic-cnc-china-factory-products-compare/` | 200 | 0 | 211 |
+| leadmachinery `/top-acrylic-machining-china-factory-products-compare/` | 200 | 0 | 211 |
+| leadmachinery `/how-much-is-a-4x8-sheet-of-acrylic-guide/` | 200 | 0 | 195 |
+| gdmrfoundation `/how-to-choose-the-best-sign-fabrication-provider-in-kerala` | 200 | 0 | 18 |
+| globetv `/news/custom-retail-display-stands-a-procurement-guide-for-retail-buyers` | 200 | 0 | 64 |
+| creatorsandmakers `/blog/visual-merchandising-trends-2026/` | 200 | 0 | 30 |
+
+> 注：leadmachinery 的 6 个页面每页有约 200 条出站外链，其"Top 10"类清单已列
+> sourcifychina / plasticranger / shoppopdisplays / iqsdirectory / metoree / tapplastics /
+> acrilex / weacrylic / boyiprototyping 等欧美与目录站厂商 —— 我们不在其名单中。
+> 这说明这些页面**可编辑**（不是链接农场），但也说明对方并未主动添加。
+
+**结论：截至 2026-12-08，已获得回链 0 条。**
+按 §5.2 节奏，同一站点最多跟进 2 次、间隔 ≥7 天 → **首次跟进窗口 2026-12-09**。
+
 ### 5.1 ⚠️ 提交名录前的前置修复
 
 线上 `/en/contact` 目前仍公布占位联系方式：`info@acrylicb2b.com`（旧品牌域名）、
