@@ -17,6 +17,7 @@
 /.next/
 /.next-build/
 /.next-geo/
+/.next-about/
 /out/
 
 # local scratch (audit output, briefs, build logs)

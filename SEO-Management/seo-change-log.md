@@ -2317,3 +2317,97 @@ two materials…" 同样不在页面上。
 **口径对修前的影响**：加上那 5 个分类页时是 0.4407 / 61.10%，
 去掉后是 0.4423 / 61.18% —— 差 0.1 个百分点，测量口径从来没被带偏，
 所以修前修后的数字可以直接比。
+
+---
+
+## 2026-12-08 — 后台 About 页改前台不生效（真 bug）+ 键名撞车污染首页
+
+**用户反馈**：「我发现后台 about us 更新前台没有变化」。
+
+### 1. 根因（三个 bug 叠加）
+
+| # | 位置 | 问题 |
+|---|---|---|
+| 1 | `src/app/[locale]/admin/about/page.tsx` | **读用 `about` 前缀键，存用裸键。** GET 时读 `d.aboutHeroH1`，PUT 时发的却是 `heroH1` / `whoP1` / `why1Title` / `step1Title`…（28 个）。后台自己永远读不回自己存的东西 |
+| 2 | `src/app/[locale]/about/page.tsx` | **前台整页硬编码。** 调了 `getSettings()`，但只用了 `s.aboutWhoImg` 一项；H1、hero 副标题、Who We Are 两段、4 张卡、质量体系标题+副标题+5 步、How We Work 4 步全是写死在 JSX 里的 |
+| 3 | 键名撞车 | 裸键 `why1Title…why4Desc` **同时是首页「Why Choose Us」4 张卡的键**（`src/app/[locale]/page.tsx:142`）。12-07 那次 About 保存把首页文案一起覆盖了 |
+
+**Bug 1 + Bug 2 叠加** = 用户在后台改了 About，前台一个字都不动（后台写的是没人读的键，前台读的是没人写的硬编码）。
+**Bug 3** = 副作用：首页 4 张卡被换成了 About 的文案。
+
+### 2. 线上证据
+
+`settings` 表 551 行，`updated_at = 2026-12-07T12:33:41` 那一批恰好 30 个键 —— 28 个裸键 + `aboutHeroImg` + `aboutWhoImg`，就是后台 About 页表单的字段数。
+其中存着用户自己写的文案：
+
+| 键 | 值 |
+|---|---|
+| `heroH1` | Your Reliable Partner for Custom Acrylic Products |
+| `whoH2` | Who We Are——Your Reliable Partner for Custom Acrylic Products |
+| `why1Title` | Small-Batch Prototyping & Flexible Orders |
+| `why4Title` |  Quality Control Throughout the Process |
+| `step1Title` | Share Your Ideas |
+| `step4Title` | Production & Quality Inspection |
+
+首页实测："Reliable Manufacturing Partners"、"Quality Control Throughout the Process" 在页面上，
+"Fully Customized"、"Premium Materials"、"OEM & ODM Support" 不在 —— 确认被覆盖。
+
+### 3. 全站扫描：只有 About 后台页中招
+
+脚本比对 38 个后台文件的「读取的键」vs「form 初始化的键」：
+
+```
+src/app/[locale]/admin/about/page.tsx
+    读了没存: aboutHeroH1, aboutHeroSub, aboutWhoH2, …, aboutWhy4Desc （28 个）
+    存了没读: heroH1, heroSub, whoH2, …, why4Desc                    （28 个）
+```
+
+其余后台页无同类错配（`d.error` / `d.navItems` 是误报）。
+
+### 4. 修复
+
+**代码（3 个文件）**
+
+- `src/app/[locale]/admin/about/page.tsx` — GET / PUT 统一用 `about` 前缀键（30 个）。
+  保留裸键名做显示层映射不影响，取值路径已全部改为 `aboutHeroH1` 这类名字。
+- `src/app/[locale]/about/page.tsx` — 全页改为读 settings，每个字段都带 fallback
+  （fallback = 原硬编码文案，所以 settings 没填时页面与改动前逐字相同）。
+  另补：`aboutHeroImg`（后台「Hero Banner」字段）以前前台根本没渲染，现在渲染了
+  （有值才显示，当前线上值为空，所以线上外观不变）。
+- `src/app/[locale]/page.tsx` — **未改**。首页仍读裸键 `why*`，这是正确的：
+  通用设置页（`admin/settings`）本来就拥有这组键。
+
+**数据迁移**：`SEO-Management/migrate-about-settings.sql`（16 段）
+
+1. 备份 28 个受影响的键 → `settings_backup_about_20261208`
+2. 裸键值搬进对应 `about*` 键（`ON CONFLICT DO UPDATE`，用户写好的文案不丢）
+3. 删除 20 个只属于 About 的裸键（前台无任何地方读，已 grep 确认）
+4. 首页 8 个 `why*` 键恢复成 12-07 之前的原文案
+5. 验证查询 4 条 + 回滚语句
+
+**首页恢复目标的依据**：06-30 08:49 的种子批次里 `why1Title…why4Desc` 写入的值，
+与 `page.tsx:142` 的代码 fallback **逐字相同**（`d01d455` 当时后台的默认值就是这些）；
+同批次未被污染的 `whyTitle`/`whySub` 至今仍保留着当时的种子值 —— 证明该批种子的写法
+就是「fallback 值本身」。所以恢复成 fallback 值 = 恢复成污染前的真实内容。
+
+### 5. 验证（本地 production build）
+
+| 项 | 结果 |
+|---|---|
+| `tsc --noEmit` | 0 error |
+| `next build` | 通过 |
+| 注入 11 个测试值 → 前台 About 页 | **11/11 全部命中**（H1 / hero 副标题 / Who H2 / Who P1 / Who P2 / Why 卡 1、2 / Step 1 / Quality H2 / Qs3） |
+| 清空 settings → fallback | 6/6 命中，页面与改动前逐字相同 |
+| 后台 PUT 实测写入的键 | `aboutHeroH1` / `aboutHeroSub` / `aboutWhoH2` / `aboutWhy1Title` / `aboutStep1Title` —— **裸键 0 个** |
+| 首页 `why*` 路径 | 未被本次改动触碰（仍读裸键） |
+
+### 6. 页面正文改动
+
+本条**不含任何页面正文改动**。前台 About 页的 fallback 就是改动前的原文案；
+首页 `why*` 恢复的是污染前的原文案。净效果 = 修复「后台改不动」+ 撤销误伤，
+没有引入新的文案。
+
+### 7. 待办
+
+- ⏳ 用户在 Supabase SQL Editor 跑 `SEO-Management/migrate-about-settings.sql`
+- ⏳ 部署后后台改一次 About 文案，确认前台同步（端到端闭环）

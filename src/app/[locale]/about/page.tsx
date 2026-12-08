@@ -22,6 +22,38 @@ export default async function AboutPage() {
   const orgSchema = generateOrganizationSchema(s);
   const bcSchema = generateBreadcrumbSchema([{ name: "Home", url: SITE_URL },{ name: "About Us", url: `${SITE_URL}/about` }]);
 
+  // Every block on this page is editable from /en/admin/about. The keys are
+  // `about`-prefixed on purpose: the unprefixed names (why1Title, step1Title,
+  // …) belong to other pages — the homepage's "Why Choose Us" cards use
+  // `why1Title`, the general settings editor owns it — and sharing them
+  // meant an About-page save silently rewrote the homepage.
+  const heroH1 = s.aboutHeroH1 || "About Max Custom Acrylics";
+  const heroSub = s.aboutHeroSub || "We help businesses develop custom acrylic products through engineering support, coordinated manufacturing and quality-focused project management.";
+  const whoH2 = s.aboutWhoH2 || "Who We Are";
+  const whoP1 = s.aboutWhoP1 || "We help international businesses develop custom acrylic products by combining engineering expertise with coordinated production management. As your engineering and project partner, we handle design review, supplier coordination, quality inspection, and global delivery — so you receive finished products that meet your specifications without the complexity of managing overseas production yourself.";
+  const whoP2 = s.aboutWhoP2 || "Rather than operating a single facility, we work with specialized production partners — each selected for their expertise in specific acrylic fabrication processes. This approach gives you access to the right capability for every project, with consistent quality control and professional project management throughout.";
+  const whyCards = [
+    { icon: Cog, title: s.aboutWhy1Title || "Engineering Support", desc: s.aboutWhy1Desc || "Design review and manufacturability analysis for every project." },
+    { icon: Package, title: s.aboutWhy2Title || "Flexible Production", desc: s.aboutWhy2Desc || "From prototypes to full production runs with consistent quality." },
+    { icon: ShieldCheck, title: s.aboutWhy3Title || "Quality Control", desc: s.aboutWhy3Desc || "Multi-stage inspection with documented reports at every checkpoint." },
+    { icon: MessageCircle, title: s.aboutWhy4Title || "Responsive Communication", desc: s.aboutWhy4Desc || "Clear updates and timely responses throughout your project." },
+  ];
+  const qualityH2 = s.aboutQualityH2 || "Our Quality System";
+  const qualitySub = s.aboutQualitySub || "Every project goes through a documented quality control process — from material verification to final inspection before shipment.";
+  const qualitySteps = [
+    s.aboutQs1 || "Incoming Material Inspection",
+    s.aboutQs2 || "Sample Approval",
+    s.aboutQs3 || "In-Process Quality Check",
+    s.aboutQs4 || "Final Inspection",
+    s.aboutQs5 || "Packaging Control",
+  ];
+  const howWeWork = [
+    { step: "01", title: s.aboutStep1Title || "Share Your Requirements", desc: s.aboutStep1Desc || "Send us your drawings or project brief." },
+    { step: "02", title: s.aboutStep2Title || "Engineering Review", desc: s.aboutStep2Desc || "We assess manufacturability and provide a quotation." },
+    { step: "03", title: s.aboutStep3Title || "Production Coordination", desc: s.aboutStep3Desc || "We manage manufacturing and quality inspection." },
+    { step: "04", title: s.aboutStep4Title || "Delivery", desc: s.aboutStep4Desc || "Products are packed and shipped to your destination." },
+  ];
+
   return (
     <>
       <SchemaOrg data={[orgSchema, bcSchema]} />
@@ -30,9 +62,16 @@ export default async function AboutPage() {
         <Container className="py-12 lg:py-16">
           <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "About Us" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="about-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">About Max Custom Acrylics</h1>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">We help businesses develop custom acrylic products through engineering support, coordinated manufacturing and quality-focused project management.</p>
+            <h1 id="about-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{heroH1}</h1>
+            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{heroSub}</p>
           </div>
+          {s.aboutHeroImg ? (
+            <img
+              src={s.aboutHeroImg}
+              alt={`${heroH1} — Max Custom Acrylics`}
+              className="mt-8 w-full rounded-2xl object-cover shadow-sm"
+            />
+          ) : null}
         </Container>
       </section>
 
@@ -40,22 +79,12 @@ export default async function AboutPage() {
         {/* Who We Are */}
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
           <div>
-            <h2 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Who We Are</h2>
+            <h2 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">{whoH2}</h2>
             <p className="mt-6 text-base text-gray-500 leading-relaxed sm:text-lg">
-              We help international businesses develop custom acrylic products
-              by combining engineering expertise with coordinated production
-              management. As your engineering and project partner, we handle
-              design review, supplier coordination, quality inspection, and
-              global delivery — so you receive finished products that meet your
-              specifications without the complexity of managing overseas
-              production yourself.
+              {whoP1}
             </p>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">
-              Rather than operating a single facility, we work with specialized
-              production partners — each selected for their expertise in specific
-              acrylic fabrication processes. This approach gives you access to
-              the right capability for every project, with consistent quality
-              control and professional project management throughout.
+              {whoP2}
             </p>
           </div>
           <div className="relative" aria-hidden="true">
@@ -70,12 +99,7 @@ export default async function AboutPage() {
         <div className="mt-16">
           <h2 className="text-3xl font-bold text-[#0F2744] sm:text-4xl text-center">Why Work With Us</h2>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 max-w-3xl mx-auto">
-            {[
-              { icon: Cog, title: "Engineering Support", desc: "Design review and manufacturability analysis for every project." },
-              { icon: Package, title: "Flexible Production", desc: "From prototypes to full production runs with consistent quality." },
-              { icon: ShieldCheck, title: "Quality Control", desc: "Multi-stage inspection with documented reports at every checkpoint." },
-              { icon: MessageCircle, title: "Responsive Communication", desc: "Clear updates and timely responses throughout your project." },
-            ].map((item, i) => (
+            {whyCards.map((item, i) => (
               <div key={i} className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm flex items-start gap-4">
                 <div className="flex-shrink-0 w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center">
                   <item.icon className="h-5 w-5 text-[#0F2744]" aria-hidden="true" />
@@ -91,10 +115,10 @@ export default async function AboutPage() {
 
         {/* Quality System */}
         <div className="mt-16">
-          <h2 className="text-2xl font-bold text-[#0F2744] text-center">Our Quality System</h2>
-          <p className="mt-3 text-gray-500 text-center max-w-2xl mx-auto">Every project goes through a documented quality control process — from material verification to final inspection before shipment.</p>
+          <h2 className="text-2xl font-bold text-[#0F2744] text-center">{qualityH2}</h2>
+          <p className="mt-3 text-gray-500 text-center max-w-2xl mx-auto">{qualitySub}</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            {["Incoming Material Inspection","Sample Approval","In-Process Quality Check","Final Inspection","Packaging Control"].map((s,i)=>(<div key={i} className="rounded-xl border border-gray-200 bg-white p-4 text-center"><div className="text-2xl font-bold text-blue-700">{i+1}</div><p className="mt-2 text-sm font-medium text-[#0F2744]">{s}</p></div>))}
+            {qualitySteps.map((step,i)=>(<div key={i} className="rounded-xl border border-gray-200 bg-white p-4 text-center"><div className="text-2xl font-bold text-blue-700">{i+1}</div><p className="mt-2 text-sm font-medium text-[#0F2744]">{step}</p></div>))}
           </div>
         </div>
 
@@ -102,12 +126,7 @@ export default async function AboutPage() {
         <div className="mt-16">
           <h2 className="text-3xl font-bold text-[#0F2744] sm:text-4xl text-center">How We Work</h2>
           <div className="mt-10 grid gap-0 sm:grid-cols-4 max-w-4xl mx-auto">
-            {[
-              { step: "01", title: "Share Your Requirements", desc: "Send us your drawings or project brief." },
-              { step: "02", title: "Engineering Review", desc: "We assess manufacturability and provide a quotation." },
-              { step: "03", title: "Production Coordination", desc: "We manage manufacturing and quality inspection." },
-              { step: "04", title: "Delivery", desc: "Products are packed and shipped to your destination." },
-            ].map((s, i) => (
+            {howWeWork.map((s, i) => (
               <div key={i} className="relative flex flex-col items-center text-center px-3">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#0F2744] text-white text-sm font-bold">{s.step}</div>
                 {i < 3 && (
