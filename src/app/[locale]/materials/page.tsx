@@ -5,7 +5,8 @@ import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
-import { getSettings } from "@/lib/data-store";
+import { getSettings, getProducts } from "@/lib/data-store";
+import ProcessProducts from "@/components/products/ProcessProducts";
 import { Star, ExternalLink } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -123,6 +124,7 @@ const STANDARDS = [
 
 export default async function MaterialsPage() {
   const s = await getSettings();
+  const products = await getProducts();
 
   const defaultMaterials = [
     { name: "Cast Acrylic", rating: 5, badge: "Excellent", color: "from-blue-100 to-blue-200/60", bestFor: ["Luxury displays", "Signage", "Display cases"], desc: "Premium optical clarity with superior surface hardness.", img: "" },
@@ -343,6 +345,13 @@ export default async function MaterialsPage() {
           </div>
         </Container>
       </section>
+
+      <ProcessProducts
+        heading="Products by material"
+        intro="The same drawing in a different grade changes the weight, the edge and the price. These are the products where the choice of sheet is most visible."
+        slugs={["custom-acrylic-cover", "acrylic-light-box", "acrylic-food-tray", "acrylic-sign", "acrylic-display-riser", "acrylic-storage-tray"]}
+        products={products}
+      />
 
       {/* CTA */}
       <section className="bg-white" aria-labelledby="materials-cta">

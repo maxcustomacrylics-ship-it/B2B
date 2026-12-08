@@ -10,6 +10,9 @@ import { SITE_URL } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  // Thin boilerplate page (103-185 words) — linked from the footer on every
+  // page, but not worth an index slot. `follow` keeps the links on it alive.
+  robots: { index: false, follow: true },
   title: "Shipping Policy",
   description: "How we ship custom acrylic orders — packaging standards, Incoterms, transit times, and delivery to the US, UK, Canada, Australia and Europe.",
 };

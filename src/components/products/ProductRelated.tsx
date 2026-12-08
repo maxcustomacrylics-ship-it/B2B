@@ -7,9 +7,22 @@ function getImgUrl(img: string | ProductImage): string {
 }
 
 export default function ProductRelated({ current, allProducts }: { current: Product; allProducts: Product[] }) {
-  const related = allProducts
-    .filter((p) => p.slug !== current.slug && p.category === current.category)
-    .slice(0, 4);
+  // Related products are drawn from the same category, but the window
+  // rotates through the category instead of always taking the first four.
+  //
+  // With a fixed "first four" window only the four highest products of each
+  // category were ever linked to — 57 of the 121 product pages had a single
+  // inbound internal link (their category page) and nothing else, measured
+  // 2026-12-08. Rotating the window means every product in a category is
+  // linked from its neighbours, so the whole catalogue is reachable.
+  const siblings = allProducts.filter((p) => p.category === current.category);
+  const position = siblings.findIndex((p) => p.slug === current.slug);
+  const others = siblings.filter((p) => p.slug !== current.slug);
+
+  const related =
+    position > -1 && others.length > 0
+      ? [...others.slice(position % others.length), ...others.slice(0, position % others.length)].slice(0, 4)
+      : others.slice(0, 4);
 
   if (related.length === 0) return null;
 

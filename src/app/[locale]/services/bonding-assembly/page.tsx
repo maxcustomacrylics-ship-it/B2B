@@ -2,7 +2,8 @@ export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSettings } from "@/lib/data-store";
+import { getSettings, getProducts } from "@/lib/data-store";
+import ProcessProducts from "@/components/products/ProcessProducts";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import {
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
 
 export default async function AssemblyPage() {
   const s = await getSettings();
+  const products = await getProducts();
   // Single source of truth: the visible FAQ list and the FAQPage schema
   // must never drift apart, so both read this array.
   const faqs = [
@@ -254,6 +256,13 @@ export default async function AssemblyPage() {
           </div>
         </Container>
       </section>
+
+      <ProcessProducts
+        heading="Bonded and assembled products"
+        intro="Bonding turns flat cut parts into a finished box or display — solvent-welded seams, a polished external edge and a clean internal corner."
+        slugs={["acrylic-magnetic-gift-box", "acrylic-cake-display-stand", "counter-display", "acrylic-business-card-holder", "acrylic-cigar-boxes", "acrylic-watch-boxes"]}
+        products={products}
+      />
 
       {/* ========== FINAL CTA SECTION ========== */}
       <section className="bg-white" aria-labelledby="assembly-cta-heading">

@@ -70,11 +70,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/${LOCALE}/services/uv-printing`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/services/bonding-assembly`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${BASE_URL}/${LOCALE}/services/oem-project-support`, changeFrequency: "monthly" as const, priority: 0.8 },
-    // Legal
-    { url: `${BASE_URL}/${LOCALE}/privacy`, changeFrequency: "yearly" as const, priority: 0.3 },
-    { url: `${BASE_URL}/${LOCALE}/terms`, changeFrequency: "yearly" as const, priority: 0.3 },
-    { url: `${BASE_URL}/${LOCALE}/refund`, changeFrequency: "yearly" as const, priority: 0.3 },
-    { url: `${BASE_URL}/${LOCALE}/shipping`, changeFrequency: "yearly" as const, priority: 0.3 },
+    // Legal pages are deliberately NOT in the sitemap.
+    //
+    // They carry 103–185 words of boilerplate each (terms 105, refund 103,
+    // shipping 103, privacy 185 — measured 2026-12-08). They are linked from
+    // the footer on every page, so Google finds and crawls them anyway, but
+    // listing them here spends crawl budget on pages that have no business
+    // ranking. They are `noindex, follow` (see the page metadata), which
+    // keeps the links they carry flowing while taking them out of the index.
   ].map((r) => ({ ...r, url: toLoc(r.url), lastModified: new Date() }));
 
   const products = await getProducts();

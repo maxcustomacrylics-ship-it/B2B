@@ -2,6 +2,8 @@ import "server-only";
 import fs from "fs";
 import path from "path";
 import { getSupabase, getSupabaseAdmin, hasSupabase } from "@/lib/supabase";
+import { cached, TAGS } from "@/lib/data-cache";
+import { revalidateTag } from "next/cache";
 import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, pendingSlug } from "@/lib/slug-renames";
 import type { Product, Service, CaseStudy, CaseDocument, BlogPost, Guide, Testimonial, PricingConfig } from "@/lib/types";
 
@@ -167,7 +169,7 @@ function blogImagesToSnake(record: Record<string, unknown>): Record<string, unkn
 //  PRODUCTS
 // ═══════════════════════════════════════════
 
-export async function getProducts(): Promise<Product[]> {
+async function readProducts(): Promise<Product[]> {
   // Try Supabase REST API first
   const supabaseUrl = SUPABASE_URL;
   const supabaseKey = SUPABASE_ANON_KEY;
@@ -191,7 +193,9 @@ export async function getProducts(): Promise<Product[]> {
   return seedProducts;
 }
 
-export async function getProductBySlug(slug: string): Promise<Product | undefined> {
+export const getProducts = cached(readProducts, "getProducts", TAGS.products);
+
+async function readProductBySlug(slug: string): Promise<Product | undefined> {
   const all = await getProducts();
   // The route hands over the raw path segment, which is still percent-encoded.
   // Compare against both forms so a slug containing "&" or a space resolves.
@@ -218,6 +222,8 @@ export async function getProductBySlug(slug: string): Promise<Product | undefine
   );
 }
 
+export const getProductBySlug = cached(readProductBySlug, "getProductBySlug", TAGS.products);
+
 export async function saveProducts(products: Product[]): Promise<void> {
   // Sync to Supabase: PATCH existing (by slug) → if not found, POST new
   await saveWithLocalMirror("products.json", products, () =>
@@ -226,6 +232,10 @@ export async function saveProducts(products: Product[]): Promise<void> {
       products.map((p) => camelToSnake(p as unknown as Record<string, unknown>)),
       "slug",
     ));
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.products);
 }
 
 /**
@@ -252,6 +262,10 @@ export async function saveProduct(product: Product): Promise<void> {
       [camelToSnake(product as unknown as Record<string, unknown>)],
       "slug",
     ));
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.products);
 }
 
 // ═══════════════════════════════════════════
@@ -484,7 +498,7 @@ async function supabaseUpsert(
 //  SERVICES
 // ═══════════════════════════════════════════
 
-export async function getServices(): Promise<Service[]> {
+async function readServices(): Promise<Service[]> {
   const supabase = await supabaseGet("services");
   if (supabase) return supabase.map((r) => snakeToCamel(r) as unknown as Service);
   const fp = path.join(DATA_DIR, "services.json");
@@ -492,9 +506,15 @@ export async function getServices(): Promise<Service[]> {
   return seedServices;
 }
 
+export const getServices = cached(readServices, "getServices", TAGS.services);
+
 export async function saveServices(services: Service[]): Promise<void> {
   await saveWithLocalMirror("services.json", services, () =>
     supabaseUpsert("services", services.map((s) => camelToSnake(s as unknown as Record<string, unknown>)), "slug"));
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.services);
 }
 
 // ═══════════════════════════════════════════
@@ -507,7 +527,7 @@ function readSeedCaseStudies(): CaseStudy[] {
   return seedCaseStudies;
 }
 
-export async function getCaseStudies(): Promise<CaseStudy[]> {
+async function readCaseStudies(): Promise<CaseStudy[]> {
   const supabase = await supabaseGet("case_studies");
   const list: CaseStudy[] = supabase
     ? supabase.map((r) => snakeToCamel(r) as unknown as CaseStudy)
@@ -517,6 +537,8 @@ export async function getCaseStudies(): Promise<CaseStudy[]> {
   const docImages = await getCaseDocImages();
   return list.map((c) => mergeCaseDetails(c, { slug: c.slug, content: null, image: docImages.get(c.slug) ?? null }));
 }
+
+export const getCaseStudies = cached(readCaseStudies, "getCaseStudies", TAGS.cases);
 
 /**
  * Read rows from the `case_documents` table.
@@ -568,10 +590,12 @@ async function getCaseDocImages(): Promise<Map<string, string>> {
 }
 
 /** The editable document of one project, or null when there is none yet. */
-export async function getCaseDocument(slug: string): Promise<CaseDocRow | null> {
+async function readCaseDocument(slug: string): Promise<CaseDocRow | null> {
   const rows = await supabaseGetCaseDocs(`slug=eq.${eqFilter(slug)}&select=slug,content,image`);
   return rows?.[0] ?? null;
 }
+
+export const getCaseDocument = cached(readCaseDocument, "getCaseDocument", TAGS.cases);
 
 /**
  * Write the long-form document of one project.
@@ -606,6 +630,10 @@ export async function saveCaseDocument(
     }
     throw e;
   }
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.cases);
 }
 
 /**
@@ -644,7 +672,7 @@ function mergeCaseDetails(c: CaseStudy, doc?: CaseDocRow | null): CaseStudy {
   };
 }
 
-export async function getCaseBySlug(slug: string): Promise<CaseStudy | undefined> {
+async function readCaseBySlug(slug: string): Promise<CaseStudy | undefined> {
   // The single project is fetched without the image lookup that
   // getCaseStudies() does for the listing pages — the document of this one
   // slug carries the image anyway.
@@ -658,6 +686,8 @@ export async function getCaseBySlug(slug: string): Promise<CaseStudy | undefined
   return mergeCaseDetails(found, doc);
 }
 
+export const getCaseBySlug = cached(readCaseBySlug, "getCaseBySlug", TAGS.cases);
+
 /**
  * Save one project row.
  *
@@ -670,18 +700,26 @@ export async function saveCaseStudy(c: CaseStudy): Promise<void> {
     [camelToSnake(c as unknown as Record<string, unknown>)],
     "slug",
   );
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.cases);
 }
 
 export async function saveCaseStudies(cases: CaseStudy[]): Promise<void> {
   await saveWithLocalMirror("cases.json", cases, () =>
     supabaseUpsert("case_studies", cases.map((c) => camelToSnake(c as unknown as Record<string, unknown>)), "slug"));
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.cases);
 }
 
 // ═══════════════════════════════════════════
 //  BLOG POSTS
 // ═══════════════════════════════════════════
 
-export async function getBlogPosts(): Promise<BlogPost[]> {
+async function readBlogPosts(): Promise<BlogPost[]> {
   const supabase = await supabaseGet("blog_posts");
   if (supabase) return supabase.map((r) => blogImageToArray(snakeToCamel(r)) as unknown as BlogPost);
   const fp = path.join(DATA_DIR, "blogs.json");
@@ -689,7 +727,9 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
   return seedBlogPosts;
 }
 
-export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined> {
+export const getBlogPosts = cached(readBlogPosts, "getBlogPosts", TAGS.blog);
+
+async function readBlogBySlug(slug: string): Promise<BlogPost | undefined> {
   const all = await getBlogPosts();
   const direct = all.find((b) => b.slug === slug);
   if (direct) return direct;
@@ -700,16 +740,22 @@ export async function getBlogBySlug(slug: string): Promise<BlogPost | undefined>
   return legacy ? all.find((b) => b.slug === legacy) : undefined;
 }
 
+export const getBlogBySlug = cached(readBlogBySlug, "getBlogBySlug", TAGS.blog);
+
 export async function saveBlogPosts(posts: BlogPost[]): Promise<void> {
   await saveWithLocalMirror("blogs.json", posts, () =>
     supabaseUpsert("blog_posts", posts.map((p) => blogImagesToSnake(p as unknown as Record<string, unknown>)), "slug"));
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.blog);
 }
 
 // ═══════════════════════════════════════════
 //  GUIDES (Featured Guides)
 // ═══════════════════════════════════════════
 
-export async function getGuides(): Promise<Guide[]> {
+async function readGuides(): Promise<Guide[]> {
   // Try Supabase settings table (shared across Vercel instances)
   const supabaseUrl = SUPABASE_URL;
   const supabaseKey = SUPABASE_ANON_KEY;
@@ -736,10 +782,14 @@ export async function getGuides(): Promise<Guide[]> {
   return seedGuides;
 }
 
-export async function getGuideBySlug(slug: string): Promise<Guide | undefined> {
+export const getGuides = cached(readGuides, "getGuides", TAGS.guides);
+
+async function readGuideBySlug(slug: string): Promise<Guide | undefined> {
   const all = await getGuides();
   return all.find((g) => g.slug === slug);
 }
+
+export const getGuideBySlug = cached(readGuideBySlug, "getGuideBySlug", TAGS.guides);
 
 export async function saveGuides(guides: Guide[]): Promise<void> {
   // Always save to local JSON
@@ -768,13 +818,17 @@ export async function saveGuides(guides: Guide[]): Promise<void> {
       (await res.text()).slice(0, 300),
     );
   }
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.guides);
 }
 
 // ═══════════════════════════════════════════
 //  TESTIMONIALS
 // ═══════════════════════════════════════════
 
-export async function getTestimonials(): Promise<Testimonial[]> {
+async function readTestimonials(): Promise<Testimonial[]> {
   const supabase = await supabaseGet("testimonials");
   if (supabase) return supabase.map((r) => snakeToCamel(r) as unknown as Testimonial);
   const fp = path.join(DATA_DIR, "testimonials.json");
@@ -782,16 +836,22 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   return seedTestimonials;
 }
 
+export const getTestimonials = cached(readTestimonials, "getTestimonials", TAGS.testimonials);
+
 export async function saveTestimonials(testimonials: Testimonial[]): Promise<void> {
   await saveWithLocalMirror("testimonials.json", testimonials, () =>
     supabaseUpsert("testimonials", testimonials.map((t) => camelToSnake(t as unknown as Record<string, unknown>)), "id"));
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.testimonials);
 }
 
 // ═══════════════════════════════════════════
 //  SETTINGS
 // ═══════════════════════════════════════════
 
-export async function getSettings(): Promise<Settings> {
+async function readSettings(): Promise<Settings> {
   let result: Settings = { ...defaultSettings };
 
   // Local JSON first — LOWER precedence. It is the offline fallback written by
@@ -820,6 +880,8 @@ export async function getSettings(): Promise<Settings> {
 
   return result;
 }
+
+export const getSettings = cached(readSettings, "getSettings", TAGS.settings);
 
 export async function saveSettings(settings: Settings): Promise<void> {
   // Always try local file first (/tmp on Vercel, src/data locally)
@@ -858,13 +920,17 @@ export async function saveSettings(settings: Settings): Promise<void> {
       );
     }
   }
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.settings);
 }
 
 // ═══════════════════════════════════════════
 //  PRICING
 // ═══════════════════════════════════════════
 
-export async function getPricingConfig(): Promise<PricingConfig> {
+async function readPricingConfig(): Promise<PricingConfig> {
   if (hasSupabase()) {
     const { data, error } = await getSupabase()!
       .from("pricing_config")
@@ -879,6 +945,8 @@ export async function getPricingConfig(): Promise<PricingConfig> {
   }
   return defaultPricingConfig;
 }
+
+export const getPricingConfig = cached(readPricingConfig, "getPricingConfig", TAGS.pricing);
 
 export async function savePricingConfig(config: PricingConfig): Promise<void> {
   // Writes must use the service-role client — the anon client must never write.
@@ -898,6 +966,10 @@ export async function savePricingConfig(config: PricingConfig): Promise<void> {
   if (error) {
     throw new SupabaseWriteError("pricing_config", `Could not save the pricing config: ${error.message}`);
   }
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.pricing);
 }
 
 // ═══════════════════════════════════════════
@@ -906,7 +978,7 @@ export async function savePricingConfig(config: PricingConfig): Promise<void> {
 
 type Messages = Record<string, unknown>;
 
-export async function getMessagesData(locale = "en"): Promise<Messages> {
+async function readMessagesData(locale: string): Promise<Messages> {
   if (hasSupabase()) {
     const key = `messages_${locale}`;
     const { data, error } = await getSupabase()!.from("messages").select("*").eq("key", key).single();
@@ -919,6 +991,13 @@ export async function getMessagesData(locale = "en"): Promise<Messages> {
     if (fs.existsSync(fp)) return JSON.parse(fs.readFileSync(fp, "utf-8"));
   } catch {}
   return {};
+}
+
+const cachedMessagesData = cached(readMessagesData, "messages-data", TAGS.messages);
+
+/** Read the editable copy for one locale. */
+export async function getMessagesData(locale = "en"): Promise<Messages> {
+  return cachedMessagesData(locale);
 }
 
 export async function saveMessagesData(messages: Messages, locale = "en"): Promise<void> {
@@ -940,4 +1019,8 @@ export async function saveMessagesData(messages: Messages, locale = "en"): Promi
   if (error) {
     throw new SupabaseWriteError("messages", `Could not save the translations: ${error.message}`);
   }
+
+// The read cache has to be dropped here, or the admin panel
+// would keep showing the old content until the time-based revalidation.
+revalidateTag(TAGS.messages);
 }

@@ -53,6 +53,10 @@ export const footerServices: NavItem[] = [
   { label: "Assembly & Packaging", href: `${L}/services/bonding-assembly` },
   { label: "Quality Control", href: `${L}/services/oem-project-support` },
   { label: "Materials", href: `${L}/materials` },
+  // /en/capabilities had zero inbound internal links (measured 2026-12-08) —
+  // it is a hub that links out to all six service pages, so it was a dead end
+  // for the crawler. A footer link on every page fixes that.
+  { label: "All Capabilities", href: `${L}/capabilities` },
 ];
 
 export const footerCompany: NavItem[] = [
@@ -61,6 +65,10 @@ export const footerCompany: NavItem[] = [
   { label: "Knowledge Center", href: `${L}/blog` },
   { label: "Guides", href: `${L}/blog/guides` },
   { label: "Contact Us", href: `${L}/contact` },
+  // /en/quote is the quote calculator — the page that turns a visitor into an
+  // enquiry. It also had zero inbound internal links, which SEO-RULES §2.6
+  // explicitly forbids ("/en/quote 不能是孤岛").
+  { label: "Quote Calculator", href: `${L}/quote` },
 ];
 
 export const footerLegal: NavItem[] = [

@@ -2,7 +2,8 @@ export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSettings } from "@/lib/data-store";
+import { getSettings, getProducts } from "@/lib/data-store";
+import ProcessProducts from "@/components/products/ProcessProducts";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import {
@@ -35,6 +36,7 @@ export const metadata: Metadata = {
 
 export default async function UvPrintingPage() {
   const s = await getSettings();
+  const products = await getProducts();
   // Single source of truth: the visible FAQ list and the FAQPage schema
   // must never drift apart, so both read this array.
   const faqs = [
@@ -253,6 +255,13 @@ export default async function UvPrintingPage() {
           </div>
         </Container>
       </section>
+
+      <ProcessProducts
+        heading="Printed acrylic products"
+        intro="Printing puts the artwork under the surface instead of on it, so the image cannot be scratched off and the gloss stays continuous across the printed area."
+        slugs={["brochure-holder", "pop-display", "acrylic-display-rack-for-electronic-products", "acrylic-cosmetic-display-rack", "acrylic-nail-display", "acrylic-product-display-sign"]}
+        products={products}
+      />
 
       {/* ========== FINAL CTA SECTION ========== */}
       <section className="bg-white" aria-labelledby="uv-cta-heading">

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
-import { getSettings } from "@/lib/data-store";
+import { getSettings, getProducts } from "@/lib/data-store";
+import ProcessProducts from "@/components/products/ProcessProducts";
 
 export const dynamic = "force-dynamic";
 import {
@@ -64,6 +65,7 @@ export const metadata: Metadata = {
 
 export default async function LaserCuttingPage() {
   const s = await getSettings();
+  const products = await getProducts();
   // Single source of truth: the visible FAQ list and the FAQPage schema
   // must never drift apart, so both read this array.
   const faqs = [
@@ -712,6 +714,13 @@ export default async function LaserCuttingPage() {
         </Container>
       </section>
       {/* ========== END FAQ SECTION ========== */}
+
+      <ProcessProducts
+        heading="Products cut with laser"
+        intro="Flat-sheet parts are the quickest route from a drawing to a finished piece — the cut edge stays flat and repeats exactly across a batch."
+        slugs={["acrylic-sign", "acrylic-wayfinding-signs", "menu-holder", "display-riser", "acrylic-keychain", "acrylic-ornaments"]}
+        products={products}
+      />
 
       {/* ========== FINAL CTA SECTION ========== */}
       <section className="bg-white" aria-labelledby="laser-cta-heading">

@@ -10,6 +10,9 @@ import { SITE_URL } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  // Thin boilerplate page (103-185 words) — linked from the footer on every
+  // page, but not worth an index slot. `follow` keeps the links on it alive.
+  robots: { index: false, follow: true },
   title: "Privacy Policy",
   description: "How we collect, use and protect your personal information when you request a quote or contact our team. Read our full privacy policy.",
 };

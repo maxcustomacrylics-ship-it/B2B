@@ -10,6 +10,9 @@ import { SITE_URL } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  // Thin boilerplate page (103-185 words) — linked from the footer on every
+  // page, but not worth an index slot. `follow` keeps the links on it alive.
+  robots: { index: false, follow: true },
   title: "Terms of Service",
   description: "The terms governing use of this site and orders placed with Max Custom Acrylics — warranties, liability, intellectual property and governing law.",
 };

@@ -1,5 +1,7 @@
 import "server-only";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import { cached, TAGS } from "@/lib/data-cache";
+import { revalidateTag } from "next/cache";
 import { SPEC_FIELDS, type SpecOption } from "@/lib/spec-options";
 
 /**
@@ -30,7 +32,7 @@ export const PER_PRODUCT_FIELD_LABELS: Record<string, string> = Object.fromEntri
  * Read the option overrides for one product.
  * Falls back to an empty object when nothing is configured.
  */
-export async function getProductSpecOptions(
+async function readProductSpecOptions(
   slug: string
 ): Promise<Record<string, SpecOption[]>> {
   try {
@@ -52,11 +54,13 @@ export async function getProductSpecOptions(
   }
 }
 
+export const getProductSpecOptions = cached(readProductSpecOptions, "getProductSpecOptions", TAGS.productOptions);
+
 /**
  * Merge overrides for several products in one query — used by the category
  * and listing pages so we do not fire a request per product.
  */
-export async function getProductSpecOptionsMap(): Promise<ProductSpecOptions> {
+async function readProductSpecOptionsMap(): Promise<ProductSpecOptions> {
   try {
     const admin = getSupabaseAdmin();
     if (!admin) return {};
@@ -73,6 +77,8 @@ export async function getProductSpecOptionsMap(): Promise<ProductSpecOptions> {
     return {};
   }
 }
+
+export const getProductSpecOptionsMap = cached(readProductSpecOptionsMap, "getProductSpecOptionsMap", TAGS.productOptions);
 
 /**
  * Replace the overrides for one product, leaving other products untouched.
@@ -121,4 +127,6 @@ export async function saveProductSpecOptions(
     { key: SETTINGS_KEY, value: JSON.stringify(all), updated_at: new Date().toISOString() },
     { onConflict: "key" }
   );
+
+  revalidateTag(TAGS.productOptions);
 }

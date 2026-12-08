@@ -10,6 +10,9 @@ import { SITE_URL } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  // Thin boilerplate page (103-185 words) — linked from the footer on every
+  // page, but not worth an index slot. `follow` keeps the links on it alive.
+  robots: { index: false, follow: true },
   title: "Refund Policy",
   description: "Our refund policy for custom acrylic orders — eligibility, the claim process, and how refunds and credits are issued to B2B buyers.",
 };

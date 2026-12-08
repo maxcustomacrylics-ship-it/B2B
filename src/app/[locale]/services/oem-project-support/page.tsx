@@ -2,7 +2,8 @@ export const dynamic = "force-dynamic";
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSettings } from "@/lib/data-store";
+import { getSettings, getProducts } from "@/lib/data-store";
+import ProcessProducts from "@/components/products/ProcessProducts";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import {
@@ -36,6 +37,7 @@ export const metadata: Metadata = {
 
 export default async function QualityControlPage() {
   const s = await getSettings();
+  const products = await getProducts();
   // Single source of truth: the visible FAQ list and the FAQPage schema
   // must never drift apart, so both read this array.
   const faqs = [
@@ -255,6 +257,13 @@ export default async function QualityControlPage() {
           </div>
         </Container>
       </section>
+
+      <ProcessProducts
+        heading="OEM and repeat-order production"
+        intro="For buyers running the same part every month, we hold the specification, the tooling and the inspection plan so each repeat order matches the last one."
+        slugs={["oem-acrylic-product", "custom-acrylic-display", "packaging-box", "custom-acrylic-cover", "acrylic-light-box", "custom-acrylic-sign"]}
+        products={products}
+      />
 
       {/* ========== FINAL CTA SECTION ========== */}
       <section className="bg-white" aria-labelledby="qc-cta-heading">

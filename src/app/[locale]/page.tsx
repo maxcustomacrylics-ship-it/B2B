@@ -3,7 +3,8 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateOrganizationSchema, generateWebSiteSchema, generateFAQSchema } from "@/lib/schema";
-import { getBlogPosts, getCaseStudies, getSettings } from "@/lib/data-store";
+import { getBlogPosts, getCaseStudies, getProducts, getSettings } from "@/lib/data-store";
+import FeaturedProducts from "@/components/products/FeaturedProducts";
 import { blogPath } from "@/lib/urls";
 import { buildHomeFaqs } from "@/data/home-faq";
 
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const posts = await getBlogPosts();
   const projects = await getCaseStudies();
+  const products = await getProducts();
   const s = await getSettings();
 
   const orgSchema = generateOrganizationSchema(s);
@@ -130,7 +132,10 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ========== 4. WHY CHOOSE US ========== */}
+      {/* ========== 4. FEATURED PRODUCTS ========== */}
+      <FeaturedProducts products={products} />
+
+      {/* ========== 5. WHY CHOOSE US ========== */}
       <section className="bg-white" aria-labelledby="why-heading">
         <Container className="py-[120px]">
           <div className="max-w-[520px] mb-12">
@@ -156,7 +161,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ========== 5. CAPABILITIES ========== */}
+      {/* ========== 6. CAPABILITIES ========== */}
       <section className="bg-gray-50" aria-labelledby="cap-heading">
         <Container className="py-[120px]">
           <div className="max-w-[520px] mb-12">
@@ -187,7 +192,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ========== 6. FEATURED PROJECTS ========== */}
+      {/* ========== 7. FEATURED PROJECTS ========== */}
       <section className="bg-white" aria-labelledby="projects-heading">
         <Container className="py-[120px]">
           <div className="max-w-[520px] mb-12">
@@ -225,7 +230,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ========== 7. PROCESS ========== */}
+      {/* ========== 8. PROCESS ========== */}
       <section className="bg-gray-50" aria-labelledby="process-heading">
         <Container className="py-[120px]">
           <div className="max-w-[520px] mb-12">
@@ -253,7 +258,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ========== 8. INSIGHTS ========== */}
+      {/* ========== 9. INSIGHTS ========== */}
       <section className="bg-white" aria-labelledby="insights-heading">
         <Container className="py-[120px]">
           <div className="flex items-end justify-between mb-12">
@@ -279,7 +284,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ========== 9. FAQ ========== */}
+      {/* ========== 10. FAQ ========== */}
       <section className="bg-gray-50" aria-labelledby="faq-heading">
         <Container className="py-[120px]">
           <div className="max-w-[520px] mb-12">
@@ -300,7 +305,7 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      {/* ========== 10. FINAL CTA ========== */}
+      {/* ========== 11. FINAL CTA ========== */}
       <section className="bg-[#0F2744]" aria-labelledby="cta-heading">
         <Container className="py-[120px] text-center">
           <h2 id="cta-heading" className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">{s.ctaTitle || "Let's Build Your Next Acrylic Project"}</h2>
