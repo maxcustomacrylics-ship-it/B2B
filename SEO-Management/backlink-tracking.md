@@ -166,6 +166,41 @@
 **结论：截至 2026-12-08，已获得回链 0 条。**
 按 §5.2 节奏，同一站点最多跟进 2 次、间隔 ≥7 天 → **首次跟进窗口 2026-12-09**。
 
+### 5.6 2026-12-08 跟进轮（8 封邮件已起草，待发送批准）
+
+> 对应用户指令「先帮我做 1 2 4 5，3 留到最后做」的第 5 项。
+> 跟进信全文：[`backlink-followup-2026-12-08.md`](backlink-followup-2026-12-08.md)
+> 发送脚本：`scripts/send-followup.mjs`（默认 dry-run）
+
+**这一轮的跟进理由不是"再问一次"**，而是**我们的落地页在这 8 天里被重写了**：
+
+| 页面 | 首投时 | 2026-12-08 实测 | 影响 |
+|---|---|---|---|
+| `/en/materials` | 239 词 | **1,105 词** + 横向牌号对照表 + ASTM/ISO/PLEXIGLAS 引用 | 11-30 轮 4 封的落点全部变硬 |
+| `/en/manufacturing` | 313 词 | **1,329 词** + 公差表 + 牌号表 | **S6/S7/S8 解锁**（首投时不足以支撑名录条目） |
+| `/en/products/acrylic-retail-shelves` | 2,168 词 | 2,578 词 | S4 的论据变厚 |
+| `/en/services/cnc-machining` | 1,469 词 | 1,615 词 | S1/S2 的论据变厚 |
+
+**待发清单（8 封）**
+
+| # | 站点 | 收件人 | 首投通道 | 天数 | 目标位 |
+|---|---|---|---|---|---|
+| 1.1 | leadmachinery.net | `info@leadmachinery.net` | 邮件 | 6 | S1/S2/S5/S6/S7/S8 |
+| 1.2 | gdmrfoundation.com | `info@gdmrfoundation.com` | 邮件 | 6 | S3 |
+| 1.3 | west-af.net | `csm-chongqing@300.cn` | 邮件 | 6 | S4 |
+| 1.4 | kingscope.com | `info@kingscope.com` | 表单 | 8 | 供应商目录 |
+| 1.5 | acrylicfabworks.com | `sales@sinoplastix.com` | 表单 | 8 | 制造商名单 |
+| 1.6 | toplinktec.com | `peter@toplinktec.com` | 表单 | 8 | 买家指南 |
+| 1.7 | clearmaxpro.com | `info@clearmaxpro.com` | 表单 | 8 | 采购指南 |
+| 1.8 | customacrylicproduct.com | `info@customacrylicproduct.com` | 表单 | 8 | 工艺指南（**匹配度最高**） |
+
+**本轮不发**：creatorsandmakers（两邮箱退信 + reCAPTCHA 未配 site key，该站不可达）、
+longwindisplay（无公开邮箱，JS 表单无回执）、apacrylic（首投即受阻，至今无邮箱）、
+globetv（明示不要邮件，其联系页写明邮件转发已关闭）。
+
+**状态**：⏳ 8 封全部起草完毕并通过 dry-run 校验；
+**发送需用户逐条点名批准**（auto-mode 分类器拦截，见会话记录）。
+
 ### 5.1 ⚠️ 提交名录前的前置修复
 
 线上 `/en/contact` 目前仍公布占位联系方式：`info@acrylicb2b.com`（旧品牌域名）、

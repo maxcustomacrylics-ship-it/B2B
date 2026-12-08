@@ -552,6 +552,74 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 - **脚本**：`scripts/apply-description-rewrite.sh`（经 admin API 写，
   写前存全量线上表用于逐行比对）
 
+### A-033 ✅ 内链补强：孤岛清零 + 121 个产品页入链 ≥3（2026-12-08）
+
+- **用户批准**：「先帮我做 1 2 4 5，3 留到最后做」——本条对应其中第 4 项
+- **背景**：GSC「已发现 - 尚未编入索引」偏多的根因之一是内链图太弱。
+  2026-12-08 复测：**2 个页面 0 入链**（`/en/capabilities`、`/en/quote`），
+  121 个产品页里 **57 个入链 <3**（中位仅 3，SEO-RULES §3.1 规则 3/4 的下限）。
+  根因：Related Products 只取同分类**前 4 个**，每个分类里排在后面的产品一个链接都收不到。
+
+**改动 1 —— 页脚补 2 条链接（`src/data/navigation.ts`）**
+
+| 来源 | 目标 | 锚文本 | 理由 |
+|---|---|---|---|
+| 页脚（每页） | `/en/capabilities` | `All Capabilities` | 原 0 入链；它是链向 6 个工艺页的中枢，对爬虫是死胡同 |
+| 页脚（每页） | `/en/quote` | `Quote Calculator` | 原 0 入链；SEO-RULES §2.6 明写「/en/quote 不能是孤岛」 |
+
+**改动 2 —— 首页新增「Featured custom acrylic products」区（`src/components/products/FeaturedProducts.tsx`）**
+
+- 来源页：`/en`；目标页：12 个产品页（每个品类 1 个，手工挑选的 slug 清单）
+- 理由：首页原先**一个产品页都不链**，产品目录只能从分类页进入，深度多一层。
+- 锚文本：产品名本身（`display-stand` → `Display Stand` 等），符合 §3.2「用关键词」
+
+**改动 3 —— 6 个工艺页 + 材料页新增产品区（`src/components/products/ProcessProducts.tsx`）**
+
+| 来源页 | 目标页 |
+|---|---|
+| `/en/services/laser-cutting` | 6 个（`acrylic-sign` / `acrylic-wayfinding-signs` / `menu-holder` / `display-riser` / `acrylic-keychain` / `acrylic-ornaments`） |
+| `/en/services/cnc-machining` | 6 个（`acrylic-jewelry-box` / `custom-acrylic-chair` / `acrylic-bookshelf` / `acrylic-storage-tray` / `custom-acrylic-trophy` / `acrylic-magazine-display-shelf`） |
+| `/en/services/diamond-polishing` | 6 个（`high-grade-acrylic-table` / `acrylic-movable-coffee-table` / `acrylic-bedside-table` / `acrylic-service-tray` / `acrylic-cosmetic-tray` / `acrylic-display-tray`） |
+| `/en/services/uv-printing` | 6 个（`brochure-holder` / `pop-display` / `acrylic-display-rack-for-electronic-products` / `acrylic-cosmetic-display-rack` / `acrylic-nail-display` / `acrylic-product-display-sign`） |
+| `/en/services/bonding-assembly` | 6 个（`acrylic-magnetic-gift-box` / `acrylic-cake-display-stand` / `counter-display` / `acrylic-business-card-holder` / `acrylic-cigar-boxes` / `acrylic-watch-boxes`） |
+| `/en/services/oem-project-support` | 6 个（`oem-acrylic-product` / `custom-acrylic-display` / `packaging-box` / `custom-acrylic-cover` / `acrylic-light-box` / `custom-acrylic-sign`） |
+| `/en/materials` | 6 个（`custom-acrylic-cover` / `acrylic-light-box` / `acrylic-food-tray` / `acrylic-sign` / `acrylic-display-riser` / `acrylic-storage-tray`） |
+
+- 理由：6 个工艺页原先只链联系表单，对内链图几乎没有贡献。
+  工艺页链接产品既是买家真实需求（"这个工艺能做什么"），也能把权重喂给产品页。
+
+**改动 4 —— Related Products 改为轮转窗口（`src/components/products/ProductRelated.tsx`）**
+
+- 改法：同分类内不再固定取前 4 个，而是按当前产品在分类中的位置**轮转**取窗口
+- 理由：固定前 4 个 = 只有每个分类的头 4 个产品被反复链接，尾巴上的一个都收不到链接。
+  轮转后每个产品都被它的邻居链接到，整张目录可达。
+- **风险**：低。「相关产品」的语义从「同分类的头部产品」变成「同分类的邻近产品」，仍合理
+
+**核对（本地 production build，2026-12-08）**
+
+| 指标 | 改动前 | 改动后 |
+|---|---|---|
+| 全站 0 入链页面 | 2（`/en/capabilities`、`/en/quote`） | **0** |
+| 产品页入链中位 | 3 | **5** |
+| 产品页入链 <3 的数量 | 57 / 121 | **0 / 121** |
+| 产品页入链 ≥3 的数量 | 64 / 121 | **121 / 121** |
+| 全站有链接页面数 | 179 | 179（入链中位 3 → 5） |
+
+- **死链**：0（新增链接全部指向库中真实存在的 slug；`ProcessProducts` 对已删除的 slug 跳过而非渲染）
+- **验证**：`tsc --noEmit` 0 error；`next build` 通过；本地 `next start` 逐页抓取 178 个 URL 复测
+
+### A-034 ✅ 4 个法律页 noindex + 移出 sitemap（2026-12-08）
+
+- **用户批准**：同上（第 2 项）
+- **改动**：
+  - `src/app/[locale]/{privacy,terms,refund,shipping}/page.tsx` 加
+    `robots: { index: false, follow: true }`
+  - `src/app/sitemap.ts` 移除这 4 条
+- **理由**：4 个法律页各只有 103–185 词样板文字，且被页脚链在每一页上。
+  留 `follow` 是为了它们身上的链接权重照常流动；移出 sitemap 是为了不占抓取预算。
+- **风险**：低。法律页本来就搜不到，移出索引不影响业务
+- **核对**：4 页 `noindex, follow` 已生效；sitemap 里法律页 URL **0** 条
+
 ## 待批准（Pending Approval）
 
 > 以下为审计建议，**未获批准前不得实施**。

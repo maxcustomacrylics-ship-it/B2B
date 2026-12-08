@@ -2433,3 +2433,78 @@ RSC flight payload 的 settings 数据中，不是可见正文。）
 
 - ⏳ 部署 `86d1263`（推 master 会触发 Vercel 自动部署）
 - ⏳ 部署后后台改一次 About 文案，确认前台同步（端到端闭环）
+
+---
+
+## 2026-12-08 — GSC 收录整改 · 第 1/2/4 项（数据层缓存 + 薄页出索引 + 内链补强）
+
+> 对应用户指令「先帮我做 1 2 4 5，3 留到最后做」的第 1、2、4 项。
+> 第 3 项（产品页去模板化 61% → <30%）与第 5 项（外链跟进）分别见下。
+> 内链登记见 `internal-link-approved.md` **A-033 / A-034**。
+
+### 1. 数据层缓存（新增 `src/lib/data-cache.ts`）
+
+**问题**：全站 `force-dynamic`，且每次读取都走 `cache: "no-store"` 的 Supabase REST。
+实测一个产品页要调 `getProducts()` 3–4 次、`getSettings()` 2 次：
+
+| 调用 | 实测 |
+|---|---|
+| `products?select=*` | 310 KB / **1549 ms** |
+| `settings` | 683 ms |
+| `blog_posts` | 935 ms |
+
+**TTFB（线上，2026-12-08 抽测）**：中位 **2.29 s** / p90 **3.36 s** / 最大 **4.58 s**。
+这正是 GSC「已发现 - 尚未编入索引」的主因 —— 已知 URL 但抓取预算优先给快页面。
+
+**改法**：不改页面级 ISR（后台改内容要立刻可见），改成**数据层缓存**。
+
+- 新增 `src/lib/data-cache.ts`：`cached(fn, name, tag)` 包一层 `unstable_cache`，
+  `revalidate: 300`，`tags` 按数据域划分（products / settings / blog / cases / services / guides / testimonials / pricing / messages / product-options）
+- `src/lib/data-store.ts`：**14 个读函数**全部改为 `readX()` + `export const getX = cached(readX, ...)`
+  - `getMessagesData(locale = "en")` 单独处理：默认参数会让 cache key 分裂，改成固定签名的包装函数
+- **12 个写函数**（`save*`）在写成功后调 `revalidateTag(TAGS.x)`
+  - 效果：后台改一条产品 → **下一次请求**就能看到，不用等 300 s
+- `src/lib/product-spec-options.ts`：规格选项原本每次产品页都走 service-role client 查库，同样包进 `cached`
+
+**为什么用 `unstable_cache` 而不是 `fetch(..., { next: { revalidate } })`**：
+`force-dynamic` 路由会设 `fetchCache = "force-no-store"`，**忽略**每个 fetch 的缓存提示。
+`unstable_cache` 有自己的 Data Cache，不受这个影响。
+
+**核对（本地 production build）**
+
+| 项 | 改前 | 改后 |
+|---|---|---|
+| 产品页首访 TTFB | **2.54 s** | **0.05 s** |
+| 分类页 TTFB | — | 0.044–0.072 s |
+| 首页首访 | **1.9 s** | **0.057 s** |
+| 产品页渲染 | title / canonical / H1 / 规格选择器 / Related Products / JSON-LD | 全部在位 |
+| 后台 API 读产品 | 116 条 | 116 条（未受影响） |
+
+### 2. 4 个法律页移出索引
+
+- `privacy` / `terms` / `refund` / `shipping` 各只有 **103–185 词**样板文字
+- 改法：加 `robots: { index: false, follow: true }` + 从 `src/app/sitemap.ts` 移除
+- 留 `follow` 是为了让它们身上的链接权重照常流动；移出 sitemap 是不占抓取预算
+- 核对：4 页 `noindex, follow` 生效；sitemap 里法律页 **0** 条
+
+### 4. 内链补强（详见 A-033）
+
+| 指标 | 改前 | 改后 |
+|---|---|---|
+| 全站 0 入链页面 | 2 | **0** |
+| 产品页入链中位 | 3 | **5** |
+| 产品页入链 <3 | 57 / 121 | **0 / 121** |
+
+改动：页脚补 `/en/capabilities` + `/en/quote`；首页加 12 个精选产品；
+6 个工艺页 + 材料页各加 6 个相关产品；Related Products 改为**轮转窗口**（原固定取前 4 个）。
+
+### 验证
+
+- `tsc --noEmit` → 0 error
+- `next build` → 通过
+- 本地 `next start` 逐页抓取 178 个 URL 复测内链图
+
+### 待办
+
+- ⏳ **未部署**：以上改动均在工作区，**未提交、未推送**（推 master 会触发 Vercel 生产部署，需用户明确指示）
+- ⏳ 第 3 项：产品页去模板化（115 个产品页仍 61% 模板化 → 目标 <30%）—— 用户指定放最后
