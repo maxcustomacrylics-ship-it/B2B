@@ -31,7 +31,7 @@ export default function AdminBlogsPage() {
     }
   }
 
-  function updateBlog(index: number, field: keyof BlogPost, value: string) {
+  function updateBlog(index: number, field: keyof BlogPost, value: string | string[]) {
     setBlogs((prev) => {
       const updated = [...prev];
       updated[index] = { ...updated[index], [field]: value };
@@ -48,7 +48,11 @@ export default function AdminBlogsPage() {
       if (res.ok) {
         const data = await res.json();
         const current = blogs[index].images || [];
-        updateBlog(index, "images" as any, JSON.stringify([...current, data.url]));
+        // Keep this an array. Stringifying here used to store the JSON text
+        // itself in `images`, which saveBlogPosts then nested inside the
+        // `image` column as {"i":"[\"url\"]"} — blogImageToArray() reads that
+        // back as a string, not an array, and drops every image on the page.
+        updateBlog(index, "images", [...current, data.url]);
       } else {
         showToast("Image upload failed", "error");
       }
@@ -163,13 +167,20 @@ function BlogEntry({
 }: {
   blog: BlogPost;
   index: number;
-  updateBlog: (i: number, f: keyof BlogPost, v: string) => void;
+  updateBlog: (i: number, f: keyof BlogPost, v: string | string[]) => void;
   uploadImage: (i: number, file: File) => Promise<void>;
   onDelete: (slug: string) => void;
 }) {
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
+  // The field is edited as JSON text, so it needs a draft: without one, every
+  // half-typed character fails JSON.parse, the state never changes, and the
+  // controlled input snaps back to the previous value — the field was
+  // impossible to type into. The draft is dropped on blur, which is when the
+  // text is replaced by the normalised array.
+  const [imagesDraft, setImagesDraft] = useState<string | null>(null);
+  const imagesText = imagesDraft ?? JSON.stringify(blog.images || []);
 
   async function handleFilePick(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -177,6 +188,7 @@ function BlogEntry({
     setUploading(true);
     await uploadImage(index, file);
     setUploading(false);
+    setImagesDraft(null);
     if (fileRef.current) fileRef.current.value = "";
   }
 
@@ -217,10 +229,19 @@ function BlogEntry({
           <label className="block text-xs font-medium text-gray-500 mb-1">Images (JSON array)</label>
           <input
             type="text"
-            value={JSON.stringify(blog.images || [])}
+            value={imagesText}
             onChange={(e) => {
-              try { updateBlog(index, "images" as any, JSON.stringify(JSON.parse(e.target.value))); } catch {}
+              const raw = e.target.value;
+              setImagesDraft(raw);
+              try {
+                const parsed = JSON.parse(raw);
+                // Store the array itself, never its JSON text.
+                if (Array.isArray(parsed)) updateBlog(index, "images", parsed.map(String));
+              } catch {
+                // Not valid JSON yet — keep the draft and wait for more input.
+              }
             }}
+            onBlur={() => setImagesDraft(null)}
             className="block w-full rounded-lg border border-gray-300 px-3 py-2 text-xs text-gray-900 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 font-mono"
             placeholder='["/images/cover.jpg","/images/body1.jpg"]'
           />

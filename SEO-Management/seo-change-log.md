@@ -2508,3 +2508,103 @@ RSC flight payload 的 settings 数据中，不是可见正文。）
 
 - ⏳ **未部署**：以上改动均在工作区，**未提交、未推送**（推 master 会触发 Vercel 生产部署，需用户明确指示）
 - ⏳ 第 3 项：产品页去模板化（115 个产品页仍 61% 模板化 → 目标 <30%）—— 用户指定放最后
+
+---
+
+## 2026-12-09 — 博客三个 bug：列表不排序 / 内联编辑器丢图 / 7 篇 slug 未迁移
+
+用户报「后台博客更新前台也没反应」。逐层实测后确认**保存链路是通的**（库→前台
+18/18 一致），真正的问题有三个：
+
+### 1. 列表不排序，新文章永远沉底（已修）
+
+`/en/blog` 的 "Latest Articles" 直接 `posts.map(...)` 渲染，没有任何排序。
+`getBlogPosts()` 走 `supabaseGet()`，其请求是 `blog_posts?select=*` —— **没有
+ORDER BY**，PostgREST 按物理行序返回，而新行是 INSERT 追加到表尾的。
+
+结果：用户 2026-12-08 发布的新文章 `How to Find the Right Custom Acrylic
+Manufacturer in China`（库中 `created_at = 13:27:06`，其余 17 篇是 8~10 月的老
+数据）**确实发布了**，详情页 HTTP 200、列表页可见，但排在**第 13 位 / 共 18 篇**
+—— 在「Latest Articles」标题下看不到，于是读成「前台没有」。
+
+修法：在 `src/app/[locale]/blog/page.tsx` 按 `date` 倒序（`date` 是
+`YYYY-MM-DD` 文本，字典序即时间序；`Array.prototype.sort` 稳定，同日期保持原
+相对顺序）。
+
+**刻意不在 `getBlogPosts()` 里排序**：首页 `src/app/[locale]/page.tsx:272` 用
+`posts.slice(0, 2)` 取「Industry Insights」区块，在数据层排序会换掉首页那两篇
+—— 那是未经批准的首页正文改动。已实测确认首页两篇未变。
+
+### 2. 后台列表页内联编辑器会丢光图片（已修）
+
+`src/app/[locale]/admin/blogs/page.tsx` 两条路径都把 `images` 存成了 JSON
+**字符串**而不是数组：
+
+- 上传按钮：`updateBlog(index, "images" as any, JSON.stringify([...current, data.url]))`
+- 手打输入框：`updateBlog(index, "images" as any, JSON.stringify(JSON.parse(v)))`
+
+`blogImagesToSnake()` 把它原样塞进 `image` 列 → `{"i":"[\"url\"]","f":[]}`，
+而 `blogImageToArray()` 读回时 `Array.isArray(parsed.i)` 为假 → **images 变成
+空数组，文章图片全丢**。编解码往返实测（修复前两条路径都丢，修复后都正常）。
+
+同时修掉一个连带问题：输入框是受控组件，值来自 `JSON.stringify(blog.images)`，
+任何半成品 JSON 都会 `JSON.parse` 抛错 → 状态不更新 → 输入框弹回旧值，**这个
+字段根本没法手打**。改为 draft 状态，失焦时才规范化。
+
+现有 18 篇数据的 `image` 列形态全部正确（`{"i":[...],"f":[...]}`），说明还没人
+走过这条路 —— 属于埋雷，尚未造成线上损失。
+
+### 3. 7 篇博客 slug 仍是旧值（待用户跑 SQL）
+
+库里 18 篇有 7 篇还是旧 slug，而前台对外用新 slug（`blogPath()` 应用了
+`BLOG_SLUG_RENAMES`）。`getBlogBySlug()` 靠 `pendingSlug()` 反查旧 slug 才渲染
+成功，所以**访问是正常的**；但后台对不上号：拿前台地址栏的新 slug 去后台编辑，
+`/api/admin/blogs/{新slug}` **7 个全部 404**（实测）。
+
+修法：`SEO-Management/batch2-db-migration.sql` 阶段 3。**该脚本需用户在
+Supabase SQL Editor 执行**（本地 `SUPABASE_SERVICE_ROLE_KEY` 是占位符，且无
+psql / vercel CLI / SQL 路由 / 可用 RPC）。
+
+### SQL 执行前审计（anon key 只读查线上库逐条核对）
+
+脚本写于 2026-11-28，之后线上数据已变。已就地修正注释与两处缺陷：
+
+| 阶段 | 11-28 注释预期 | **2026-12-09 实测** |
+|---|---|---|
+| 0.1 备份 | — | blog 18 行 / products 116 行（两表从未备份过） |
+| 0.3 touched 备份 | blog 5 / products 2 | **blog 8**（原列表漏了 3 篇，已补全）/ products **0** |
+| 1.1 suggestion-box | 1 | 1 |
+| 1.2 相对链接 | 1 | **0**（早已改成 `/en/products/custom-acrylic-products`，线上 200） |
+| 1.3 comc 域名 | 1 | **0**（早已改掉） |
+| 2.1 四条旧 slug 链接 | 各 1 | 1/1/1/1 |
+| 2.2 precision-instruments | 各 1 | **1**（只 `choosing-the-right-acrylic-thickness`，另一篇已修） |
+| 3 七个 slug 改名 | 各 1 | 各 1 ← **脚本现在唯一的实际作用** |
+| 4.1 / 4.2 产品 | 1 / 1 | **0 / 0**（`acrylic-&-wood-trophy` 已是 id=285、`lockable-box` 已删、逗号与纯数字 slug 也已改完） |
+
+**修正的缺陷 1**：阶段 0.3 的 touched 备份表只列了 5 个 slug，而阶段 3 要改 7 篇
+—— 已补全。
+
+**修正的缺陷 2**：阶段 5.1 的验证查询拿 `products.slug` 去比所有 `/en/products/`
+链接，但 `/en/products/{slug}` 既是产品详情页也是 **9 个分类页**，而分类页 slug
+不在 products 表里。线上实测这 9 个都是 200，原查询会报**约 29 条假阳性**，
+看起来像「迁移没修干净」。已把 9 个分类页 slug 加进排除列表。
+
+**确认无副作用**：`src/data/blog-link-corrections.json` 的 `post` 字段用的是
+**新 slug**，且 `blog/[slug]/page.tsx:62` 用 `canonicalSlug()` 规范化后才匹配，
+所以阶段 3 改名前后渲染结果一致；4 条被修正的博客链接其 `href` 与阶段 2 写入的
+目标**逐条相同**，不会二次改写。全库正文指向 7 个旧 slug 的链接只有 4 条，全部
+已被阶段 2 覆盖。
+
+### 验证
+
+- `tsc --noEmit` → 0 error
+- `NEXT_DIST_DIR=.next-build next build` → 通过（tsconfig 未被改写）
+- 本地 `next start`：新文章排第 1、总数仍 18、ItemList schema 顺序与渲染一致
+- 本地首页 Insights 两篇博客与改动前一致（PASS）
+- `/en` `/en/blog` 新文章详情页 `/en/about` `/en/products` `/sitemap.xml` 全 200
+
+### 待办
+
+- ⏳ 用户在 Supabase SQL Editor 跑 `SEO-Management/batch2-db-migration.sql`（修 bug 3）
+- ⏳ 跑完 SQL 后复测：`/api/admin/blogs/{新slug}` 由 404 转 200
+- ⏳ 未部署（推 master 会触发 Vercel 生产部署，需用户明确指示）

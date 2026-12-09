@@ -25,7 +25,21 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BlogPage() {
   const t = await getTranslations("blog");
-  const posts = await getBlogPosts();
+  const allPosts = await getBlogPosts();
+
+  // Newest first. `getBlogPosts()` returns rows in whatever order Supabase
+  // hands them back — no ORDER BY, so it is physical row order, and a newly
+  // published post is appended to the end of the table. That put the newest
+  // article at the bottom of "Latest Articles", which read as "my post did
+  // not publish". `date` is YYYY-MM-DD text, so lexicographic order is
+  // chronological; Array.prototype.sort is stable, so posts sharing a date
+  // keep their existing relative order.
+  //
+  // Sorted here rather than in getBlogPosts() on purpose: the homepage takes
+  // posts.slice(0, 2) for its "Industry Insights" block, and reordering that
+  // would change which two articles the homepage shows.
+  const posts = [...allPosts].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
   const guides = await getGuides();
 
   // blogPath() applies the pending-rename table and keeps the mandatory
