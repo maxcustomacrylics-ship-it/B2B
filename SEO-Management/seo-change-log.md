@@ -2622,17 +2622,36 @@ psql / vercel CLI / SQL 路由 / 可用 RPC）。
 `revalidateTag(TAGS.blog)` 只在应用内写入时触发，直接改库不会触发，
 要等 `REVALIDATE_SECONDS = 300` 到期。
 
-### sitemap 陈旧缓存（排查记录，非代码 bug）
+### sitemap 严重不全 —— 真 bug（2026-12-09，详见 `4124fe9`）
 
-排查改名期间发现线上 sitemap 只有 5/18 篇博客、35/116 个产品，误判为
-「sitemap 严重不全」。约 10 分钟后重新抓取为 **175 个 URL、18 篇博客、
-125 个产品 slug，缺失 0**，连续 3 次抓取稳定 —— 之前那份是陈旧缓存
-（`X-Vercel-Cache: HIT`，且 `getBlogPosts({strict:true})` 与页面用的是
-两条独立的 `unstable_cache` 条目）。
+排查改名期间发现线上 sitemap 只有 5/18 篇博客、35/116 个产品。
+**我一度误判为「陈旧缓存、生成逻辑没有 bug」并写进了本日志，该结论是错的，
+在此更正。** 约 10 分钟后 sitemap 变成 175 个 URL / 18 篇博客 / 116 个产品，
+不是缓存自己好了，而是同一仓库的另一个会话查出根因并修好了（`4124fe9`）：
 
-**结论：sitemap 生成逻辑没有 bug。** 但暴露一个运维事实：新文章发布后
-sitemap 可能滞后一段时间才反映出来（边缘缓存 + 5 分钟数据缓存）。
-发布后如需立即收录，需重新提交 sitemap。
+1. `src/app/sitemap.ts` **没有 `dynamic` 导出** → Next.js 当静态路由，在**构建时**
+   烘焙。实测确认静态：10:53 与 10:58 两次抓取 lastmod 均为
+   `2026-12-09T10:53:16.488Z`。
+2. 构建时读不到 Supabase，走到 `data-store.ts` 的 `return seedProducts`。
+   **兜底是静默的**（`catch {}` 吞掉错误），代码不知道自己拿到的不是生产数据。
+
+后果：85 个真实产品页被踢出 sitemap（页面本身 200 OK、2,500+ 词）、13 篇博客被踢、
+另有 4 个 sitemap URL 直接 404（种子有、库里没有的 serving-tray / jewelry-tray /
+cosmetic-tray / organizer-tray）。覆盖是倒过来的 —— 留在 sitemap 的 35 个是短泛词
+slug（display-stand、storage-box），被踢掉的 85 个是长尾词 slug
+（acrylic-baseball-display-case 等），正是 B2B 采购者会搜的具体词。
+
+修法（`4124fe9`）：sitemap.ts 加 `dynamic = "force-dynamic"` + `revalidate = 0`；
+data-store.ts 新增 `ReadOptions` / `refuseSeedData()`，四个 `readX()` 支持
+`{ strict }` —— 拿到 Supabase 数据才返回，否则 throw，不再静默返回种子数据。
+只给 sitemap 挂严格模式：页面继续优雅降级（数据库抖动时短目录优于全站 500），
+而 sitemap 是唯一「静默错误数据会被 Google 当真」的地方。
+
+**我的判断错在哪**：我读工作区的 `sitemap.ts` 时看到已有 `export const dynamic
+= "force-dynamic"`，就断定「生成逻辑没问题」—— 但那是另一个会话**已改未提交**的
+版本，而线上跑的是旧代码。**用工作区代码去解释线上行为，是这次误判的根源。**
+另外我拿「带 cache-busting 参数重抓仍不变」当成「不是缓存」的证据，而 Vercel 边缘
+缓存按路径归一化、query 参数不起作用（响应头始终 `X-Vercel-Cache: HIT`）。
 
 ### 待办
 
