@@ -2608,3 +2608,88 @@ psql / vercel CLI / SQL 路由 / 可用 RPC）。
 - ⏳ 用户在 Supabase SQL Editor 跑 `SEO-Management/batch2-db-migration.sql`（修 bug 3）
 - ⏳ 跑完 SQL 后复测：`/api/admin/blogs/{新slug}` 由 404 转 200
 - ⏳ 未部署（推 master 会触发 Vercel 生产部署，需用户明确指示）
+
+---
+
+## 2026-12-09 — sitemap 是用种子数据烘焙的（85 个产品页 + 13 篇博客被隐藏）
+
+> 诊断报告：[`traffic-diagnosis-2026-12-09.md`](traffic-diagnosis-2026-12-09.md)
+> 触发：用户问「为什么流量获取困难」，做全站实测时发现 sitemap 从 178 条掉到 80 条。
+
+### 1. 现象与根因
+
+sitemap 从 12-02 的 **178 条**掉到 **80 条**，但库里产品没少（分类页仍渲染全部产品）。
+比对发现 sitemap 里的产品详情页与 `src/data/products.ts` 种子目录**逐条一致（35/35，零差异）**
+—— 即 sitemap 根本没读到生产库。
+
+根因两处叠加：
+
+1. **`src/app/sitemap.ts` 没有 `dynamic` 导出** → Next.js 当静态路由，在**构建时**烘焙。
+   实测确认静态：10:53 与 10:58 两次抓取 `lastmod` 均为 `2026-12-09T10:53:16.488Z`，纹丝不动。
+2. **构建时读不到 Supabase**，于是走到 `data-store.ts` 的 `return seedProducts`。
+   兜底是静默的（`catch {}` 吞掉错误），代码不知道自己拿到的不是生产数据。
+
+12-08 的 `unstable_cache` 在这里帮了倒忙 —— 缓存的是「兜底后的错误结果」，
+且因为 sitemap 是静态的，永远不会重新求值。
+
+### 2. 后果（修复前实测）
+
+| 项 | 数量 |
+|---|---|
+| 被踢出 sitemap 的真实产品页 | **85**（页面本身 200 OK、2,500+ 词） |
+| 被踢出 sitemap 的博客 | **13**（线上 18 篇，sitemap 6 篇） |
+| sitemap 里直接 404 的 URL | **4**（`serving-tray` / `jewelry-tray` / `cosmetic-tray` / `organizer-tray` —— 种子有、库里没有） |
+
+**覆盖是倒过来的**：留在 sitemap 的 35 个是短泛词 slug（`display-stand`、`storage-box`），
+被踢掉的 85 个是长尾词 slug（`acrylic-baseball-display-case`、`acrylic-cosmetic-display-rack`）
+—— 后者正是 B2B 采购者会搜的具体词，也是内容最厚实的页面。
+
+### 3. 修法
+
+**① `src/app/sitemap.ts` 强制动态**
+
+```ts
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+```
+
+四个数据源改用严格读取：`getProducts` / `getCaseStudies` / `getBlogPosts` / `getGuides`
+均传 `{ strict: true }`。
+
+**② `src/lib/data-store.ts` 严格模式**
+
+新增 `ReadOptions` 与 `refuseSeedData()`。四个 `readX()` 增加可选 `{ strict }` 参数：
+拿到 Supabase 数据才返回，否则 `throw`，不再静默返回种子数据。
+
+**为什么只给 sitemap 挂严格模式，不做成生产环境全局 throw**：这四个读函数**同时被页面
+和 sitemap 调用**。全局 throw 意味着 Supabase 一抖动就是**全站 500**；而访客看到短目录
+（当前降级行为）比全站挂掉要好。sitemap 是唯一「静默错误数据会被 Google 当真」的地方，
+所以只在那里要求真实数据 —— 数据库故障时 sitemap 返回 500，Google 会重试并保留上一版；
+页面继续优雅降级。
+
+### 4. 验证（本地 `next start`，读生产库）
+
+| 项 | 修复前 | 修复后 |
+|---|---|---|
+| sitemap 总条数 | 80 | **175** |
+| 产品详情页 | 35（全是种子） | **116** |
+| 博客 | 6 | **19** |
+| 案例 | 6 | **7** |
+| sitemap 里的 404 | 4 | **0** |
+
+- 175 条 URL 逐条本地请求 → **非 200 共 0 条**
+- 4 个种子 404 自动消失（不再读种子数据，无需手删种子目录）
+- 之前被踢掉的长尾页全部回归
+- `tsc --noEmit` → 0 error；`next build` → 通过，`/sitemap.xml` 由 `○ Static` 变 `ƒ Dynamic`
+- 页面渲染未受影响：抽查 7 个页面（首页 / 产品总览 / 长尾产品页 / 博客 / 案例 / 工艺页 / 联系）全 200
+
+### 5. 待办
+
+- ⏳ **部署后第一件事**：`curl -s https://www.maxcustomacrylics.com/sitemap.xml | grep -c "<loc>"`
+  期望 ~175（当前线上 80）。这个 bug 的本质是「构建时 ≠ 运行时」，所以必须验线上而非本地。
+- ⏳ GSC → 站点地图 → 删除后重新提交 `sitemap.xml`，强制 Google 立刻重抓
+  （robots.txt 已声明 Sitemap，Google 本会自动重抓，但上一版是错的，手动提交一次更稳）
+- ⏳ 严格模式的**抛错路径未实跑**（需断开 Supabase 才能触发，属破坏性测试，未做）。
+  逻辑上 `unstable_cache` 不缓存异常，数据库恢复后下一次请求即自愈。
+- ⏳ 预期管理：GSC「已发现 - 尚未编入索引」不会立刻改善，需数天至数周。
+  不要用「请求编入索引」逐个推这 98 个 URL（配额约 10 次/天，不现实且不解决根本问题）。

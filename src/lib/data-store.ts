@@ -29,6 +29,31 @@ import {
 const DATA_DIR = process.env.VERCEL ? "/tmp/data" : path.join(process.cwd(), "src", "data");
 const MSG_DIR = process.env.VERCEL ? "/tmp/messages" : path.join(process.cwd(), "src", "messages");
 
+/** Options accepted by the read functions the sitemap depends on. */
+export type ReadOptions = { strict?: boolean };
+
+/**
+ * Refuse to hand seed data to a crawler.
+ *
+ * The seed catalogues exist so `next dev` works without a database. In
+ * production they must never reach Google. On 2026-12-09 the sitemap was
+ * generated entirely from this fallback — 35 seed products instead of the 125
+ * live ones — which hid 85 product pages and 13 blog posts from the sitemap
+ * and advertised 4 seed-only URLs that 404. Nothing failed loudly, because
+ * every fallback here swallows its own error and the sitemap was being
+ * statically baked at build time.
+ *
+ * Only the sitemap asks for strict reads. Page rendering keeps the fallback
+ * on purpose: a visitor seeing a short catalogue during a database blip is a
+ * better outcome than a 500 on every URL.
+ */
+function refuseSeedData(what: string): never {
+  throw new Error(
+    `[data-store] ${what}: the database read failed and no usable local mirror exists. ` +
+      `Refusing to serve seed data to a crawler.`,
+  );
+}
+
 // ─── Types ───
 export type Settings = Record<string, string>;
 
@@ -169,7 +194,7 @@ function blogImagesToSnake(record: Record<string, unknown>): Record<string, unkn
 //  PRODUCTS
 // ═══════════════════════════════════════════
 
-async function readProducts(): Promise<Product[]> {
+async function readProducts(opts: ReadOptions = {}): Promise<Product[]> {
   // Try Supabase REST API first
   const supabaseUrl = SUPABASE_URL;
   const supabaseKey = SUPABASE_ANON_KEY;
@@ -185,6 +210,10 @@ async function readProducts(): Promise<Product[]> {
       }
     } catch {}
   }
+
+  // A crawler is asking: the local mirror and the seed catalogue are both
+  // development conveniences and neither reflects the live database.
+  if (opts.strict) refuseSeedData("products");
 
   // Read local JSON
   const fp = path.join(DATA_DIR, "products.json");
@@ -527,8 +556,9 @@ function readSeedCaseStudies(): CaseStudy[] {
   return seedCaseStudies;
 }
 
-async function readCaseStudies(): Promise<CaseStudy[]> {
+async function readCaseStudies(opts: ReadOptions = {}): Promise<CaseStudy[]> {
   const supabase = await supabaseGet("case_studies");
+  if (!supabase && opts.strict) refuseSeedData("case_studies");
   const list: CaseStudy[] = supabase
     ? supabase.map((r) => snakeToCamel(r) as unknown as CaseStudy)
     : readSeedCaseStudies();
@@ -719,9 +749,10 @@ revalidateTag(TAGS.cases);
 //  BLOG POSTS
 // ═══════════════════════════════════════════
 
-async function readBlogPosts(): Promise<BlogPost[]> {
+async function readBlogPosts(opts: ReadOptions = {}): Promise<BlogPost[]> {
   const supabase = await supabaseGet("blog_posts");
   if (supabase) return supabase.map((r) => blogImageToArray(snakeToCamel(r)) as unknown as BlogPost);
+  if (opts.strict) refuseSeedData("blog_posts");
   const fp = path.join(DATA_DIR, "blogs.json");
   try { if (fs.existsSync(fp)) return JSON.parse(fs.readFileSync(fp, "utf-8")); } catch {}
   return seedBlogPosts;
@@ -755,7 +786,7 @@ revalidateTag(TAGS.blog);
 //  GUIDES (Featured Guides)
 // ═══════════════════════════════════════════
 
-async function readGuides(): Promise<Guide[]> {
+async function readGuides(opts: ReadOptions = {}): Promise<Guide[]> {
   // Try Supabase settings table (shared across Vercel instances)
   const supabaseUrl = SUPABASE_URL;
   const supabaseKey = SUPABASE_ANON_KEY;
@@ -774,6 +805,8 @@ async function readGuides(): Promise<Guide[]> {
       }
     } catch {}
   }
+
+  if (opts.strict) refuseSeedData("guides");
 
   // Fall back to local JSON
   const fp = path.join(DATA_DIR, "guides.json");

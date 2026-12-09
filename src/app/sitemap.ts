@@ -10,6 +10,24 @@ const BASE_URL = SITE_URL;
 const LOCALE = "en";
 
 /**
+ * The sitemap must be generated per request, never baked at build time.
+ *
+ * Until 2026-12-09 this route had no `dynamic` export, so Next.js treated it
+ * as static and froze whatever the build could reach. The build could not
+ * reach Supabase, `readProducts()` fell back to the seed catalogue, and the
+ * sitemap was published with 35 seed products instead of the 125 live ones —
+ * hiding 85 product pages and 13 blog posts from Google and advertising 4
+ * seed-only URLs that 404. It stayed that way until someone re-ran the build.
+ *
+ * `force-dynamic` makes the sitemap read the live database on every request,
+ * and the `strict` reads below make a database outage surface as a failed
+ * sitemap (Google retries and keeps the last good copy) rather than a wrong
+ * one (Google believes it).
+ */
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+/**
  * Next.js renders sitemap URLs into <loc> without XML-escaping, so a slug
  * containing "&" would produce invalid XML and break the whole file.
  * Encode the URL and escape the XML entities that are not allowed raw.
@@ -80,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // keeps the links they carry flowing while taking them out of the index.
   ].map((r) => ({ ...r, url: toLoc(r.url), lastModified: new Date() }));
 
-  const products = await getProducts();
+  const products = await getProducts({ strict: true });
   const productRoutes = products
     // The slug is checked *after* the rename, so a product still stored under
     // "1" is listed at the URL it will have once the migration has run.
@@ -93,7 +111,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }));
 
-  const projects = await getCaseStudies();
+  const projects = await getCaseStudies({ strict: true });
   const projectRoutes = projects
     .filter((c) => isUsableSlug(c.slug))
     .map((c) => ({
@@ -103,7 +121,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     }));
 
-  const blogs = await getBlogPosts();
+  const blogs = await getBlogPosts({ strict: true });
   const blogRoutes = blogs
     .map((b) => ({ ...b, slug: canonicalSlug(b.slug, BLOG_SLUG_RENAMES) }))
     .filter((b) => isUsableSlug(b.slug))
@@ -115,7 +133,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
 
   // Buying guides
-  const guides = await getGuides();
+  const guides = await getGuides({ strict: true });
   const guideRoutes = guides
     .filter((g) => isUsableSlug(g.slug))
     .map((g) => ({
