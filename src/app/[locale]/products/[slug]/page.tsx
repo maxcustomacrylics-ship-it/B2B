@@ -534,7 +534,7 @@ export default async function ProductPage({ params }: Props) {
           productName={product.name}
           fallbacks={blocks.specFallbacks}
         />
-        <ProductCustomization product={product} settings={settings} />
+        <ProductCustomization product={product} />
         <ProductApplications product={product} />
         <HowToOrder
           productName={product.name}

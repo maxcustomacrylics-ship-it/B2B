@@ -2865,5 +2865,7 @@ export const revalidate = 0;
 （存在 Supabase Storage `images/uploads/`），线上表现不变；
 代码改动只在图槽被清空时生效（原来会画 emoji 占位框）。
 
-**遗留**：后台 Settings 里的 8 个 `customImg` 图槽现在只对「没有手写选项的产品」生效，
-而 116 个产品全都有手写内容，所以这 8 个槽位实际是死的（未删除，等用户决定）。
+**遗留**：~~后台 Settings 里的 8 个 `customImg` 图槽~~ —— 用户确认后已删除
+（`admin/settings/page.tsx` 的表单与状态、`data-store.ts` 的默认值、
+`ProductCustomization` 的 fallback 图片分支）。数据库 `settings` 表里若有
+`customImg1…8` 的旧行，保存设置时不会删除它们，但已无人读取。
