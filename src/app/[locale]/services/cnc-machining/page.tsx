@@ -44,7 +44,7 @@ export default async function CncMachiningPage() {
   const faqs = [
     { q: "What's the difference between CNC and laser cutting?", a: "CNC machining handles 3D features including beveled edges, pockets, threaded holes and contoured surfaces. Laser cutting is best for 2D profile cutting with polished edges." },
     { q: "Can you machine thick acrylic?", a: "Yes. We routinely machine acrylic up to 50mm thickness. For specialized applications, thicker blocks can be accommodated upon request." },
-    { q: "What tolerances can you achieve?", a: "Standard tolerance is ±0.1mm for most features. Tighter tolerances are achievable for critical dimensions — discuss your requirements during engineering review." },
+    { q: "What tolerances can you achieve?", a: "Standard tolerance is ±0.2 mm on machined features. Tighter tolerances are achievable for critical dimensions — discuss your requirements during engineering review." },
     { q: "Can you add threaded inserts?", a: "Yes. We can install brass and stainless steel threaded inserts for applications requiring frequent assembly and disassembly. Direct tapping into acrylic is also available." },
     { q: "Do you need 3D CAD files?", a: "STEP or IGES files are preferred for 3D machining. We can also work from 2D DXF or DWG drawings, but 3D models enable faster and more accurate toolpath generation." },
     { q: "How long does CNC machining take?", a: "Typical lead time is 10–18 business days depending on part complexity and quantity. Rush orders may be accommodated — discuss your timeline during quotation." },
