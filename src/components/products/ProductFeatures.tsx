@@ -12,6 +12,13 @@ import type { Product } from "@/lib/types";
  *
  * `tiles` is supplied by `src/lib/product-blocks.ts`; the constant below is
  * only the fallback for a category with no profile yet.
+ *
+ * Each tile can carry an image, configured once for the whole site in the
+ * admin (Settings → Why Choose Us — Product Page (8)). None are configured,
+ * so until 2026-12-09 every tile drew a 16:10 box with a faint emoji in it.
+ * An empty box is not a design, and on a phone eight of them were three
+ * screens of nothing, so a tile without an image is now a text card: the
+ * image area is rendered only when a slot is actually filled.
  */
 const FALLBACK_TILES = [
   { title: "Factory Direct", desc: "No middlemen — you work directly with our ISO-certified manufacturing facility." },
@@ -23,8 +30,6 @@ const FALLBACK_TILES = [
   { title: "Premium Materials", desc: "High-grade cast or extruded acrylic with superior clarity and durability." },
   { title: "Export Packaging", desc: "Individual polybags, foam inserts, branded boxes, or wooden crates." },
 ];
-
-const EMOJI = ["🏭", "📐", "🔧", "🔍", "⚡", "🌍", "✅", "📦"];
 
 export type FeatureTile = { title: string; desc: string };
 
@@ -55,17 +60,14 @@ export default function ProductFeatures({
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {list.map((f, i) => {
           // The image slots are configured in the admin under whyChooseImg1…8,
-          // so a category tile keeps the artwork of the slot it sits in.
+          // so a category tile keeps the artwork of the slot it sits in. A
+          // slot that has never been filled renders no image area at all.
           const img = settings?.[`whyChooseImg${i + 1}`];
           return (
             <div key={f.title} className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm group">
-              {img ? (
+              {img && (
                 <div className="aspect-[16/10] bg-gradient-to-br from-gray-50 to-gray-200/50">
                   <img src={img} alt={f.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-              ) : (
-                <div className="aspect-[16/10] bg-gradient-to-br from-[#0F2744]/5 to-[#0F2744]/10 flex items-center justify-center">
-                  <span className="text-3xl opacity-30">{EMOJI[i]}</span>
                 </div>
               )}
               <div className="p-4">

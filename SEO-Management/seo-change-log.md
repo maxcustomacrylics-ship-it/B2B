@@ -2841,3 +2841,29 @@ export const revalidate = 0;
 
 - ✅ **已部署**：用户确认后 `git push origin master`（`b28767f` + CNC 公差修正），Vercel 自动部署
 - ✅ CNC 服务页两处公差表述已改为 ±0.2 mm（见上）
+
+---
+
+## 2026-12-09 — 产品页 Customization Options 去掉占位图框（改为纯文字卡片）
+
+> 用户要求「不用占位符呈现」，在看过桌面/手机对比截图后确认推送。
+
+**问题**：Customization Options 在 116 个产品页上用的都是每个产品手写的 5–6 条文字，
+从来没有图片，但每条选项都画了一个 16:10 的空框加一个淡色 ⚙️。
+实测（`acrylic-jewelry-display-stand`，1400px / 390px 视口）该区块高度
+桌面 694px、手机 1826px，其中大部分是空框。
+
+**改法**：`ProductCustomization` / `ProductFeatures` 只在后台图槽有图时渲染图片区，
+没图就是「标题 + 说明」的文字卡片；占位 emoji 删除。
+
+| 区块高度 | 改前 | 改后 |
+|---|---|---|
+| 桌面 | 694px | 350px |
+| 手机 | 1826px | 749px |
+
+**没有改的**：`Why Buyers Choose Us` 的 8 个图槽线上都已填真实图片
+（存在 Supabase Storage `images/uploads/`），线上表现不变；
+代码改动只在图槽被清空时生效（原来会画 emoji 占位框）。
+
+**遗留**：后台 Settings 里的 8 个 `customImg` 图槽现在只对「没有手写选项的产品」生效，
+而 116 个产品全都有手写内容，所以这 8 个槽位实际是死的（未删除，等用户决定）。
