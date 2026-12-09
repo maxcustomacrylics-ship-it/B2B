@@ -1,0 +1,129 @@
+{
+  "whyTiles": [
+    {
+      "title": "Factory Direct",
+      "desc": "We route, polish and assemble your machine guards and inspection panels in our own Hefei workshop, with no trading company between the sheet and the frame."
+    },
+    {
+      "title": "OEM & ODM",
+      "desc": "Every guard and window is made from your drawing, with the cut-out, the hinge recesses and the fixings machined to the frame you already have."
+    },
+    {
+      "title": "Engineering Support",
+      "desc": "Our engineers check the standoff to the moving part, the panel span and the fixing method before the sheet is cut."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Cut-out size, hinge alignment and fixing hole position are checked against the frame drawing before a guard is packed."
+    },
+    {
+      "title": "Fast Quotation",
+      "desc": "A quotation for your protective panels comes back within 24 hours, with the material grade and the load case stated."
+    },
+    {
+      "title": "Worldwide Shipping",
+      "desc": "Protective acrylic panels ship tracked and insured to the US, UK, Canada, Australia and Europe."
+    },
+    {
+      "title": "Material Grade",
+      "desc": "Clear PMMA where visibility matters, polycarbonate where the panel has to survive impact rather than contain a splash."
+    },
+    {
+      "title": "Export Packaging",
+      "desc": "Each guard leaves in a foam-lined carton with corner protection on the panels, so a large flat part does not bow in transit."
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Design Review",
+      "desc": "We read the drawing against the opening it covers and the frame it fixes to, and flag any clearance that will not hold a panel."
+    },
+    {
+      "title": "Material Selection",
+      "desc": "Cell-cast PMMA at 3–12 mm for clarity, with a thicker section where the span is wide or the panel is cleaned every day."
+    },
+    {
+      "title": "Prototype",
+      "desc": "One panel is cut and fitted to the frame first when a hinge recess or a non-standard opening is involved."
+    },
+    {
+      "title": "Production",
+      "desc": "Openings and hinge recesses go to the CNC router while straight cut profiles go to the laser, so the fixings land where the frame expects them."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Every cut-out, hinge seat and drilled hole is checked against the frame drawing, and the fit on the frame is confirmed by hand."
+    },
+    {
+      "title": "Packaging",
+      "desc": "Panels are sleeved, separated with foam and boxed flat so the sheet cannot bow against the carton wall."
+    },
+    {
+      "title": "Shipping",
+      "desc": "Panels travel flat-packed in palletised cartons, with tracking and insurance on every shipment."
+    }
+  ],
+  "complianceItems": [
+    {
+      "label": "Impact versus containment",
+      "value": "Acrylic gives visibility and weighs about half what glass does for the same panel area, but it will not contain a heavy moving part. Where the panel has to resist impact rather than a splash, polycarbonate is usually the correct material and acrylic is not."
+    },
+    {
+      "label": "Cleanability",
+      "value": "Acrylic scratches more easily than glass and attracts dust through static — so a panel wiped down every day is often supplied in a matte finish that hides the marks polished sheet shows."
+    },
+    {
+      "label": "Light transmission",
+      "value": "Acrylic blocks most UV, which is why inspection windows, archive covers and museum vitrines are specified in acrylic where glass would filter more of the spectrum."
+    },
+    {
+      "label": "Quality management",
+      "value": "Our certification is ISO 9001:2015 for the manufacturing system. It carries no impact rating and no machine-safety approval, so a guard specified against it is specified on the load case and the material grade instead."
+    }
+  ],
+  "orderSteps": [
+    {
+      "title": "Describe the opening",
+      "detail": "Send the opening the panel has to cover, the frame it attaches to, and whether it is hinged or permanently fixed. A drawing of the frame is better than a dimension list, because the fixings usually belong to the frame."
+    },
+    {
+      "title": "State the load case",
+      "detail": "Tell us what the panel has to survive or contain, how close it sits to the moving part, and how it is cleaned. Those three answers decide the material and the thickness."
+    },
+    {
+      "title": "Confirm the specification",
+      "detail": "You get a quotation back within 24 hours naming the grade, the panel thickness, the edge finish and the lead time."
+    },
+    {
+      "title": "Approve and produce",
+      "detail": "Pay the deposit and we cut a pre-production panel for you to fit to the frame, then run the batch once you have approved it."
+    }
+  ],
+  "orderMinimum": [
+    "Overall size (W × H, mm) of the opening the panel covers",
+    "What the panel has to survive or contain",
+    "The frame or fixing method it attaches to",
+    "The email address for the quotation"
+  ],
+  "orderComplete": [
+    "Drawing or DXF of the panel and of the frame it fixes to",
+    "The load case and the standoff distance to the moving part",
+    "Whether the panel is hinged, removable or permanently fixed",
+    "Cleaning regime and the surface finish you need",
+    "Whether polycarbonate is acceptable or PMMA is required",
+    "Destination, Incoterms and any packaging requirement"
+  ],
+  "specFallbacks": {
+    "Material Grade": "Clear PMMA for visibility · polycarbonate where the panel has to resist impact",
+    "Manufacturing Process": "CNC routing, laser cutting, flame polishing, mechanical assembly",
+    "Dimensional Tolerance": "Laser ±0.1 mm · CNC routing ±0.2 mm on machined features",
+    "Thickness Tolerance": "Cast: ±0.70 mm at 3 mm (ISO 7823-1) · Extruded: ±0.15 mm at 3 mm (ISO 7823-2)",
+    "Size Range": "Sized to the opening the panel covers and the frame it fixes to",
+    "Surface Finish": "Clear, frosted, tinted or matte · matte where the panel is wiped down daily",
+    "Edge Treatment": "Flame polished on exposed edges · radiused or rounded where a hand reaches the panel",
+    "Color Options": "Clear as standard, with tinted, frosted and mirrored sheet where light transmission matters",
+    "Logo & Branding": "Laser engraving or UV printing for asset tags, warning labels and company marks",
+    "Structure & Assembly": "Cut-out panels, hinge recesses, drilled and counterbored fixings, frames and standoffs",
+    "Application Suitability": "Machine guards, inspection windows, equipment covers, splash and sneeze screens"
+  }
+}

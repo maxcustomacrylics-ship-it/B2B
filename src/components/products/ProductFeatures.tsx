@@ -1,24 +1,62 @@
 import type { Product } from "@/lib/types";
 
-const FEATURES = [
-  { key: "whyChooseImg1", title: "Factory Direct", desc: "No middlemen — you work directly with our ISO-certified manufacturing facility." },
-  { key: "whyChooseImg2", title: "OEM & ODM", desc: "Custom manufacturing based on your drawings, samples, or concepts." },
-  { key: "whyChooseImg3", title: "Engineering Support", desc: "Our engineers review every design for manufacturability and optimization." },
-  { key: "whyChooseImg4", title: "Quality Inspection", desc: "Multi-stage QC from incoming materials to final pre-shipment inspection." },
-  { key: "whyChooseImg5", title: "Fast Quotation", desc: "Receive a detailed quote within 24 hours — no minimum order required." },
-  { key: "whyChooseImg6", title: "Worldwide Shipping", desc: "Reliable international logistics with full tracking and insurance options." },
-  { key: "whyChooseImg7", title: "Premium Materials", desc: "High-grade cast or extruded acrylic with superior clarity and durability." },
-  { key: "whyChooseImg8", title: "Export Packaging", desc: "Individual polybags, foam inserts, branded boxes, or wooden crates." },
+/**
+ * The eight "why choose us" tiles.
+ *
+ * These used to be the same eight claims with the same eight sentences on
+ * all 116 product pages — the single largest block of duplicated copy on the
+ * site. They are now written per category: a buyer looking at a machine
+ * guard cares about impact rating and cleanability, and a buyer looking at a
+ * gift box cares about the bond and the insert. Both of them get the same
+ * eight *concepts*, but the copy underneath says something different.
+ *
+ * `tiles` is supplied by `src/lib/product-blocks.ts`; the constant below is
+ * only the fallback for a category with no profile yet.
+ */
+const FALLBACK_TILES = [
+  { title: "Factory Direct", desc: "No middlemen — you work directly with our ISO-certified manufacturing facility." },
+  { title: "OEM & ODM", desc: "Custom manufacturing based on your drawings, samples, or concepts." },
+  { title: "Engineering Support", desc: "Our engineers review every design for manufacturability and optimization." },
+  { title: "Quality Inspection", desc: "Multi-stage QC from incoming materials to final pre-shipment inspection." },
+  { title: "Fast Quotation", desc: "Receive a detailed quote within 24 hours — no minimum order required." },
+  { title: "Worldwide Shipping", desc: "Reliable international logistics with full tracking and insurance options." },
+  { title: "Premium Materials", desc: "High-grade cast or extruded acrylic with superior clarity and durability." },
+  { title: "Export Packaging", desc: "Individual polybags, foam inserts, branded boxes, or wooden crates." },
 ];
 
-export default function ProductFeatures({ product, settings }: { product: Product; settings?: Record<string, string> }) {
+const EMOJI = ["🏭", "📐", "🔧", "🔍", "⚡", "🌍", "✅", "📦"];
+
+export type FeatureTile = { title: string; desc: string };
+
+export default function ProductFeatures({
+  product,
+  settings,
+  tiles,
+  heading,
+  intro,
+}: {
+  product: Product;
+  settings?: Record<string, string>;
+  tiles?: FeatureTile[];
+  heading?: string;
+  intro?: string;
+}) {
+  const list = tiles && tiles.length > 0 ? tiles : FALLBACK_TILES;
+
   return (
     <section className="mt-16" aria-labelledby="features-heading">
-      <h2 id="features-heading" className="text-2xl font-bold text-[#0F2744] mb-2">Why Choose Max Custom Acrylics</h2>
-      <p className="text-gray-500 text-sm mb-6">Factory direct, engineering support, and worldwide shipping — here's why businesses choose us for custom acrylic manufacturing.</p>
+      <h2 id="features-heading" className="text-2xl font-bold text-[#0F2744] mb-2">
+        {heading ?? "Why Choose Max Custom Acrylics"}
+      </h2>
+      <p className="text-gray-500 text-sm mb-6">
+        {intro ??
+          "Factory direct, engineering support, and worldwide shipping — here's why businesses choose us for custom acrylic manufacturing."}
+      </p>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {FEATURES.map((f) => {
-          const img = settings?.[f.key];
+        {list.map((f, i) => {
+          // The image slots are configured in the admin under whyChooseImg1…8,
+          // so a category tile keeps the artwork of the slot it sits in.
+          const img = settings?.[`whyChooseImg${i + 1}`];
           return (
             <div key={f.title} className="rounded-xl border border-gray-200 bg-white overflow-hidden shadow-sm group">
               {img ? (
@@ -27,7 +65,7 @@ export default function ProductFeatures({ product, settings }: { product: Produc
                 </div>
               ) : (
                 <div className="aspect-[16/10] bg-gradient-to-br from-[#0F2744]/5 to-[#0F2744]/10 flex items-center justify-center">
-                  <span className="text-3xl opacity-30">{["🏭","📐","🔧","🔍","⚡","🌍","✅","📦"][FEATURES.indexOf(f)]}</span>
+                  <span className="text-3xl opacity-30">{EMOJI[i]}</span>
                 </div>
               )}
               <div className="p-4">

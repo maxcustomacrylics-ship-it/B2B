@@ -2693,3 +2693,97 @@ export const revalidate = 0;
   逻辑上 `unstable_cache` 不缓存异常，数据库恢复后下一次请求即自愈。
 - ⏳ 预期管理：GSC「已发现 - 尚未编入索引」不会立刻改善，需数天至数周。
   不要用「请求编入索引」逐个推这 98 个 URL（配额约 10 次/天，不现实且不解决根本问题）。
+
+---
+
+## 2026-12-09 — GSC 收录整改 · 第 3 项（产品页去模板化 61.3% → 27.2%）
+
+> 对应用户指令「先帮我做 1 2 4 5，3 留到最后做」的最后一项。
+> 批准依据：用户在本轮对话中明确说「3 留到最后做」，本轮即为「做 3」。
+> 第 1/2/4 项已随 `c40a804` 提交、2026-12-09 10:18 UTC 部署（Vercel `DEPLOYED`）。
+
+### 指标（`scripts/check-product-duplication.mjs`，116 个产品页，`<main>` 范围，8 词 shingle）
+
+「模板化占比」= 一页中同时出现在 **>50% 页面**（58/116）上的 shingle 占比。
+
+| | 改前（线上） | 改后（本地 production build） |
+|---|---|---|
+| 中位 | 61.26% | **27.22%** |
+| 最低 | 58.3% | 24.97% |
+| 最高 | 80.7% | **29.86%** |
+| ≥30% 的页面 | 116 / 116 | **0 / 116** |
+
+### 关键认识：阈值决定改法
+
+先量了「每页有多少共享 shingle、分别在哪个区块」（新增 `scripts/analyze-product-sections.mjs`，
+按 `<h2>` 切区块，输出**绝对数**而不是比例）。结论是：共享文本不必做到「每页唯一」——
+只要**共享它的页面数 < 58**，它对指标的贡献就是 0。9 个分类里最大的一个也只有 30 个产品，
+所以**按分类写**就足够打破重复，不需要给 116 个产品逐个写。
+
+### 改了什么
+
+| 区块 | 改前共享/页 | 改后共享/页 | 做法 |
+|---|---|---|---|
+| How to Order | 226 | **0** | 4 步 + 两张清单改为按分类写 |
+| Technical Specifications | 223 | 153 | 11 个兜底值按分类写（`specFallbacks`） |
+| Applications & Limitations | 132 | 37.5 | 4 条 PMMA 局限按分类写（`product-category-limits.ts`） |
+| Quality & Compliance | 116 | 49 | 中间 3 段换成 4 条分类条目；ISO 与批次文档两段是公司级，保留 |
+| Why Choose Us | 109 | 4–8 | 8 块磁贴按分类写 |
+| Our Manufacturing Process | 89 | 0–4 | 7 步按分类写 |
+| 规格选择器导语 | 259 | 255 | 表单本身不动；导语加一句分类专属的「报价前需要哪三样」 |
+| Quick Specifications | 71 | 71 | 未动（全是公司政策） |
+| FAQ | 100 | 111 | 3 条公司问答改为带分类名；新增 3 条分类问题（`CATEGORY_PROFILES.faqs`） |
+
+新增文件：
+
+- `src/data/product-category-profiles.ts` —— 9 个分类的技术档案（材料 / 厚度 / 公差 / 边处理 /
+  关键决策 / 工艺 / 报价输入 / 3 条分类 FAQ），事实取自 `/en/manufacturing` 与 `/en/materials`
+- `src/data/product-content/_blocks/<category>.json` × 9 —— 每个分类的共享区块文案
+  （8 磁贴 / 7 工艺步 / 4 合规条目 / 4 下单步 / 4+6 清单项 / 11 个规格兜底值）
+- `src/data/product-category-limits.ts` —— 4 条 PMMA 局限的 9 个分类版本
+- `src/lib/product-blocks.ts` —— 组合器（`getCategoryBlocks` / `getCategoryProfile` / `getCategoryLimits`）
+
+改动文件：`ProductFeatures` / `ProductManufacturing` / `ComplianceBlock` / `HowToOrder` /
+`ProductSpecsTable` / `ProductApplications` / `SpecSelector` / `ProductInquiry` 改为接收分类文案
+（原硬编码文案保留为 fallback）；`product-content.ts` 的 FAQ 组装；`products/[slug]/page.tsx` 接线。
+
+### 顺带修掉的两个问题
+
+0. **删掉一句无出处的产能声明**：公司问答里的 "We handle everything from single
+   prototypes to production runs of 10,000+ units" 在改写时去掉了 —— 全站其它位置
+   （`SUPPLY_POLICY`、工艺页、材料页）都没有「10,000+」这个数字，无法佐证。
+   **如果产线确实能接 10,000+ 的单，请告知，我把这句话按分类加回去。**
+1. **公差写反了（真实事实错误）**：`ProductSpecsTable` 的兜底值原本是
+   `±0.2 mm (laser) · ±0.1 mm (CNC)`，与 `/en/manufacturing` 的权威表**相反**
+   （CO2 激光 ±0.1 mm；CNC 铣削 ±0.2 mm）。已改为
+   `Laser ±0.1 mm · CNC routing ±0.2 mm on machined features`。
+   ⚠️ **仍有同样问题、但不在本次范围内**（改服务页正文需用户另行确认）：
+   `src/app/[locale]/services/cnc-machining/page.tsx:47`（"Standard tolerance is ±0.1mm for most features"）
+   与 `src/data/service-pages.ts:47`（CNC 的 `Tolerance: ±0.1mm`）。
+   12-08 发出的 8 封跟进邮件引用的是「激光 ±0.1 / CNC ±0.2」，与产品页现在一致。
+2. **`acrylic-magnetic-gift-box` 是 116 个产品里唯一没有手写内容的一个**
+   （115 条 `product-content` 对 116 个产品），整页回落到通用模板，是全站重复度最高的页面（39%）。
+   已补一条完整内容（3 段正文 / 6 项定制 / 3 条限制 / 5 个应用 / 5 条 FAQ）。
+
+### 剩下没动的部分，以及为什么
+
+- **规格选择器表单（255 共享/页）**：13 个字段的 label、hint 和下拉选项
+  （50 个选项里「Cell-cast PMMA (clear, best for machining)」这类文案占了大头）。
+  这是**功能表单**，不是内容；把下拉选项按分类改写会改变工厂实际能做的选项，是错的。
+- **公司政策串（合计约 300 共享/页）**：MOQ / 交期 / 样品政策 / 报价时效
+  在 Quick Specifications、Technical Specifications、FAQ 里各出现一次，
+  来自单一来源 `SUPPLY_POLICY`。它们是**事实**，逐字一致是刻意的；
+  继续压低只能靠改写同一事实的措辞，收益小于风险。
+
+### 验证
+
+- `tsc --noEmit` → 0 error；`NEXT_DIST_DIR=.next-build next build` → 通过
+- 本地 `next start`，116 个产品页全 200；9 个分类各抽 1 页核对：
+  三个新标题、公差行（`Laser ±0.1 mm · CNC routing ±0.2 mm`）、FAQ 11 条且与 `FAQPage` schema 一致、
+  JSON-LD 全部可解析
+- `/en` `/en/products` 2 个分类页 `/en/manufacturing` `/sitemap.xml`（175 条）全 200
+
+### 待办
+
+- ⏳ **未部署**：改动已提交但**未推送**（推 master 会触发 Vercel 生产部署，需用户明确指示）
+- ⏳ CNC 服务页两处公差表述（见上）—— 需用户确认后再改

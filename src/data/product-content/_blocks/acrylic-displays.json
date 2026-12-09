@@ -1,0 +1,129 @@
+{
+  "whyTiles": [
+    {
+      "title": "Factory Direct",
+      "desc": "We cut, polish and pack your acrylic display stands in our own Hefei workshop, with no trading company in between."
+    },
+    {
+      "title": "OEM & ODM",
+      "desc": "Every acrylic display stand is made from your drawing or a sample, cut in the grade and thickness you specify."
+    },
+    {
+      "title": "Engineering Support",
+      "desc": "Our engineers check tier heights, slot widths and fixings for manufacturability before the sheet is cut."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Fit, tier spacing and edge finish are checked on every acrylic display stand before it is packed."
+    },
+    {
+      "title": "Fast Quotation",
+      "desc": "A quotation for your acrylic display stands comes back within 24 hours, with material and lead time stated."
+    },
+    {
+      "title": "Worldwide Shipping",
+      "desc": "Acrylic display stands ship tracked and insured to the US, UK, Canada, Australia and Europe."
+    },
+    {
+      "title": "Material Grade",
+      "desc": "Cell-cast PMMA where the panel is seen through, extruded PMMA where it is not, at 3–12 mm."
+    },
+    {
+      "title": "Export Packaging",
+      "desc": "Each acrylic display stand leaves in foam-lined cartons sized to the part, not to the pallet."
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Design Review",
+      "desc": "We read the drawing against the products it has to hold, and flag anything that will not cut or bond as drawn."
+    },
+    {
+      "title": "Material Selection",
+      "desc": "Cell-cast for optical clarity, extruded for volume runs, with thickness set by the span and the load."
+    },
+    {
+      "title": "Prototype",
+      "desc": "One unit is made and shipped first when the tier geometry or a joint is unusual, before the batch is run."
+    },
+    {
+      "title": "Production",
+      "desc": "Flat profiles go to the laser, stepped risers and pockets go to the CNC router, so tier heights stay equal."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Tier heights, slot widths and edge finish are checked against the drawing before anything is packed."
+    },
+    {
+      "title": "Packaging",
+      "desc": "Risers are sleeved, tiers are separated with foam, and the carton is sized to the assembled fixture."
+    },
+    {
+      "title": "Shipping",
+      "desc": "Cartons are palletised for the container, with tracking and insurance on every shipment."
+    }
+  ],
+  "complianceItems": [
+    {
+      "label": "Load case",
+      "value": "A display stand is specified against its span and its load. Over about 600 mm, a 5 mm panel visibly deflects and a 10 mm panel does not, so the thickness follows the span rather than the look."
+    },
+    {
+      "label": "Brand marking",
+      "value": "UV printing on clear sheet needs a white underbase, which slightly changes the tone of the panel. Laser engraving gives a monochrome frosted mark with no ink and no underbase."
+    },
+    {
+      "label": "Food contact",
+      "value": "Display fixtures are not food-contact parts. A fixture in a food-service area takes a separate food-contact grade insert, specified on the drawing."
+    },
+    {
+      "label": "Quality management",
+      "value": "ISO 9001:2015 covers the manufacturing system only. It is not a chemical or food-safety certification, and we do not present it as one."
+    }
+  ],
+  "orderSteps": [
+    {
+      "title": "Describe the fixture",
+      "detail": "Send the footprint the product has to sit on, the tier count and the step heights. If you have a drawing, send that instead — it saves a round of questions."
+    },
+    {
+      "title": "State the load",
+      "detail": "Tell us what the stand carries and how it is fixed. A shelf that sits on a counter and one that is screwed down are specified differently, and the thickness follows from that."
+    },
+    {
+      "title": "Confirm the specification",
+      "detail": "We come back with a quotation naming the grade, the thickness, the edge finish and the lead time, usually within 24 hours."
+    },
+    {
+      "title": "Approve and produce",
+      "detail": "Pay the deposit and we make a pre-production sample where the geometry is unusual, then run the batch once you have approved it."
+    }
+  ],
+  "orderMinimum": [
+    "Overall size (W × H × D, mm) of the fixture",
+    "The product footprint it has to hold",
+    "Tier count and step heights",
+    "Your email address"
+  ],
+  "orderComplete": [
+    "Drawing or artwork file (AI / PDF / STEP / DXF)",
+    "Load the fixture carries and the fixing method",
+    "Substrate for any wall fixing",
+    "Logo method, artwork and position",
+    "Colour or Pantone reference",
+    "Packaging, destination and Incoterms"
+  ],
+  "specFallbacks": {
+    "Material Grade": "Cell-cast PMMA for optical clarity, extruded PMMA for volume runs",
+    "Manufacturing Process": "Laser cutting, CNC routing, flame polishing, solvent bonding",
+    "Dimensional Tolerance": "Laser ±0.1 mm · CNC routing ±0.2 mm on machined features",
+    "Thickness Tolerance": "Cast: ±0.70 mm at 3 mm (ISO 7823-1) · Extruded: ±0.15 mm at 3 mm (ISO 7823-2)",
+    "Size Range": "Sized to your fixture footprint and tier heights",
+    "Surface Finish": "Clear, frosted, tinted, coloured, mirrored or matte",
+    "Edge Treatment": "Flame polished as standard · diamond polished where the edge is seen close up",
+    "Color Options": "Clear, frosted, tinted, coloured, mirrored, Pantone matched",
+    "Logo & Branding": "UV digital printing, laser engraving or silk-screen",
+    "Structure & Assembly": "Stepped risers, tiers, slots, cut-outs and bonded or fixed assemblies",
+    "Application Suitability": "Retail counters, showroom displays, exhibitions, museum and window presentation"
+  }
+}

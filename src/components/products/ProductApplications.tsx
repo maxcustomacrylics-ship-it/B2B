@@ -1,5 +1,6 @@
 import type { Product } from "@/lib/types";
 import { getProductContent } from "@/lib/product-content";
+import { getCategoryLimits } from "@/lib/product-blocks";
 
 /**
  * "Applications & Limitations".
@@ -7,35 +8,16 @@ import { getProductContent } from "@/lib/product-content";
  * Stating where a product is *not* suitable looks like a weaker pitch but
  * does the opposite: it reads as engineering competence, and it filters out
  * enquiries that could never have produced a good order. The material
- * limitations below are properties of PMMA itself, not of this factory.
+ * limitations are properties of PMMA itself, not of this factory.
  *
- * These four are facts about acrylic that hold on every product page, so they
- * stay as the floor. The product-specific limits written in
+ * SEO-RULES §6.1 requires every product page to say what acrylic is not
+ * suitable for — chemical crazing, the UV ceiling, food contact, the limits
+ * of flame polishing. Those four subjects are on every page, but the copy is
+ * written per category (`src/data/product-category-limits.ts`): the facts
+ * are the same, what differs is where the damage shows up on a bonded box
+ * versus a printed sign. The product-specific limits written in
  * `src/data/product-content/` are prepended to them.
  */
-const LIMITATIONS = [
-  {
-    title: "Chemical exposure",
-    detail:
-      "Acrylic can craze (develop fine surface cracks) when exposed to alcohol, solvents, or certain cleaning agents. Avoid prolonged contact with isopropyl alcohol and household cleaners.",
-  },
-  {
-    title: "Prolonged direct sunlight",
-    detail:
-      "Continuous outdoor UV exposure shortens the life of acrylic. For long-term outdoor use, specify UV-stabilised grades and confirm the exposure profile with our engineers.",
-  },
-  {
-    title: "Food contact",
-    detail:
-      "Acrylic is not automatically food-grade. If the product will touch food or beverages, specify a food-contact-compliant grade so we can quote the correct sheet.",
-  },
-  {
-    title: "Flame-polished edges",
-    detail:
-      "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. We will advise on the right edge finish for your geometry.",
-  },
-];
-
 export default function ProductApplications({ product }: { product: Product }) {
   const content = getProductContent(product.slug);
 
@@ -54,8 +36,12 @@ export default function ProductApplications({ product }: { product: Product }) {
         ];
 
   // Product-specific limits first — they are what a buyer of *this* product
-  // needs to know — then the four facts that hold for all acrylic.
-  const limitations = [...(content?.limits ?? []), ...LIMITATIONS];
+  // needs to know — then the four facts that hold for all acrylic, written
+  // for this product's category.
+  const limitations = [
+    ...(content?.limits ?? []),
+    ...getCategoryLimits(product.category),
+  ];
 
   return (
     <section className="mt-16" aria-labelledby="applications-heading">

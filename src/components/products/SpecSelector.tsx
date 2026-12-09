@@ -14,13 +14,22 @@ type Props = {
   options?: Record<string, { value: string; label: string }[]>;
   /** Called when the buyer asks to continue to the inquiry form. */
   onContinue?: (values: SpecValues) => void;
+  /**
+   * One sentence naming what this category needs before it can be quoted.
+   *
+   * The paragraph above it is the same on every product page because it
+   * describes the form; this line is what differs — a display stand is
+   * quoted from the footprint it holds, a machine guard from the opening it
+   * covers. Built by the page from the category profile.
+   */
+  quoteHint?: string;
 };
 
 const inputCls =
   "block w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm text-[#0F2744] focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20";
 const labelCls = "block text-sm font-medium text-[#0F2744] mb-1.5";
 
-export default function SpecSelector({ options, onContinue }: Props) {
+export default function SpecSelector({ options, onContinue, quoteHint }: Props) {
   const [values, setValues] = useState<SpecValues>({});
   const [open, setOpen] = useState(false);
 
@@ -151,6 +160,11 @@ export default function SpecSelector({ options, onContinue }: Props) {
           within 24 hours, and sample fees are credited toward your first bulk
           order.
         </p>
+        {quoteHint && (
+          <p className="mt-2 text-sm text-gray-500 leading-relaxed">
+            {quoteHint}
+          </p>
+        )}
       </div>
 
       {/* Mobile: collapsible. Desktop: always open. */}

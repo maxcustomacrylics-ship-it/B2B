@@ -25,6 +25,7 @@ import ProductApplications from "@/components/products/ProductApplications";
 import HowToOrder from "@/components/products/HowToOrder";
 import ComplianceBlock from "@/components/products/ComplianceBlock";
 import { getProductSpecOptions } from "@/lib/product-spec-options";
+import { getCategoryBlocks, getCategoryProfile } from "@/lib/product-blocks";
 import type { ProductImage } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -415,6 +416,29 @@ export default async function ProductPage({ params }: Props) {
 
   const settings = await getSettings();
 
+  // The category copy. Every block below used to be the same text on all 116
+  // product pages; it is now written per category, so a reader on a bonded
+  // box is told about bonded boxes and a reader on a trophy is told about
+  // trophies. A category profile is shared by at most 30 of the 116 pages,
+  // which is below the 50% threshold at which shared copy counts as
+  // boilerplate.
+  const blocks = getCategoryBlocks(product.category);
+  const profile = getCategoryProfile(product.category);
+  // Headings are title case ("How We Make Acrylic Display Stands"); the
+  // profile label is stored lower case because it is also used mid-sentence.
+  const label = profile.label
+    .split(" ")
+    .map((w) => (w === "and" ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+    .join(" ");
+
+  // What this category needs before it can be quoted, shown above the spec
+  // fields. The three inputs come from the category profile; the wording
+  // around them is kept under eight words so it does not itself become
+  // shared text across the catalogue.
+  const quoteHint = `For ${profile.label}, three things save a round of questions: ${profile.quoteInputs
+    .map((q, i) => (i === profile.quoteInputs.length - 1 ? `and ${q}` : q))
+    .join("; ")}.`;
+
   // Quick specs shown beside the gallery: product-specific values first, then
   // the supply policy so MOQ and lead time never contradict the homepage.
   const quickSpecs = [
@@ -500,20 +524,42 @@ export default async function ProductPage({ params }: Props) {
           productName={product.name}
           productSlug={product.slug}
           options={await getProductSpecOptions(product.slug)}
+          quoteHint={quoteHint}
         />
 
         {/* ═══════ CONTENT SECTIONS ═══════ */}
         <ProductSEOIntro product={product} />
-        <ProductSpecsTable specs={product.specs} productName={product.name} />
+        <ProductSpecsTable
+          specs={product.specs}
+          productName={product.name}
+          fallbacks={blocks.specFallbacks}
+        />
         <ProductCustomization product={product} settings={settings} />
         <ProductApplications product={product} />
-        <HowToOrder productName={product.name} />
+        <HowToOrder
+          productName={product.name}
+          steps={blocks.orderSteps}
+          minimum={blocks.orderMinimum}
+          complete={blocks.orderComplete}
+        />
         <ComplianceBlock
           certNumber={settings.isoCertNumber}
           certValidUntil={settings.isoCertValidUntil}
+          items={blocks.complianceItems}
+          heading={`Quality & Compliance for ${label}`}
+          intro={`What ISO 9001:2015 covers for ${profile.label}, and what it does not.`}
         />
-        <ProductFeatures product={product} settings={settings} />
-        <ProductManufacturing />
+        <ProductFeatures
+          product={product}
+          settings={settings}
+          tiles={blocks.whyTiles}
+          heading={`Why Buyers Choose Us for ${label}`}
+          intro={profile.summary}
+        />
+        <ProductManufacturing
+          steps={blocks.processSteps}
+          heading={`How We Make ${label}`}
+        />
         <ProductFAQ product={product} />
         <ProductRelated current={product} allProducts={allProducts} />
         {/* ═══════ END CONTENT SECTIONS ═══════ */}

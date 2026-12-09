@@ -1,0 +1,129 @@
+{
+  "whyTiles": [
+    {
+      "title": "Factory Direct",
+      "desc": "Cutting, machining, polishing, printing, bonding and assembly happen in our own Hefei workshop, so a part that crosses four operations never crosses four suppliers."
+    },
+    {
+      "title": "OEM & ODM",
+      "desc": "We start from a STEP file, a DXF, a dimensioned sketch or a sample, and the same specification governs the prototype and the production run."
+    },
+    {
+      "title": "Engineering Support",
+      "desc": "Our engineers review the part before any sheet is cut — joint strategy, fixings, tolerances, and the features that will not cut cleanly as drawn."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Machined features, hole positions and joint fit are measured against the drawing on every part rather than sampled from the batch."
+    },
+    {
+      "title": "Fast Quotation",
+      "desc": "A quotation for a one-off part comes back within 24 hours, naming the material, the tolerance and whether a prototype is needed before the run."
+    },
+    {
+      "title": "Worldwide Shipping",
+      "desc": "Bespoke parts ship tracked and insured to the US, UK, Canada, Australia and Europe, whether the order is one piece or a production run."
+    },
+    {
+      "title": "Material Against Function",
+      "desc": "Sheet from 1 to 35 mm, in cast or extruded PMMA, selected for what the part has to do rather than for how it looks."
+    },
+    {
+      "title": "Export Packaging",
+      "desc": "A one-off part is foam-blocked or crated to its own shape, because a bespoke component rarely fits a standard carton."
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Design Review",
+      "desc": "We read the drawing against the assembly it has to fit into and flag anything that will not cut, bond or be assembled the way it is drawn."
+    },
+    {
+      "title": "Material Selection",
+      "desc": "Grade and thickness are set against the function across a 1–35 mm range, with the tolerance the mating features need rather than the tolerance that is easiest to quote."
+    },
+    {
+      "title": "Prototype",
+      "desc": "The first deliverable on custom work is usually a prototype: one part built, measured and shipped so you can test it in the assembly it was designed for."
+    },
+    {
+      "title": "Production",
+      "desc": "Flat profiles go to the laser, machined features and pockets to the CNC router, and bonded sub-assemblies are made and fitted here rather than subcontracted."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Dimensions, hole positions and joint fit are measured against the drawing, and a first article is checked before the run is allowed to continue."
+    },
+    {
+      "title": "Packaging",
+      "desc": "Parts are wrapped and blocked into foam or crated, and the drawing, the tolerance notes and any assembly instructions travel in the same carton."
+    },
+    {
+      "title": "Shipping",
+      "desc": "The shipment is tracked and insured, and the production file is archived against your part number so the next order repeats the same specification."
+    }
+  ],
+  "complianceItems": [
+    {
+      "label": "One supplier, one drawing",
+      "value": "Cutting, machining, polishing, printing, bonding, assembly and export packaging are all in-house, so the tolerance written on the drawing is the tolerance on the part. A part that is machined, then bonded to another, then printed would otherwise cross four suppliers and arrive with four opportunities to go wrong."
+    },
+    {
+      "label": "Prototyping before production",
+      "value": "A design that works on screen often fails at the joint, at the fixings, or where two machined features have to line up. Finding that out on a prototype costs a fraction of finding it out on a production run, and the corrections are folded into the production drawing before tooling is released."
+    },
+    {
+      "label": "Material suitability",
+      "value": "PMMA is chosen against the function, not against the appearance. Where a part has to resist impact rather than contain a splash or be seen through, polycarbonate is usually the correct material and acrylic is not, and we say so before the sheet is bought rather than after the part fails."
+    },
+    {
+      "label": "Tolerance against the fit",
+      "value": "The tolerance on a one-off part is set by the assembly it has to fit into. Laser cutting holds ±0.1 mm and machined features ±0.2 mm; where the fit needs to be tighter than that, the feature is machined rather than cut, and the drawing says which."
+    }
+  ],
+  "orderSteps": [
+    {
+      "title": "Send the drawing or the idea",
+      "detail": "A drawing is ideal but not required. A sketch with the dimensions you are confident about, plus a description of what the part has to do, is enough to start."
+    },
+    {
+      "title": "State the assembly",
+      "detail": "Tell us what the part mates with, what the components around it look like, and which single dimension has to be held for it to go together."
+    },
+    {
+      "title": "Confirm the specification",
+      "detail": "We come back with a quotation naming the material, the thickness, the tolerance, the manufacturing route and whether a prototype comes first, usually within 24 hours."
+    },
+    {
+      "title": "Prototype, then produce",
+      "detail": "We build and ship the prototype, fold your changes into the production drawing, and only release the batch once the sample has been accepted."
+    }
+  ],
+  "orderMinimum": [
+    "Overall dimensions of the part (mm)",
+    "What the part has to do",
+    "The assembly it fits into",
+    "Your email address"
+  ],
+  "orderComplete": [
+    "Drawing file (STEP / DXF / AI / PDF) or a dimensioned sketch",
+    "The mating assembly, or an existing sample part",
+    "The tolerance that matters and the feature it applies to",
+    "Material preference and any colour or finish requirement",
+    "Quantity, and whether repeat orders are expected",
+    "Destination country, Incoterms and target date"
+  ],
+  "specFallbacks": {
+    "Material Grade": "Cast or extruded PMMA selected against the function of the part",
+    "Manufacturing Process": "Laser cutting, CNC routing, diamond polishing, UV printing, solvent bonding, assembly",
+    "Dimensional Tolerance": "Laser ±0.1 mm · CNC routing ±0.2 mm on machined features",
+    "Thickness Tolerance": "Cast: ±0.70 mm at 3 mm (ISO 7823-1) · Extruded: ±0.15 mm at 3 mm (ISO 7823-2)",
+    "Size Range": "From 1 to 35 mm sheet, sized to your drawing",
+    "Surface Finish": "Clear, frosted, tinted, coloured or matte, from 1 to 35 mm",
+    "Edge Treatment": "Diamond polished where the edge is functional or seen close up · flame polished where it is neither",
+    "Color Options": "Clear, frosted, tinted, coloured, mirrored, Pantone matched to a reference",
+    "Logo & Branding": "UV digital printing, laser engraving, silk-screen or an etched mark",
+    "Structure & Assembly": "Single parts, bonded sub-assemblies, machined features and fitted hardware",
+    "Application Suitability": "Prototypes, machine components, bespoke enclosures, OEM parts and one-off builds"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "whyTiles": [
+    {
+      "title": "Factory Direct",
+      "desc": "We laser-cut, flame-polish and print your acrylic accessories in our own Hefei workshop, so no trading margin sits between the setup cost and the unit price."
+    },
+    {
+      "title": "OEM & ODM",
+      "desc": "A small accessory is easy for a competitor to copy, so we work from your sketch, your drawing or a sample you send rather than from a catalogue shape."
+    },
+    {
+      "title": "Engineering Support",
+      "desc": "We check slot widths, hinge gaps and stand angles on parts where a 0.5 mm error shows in the assembly rather than on the table."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Profile size, print registration and edge finish are checked against your artwork at the finished size you specified."
+    },
+    {
+      "title": "Fast Quotation",
+      "desc": "A quotation for your acrylic accessories comes back within 24 hours, with the sheet, the branding method and the price at your quantity stated."
+    },
+    {
+      "title": "Worldwide Shipping",
+      "desc": "Small parts travel as parcels rather than as freight, and ship tracked and insured to the US, UK, Canada, Australia and Europe."
+    },
+    {
+      "title": "Batch Consistency",
+      "desc": "Cast PMMA where the piece is seen close up, extruded for volume runs, at 2–8 mm with the tint held across the batch."
+    },
+    {
+      "title": "Export Packaging",
+      "desc": "Accessories are bagged and boxed by type, so a mixed order of keychains, holders and stands arrives sorted rather than loose."
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Design Review",
+      "desc": "We size the accessory against the object it holds and check whether the profile can be nested tightly enough to be worth cutting."
+    },
+    {
+      "title": "Material Selection",
+      "desc": "Sheet runs 2–8 mm, cast where the piece is seen close up and extruded where the colour and the consistency matter more than the optics."
+    },
+    {
+      "title": "Prototype",
+      "desc": "One piece is cut and sent when the profile is unusual or the artwork is new, before the setup is built for the batch."
+    },
+    {
+      "title": "Production",
+      "desc": "Flat profiles are nested and laser cut in one pass, and the edges are flame polished across the run rather than piece by piece."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Profile size, print registration and edge finish are checked against the artwork before the batch is bagged."
+    },
+    {
+      "title": "Packaging",
+      "desc": "Parts are separated by type, sleeved and boxed, with the hardware belonging to each set in the same carton."
+    },
+    {
+      "title": "Shipping",
+      "desc": "Cartons are tracked and insured, and a batch can be split across destinations if your stores are in different countries."
+    }
+  ],
+  "complianceItems": [
+    {
+      "label": "Batch economics",
+      "value": "The cost of an accessory lives in the batch, not in the part: tight nesting on the sheet, one setup operation and one edge-finishing pass. A one-piece order and a five-hundred-piece order are priced on different logic, so we quote the batch rather than a unit rate that assumes a run."
+    },
+    {
+      "label": "Colour matching",
+      "value": "These are usually bought in colour-matched sets, so we hold a specific tint across a batch instead of accepting whatever is in stock. The match is closer in cast sheet than in extruded, and closer on a flat panel than on a curved one."
+    },
+    {
+      "label": "Branding method",
+      "value": "On a small part the marking is most of what the buyer sees. Engraving needs no ink and no underbase; UV printing allows full colour but slightly changes the tone of clear sheet; screen printing is the cheapest per unit above a few hundred pieces."
+    },
+    {
+      "label": "Small-part tolerance",
+      "value": "The profile is cut to ±0.1 mm, but a hole 0.5 mm off its drawing position still shows at assembly, so holes and slots are set from the drawing rather than by eye."
+    }
+  ],
+  "orderSteps": [
+    {
+      "title": "Say what it holds",
+      "detail": "Tell us the object the accessory holds or carries and the finished size you want. A card holder for a 90 mm card is a different cut from a pen stand for a 12 mm pen."
+    },
+    {
+      "title": "Set the branding",
+      "detail": "Send the artwork as a vector file and say whether you want it engraved, UV printed or screen printed. The method we quote depends on the quantity, so it is worth stating the batch at the same time."
+    },
+    {
+      "title": "Confirm the batch",
+      "detail": "We come back with a quotation naming the sheet, the thickness, the branding method and the unit price at your quantity, usually within 24 hours."
+    },
+    {
+      "title": "Approve and produce",
+      "detail": "Pay the deposit and we cut a first article so you can approve the print and the edge, then run the batch once you have signed it off."
+    }
+  ],
+  "orderMinimum": [
+    "Finished size of the accessory (mm)",
+    "The item it holds or carries",
+    "Batch quantity",
+    "Your email address"
+  ],
+  "orderComplete": [
+    "Artwork file (AI / PDF / SVG) or the text to set",
+    "Branding method, if you have not settled it",
+    "Pantone or colour reference for tinted stock",
+    "Hardware needed, such as a screw, ring or hinge",
+    "Batch quantity and target delivery date",
+    "Destination country and Incoterms"
+  ],
+  "specFallbacks": {
+    "Material Grade": "Cast PMMA for small parts seen close up, extruded PMMA for volume runs",
+    "Manufacturing Process": "Laser cutting, flame polishing, UV printing, laser engraving, screen printing",
+    "Dimensional Tolerance": "Laser ±0.1 mm · CNC routing ±0.2 mm on machined features",
+    "Thickness Tolerance": "Cast: ±0.70 mm at 3 mm (ISO 7823-1) · Extruded: ±0.15 mm at 3 mm (ISO 7823-2)",
+    "Size Range": "Small finished pieces, typically 30–200 mm, in 2–8 mm sheet",
+    "Surface Finish": "Clear, frosted, tinted or matte, on 2–8 mm sheet",
+    "Edge Treatment": "Flame polished as standard · diamond polished where the piece is handled at close range",
+    "Color Options": "Clear, frosted, tinted, coloured, mirrored, Pantone matched across the batch",
+    "Logo & Branding": "UV digital printing, laser engraving or screen printing",
+    "Structure & Assembly": "Flat profiles, folded and bonded sections, slots, holes and fitted hardware",
+    "Application Suitability": "Card and pen holders, organizers, keychains, retail counter accessories, office fittings"
+  }
+}

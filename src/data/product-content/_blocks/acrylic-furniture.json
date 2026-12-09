@@ -1,0 +1,129 @@
+{
+  "whyTiles": [
+    {
+      "title": "Factory Direct",
+      "desc": "We machine, bond and polish your acrylic tables, shelves and chairs in our own Hefei workshop, with no trading company handling the panels."
+    },
+    {
+      "title": "OEM & ODM",
+      "desc": "Every piece is built to your dimensions, with the joint strategy, the leg positions and the edge profile settled on the drawing."
+    },
+    {
+      "title": "Engineering Support",
+      "desc": "Our engineers check the span, the section depth and the joint detail against the load before the first panel is cut."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Leg concentricity, joint alignment and panel flatness are checked on every finished piece before it leaves the workshop."
+    },
+    {
+      "title": "Fast Quotation",
+      "desc": "A quotation for your acrylic furniture comes back within 24 hours, with the thickness, the joint type and the lead time stated."
+    },
+    {
+      "title": "Worldwide Shipping",
+      "desc": "Acrylic tables, chairs and shelves ship tracked and insured to the US, UK, Canada, Australia and Europe."
+    },
+    {
+      "title": "Material Grade",
+      "desc": "Cast or extruded PMMA in 10–25 mm panels, chosen by span and load rather than by how the finished piece looks."
+    },
+    {
+      "title": "Export Packaging",
+      "desc": "Large pieces travel in foam-wrapped cartons with corner blocks on every exposed edge, and a crated frame where the span needs one."
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Design Review",
+      "desc": "We read the drawing against the span, the load and the floor the piece stands on, and flag where acrylic is not stiff enough at the section you have drawn."
+    },
+    {
+      "title": "Material Selection",
+      "desc": "10–25 mm PMMA, with the thickness set by the span and the section depth by the load rather than by the look."
+    },
+    {
+      "title": "Prototype",
+      "desc": "One joint is made and load-tested first wherever a leg meets a top, because that is where acrylic furniture usually fails."
+    },
+    {
+      "title": "Production",
+      "desc": "Tops, rails and legs are routed on the CNC so the fixings land concentric — then the panels are diamond polished before assembly."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "The finished piece is checked for flatness across the span, for a level leg set, and for a clean even joint line."
+    },
+    {
+      "title": "Packaging",
+      "desc": "Panels are foam-wrapped and boxed separately from the fixings, with corner protection on every edge that ships exposed."
+    },
+    {
+      "title": "Shipping",
+      "desc": "Pallets are shrink-wrapped and labelled for the container, with tracking and insurance on every shipment."
+    }
+  ],
+  "complianceItems": [
+    {
+      "label": "Creep under long-term load",
+      "value": "A table top holding a static load for years will creep, and a long span will deflect further in year two than it did on delivery. Where that matters, the section depth is specified up front and a mechanical fixing replaces a bonded joint."
+    },
+    {
+      "label": "Joint design",
+      "value": "A screw hole drilled without a counterbore shows a crack ring under load, and a bonded joint on a panel that flexes eventually lets go at the corner. Both are solved in the drawing rather than on the bench."
+    },
+    {
+      "label": "Not a structural material",
+      "value": "Acrylic is not as stiff as wood or steel at the same thickness, so a 1200 mm top needs a thicker panel or a supporting frame. We would rather say that at quotation stage than quote a span that bows once it is installed."
+    },
+    {
+      "label": "Quality management",
+      "value": "The ISO 9001:2015 certificate we hold covers the manufacturing system only. It is not a structural certification for furniture, and we do not present it as one."
+    }
+  ],
+  "orderSteps": [
+    {
+      "title": "Describe the piece",
+      "detail": "Send the overall dimensions, the span that has to be supported and the height. A sketch or a reference photograph with the dimensions marked is enough for us to start from."
+    },
+    {
+      "title": "State the load and the floor",
+      "detail": "Tell us what the piece carries in use and what it stands on. A table on a level floor and a shelf bolted to a wall are specified differently, and the thickness follows from that."
+    },
+    {
+      "title": "Confirm the specification",
+      "detail": "We come back with a quotation naming the panel grade, the thickness, the joint method, the edge finish and the lead time, usually within 24 hours."
+    },
+    {
+      "title": "Approve and produce",
+      "detail": "Pay the deposit and we build one piece first where the joint or the geometry is unusual, then run the batch once you have approved it."
+    }
+  ],
+  "orderMinimum": [
+    "Overall dimensions (W × H × D, mm) of the piece",
+    "The span to be supported and the load it carries",
+    "The floor or fixing point the piece stands on",
+    "An email address for the drawings"
+  ],
+  "orderComplete": [
+    "Drawing, sketch or reference photo with dimensions marked",
+    "The load case in use and the fixing method",
+    "Panel thickness and grade, if you have already decided them",
+    "Edge profile, and whether the edges are seen close up",
+    "Whether the piece is bonded, screwed or both",
+    "Delivery address, Incoterms and the crate requirement"
+  ],
+  "specFallbacks": {
+    "Material Grade": "Cast or extruded PMMA in 10–25 mm panels, chosen by span and load",
+    "Manufacturing Process": "CNC routing, laser cutting, diamond polishing, solvent bonding and mechanical fixing",
+    "Dimensional Tolerance": "Laser ±0.1 mm · CNC routing ±0.2 mm on machined features",
+    "Thickness Tolerance": "Cast: ±0.70 mm at 3 mm (ISO 7823-1) · Extruded: ±0.15 mm at 3 mm (ISO 7823-2)",
+    "Size Range": "Sized to your dimensions, with the span and section depth set by the load",
+    "Surface Finish": "Clear, frosted, tinted, mirrored or matte, on a panel that is polished all the way through",
+    "Edge Treatment": "Diamond polished on visible edges · flame polished where the edge is hidden",
+    "Color Options": "Clear, frosted, tinted, coloured and mirrored, matched to a Pantone where the piece belongs to a scheme",
+    "Logo & Branding": "Laser engraving, UV printing or a bonded inlay",
+    "Structure & Assembly": "Bonded or screwed joints, counterbored fixings, legs, rails and supporting frames",
+    "Application Suitability": "Tables, chairs, shelves, counters and decorative architectural pieces"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "whyTiles": [
+    {
+      "title": "Factory Direct",
+      "desc": "Your acrylic signs are cut, printed and engraved in our own Hefei workshop, so the artwork and the fixings are checked by the same team that cuts the panel."
+    },
+    {
+      "title": "OEM & ODM",
+      "desc": "Signs are produced to your artwork, your panel size and your fixing detail, from a single logo panel to a full wayfinding set for a building."
+    },
+    {
+      "title": "Engineering Support",
+      "desc": "We work out the panel thickness and the hole pattern against the substrate you are mounting to before the artwork is placed."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Hole positions, print registration and edge finish are checked on every acrylic sign before it is bagged."
+    },
+    {
+      "title": "Fast Quotation",
+      "desc": "A quotation for acrylic signage comes back within 24 hours, with the grade, the print method and the production lead time stated."
+    },
+    {
+      "title": "Worldwide Shipping",
+      "desc": "Acrylic signs ship tracked and insured to the US, UK, Canada, Australia and Europe, packed flat between stiffeners so the face does not mark."
+    },
+    {
+      "title": "Grade & Fixing",
+      "desc": "The grade and the fixing method are decided before the artwork is set: UV-stabilised sheet for daylight, and standoff, adhesive or through-bolt depending on the wall."
+    },
+    {
+      "title": "Export Packaging",
+      "desc": "Each sign is sleeved with corner protection and stacked between stiffener boards rather than loose in the carton."
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Design Review",
+      "desc": "We read the artwork against the panel it has to fit on and flag anything that will not cut cleanly or sit flat against the substrate."
+    },
+    {
+      "title": "Material Selection",
+      "desc": "Clear, frosted or tinted sheet is chosen for how the sign has to read at a distance, and UV-stabilised grade is used wherever it sees daylight."
+    },
+    {
+      "title": "Prototype",
+      "desc": "One sign is printed and sent first where the artwork, the fixing or the colour is new, so the print can be checked against the brand colour before the batch runs."
+    },
+    {
+      "title": "Production",
+      "desc": "The outline goes to the laser or the CNC router, then the face is UV printed or laser engraved, so the graphic and the hole pattern come from the same file."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Print registration, cut-out positions and the edge finish are compared against the approved artwork before anything is packed."
+    },
+    {
+      "title": "Packaging",
+      "desc": "Signs are sleeved individually, stacked between stiffener boards and boxed so the panels cannot rub against one another."
+    },
+    {
+      "title": "Shipping",
+      "desc": "Sign cartons are stacked on the pallet and shrink-wrapped, with tracking and insurance on every shipment."
+    }
+  ],
+  "complianceItems": [
+    {
+      "label": "Daylight exposure",
+      "value": "Standard PMMA blocks most UV but the sheet itself yellows under prolonged exposure, and the print stays crisp while the panel around it discolours. Anything outdoors is quoted as a UV-stabilised grade, named on the quotation so it can be checked on delivery."
+    },
+    {
+      "label": "Fixing and load",
+      "value": "An acrylic sign is a panel, not a fixing system. A wide panel needs more than two screws at the corners, and a through-bolted safety sign is a different part from an adhesive-mounted logo panel, so the fixing is specified before the panel is cut."
+    },
+    {
+      "label": "Print against engraving",
+      "value": "UV printing gives full colour and photographs but needs a white underbase on clear sheet, which slightly changes the tone of the panel. A laser-engraved mark is monochrome, frosted, cut into the surface, and cannot peel."
+    },
+    {
+      "label": "Impact and handling",
+      "value": "PMMA is brittle at a corner. A sign that has been dropped in transit can crack along an edge even when the face is undamaged, so panels ship sleeved and edge-protected rather than loose."
+    }
+  ],
+  "orderSteps": [
+    {
+      "title": "Send the artwork",
+      "detail": "Supply the artwork as a vector file, or give us the text, the logo and the panel size and we will set it ourselves. Vector artwork gives a clean cut line; a raster file has to be traced."
+    },
+    {
+      "title": "Say where it goes",
+      "detail": "Tell us the substrate — drywall, timber, steel or glass — and whether the sign is indoors or outdoors. That decides the fixing, the panel thickness and the grade."
+    },
+    {
+      "title": "Check the specification",
+      "detail": "We come back with a quotation naming the grade, the thickness, the print or engraving method, the hole positions and the lead time, usually within 24 hours."
+    },
+    {
+      "title": "Approve and print",
+      "detail": "Pay the deposit and we print or engrave a first sign for approval where the artwork is new, then run the batch once you have signed off the colour."
+    }
+  ],
+  "orderMinimum": [
+    "Panel size (W × H, mm)",
+    "Artwork file, or the text and logo to set",
+    "Fixing method and the substrate",
+    "Email address for the artwork review"
+  ],
+  "orderComplete": [
+    "Vector artwork (AI / PDF / EPS / SVG)",
+    "Indoor or outdoor use, and how much daylight it takes",
+    "Wall substrate and the fixings it takes",
+    "Hole positions or standoff spacing",
+    "Colour or Pantone reference for the graphics",
+    "Delivery address, carton count and Incoterms"
+  ],
+  "specFallbacks": {
+    "Material Grade": "UV-stabilised PMMA for daylight use, clear / frosted / tinted chosen for reading distance",
+    "Manufacturing Process": "Laser cutting, CNC routing, UV printing, laser engraving",
+    "Dimensional Tolerance": "Laser ±0.1 mm · CNC routing ±0.2 mm on machined features",
+    "Thickness Tolerance": "Cast: ±0.70 mm at 3 mm (ISO 7823-1) · Extruded: ±0.15 mm at 3 mm (ISO 7823-2)",
+    "Size Range": "Sized to your artwork and the fixing pattern you specify",
+    "Surface Finish": "Clear, frosted, tinted, coloured or matte, on one or both faces",
+    "Edge Treatment": "Polished on the visible edges of a logo panel · left as cut where the edge sits against the wall",
+    "Color Options": "Clear, frosted, tinted, coloured or Pantone matched sheet, plus printed or engraved graphics",
+    "Logo & Branding": "UV digital printing, laser engraving, silk-screen or dimensional cut lettering",
+    "Structure & Assembly": "Flat panels, cut letters, standoff and adhesive fixings, through-bolted safety signage",
+    "Application Suitability": "Wayfinding, room numbers, directional and safety signage, logo walls, branded desk and table signs"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "whyTiles": [
+    {
+      "title": "Factory Direct",
+      "desc": "We diamond polish, engrave and assemble your trophies and plaques in our own Hefei workshop, with no middleman pricing the piece."
+    },
+    {
+      "title": "OEM & ODM",
+      "desc": "Every award is built from your artwork and your dimensions, from a single desk piece to a numbered series."
+    },
+    {
+      "title": "Engineering Support",
+      "desc": "Our technicians check the base footprint, the plate recess and the component stack so the finished award stands square."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "The engraved text, the edge gloss and the fit between stacked components are checked on every trophy before packing."
+    },
+    {
+      "title": "Fast Quotation",
+      "desc": "A quotation for your trophies comes back within 24 hours, with the marking method, the height and the lead time stated."
+    },
+    {
+      "title": "Worldwide Shipping",
+      "desc": "Trophies ship tracked and insured to the US, UK, Canada, Australia and Europe, in cartons sized to the base."
+    },
+    {
+      "title": "Material Grade",
+      "desc": "Cell-cast PMMA for the polished body, because the edge is the part of a trophy that gets looked at most closely."
+    },
+    {
+      "title": "Export Packaging",
+      "desc": "Each trophy is sleeved in foam and boxed on its own, so a diamond polished face is not scratched against another piece in transit."
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Design Review",
+      "desc": "We read the artwork against the height and the base footprint, and flag text that will not stay legible at the size it has been given."
+    },
+    {
+      "title": "Material Selection",
+      "desc": "Cell-cast PMMA at 5–30 mm, with the thickness set by the height of the body and by the weight it has to stand."
+    },
+    {
+      "title": "Prototype",
+      "desc": "One trophy is produced and approved before a series is run, so the artwork scale and the edge profile are right the first time."
+    },
+    {
+      "title": "Production",
+      "desc": "Bodies are diamond polished, recesses are routed to the artwork, and the mark is engraved or printed onto the face."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "The mark is read character by character against the artwork, and the stacked components are checked for a visible gap."
+    },
+    {
+      "title": "Packaging",
+      "desc": "Each piece is sleeved, foam-separated and boxed individually, with the fixings bagged alongside any flat-packed component."
+    },
+    {
+      "title": "Shipping",
+      "desc": "The award boxes are palletised for the container, with tracking and insurance on every shipment."
+    }
+  ],
+  "complianceItems": [
+    {
+      "label": "Engraving durability",
+      "value": "A laser-engraved mark on polished PMMA reads as a frosted version of the surface rather than an applied graphic, which is why it stays legible when the trophy is handled repeatedly."
+    },
+    {
+      "label": "Metal edging",
+      "value": "The metal edge on a trophy is a separate part and a separate supplier. We assemble the finished piece or ship the acrylic components flat-packed with the fixings, and we say which before the order is placed."
+    },
+    {
+      "label": "Reproducing a previous award",
+      "value": "Two pieces of clear PMMA from different batches do not match exactly in tint, so a repeat order is matched by stating the grade, the thickness and the edge finish taken from the original."
+    },
+    {
+      "label": "Quality management",
+      "value": "We hold ISO 9001:2015 for the manufacturing system. That is not an award-scheme certification, and a judging panel should not read it as one."
+    }
+  ],
+  "orderSteps": [
+    {
+      "title": "Send the artwork",
+      "detail": "Send the logo or the text as a vector file where you have one, and the names and titles exactly as they should be spelled. A photograph can be traced, but the reproduction will be softer."
+    },
+    {
+      "title": "Set the size and the count",
+      "detail": "Give the overall height and the base footprint, and tell us how many pieces you need. A series repeats the same setup, so the per-unit cost changes with the count."
+    },
+    {
+      "title": "Confirm the specification",
+      "detail": "We come back with a quotation naming the grade, the thickness, the marking method and the lead time, usually within 24 hours."
+    },
+    {
+      "title": "Approve and produce",
+      "detail": "Pay the deposit and we make one trophy for your approval, then run the series once you have signed off the artwork."
+    }
+  ],
+  "orderMinimum": [
+    "Overall height and base footprint (mm)",
+    "The artwork file and the exact wording",
+    "The quantity, since a series repeats the same setup",
+    "An email address for the artwork files"
+  ],
+  "orderComplete": [
+    "Vector artwork (AI / PDF / EPS) or a high-resolution image",
+    "Text content and the spelling to be engraved",
+    "Base size, panel thickness and overall height",
+    "Marking method — engraving, printing or both",
+    "Whether metal edging is in scope, and who assembles the piece",
+    "Delivery address, Incoterms and carton labelling"
+  ],
+  "specFallbacks": {
+    "Material Grade": "Cell-cast PMMA for the polished body, in 5–30 mm",
+    "Manufacturing Process": "Diamond polishing, laser engraving, UV printing, CNC routing",
+    "Dimensional Tolerance": "Laser ±0.1 mm · CNC routing ±0.2 mm on machined features",
+    "Thickness Tolerance": "Cast: ±0.70 mm at 3 mm (ISO 7823-1) · Extruded: ±0.15 mm at 3 mm (ISO 7823-2)",
+    "Size Range": "Sized to your height and base footprint, from desk awards to floor-standing pieces",
+    "Surface Finish": "Polished clear, frosted, tinted and coloured bodies",
+    "Edge Treatment": "Diamond polished as standard — the edge is the part of a trophy seen most closely",
+    "Color Options": "Clear, frosted, tinted and coloured bodies, Pantone matched for a series",
+    "Logo & Branding": "Laser engraving, UV printing or a bonded engraved plate",
+    "Structure & Assembly": "Stacked base and body components, machined plate recesses, optional metal edging",
+    "Application Suitability": "Corporate events, competitions, conferences, retirement and recognition awards"
+  }
+}

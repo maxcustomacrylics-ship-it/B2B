@@ -8,8 +8,13 @@ import { SUPPLY_POLICY } from "@/lib/supply-policy";
  * the one that pays for itself: it tells the buyer exactly what to prepare,
  * which cuts both the buyer's uncertainty and the number of clarification
  * emails we send.
+ *
+ * The four steps and the two checklists used to be the same text on all 116
+ * product pages. What a buyer has to supply is not the same for a bonded
+ * box, a machine guard and a trophy, so `steps`, `minimum` and `complete`
+ * are written per category and passed in by the page.
  */
-const STEPS = [
+const FALLBACK_STEPS = [
   {
     step: "01",
     title: "Choose your configuration",
@@ -36,7 +41,39 @@ const STEPS = [
   },
 ];
 
-export default function HowToOrder({ productName }: { productName: string }) {
+const FALLBACK_MINIMUM = [
+  "Overall size (W × H × D, mm)",
+  "Quantity",
+  "Material and finish preference",
+  "Your email address",
+];
+
+const FALLBACK_COMPLETE = [
+  "Drawing or artwork file (AI / PDF / STEP / DXF)",
+  "ID or OD, and wall thickness for boxes",
+  "Logo method and position",
+  "Pantone or colour reference",
+  "Packaging, destination and Incoterms",
+  "Target arrival date",
+];
+
+export type OrderStep = { title: string; detail: string };
+
+export default function HowToOrder({
+  productName,
+  steps,
+  minimum,
+  complete,
+}: {
+  productName: string;
+  steps?: OrderStep[];
+  minimum?: string[];
+  complete?: string[];
+}) {
+  const list = steps && steps.length > 0 ? steps : FALLBACK_STEPS;
+  const min = minimum && minimum.length > 0 ? minimum : FALLBACK_MINIMUM;
+  const full = complete && complete.length > 0 ? complete : FALLBACK_COMPLETE;
+
   return (
     <section className="mt-16" aria-labelledby="how-to-order-heading">
       <h2 id="how-to-order-heading" className="text-2xl font-bold text-[#0F2744] mb-2">
@@ -48,13 +85,13 @@ export default function HowToOrder({ productName }: { productName: string }) {
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {STEPS.map((s) => (
+        {list.map((s, i) => (
           <div
-            key={s.step}
+            key={s.title}
             className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
           >
             <span className="text-xs font-bold tracking-wider text-blue-600">
-              {s.step}
+              {String(i + 1).padStart(2, "0")}
             </span>
             <h3 className="mt-1.5 text-sm font-semibold text-[#0F2744]">
               {s.title}
@@ -76,10 +113,9 @@ export default function HowToOrder({ productName }: { productName: string }) {
               Minimum to get a quotation
             </p>
             <ul className="space-y-1 text-xs text-gray-600">
-              <li>• Overall size (W × H × D, mm)</li>
-              <li>• Quantity</li>
-              <li>• Material and finish preference</li>
-              <li>• Your email address</li>
+              {min.map((m) => (
+                <li key={m}>• {m}</li>
+              ))}
             </ul>
           </div>
           <div>
@@ -87,12 +123,9 @@ export default function HowToOrder({ productName }: { productName: string }) {
               For a precise, faster quote
             </p>
             <ul className="space-y-1 text-xs text-gray-600">
-              <li>• Drawing or artwork file (AI / PDF / STEP / DXF)</li>
-              <li>• ID or OD, and wall thickness for boxes</li>
-              <li>• Logo method and position</li>
-              <li>• Pantone or colour reference</li>
-              <li>• Packaging, destination and Incoterms</li>
-              <li>• Target arrival date</li>
+              {full.map((m) => (
+                <li key={m}>• {m}</li>
+              ))}
             </ul>
           </div>
         </div>

@@ -13,6 +13,8 @@ type Props = {
   productSlug: string;
   /** Per-product option overrides from the product record. */
   options?: Record<string, { value: string; label: string }[]>;
+  /** What this category needs before it can be quoted, shown above the fields. */
+  quoteHint?: string;
 };
 
 /**
@@ -23,7 +25,7 @@ type Props = {
  * structured summary — so nobody has to retype a specification, and the
  * enquiry email arrives with the full requirements attached.
  */
-export default function ProductInquiry({ productName, productSlug, options }: Props) {
+export default function ProductInquiry({ productName, productSlug, options, quoteHint }: Props) {
   const [specs, setSpecs] = useState<SpecValues>({});
 
   const handleContinue = useCallback((values: SpecValues) => {
@@ -49,7 +51,7 @@ export default function ProductInquiry({ productName, productSlug, options }: Pr
 
   return (
     <>
-      <SpecSelector options={options} onContinue={handleContinue} />
+      <SpecSelector options={options} onContinue={handleContinue} quoteHint={quoteHint} />
 
       <section
         id="product-inquiry"

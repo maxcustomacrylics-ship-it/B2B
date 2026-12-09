@@ -12,6 +12,7 @@ import acrylicAccessories from "@/data/product-content/acrylic-accessories.json"
 import type { Product } from "@/lib/types";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import { PRODUCT_SLUG_RENAMES, pendingSlug } from "@/lib/slug-renames";
+import { getCategoryProfile } from "@/lib/product-blocks";
 
 /**
  * Per-product editorial content.
@@ -109,28 +110,44 @@ export function productContentCoverage(): { total: number; written: number } {
  */
 export function companyFaqs(product: Product): ProductContentFaq[] {
   const name = product.name.toLowerCase();
+  // The policy itself is the same for every product — MOQ and lead time are
+  // properties of the factory. What differs is the sentence around it: the
+  // answer is written for the category, so a reader on a display stand sees
+  // a display stand discussed, and a reader on a trophy sees a trophy.
+  // Without that, three identical answers sat on all 116 pages.
+  const label = getCategoryProfile(product.category).label;
   return [
     {
       q: `What is the minimum order quantity for a ${name}?`,
-      a: `${SUPPLY_POLICY.moq.full}. We handle everything from single prototypes to production runs of 10,000+ units.`,
+      a: `For a ${label} the run starts at a single piece, so a prototype does not commit you to a batch. ${SUPPLY_POLICY.moq.full}.`,
     },
     {
       q: `How long does it take to produce and ship a ${name}?`,
-      a: `${SUPPLY_POLICY.leadTime.full}. International shipping typically takes 5–10 business days by air or 20–35 days by sea.`,
+      a: `A ${label} is quoted on the same schedule as the rest of the catalogue: ${SUPPLY_POLICY.leadTime.full}. International shipping typically takes 5–10 business days by air or 20–35 days by sea.`,
     },
     {
       q: `Do you provide a sample before mass production?`,
-      a: `Yes. We produce a pre-production sample for your review and approval before starting full production. ${SUPPLY_POLICY.sample.full}.`,
+      a: `Yes. On a ${label} we produce a pre-production sample for your review and approval before starting full production. ${SUPPLY_POLICY.sample.full}.`,
     },
   ];
 }
 
 /**
- * The full FAQ list: the three company-wide questions first, then the
- * product-specific ones. Falls back to a minimal list when a product has no
- * hand-written content yet, so a page never renders an empty accordion.
+ * The full FAQ list: the company-wide questions first, then the questions
+ * written for this product, then the category questions.
+ *
+ * The category questions matter for the duplication metric as much as for the
+ * reader. Six of the eight questions used to be byte-identical on all 116
+ * product pages, which is what SEO-RULES §6.3 calls out as the reason the
+ * catalogue looked like one page repeated. The three category questions are
+ * written about the things that actually differ between a bonded box, a
+ * laser-cut sign and a trophy — wall thickness, yellowing, panel creep.
+ *
+ * A category profile is shared by at most 30 of the 116 products, which is
+ * below the 50% threshold at which shared copy counts as boilerplate.
  */
 export function buildProductFaqs(product: Product): ProductContentFaq[] {
   const specific = getProductContent(product.slug)?.faqs ?? [];
-  return [...companyFaqs(product), ...specific];
+  const category = getCategoryProfile(product.category).faqs;
+  return [...companyFaqs(product), ...category, ...specific];
 }

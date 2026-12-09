@@ -1,0 +1,129 @@
+{
+  "whyTiles": [
+    {
+      "title": "Factory Direct",
+      "desc": "Your acrylic trays and shelves are cut, drilled and polished in our own Hefei workshop, with no trading company between the sheet and the finished part."
+    },
+    {
+      "title": "OEM & ODM",
+      "desc": "Every tray and shelf is cut to your length, depth and thickness, with turned-up edges, cut-outs and fixing holes positioned to your drawing."
+    },
+    {
+      "title": "Engineering Support",
+      "desc": "We check the span against the load and tell you when the section you asked for will deflect, before the sheet is cut."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Overall dimensions, hole positions and edge finish are checked on every acrylic tray and shelf before it is wrapped."
+    },
+    {
+      "title": "Fast Quotation",
+      "desc": "A quotation for acrylic trays and shelves comes back within 24 hours, with the thickness, the load case and the production lead time stated."
+    },
+    {
+      "title": "Worldwide Shipping",
+      "desc": "Acrylic trays and shelves ship tracked and insured to the US, UK, Canada, Australia and Europe, flat with foam between the panels."
+    },
+    {
+      "title": "Material Grade",
+      "desc": "Cast or extruded PMMA is chosen on span and load rather than on optics, because these parts are rarely seen through. Thickness runs 3–12 mm."
+    },
+    {
+      "title": "Export Packaging",
+      "desc": "Panels are separated with foam and corner-protected in the carton, because a 1200 mm shelf does not travel well on its own edge."
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Design Review",
+      "desc": "We read the length, depth and fixing points against the load, and flag anything that will deflect or that needs a support the drawing has not shown."
+    },
+    {
+      "title": "Material Selection",
+      "desc": "The section is chosen against the span, so a long shelf gets a thicker panel or a support rather than the thinnest sheet that could be cut."
+    },
+    {
+      "title": "Prototype",
+      "desc": "One shelf or tray is cut and load-tested where the span is long or the fixing detail is unusual, before the batch is produced."
+    },
+    {
+      "title": "Production",
+      "desc": "Flat panels go to the laser, turned-up edges and cut-outs go to the CNC router, and holes are drilled to your substrate and hardware."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Overall dimensions, hole spacing and edge finish are measured against the drawing before the part is wrapped."
+    },
+    {
+      "title": "Packaging",
+      "desc": "Faces are protected with film, panels are separated with foam, and the carton is sized to the part rather than to the pallet."
+    },
+    {
+      "title": "Shipping",
+      "desc": "Panels are stacked on the pallet and shrink-wrapped as one load, with tracking and insurance on every shipment."
+    }
+  ],
+  "complianceItems": [
+    {
+      "label": "Load and span",
+      "value": "Acrylic is not a structural material. A shelf is specified against its span and its load, and over roughly 600 mm a 5 mm panel visibly deflects under a modest load while a 10 mm panel does not, so we would rather quote a thicker panel or a support than a panel that will bow."
+    },
+    {
+      "label": "Fixing substrate",
+      "value": "A wall shelf fixed to plasterboard needs anchors and a hole pattern matched to them. We drill to your substrate and hardware rather than shipping a sheet with a printed drill template, because a template is only as accurate as the person holding the drill."
+    },
+    {
+      "label": "Trays that hold food",
+      "value": "A tray that holds food for service is specified as food-contact grade. Standard PMMA is not food-contact certified, and a coloured or frosted sheet is not automatically a food-contact sheet."
+    },
+    {
+      "label": "Cleaning and solvents",
+      "value": "PMMA is attacked by aromatic solvents and some alcohol-based cleaners, and it scratches more easily than glass. A frosted or matte finish hides the scratches that clear polished sheet shows, which is worth deciding before the order rather than after."
+    }
+  ],
+  "orderSteps": [
+    {
+      "title": "Give the dimensions",
+      "detail": "Send the length, depth and thickness, plus any cut-out, turned-up edge, cable slot or logo cut-out the tray or shelf needs."
+    },
+    {
+      "title": "State the load case",
+      "detail": "Tell us what the shelf carries and what it is fixed to. A tray sitting on a counter and a shelf bolted into masonry are specified differently, and the thickness follows from the span and the load."
+    },
+    {
+      "title": "Lock the specification",
+      "detail": "We come back with a quotation naming the grade, the thickness, the edge finish, the hole positions and the lead time, usually within 24 hours."
+    },
+    {
+      "title": "Approve and cut",
+      "detail": "Pay the deposit and we cut and test a first piece where the span or the fixing detail is unusual, then run the batch once you have approved it."
+    }
+  ],
+  "orderMinimum": [
+    "Length, depth and thickness (mm)",
+    "Load the shelf or tray has to carry",
+    "Fixing points and the substrate",
+    "Email address for the drawing"
+  ],
+  "orderComplete": [
+    "Drawing or dimensioned sketch (AI / PDF / DXF / STEP)",
+    "Span to be supported and the load in use",
+    "Wall substrate and the anchors or screws used",
+    "Edge profile, cut-outs and drain or cable slots",
+    "Colour or Pantone reference for the sheet",
+    "Delivery address, panel count and Incoterms"
+  ],
+  "specFallbacks": {
+    "Material Grade": "Cast or extruded PMMA chosen against span and load, 3–12 mm",
+    "Manufacturing Process": "Laser cutting, CNC routing, flame polishing, UV printing",
+    "Dimensional Tolerance": "Laser ±0.1 mm · CNC routing ±0.2 mm on machined features",
+    "Thickness Tolerance": "Cast: ±0.70 mm at 3 mm (ISO 7823-1) · Extruded: ±0.15 mm at 3 mm (ISO 7823-2)",
+    "Size Range": "Cut to your length, depth and thickness, including custom cut-outs",
+    "Surface Finish": "Clear, frosted, tinted, coloured or matte",
+    "Edge Treatment": "Flame polished as standard · diamond polished on a tray that is handled every day",
+    "Color Options": "Clear, frosted, tinted, coloured or Pantone matched sheet, including mirror",
+    "Logo & Branding": "UV digital printing, laser engraving, silk-screen or a logo cut through the panel",
+    "Structure & Assembly": "Flat trays, turned-up edges, stepped risers, wall shelves, drilled fixings and shelf brackets",
+    "Application Suitability": "Retail shelving, countertop risers, jewellery and cosmetic trays, food and service trays, magazine and storage displays"
+  }
+}

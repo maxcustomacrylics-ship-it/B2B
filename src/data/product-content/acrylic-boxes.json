@@ -27,6 +27,36 @@
       { "q": "Do you supply the screen mesh panels?", "a": "We can quote them as part of the build, cut and framed in the same acrylic so the vent looks part of the box. Tell us the mesh opening size for the species and we will confirm what will keep hatchlings contained." }
     ]
   },
+  "acrylic-magnetic-gift-box": {
+    "intro": "A magnetic gift box is a lidded acrylic box whose lid is held closed by magnets rather than by a friction fit or a hinge. The magnets are small disc or bar magnets set into the wall so they sit flush and cannot be seen from outside, which is what makes the closure read as a clean line rather than a catch.\n\nThe closure decides the wall thickness. A hidden magnet has to sit inside the panel, so a 3 mm wall can only take a thin magnet and a 5 mm or 6 mm wall takes a stronger one with room for the pocket. Where the box is too thin to house a magnet, we bond it to the inside face instead — visible when the box is open, invisible when it is closed.\n\nThe rest is an ordinary bonded box: a base, four walls, a lid with a rebate, and a polished edge on the faces that are seen. Tell us the internal size, what goes inside, and whether the box has to survive a courier, and we will propose the panel layout and the magnet position from that.",
+    "customization": [
+      { "title": "Magnet position", "desc": "Two magnets in the front wall for a lift-off lid, or four where the lid has to stay shut on its side in a carton." },
+      { "title": "Wall thickness", "desc": "3 mm for a light box, 5–8 mm where the magnet has to be housed inside the panel." },
+      { "title": "Lid style", "desc": "Lift-off lid with a rebate, or a hinged lid where the magnets hold it shut." },
+      { "title": "Interior", "desc": "Internal size planned from the item outward, with a fitted foam or felt insert to hold the contents still." },
+      { "title": "Branding", "desc": "UV-printed logo, laser engraving, or a printed card inset under the lid." },
+      { "title": "Color and finish", "desc": "Clear, frosted, tinted or matte, with diamond-polished edges on the faces that are seen." }
+    ],
+    "limits": [
+      { "title": "A magnet is not a lock", "detail": "The magnets hold a lid closed in normal handling. They are not a lock and not a hinge, a heavy lid on a thin wall will work them loose over time, and a box that is dropped will open if the lid is not supported." },
+      { "title": "Not a shipping carton", "detail": "An acrylic box belongs inside a carton or a gift bag. It is not rated for parcel conveyor drops, stacking under other parcels, or compression from heavy goods on top." },
+      { "title": "What the magnets sit next to", "detail": "Magnets are harmless for most contents, but keep them away from magnetic-stripe cards, mechanical watches and some medical devices. Tell us what goes inside and we will say whether the closure is suitable." }
+    ],
+    "applications": [
+      "Luxury retail packaging for jewelry, watches and cosmetics",
+      "Corporate gift sets and client presentation boxes",
+      "Product launch and influencer mailing kits",
+      "Wedding favors and keepsake boxes",
+      "Collector and memorabilia cases with a lift-off lid"
+    ],
+    "faqs": [
+      { "q": "How strong is the magnetic closure?", "a": "Strong enough to hold the lid closed in normal handling, not strong enough to be a lock. The pull depends on the magnet size, which depends on the wall thickness available to house it. Tell us how the box will be handled — carried by hand, shipped in a carton, or stacked on a shelf — and we size the magnets for that." },
+      { "q": "Can the magnets be hidden?", "a": "Yes, when the wall is thick enough to take a pocket. We machine a recess in the inside face of the wall and set the magnet flush, so nothing shows from outside. On a 3 mm wall we bond the magnet to the inside face instead, where it is visible only when the box is open." },
+      { "q": "Will the magnets scratch the acrylic?", "a": "A magnet set into a pocket does not touch the opposite panel; it pulls against a second magnet or a steel disc in the lid. Where a magnet is bonded to the surface we leave a thin gap so the two faces do not rub against each other every time the box is opened." },
+      { "q": "Can you supply the box without magnets?", "a": "Yes. We can machine the pockets and ship the box without the magnets so you can fit your own or source them locally. The magnets are a bought-in component rather than something we manufacture, and we say so on the quotation." },
+      { "q": "Does a magnetic box cost more than a friction-lid box?", "a": "A little. The magnets are a separate component, the pockets are an extra machining operation, and assembly takes longer. On a run of a few hundred the difference is small; on a one-off prototype it is mostly the setup." }
+    ]
+  },
   "acrylic-gift-boxes": {
     "intro": "A gift box has to open well and survive the trip from your packing bench to somebody's hands. That is the whole engineering problem behind acrylic gift boxes, and it is why they get ordered by companies sending a physical object rather than an e-card.\n\nThe structure splits into two families. A lidded box is a five-panel part: four walls, a base, and a lid that drops into a rebate. A clamshell or hinged box is stiffer and costs more because the hinge is a separate machined part. Both work best in cast acrylic, which takes a polished edge instead of looking milled.\n\nThe decisions a buyer makes are the internal size, whether the lid is friction-fit or a separate piece tied with ribbon, and whether the box ships flat or assembled. Send us a photo of the packaging you use now and the dimensions of the item, and we will propose a panel layout from that.",
     "customization": [

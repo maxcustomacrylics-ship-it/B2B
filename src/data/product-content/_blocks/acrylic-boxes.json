@@ -1,0 +1,129 @@
+{
+  "whyTiles": [
+    {
+      "title": "Factory Direct",
+      "desc": "Your acrylic boxes are cut, polished and bonded in our own Hefei workshop, so the joint between the panels is made on the same floor as the panels themselves."
+    },
+    {
+      "title": "OEM & ODM",
+      "desc": "Bespoke boxes are built to your internal dimensions, in the lid style, the insert and the grade you specify."
+    },
+    {
+      "title": "Engineering Support",
+      "desc": "We check the wall thickness against the panel size and tell you whether your drawing falls above or below the threshold where a bonded flat panel starts to bow."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Lid fit, squareness of the bonded corners and the polish on every edge are checked on each box before it is wrapped."
+    },
+    {
+      "title": "Fast Quotation",
+      "desc": "A quotation for your acrylic boxes comes back within 24 hours, with the panel layout, the grade and the lead time stated."
+    },
+    {
+      "title": "Worldwide Shipping",
+      "desc": "Acrylic boxes ship tracked and insured to the US, UK, Canada, Australia and Europe, flat-packed or already assembled as you ask."
+    },
+    {
+      "title": "Material Grade",
+      "desc": "Panels are cast or extruded PMMA at 2–10 mm, with cast chosen where the box is seen through and extruded for packaging runs."
+    },
+    {
+      "title": "Export Packaging",
+      "desc": "Each box is sleeved and separated with foam so a polished lid does not mark the base it lands on."
+    }
+  ],
+  "processSteps": [
+    {
+      "title": "Design Review",
+      "desc": "We plan the panel layout from the inside out, so the wall thickness and the way the box opens are settled before the sheet is cut."
+    },
+    {
+      "title": "Material Selection",
+      "desc": "Cell-cast where the panel is seen through, extruded for packaging runs, with the thickness set by the size of the panel rather than the wall alone."
+    },
+    {
+      "title": "Prototype",
+      "desc": "One box is built and sent first where the joint, the hinge or the lid detail is unusual, before the batch is bonded."
+    },
+    {
+      "title": "Production",
+      "desc": "Panels are laser cut and polished, then solvent bonded with a flood joint or a V-groove, depending on the load that runs through the joint."
+    },
+    {
+      "title": "Quality Inspection",
+      "desc": "Squareness, lid fit and the appearance of the bond line are checked against the drawing before the box is sleeved."
+    },
+    {
+      "title": "Packaging",
+      "desc": "Boxes are wrapped in paper sleeves, separated with foam and boxed flat or assembled according to the order."
+    },
+    {
+      "title": "Shipping",
+      "desc": "Cartons are palletised for the container, with a packing list and a barcode on every box, tracked and insured to the destination."
+    }
+  ],
+  "complianceItems": [
+    {
+      "label": "Bonded joint life",
+      "value": "A solvent bond is a joint, and a joint has a service life. We flood-bond large panels and cut a V-groove where the joint carries load, and we say which side of that decision your drawing falls on before we cut it."
+    },
+    {
+      "label": "Wall thickness and flatness",
+      "value": "Above about 8 mm a solvent-bonded flat panel can bow as the joint cures, and below 3 mm the walls flex. Both limits are set by the panel size, not by the box style, so we sometimes machine a thicker base and bond thinner walls instead."
+    },
+    {
+      "label": "Food-contact grade",
+      "value": "Standard PMMA is not food-contact certified. A gift box or candy box that holds food for consumption is quoted as food-contact grade, and we will not assume it from the colour of the sheet."
+    },
+    {
+      "label": "Courier handling",
+      "value": "An acrylic box is presentation packaging, not a shipping carton. It is not rated for conveyor drops or for the weight of other parcels stacked on it, and a corner can crack in transit, which is why we thicken the base corners and sleeve every unit."
+    }
+  ],
+  "orderSteps": [
+    {
+      "title": "Describe the box",
+      "detail": "Send the internal dimensions the product has to fit and the external size you want. A drawing is better, but those two sets of numbers are enough to start a quotation."
+    },
+    {
+      "title": "Choose the structure",
+      "detail": "Tell us whether the lid drops into a machined rebate, sits as a friction fit or hinges open, and whether you need an insert cut to the product footprint."
+    },
+    {
+      "title": "Confirm the specification",
+      "detail": "We come back with a quotation naming the grade, the wall thickness, the joint type, the edge finish and the lead time, usually within 24 hours."
+    },
+    {
+      "title": "Approve and build",
+      "detail": "Pay the deposit and we make a first box where the joint or the lid detail is unusual, then run the batch once you have approved it."
+    }
+  ],
+  "orderMinimum": [
+    "Internal dimensions (L × W × H, mm) the product must fit",
+    "External dimensions of the box",
+    "Lid style: rebate, friction fit or hinged",
+    "Email address for the drawing review"
+  ],
+  "orderComplete": [
+    "Drawing or artwork file (AI / PDF / DXF / STEP)",
+    "Product dimensions and weight for the insert",
+    "Insert material: foam, felt or folded card",
+    "Logo or sleeve artwork and its position on the box",
+    "Colour or Pantone reference for the panels",
+    "Delivery address, packaging and Incoterms"
+  ],
+  "specFallbacks": {
+    "Material Grade": "Cast or extruded PMMA at 2–10 mm, cast chosen where the panel is seen through",
+    "Manufacturing Process": "Laser cutting, flame and diamond polishing, solvent bonding, assembly",
+    "Dimensional Tolerance": "Laser ±0.1 mm · CNC routing ±0.2 mm on machined features",
+    "Thickness Tolerance": "Cast: ±0.70 mm at 3 mm (ISO 7823-1) · Extruded: ±0.15 mm at 3 mm (ISO 7823-2)",
+    "Size Range": "Sized to your internal dimensions and the panel layout we plan",
+    "Surface Finish": "Clear, frosted, tinted, coloured, mirrored or matte, on the outside panels",
+    "Edge Treatment": "Diamond polished on presentation cases · flame polished on packaging where the edge is handled",
+    "Color Options": "Clear, frosted, tinted, coloured, mirrored or Pantone matched sheet",
+    "Logo & Branding": "UV printing, laser engraving, silk-screen, or a printed sleeve applied to the box",
+    "Structure & Assembly": "Rebate lids, friction-fit lids, hinged cases, four-panel trays and inserts cut to the product footprint",
+    "Application Suitability": "Presentation cases, gift packaging, storage trays, donation and raffle boxes"
+  }
+}
