@@ -2603,11 +2603,42 @@ psql / vercel CLI / SQL 路由 / 可用 RPC）。
 - 本地首页 Insights 两篇博客与改动前一致（PASS）
 - `/en` `/en/blog` 新文章详情页 `/en/about` `/en/products` `/sitemap.xml` 全 200
 
+### SQL 已执行并验证（2026-12-09）
+
+用户在 Supabase SQL Editor 跑完 `batch2-db-migration.sql`，阶段 5.4 输出
+`blog 18/18、products 116/116`（备份与源表行数一致，无丢行无多行）。
+
+改名前实测 `/api/admin/blogs/{新slug}` 7 个全部 404；跑完约 5 分钟后复测：
+
+| 检查 | 结果 |
+|---|---|
+| 7 个新 slug `GET /api/admin/blogs/{新slug}` | **7/7 → 200** |
+| 7 个旧 slug 同上 | **7/7 → 404** |
+| 前台旧 slug | 301 → 新 slug |
+| 前台新 slug | 200 |
+| sitemap | 18 篇博客全部在列（含新文章与 2 篇曾被 `isUsableSlug` 过滤的） |
+
+改名前那 5 分钟的 404 是应用层缓存：`saveBlogPosts()` 里的
+`revalidateTag(TAGS.blog)` 只在应用内写入时触发，直接改库不会触发，
+要等 `REVALIDATE_SECONDS = 300` 到期。
+
+### sitemap 陈旧缓存（排查记录，非代码 bug）
+
+排查改名期间发现线上 sitemap 只有 5/18 篇博客、35/116 个产品，误判为
+「sitemap 严重不全」。约 10 分钟后重新抓取为 **175 个 URL、18 篇博客、
+125 个产品 slug，缺失 0**，连续 3 次抓取稳定 —— 之前那份是陈旧缓存
+（`X-Vercel-Cache: HIT`，且 `getBlogPosts({strict:true})` 与页面用的是
+两条独立的 `unstable_cache` 条目）。
+
+**结论：sitemap 生成逻辑没有 bug。** 但暴露一个运维事实：新文章发布后
+sitemap 可能滞后一段时间才反映出来（边缘缓存 + 5 分钟数据缓存）。
+发布后如需立即收录，需重新提交 sitemap。
+
 ### 待办
 
-- ⏳ 用户在 Supabase SQL Editor 跑 `SEO-Management/batch2-db-migration.sql`（修 bug 3）
-- ⏳ 跑完 SQL 后复测：`/api/admin/blogs/{新slug}` 由 404 转 200
-- ⏳ 未部署（推 master 会触发 Vercel 生产部署，需用户明确指示）
+- ⏳ 未部署（`bc5077f`：列表排序 + 内联编辑器图片修复）。推 master 会触发
+  Vercel 生产部署，需用户明确指示
+- ⏳ Search Console 重新提交 sitemap（新文章已进 sitemap）
 
 ---
 
@@ -2757,10 +2788,11 @@ export const revalidate = 0;
    `±0.2 mm (laser) · ±0.1 mm (CNC)`，与 `/en/manufacturing` 的权威表**相反**
    （CO2 激光 ±0.1 mm；CNC 铣削 ±0.2 mm）。已改为
    `Laser ±0.1 mm · CNC routing ±0.2 mm on machined features`。
-   ⚠️ **仍有同样问题、但不在本次范围内**（改服务页正文需用户另行确认）：
-   `src/app/[locale]/services/cnc-machining/page.tsx:47`（"Standard tolerance is ±0.1mm for most features"）
-   与 `src/data/service-pages.ts:47`（CNC 的 `Tolerance: ±0.1mm`）。
-   12-08 发出的 8 封跟进邮件引用的是「激光 ±0.1 / CNC ±0.2」，与产品页现在一致。
+   ⚠️ **同样问题在服务页也有两处**（改服务页正文需用户确认）：用户已确认，
+   改为 `±0.2 mm on machined features` ——
+   `src/app/[locale]/services/cnc-machining/page.tsx` 的 FAQ（"Standard tolerance is ±0.1mm for most features"）
+   与 `src/data/service-pages.ts` 的 CNC 规格表（`Tolerance: ±0.1mm`，渲染在 `/en/services`）。
+   12-08 发出的 8 封跟进邮件引用的是「激光 ±0.1 / CNC ±0.2」，与全站现在一致。
 2. **`acrylic-magnetic-gift-box` 是 116 个产品里唯一没有手写内容的一个**
    （115 条 `product-content` 对 116 个产品），整页回落到通用模板，是全站重复度最高的页面（39%）。
    已补一条完整内容（3 段正文 / 6 项定制 / 3 条限制 / 5 个应用 / 5 条 FAQ）。
@@ -2785,5 +2817,5 @@ export const revalidate = 0;
 
 ### 待办
 
-- ⏳ **未部署**：改动已提交但**未推送**（推 master 会触发 Vercel 生产部署，需用户明确指示）
-- ⏳ CNC 服务页两处公差表述（见上）—— 需用户确认后再改
+- ✅ **已部署**：用户确认后 `git push origin master`（`b28767f` + CNC 公差修正），Vercel 自动部署
+- ✅ CNC 服务页两处公差表述已改为 ±0.2 mm（见上）
