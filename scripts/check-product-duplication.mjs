@@ -161,9 +161,12 @@ for (const p of pages) {
   boiler.set(p.url, p.shingles.size ? n / p.shingles.size : 0);
 }
 const shares = [...boiler.values()].sort((a, b) => a - b);
-console.log("\nBoilerplate share (shingles also on >%d%% of pages) — min %.0f%% / median %.0f%% / max %.0f%%",
-  Math.round(BOILERPLATE_RATIO * 100),
-  shares[0] * 100, shares[Math.floor(shares.length / 2)] * 100, shares[shares.length - 1] * 100);
+// Node's console.log has no `%.0f` — the precision form is left in the output
+// literally — so the percentages are formatted here instead.
+const pct = (s) => `${(s * 100).toFixed(1)}%`;
+console.log(
+  `\nBoilerplate share (shingles also on >${Math.round(BOILERPLATE_RATIO * 100)}% of pages) — min ${pct(shares[0])} / median ${pct(shares[Math.floor(shares.length / 2)])} / max ${pct(shares[shares.length - 1])}`,
+);
 
 console.log("\nLeast unique pages:");
 for (const [url, s] of [...boiler.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12)) {

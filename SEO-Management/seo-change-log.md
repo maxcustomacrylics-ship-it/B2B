@@ -2744,6 +2744,9 @@ export const revalidate = 0;
 | 最高 | 80.7% | **29.86%** |
 | ≥30% 的页面 | 116 / 116 | **0 / 116** |
 
+**线上实测（部署后，`4124fe9..e1eb274`）**：min **25.0%** / median **27.2%** / max **29.9%**，
+与本地 build 逐位一致；抽查 3 页：11 条 FAQ 与 `FAQPage` schema 一致、JSON-LD 全部可解析。
+
 ### 关键认识：阈值决定改法
 
 先量了「每页有多少共享 shingle、分别在哪个区块」（新增 `scripts/analyze-product-sections.mjs`，
