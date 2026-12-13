@@ -23,7 +23,9 @@ const clean = (s: unknown): string => (typeof s === "string" ? s.trim() : "");
 const lowerFirst = (s: string): string => {
   const t = s.trim();
   if (!t) return t;
-  if (/^[A-Z]{2,}/.test(t)) return t; // keep acronyms (LED, PMMA, OEM, USA)
+  const first = t.split(/[\s,]/)[0];
+  // Keep acronyms / codes intact: LED, PMMA, OEM, USA, B2B, ISO...
+  if (/^[A-Z]/.test(first) && (/[0-9]/.test(first) || /^[A-Z]{2,}/.test(first))) return t;
   return t.charAt(0).toLowerCase() + t.slice(1);
 };
 
