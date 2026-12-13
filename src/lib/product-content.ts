@@ -13,6 +13,7 @@ import type { Product } from "@/lib/types";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import { PRODUCT_SLUG_RENAMES, pendingSlug } from "@/lib/slug-renames";
 import { getCategoryProfile } from "@/lib/product-blocks";
+import { buildFieldFaqs } from "@/lib/product-seo-content";
 
 /**
  * Per-product editorial content.
@@ -149,5 +150,8 @@ export function companyFaqs(product: Product): ProductContentFaq[] {
 export function buildProductFaqs(product: Product): ProductContentFaq[] {
   const specific = getProductContent(product.slug)?.faqs ?? [];
   const category = getCategoryProfile(product.category).faqs;
-  return [...companyFaqs(product), ...category, ...specific];
+  // Long-tail keyword fields become real FAQ entries (also emitted into the
+  // FAQPage JSON-LD by ProductFAQ). Appended, so hand-written FAQs stay first.
+  const fromFields = buildFieldFaqs(product);
+  return [...companyFaqs(product), ...category, ...specific, ...fromFields];
 }

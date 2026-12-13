@@ -1,5 +1,6 @@
 import type { Product } from "@/lib/types";
 import { getProductContent } from "@/lib/product-content";
+import { buildFieldIntro } from "@/lib/product-seo-content";
 
 const CATEGORY_LABELS: Record<string, string> = {
   "acrylic-displays": "Acrylic Displays",
@@ -21,6 +22,9 @@ export default function ProductSEOIntro({ product }: { product: Product }) {
   // the old hard-coded paragraph is the last resort. See src/lib/product-content.ts.
   const contentIntro = getProductContent(product.slug)?.intro?.trim();
   const longDesc = contentIntro || product.longDescription?.trim();
+  // SEO keyword fields rendered as visible copy. Appended after the hand-written
+  // intro so existing editorial content is never replaced.
+  const fieldParas = buildFieldIntro(product);
 
   return (
     <section className="mt-16 max-w-3xl" aria-labelledby="seo-intro">
@@ -56,6 +60,14 @@ export default function ProductSEOIntro({ product }: { product: Product }) {
           <p style={{textIndent:"2em"}}>
             <strong>Category:</strong> {catLabel}. Contact us for a free quote within 24 hours.
           </p>
+        </div>
+      )}
+
+      {fieldParas.length > 0 && (
+        <div className="prose prose-gray max-w-none text-gray-600 leading-relaxed space-y-3 mt-4" style={{textAlign:"justify"}}>
+          {fieldParas.map((para, i) => (
+            <p key={i} style={{textIndent:"2em"}}>{para}</p>
+          ))}
         </div>
       )}
     </section>
