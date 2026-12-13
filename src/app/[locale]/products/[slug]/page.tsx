@@ -207,20 +207,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const p = await getProductBySlug(slug);
   if (!p) return {};
+  // Manual SEO overrides take priority; empty values fall back to the legacy
+  // fields so the existing 116 products render exactly as before.
+  const metaTitle = p.seoTitle || p.name;
+  const metaDesc = p.metaDescription || p.description;
   const image = p.images.length > 0 ? getImgUrl(p.images[0]) : undefined;
   return {
-    title: p.name,
-    description: p.description,
+    title: metaTitle,
+    description: metaDesc,
     openGraph: buildOpenGraph({
-      title: `${p.name} | Max Custom Acrylics`,
-      description: p.description,
+      title: `${metaTitle} | Max Custom Acrylics`,
+      description: metaDesc,
       path: `/en/products/${slug}`,
       images: image ? [image] : undefined,
     }),
     twitter: {
       card: "summary_large_image",
-      title: `${p.name} | Max Custom Acrylics`,
-      description: p.description,
+      title: `${metaTitle} | Max Custom Acrylics`,
+      description: metaDesc,
       ...(image ? { images: [image] } : {}),
     },
   };
@@ -411,7 +415,11 @@ export default async function ProductPage({ params }: Props) {
   const productSchema = generateProductSchema(
     product,
     galleryImages.length > 0 ? getImgUrl(galleryImages[0]) : undefined,
-    categoryTitle
+    categoryTitle,
+    {
+      name: product.h1 || product.seoTitle || product.name,
+      description: product.metaDescription || product.description,
+    }
   );
 
   const settings = await getSettings();
@@ -465,7 +473,7 @@ export default async function ProductPage({ params }: Props) {
             { label: product.name },
           ]}
         />
-        <h1 className="mt-4 text-3xl font-bold text-[#0F2744] sm:text-4xl">{product.name}</h1>
+        <h1 className="mt-4 text-3xl font-bold text-[#0F2744] sm:text-4xl">{product.h1 || product.name}</h1>
         <p className="mt-2 text-sm text-gray-500 max-w-2xl">{product.description}</p>
 
         {/* ═══════ EXISTING GALLERY + SPECS — UNCHANGED ═══════ */}
@@ -473,11 +481,15 @@ export default async function ProductPage({ params }: Props) {
           {/* Left: Scrollable Gallery */}
           <div>
             <ProductGallery images={
-              galleryImages.filter(i => getImgUrl(i)).map(img => ({
-                src: getImgUrl(img),
-                alt: getImgAlt(img, `${product.name}`),
-                title: typeof img === "object" && "title" in img ? (img as ProductImage).title : "",
-              }))
+              galleryImages.filter(i => getImgUrl(i)).map(img => {
+                const src = getImgUrl(img);
+                const override = product.imageAltOverride?.[src];
+                return {
+                  src,
+                  alt: override || getImgAlt(img, `${product.name}`),
+                  title: typeof img === "object" && "title" in img ? (img as ProductImage).title : "",
+                };
+              })
             } />
             {/* Verifiable facts rather than unverifiable trust words. */}
             <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-gray-600">

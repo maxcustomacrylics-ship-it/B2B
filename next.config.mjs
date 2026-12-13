@@ -60,6 +60,12 @@ const nextConfig = {
       { source: "/quote", destination: "/en/quote", statusCode: 301 },
       { source: "/products/precision-instruments", destination: "/products", statusCode: 301 },
       { source: "/en/products/precision-instruments", destination: "/en/products", statusCode: 301 },
+      // Duplicate cake product removed: the newer slug (id 289, 2026-11-30)
+      // is canonical; the older one is 301'd so any existing link keeps working.
+      // Deploy this together with the DELETE in
+      // SEO-Management/remove-duplicate-cake-product.sql.
+      { source: "/products/acrylic-cake-display-stand", destination: "/products/cake-acrylic-display-stand", statusCode: 301 },
+      { source: "/en/products/acrylic-cake-display-stand", destination: "/en/products/cake-acrylic-display-stand", statusCode: 301 },
     ];
   },
 };

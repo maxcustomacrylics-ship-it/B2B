@@ -1,0 +1,44 @@
+-- ============================================================
+-- Rollback: remove the SEO columns added by
+-- product-seo-fields-migration.sql
+-- Date: 2026-12-13
+-- Status: generated for review — NOT executed
+-- ============================================================
+--
+-- WARNING: destructive. Running this drops the SEO data stored in these
+-- columns. Only run if you need to undo the migration AND no SEO values
+-- you want to keep have been entered yet.
+--
+-- Recommended order:
+--   1. Revert the code changes first (or deploy the previous version),
+--      otherwise the app will try to write columns that no longer exist
+--      and admin saves will fail loudly.
+--   2. Restore from products_backup_pre_seo_20261213 if you also need to
+--      restore the exact pre-migration state.
+--   3. Then run the DROP COLUMN statements below.
+-- ============================================================
+
+-- STEP 1: confirm the backup exists before dropping anything
+SELECT count(*) AS backup_rows FROM products_backup_pre_seo_20261213;
+
+-- STEP 2: drop the SEO columns (uncomment to execute)
+-- ALTER TABLE products
+--   DROP COLUMN IF EXISTS primary_keyword,
+--   DROP COLUMN IF EXISTS secondary_keywords,
+--   DROP COLUMN IF EXISTS long_tail_keywords,
+--   DROP COLUMN IF EXISTS search_intent,
+--   DROP COLUMN IF EXISTS target_customer,
+--   DROP COLUMN IF EXISTS main_application,
+--   DROP COLUMN IF EXISTS keyword_notes,
+--   DROP COLUMN IF EXISTS seo_title,
+--   DROP COLUMN IF EXISTS meta_description,
+--   DROP COLUMN IF EXISTS h1,
+--   DROP COLUMN IF EXISTS image_alt_override;
+
+-- STEP 3: optional full restore from backup (destructive overwrites current values)
+-- UPDATE products p SET
+--   name = b.name,
+--   description = b.description,
+--   long_description = b.long_description
+-- FROM products_backup_pre_seo_20261213 b
+-- WHERE p.slug = b.slug;

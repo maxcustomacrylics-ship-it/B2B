@@ -260,7 +260,7 @@ export default async function AssemblyPage() {
       <ProcessProducts
         heading="Bonded and assembled products"
         intro="Bonding turns flat cut parts into a finished box or display — solvent-welded seams, a polished external edge and a clean internal corner."
-        slugs={["acrylic-magnetic-gift-box", "acrylic-cake-display-stand", "counter-display", "acrylic-business-card-holder", "acrylic-cigar-boxes", "acrylic-watch-boxes"]}
+        slugs={["acrylic-magnetic-gift-box", "cake-acrylic-display-stand", "counter-display", "acrylic-business-card-holder", "acrylic-cigar-boxes", "acrylic-watch-boxes"]}
         products={products}
       />
 

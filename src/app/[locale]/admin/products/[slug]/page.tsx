@@ -7,6 +7,10 @@ import ConfirmDialog from "@/components/admin/ConfirmDialog";
 import FormField from "@/components/admin/FormField";
 import SettingsImageField from "@/components/admin/SettingsImageField";
 import ProductSpecOptionsEditor from "@/components/admin/ProductSpecOptionsEditor";
+import KeywordManager from "@/components/admin/product-seo/KeywordManager";
+import SeoMetadataEditor from "@/components/admin/product-seo/SeoMetadataEditor";
+import SeoChecker from "@/components/admin/product-seo/SeoChecker";
+import { EMPTY_SEO_STATE, seoFromProduct, type SeoFormState } from "@/components/admin/product-seo/types";
 import { Save, X, Trash2 } from "lucide-react";
 import type { Product, ProductCategory } from "@/lib/types";
 
@@ -31,6 +35,8 @@ export default function AdminEditProductPage() {
   const [saving, setSaving] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
 
+  const [otherPrimaryKeywords, setOtherPrimaryKeywords] = useState<string[]>([]);
+
   const [form, setForm] = useState({
     name: "",
     category: "acrylic-displays",
@@ -39,6 +45,11 @@ export default function AdminEditProductPage() {
     images: [] as (string | { src: string; alt: string; title?: string; type: string })[],
     specs: [] as { label: string; value: string }[],
     featured: false,
+    ...EMPTY_SEO_STATE,
+  } as typeof EMPTY_SEO_STATE & {
+    name: string; category: string; description: string; longDescription: string;
+    images: (string | { src: string; alt: string; title?: string; type: string })[];
+    specs: { label: string; value: string }[]; featured: boolean;
   });
 
   useEffect(() => {
@@ -62,7 +73,20 @@ export default function AdminEditProductPage() {
         images: data.images || [],
         specs: data.specs || [{ label: "Material", value: "" }, { label: "Thickness", value: "" }, { label: "Finish", value: "" }, { label: "MOQ", value: "" }, { label: "Lead Time", value: "" }],
         featured: data.featured || false,
+        ...seoFromProduct(data as unknown as Record<string, unknown>),
       });
+      // Load other products' primary keywords for conflict checking.
+      try {
+        const listRes = await fetch("/api/admin/products");
+        const list: Product[] = await listRes.json();
+        setOtherPrimaryKeywords(
+          Array.isArray(list)
+            ? list.filter((p) => p.slug !== slug && p.primaryKeyword).map((p) => p.primaryKeyword as string)
+            : [],
+        );
+      } catch {
+        setOtherPrimaryKeywords([]);
+      }
     } catch {
       showToast("Failed to load product", "error");
       router.push("/admin/products");
@@ -73,6 +97,20 @@ export default function AdminEditProductPage() {
 
   function updateField(field: string, value: string | boolean | any[]) {
     setForm((prev) => ({ ...prev, [field]: value }));
+  }
+
+  function setSeo(next: Partial<SeoFormState>) {
+    setForm((prev) => ({ ...prev, ...next }));
+  }
+
+  function seo(): SeoFormState {
+    return seoFromProduct(form as unknown as Record<string, unknown>);
+  }
+
+  function currentAltMap(): { src: string; alt?: string }[] {
+    return (form.images || [])
+      .map((img) => (typeof img === "string" ? { src: img } : { src: (img as any).src || "", alt: (img as any).alt || "" }))
+      .filter((i) => i.src);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -262,6 +300,38 @@ export default function AdminEditProductPage() {
               <span className="text-sm text-gray-700">Mark this product as featured</span>
             </label>
           </FormField>
+        </div>
+
+        {/* ── SEO Keywords ── */}
+        <div className="mt-6 rounded-xl bg-white shadow-sm border border-gray-200 p-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-1">SEO keywords</h2>
+          <p className="text-xs text-gray-500 mb-6">Targeting brief — stored separately, never spliced into the product body</p>
+          <KeywordManager value={seo()} onChange={setSeo} />
+        </div>
+
+        {/* ── SEO Metadata ── */}
+        <div className="mt-6 rounded-xl bg-white shadow-sm border border-gray-200 p-6">
+          <h2 className="text-lg font-semibold text-gray-900 mb-1">SEO metadata</h2>
+          <p className="text-xs text-gray-500 mb-6">Manual overrides — leave empty to keep automatic values</p>
+          <SeoMetadataEditor
+            value={seo()}
+            onChange={setSeo}
+            fallbackTitle={`${form.name} | Max Custom Acrylics`}
+            fallbackDescription={form.description}
+            fallbackH1={form.name}
+          />
+          <div className="border-t border-gray-200 mt-6 pt-6">
+            <h3 className="text-sm font-medium text-gray-700 mb-3">SEO live check</h3>
+            <SeoChecker
+              seo={seo()}
+              name={form.name}
+              description={form.description}
+              longDescription={form.longDescription}
+              slug={slug}
+              otherPrimaryKeywords={otherPrimaryKeywords}
+              images={currentAltMap()}
+            />
+          </div>
         </div>
 
         <div className="mt-6 flex items-center gap-3">

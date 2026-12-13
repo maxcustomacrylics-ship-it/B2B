@@ -366,6 +366,12 @@ const TABLE_COLUMNS: Record<string, string[]> = {
   products: [
     "slug", "name", "category", "description", "long_description",
     "specs", "applications", "images", "featured",
+    // Optional SEO fields (see SEO-Management/product-seo-fields-migration.sql).
+    // Older rows have '' / [] defaults; the read path falls back to legacy
+    // fields so the existing 116 products render exactly as before.
+    "primary_keyword", "secondary_keywords", "long_tail_keywords",
+    "search_intent", "target_customer", "main_application", "keyword_notes",
+    "seo_title", "meta_description", "h1", "image_alt_override",
   ],
   services: ["slug", "title", "icon", "description", "long_description", "features"],
   case_studies: [
@@ -391,9 +397,26 @@ function toTableRow(
 ): Record<string, unknown> {
   const allowed = TABLE_COLUMNS[table];
   if (!allowed) return row;
+  // SEO columns are optional. Before the migration runs they do not exist in
+  // the database, so an empty SEO value must not be sent to PostgREST —
+  // naming a missing column fails the whole request. Skip empty SEO values;
+  // a filled value still fails loudly, which is the correct "run the
+  // migration first" signal.
+  const seoColumns = new Set([
+    "primary_keyword", "secondary_keywords", "long_tail_keywords",
+    "search_intent", "target_customer", "main_application", "keyword_notes",
+    "seo_title", "meta_description", "h1", "image_alt_override",
+  ]);
   const out: Record<string, unknown> = {};
   for (const col of allowed) {
-    if (row[col] !== undefined) out[col] = row[col];
+    const value = row[col];
+    if (value === undefined) continue;
+    if (seoColumns.has(col)) {
+      if (value === "" || value === null) continue;
+      if (Array.isArray(value) && value.length === 0) continue;
+      if (value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0) continue;
+    }
+    out[col] = value;
   }
   return out;
 }

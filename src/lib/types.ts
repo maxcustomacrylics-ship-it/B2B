@@ -18,7 +18,27 @@ export type ProductImage = {
   type: ProductImageType;
 };
 
-export type Product = {
+/**
+ * Optional SEO fields. All are safe to leave empty: the public product page
+ * falls back to the legacy fields (name / description / images[].alt) when a
+ * manual value is blank, so the existing 116 products render unchanged.
+ */
+export type ProductSeoFields = {
+  primaryKeyword?: string;
+  secondaryKeywords?: string[];
+  longTailKeywords?: string[];
+  searchIntent?: string;
+  targetCustomer?: string;
+  mainApplication?: string;
+  keywordNotes?: string;
+  seoTitle?: string;
+  metaDescription?: string;
+  h1?: string;
+  /** Per-image ALT overrides, keyed by image src; falls back to images[].alt. */
+  imageAltOverride?: Record<string, string>;
+};
+
+export type Product = ProductSeoFields & {
   slug: string;
   name: string;
   category: ProductCategory;

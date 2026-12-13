@@ -5,6 +5,10 @@ import { useRouter } from "next/navigation";
 import { showToast } from "@/components/admin/Toast";
 import FormField from "@/components/admin/FormField";
 import SettingsImageField from "@/components/admin/SettingsImageField";
+import KeywordManager from "@/components/admin/product-seo/KeywordManager";
+import SeoMetadataEditor from "@/components/admin/product-seo/SeoMetadataEditor";
+import SeoChecker from "@/components/admin/product-seo/SeoChecker";
+import { EMPTY_SEO_STATE, seoFromProduct, type SeoFormState } from "@/components/admin/product-seo/types";
 import { Save, X, ImagePlus, ChevronDown, ChevronUp } from "lucide-react";
 import type { ProductImageType } from "@/lib/types";
 
@@ -43,6 +47,11 @@ export default function AdminNewProductPage() {
     ] as { src: string; alt: string; title: string; type: ProductImageType }[],
     specs: [{ label: "Material", value: "" }, { label: "Thickness", value: "" }, { label: "Finish", value: "" }, { label: "MOQ", value: "" }, { label: "Lead Time", value: "" }] as { label: string; value: string }[],
     featured: false,
+    ...EMPTY_SEO_STATE,
+  } as typeof EMPTY_SEO_STATE & {
+    name: string; category: string; description: string; longDescription: string;
+    images: { src: string; alt: string; title: string; type: ProductImageType }[];
+    specs: { label: string; value: string }[]; featured: boolean;
   });
 
   function updateField(field: string, value: any) {
@@ -67,6 +76,14 @@ export default function AdminNewProductPage() {
 
   function toggleCollapse(key: string) {
     setCollapsed((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
+
+  function setSeo(next: Partial<SeoFormState>) {
+    setForm((prev) => ({ ...prev, ...next }));
+  }
+
+  function seo(): SeoFormState {
+    return seoFromProduct(form as unknown as Record<string, unknown>);
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -226,6 +243,57 @@ export default function AdminNewProductPage() {
             </div>
           );
         })}
+
+        {/* ── SEO Keywords ── */}
+        <div className="rounded-xl bg-white shadow-sm border border-gray-200">
+          <button type="button" onClick={() => toggleCollapse("seoKeywords")}
+            className="flex items-center justify-between w-full text-left p-6">
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900">SEO keywords</h2>
+              <p className="text-xs text-gray-500 mt-0.5">Targeting brief — stored separately, never spliced into the product body</p>
+            </div>
+            {collapsed.seoKeywords ? <ChevronDown className="h-5 w-5 text-gray-400" /> : <ChevronUp className="h-5 w-5 text-gray-400" />}
+          </button>
+          {!collapsed.seoKeywords && (
+            <div className="px-6 pb-6">
+              <KeywordManager value={seo()} onChange={setSeo} />
+            </div>
+          )}
+        </div>
+
+        {/* ── SEO Metadata ── */}
+        <div className="rounded-xl bg-white shadow-sm border border-gray-200">
+          <button type="button" onClick={() => toggleCollapse("seoMetadata")}
+            className="flex items-center justify-between w-full text-left p-6">
+            <div>
+              <h2 className="text-lg font-semibold text-gray-900">SEO metadata</h2>
+              <p className="text-xs text-gray-500 mt-0.5">Manual overrides — leave empty to keep automatic values</p>
+            </div>
+            {collapsed.seoMetadata ? <ChevronDown className="h-5 w-5 text-gray-400" /> : <ChevronUp className="h-5 w-5 text-gray-400" />}
+          </button>
+          {!collapsed.seoMetadata && (
+            <div className="px-6 pb-6 space-y-6">
+              <SeoMetadataEditor
+                value={seo()}
+                onChange={setSeo}
+                fallbackTitle={form.name ? `${form.name} | Max Custom Acrylics` : ""}
+                fallbackDescription={form.description}
+                fallbackH1={form.name}
+              />
+              <div className="border-t border-gray-200 pt-6">
+                <h3 className="text-sm font-medium text-gray-700 mb-3">SEO live check</h3>
+                <SeoChecker
+                  seo={seo()}
+                  name={form.name}
+                  description={form.description}
+                  longDescription={form.longDescription}
+                  slug={form.name.toLowerCase().replace(/\s+/g, "-")}
+                  images={form.images.filter((i) => i.src).map((i) => ({ src: i.src, alt: i.alt }))}
+                />
+              </div>
+            </div>
+          )}
+        </div>
 
         <div className="flex items-center gap-3">
           <button type="submit" disabled={saving}

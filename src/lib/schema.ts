@@ -131,7 +131,8 @@ export function generateWebSiteSchema() {
 export function generateProductSchema(
   product: Product,
   imageUrl?: string,
-  categoryLabel?: string
+  categoryLabel?: string,
+  overrides?: { name?: string; description?: string }
 ) {
   const images = product.images
     .map((img) => (typeof img === "string" ? img : img.src))
@@ -145,8 +146,8 @@ export function generateProductSchema(
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: product.name,
-    description: product.description,
+    name: overrides?.name || product.name,
+    description: overrides?.description || product.description,
     sku: slug,
     mpn: slug,
     category: categoryLabel || product.category,
