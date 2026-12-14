@@ -18,17 +18,18 @@
 | 已删除旧 slug 残留 | 0 | 干净 |
 | http 混合内容 | 0 | 全 https |
 
-**结论：站内链接健康，没有发现内部死链。唯一需要修复的是 1 个外部链接 404。**
+**结论：站内链接健康，没有发现内部死链。唯一需要修复的是 1 个外部链接 404 —— 已于 2026-12-14 修复（见第二节）。**
 
-## 二、需要修复的问题（1 项）
+## 二、需要修复的问题（1 项）— 已修复
 
-### P1 — 外部链接 404：`plexiglas.de`
+### P1 — 外部链接 404：`plexiglas.de` ✅ 已修复 2026-12-14
 
 - **失效链接**：`https://www.plexiglas.de/en/products/properties/`
 - **HTTP 状态**：404（带浏览器 UA 复核仍为 404，确认真实失效）
-- **出现位置**：`/en/materials` 页面，共 2 处引用
-- **影响**：用户点击会看到 404 页面，搜索引擎会认为站点存在失效外链
-- **建议修复**：替换为 Plexiglas 官方现有的产品属性页，或改为指向更稳定的权威材料资料页（如《Plexiglas 产品数据表》PDF 或其他制造商的 PMMA 属性页）。若无法确认有效替代地址，可直接移除该链接改为纯文本说明。
+- **出现位置**：`/en/materials` 页面 `STANDARDS` 引用列表
+- **修复措施**：替换为 Plexiglas 官方有效产品页 `https://www.plexiglas.de/en/products/`（实测 200），
+  标签保持 "Plexiglas — material properties reference"
+- **修改文件**：`src/app/[locale]/materials/page.tsx`
 
 ## 三、复核后确认为"误报"的项（无需处理）
 

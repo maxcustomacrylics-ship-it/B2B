@@ -118,7 +118,7 @@ const STANDARDS = [
   },
   {
     label: "Plexiglas — material properties reference",
-    href: "https://www.plexiglas.de/en/products/properties/",
+    href: "https://www.plexiglas.de/en/products/",
   },
 ];
 
