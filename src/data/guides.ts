@@ -3,8 +3,8 @@ import type { Guide } from "@/lib/types";
 export const seedGuides: Guide[] = [
   {
     slug: "buying-guides",
-    title: "Buying Guides",
-    desc: "What to check when sourcing custom acrylic products — material grade, thickness, tooling, tolerances and how to compare supplier quotes.",
+    title: "Custom Acrylic Buying Guides",
+    desc: "Custom acrylic buying guides — material grade, thickness, tooling, tolerances, samples and how to compare supplier quotes step by step.",
     image: "",
     imageColor: "from-blue-100 to-blue-200/60",
     sections: [
@@ -17,8 +17,8 @@ export const seedGuides: Guide[] = [
   },
   {
     slug: "material-guides",
-    title: "Material Guides",
-    desc: "Acrylic material guides — cast vs. extruded sheet, grades, thickness selection and how each behaves under load, heat and UV.",
+    title: "Acrylic Material Guides & Grade Comparison",
+    desc: "Acrylic material guides and grade comparison — cast vs extruded sheet, PETG, polycarbonate, thickness selection and behaviour under load, heat and UV.",
     image: "",
     imageColor: "from-emerald-100 to-emerald-200/60",
     sections: [
@@ -31,8 +31,8 @@ export const seedGuides: Guide[] = [
   },
   {
     slug: "design-ideas",
-    title: "Design Ideas",
-    desc: "Design ideas and practical concepts for custom acrylic products, from retail displays and packaging to signage and exhibition fixtures.",
+    title: "Custom Acrylic Design Ideas",
+    desc: "Custom acrylic design ideas for retail displays, office signage, hospitality fixtures, exhibition stands and branded packaging.",
     image: "",
     imageColor: "from-amber-100 to-amber-200/60",
     sections: [
@@ -45,8 +45,8 @@ export const seedGuides: Guide[] = [
   },
   {
     slug: "manufacturing-tips",
-    title: "Manufacturing Tips",
-    desc: "Practical tips for fabrication and finishing acrylic — nesting, tooling, polishing, bonding and quality checks that reduce rejects.",
+    title: "Acrylic Fabrication & Manufacturing Tips",
+    desc: "Acrylic fabrication tips — design files, laser cutting, CNC machining, edge finishing, bonding and quality checks that reduce rejects.",
     image: "",
     imageColor: "from-purple-100 to-purple-200/60",
     sections: [

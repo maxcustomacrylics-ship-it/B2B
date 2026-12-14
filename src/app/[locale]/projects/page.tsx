@@ -13,8 +13,8 @@ import { SITE_URL } from "@/lib/utils";
 import { getCaseStudies } from "@/lib/data-store";
 
 export const metadata: Metadata = {
-  title: "Featured Projects",
-  description: "Explore a selection of custom acrylic projects developed for retail, hospitality, commercial and industrial applications.",
+  title: "Custom Acrylic Project Case Studies",
+  description: "Custom acrylic project case studies across retail, hospitality, commercial and industrial applications — vitrines, partitions, feature walls and display systems.",
 };
 
 export default async function ProjectsPage() {
@@ -28,9 +28,9 @@ export default async function ProjectsPage() {
       <SchemaOrg
         data={[
           generateCollectionPageSchema({
-            name: "Featured Projects",
+            name: "Custom Acrylic Project Case Studies",
             description:
-              "Explore a selection of custom acrylic projects developed for retail, hospitality, commercial and industrial applications.",
+              "Custom acrylic project case studies across retail, hospitality, commercial and industrial applications — vitrines, partitions, feature walls and display systems.",
             url: `${SITE_URL}/en/projects`,
           }),
           generateItemListSchema(
@@ -47,8 +47,8 @@ export default async function ProjectsPage() {
       />
           <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Projects" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="projects-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Projects</h1>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Explore a selection of custom acrylic projects developed for retail, hospitality, commercial and industrial applications.</p>
+            <h1 id="projects-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Custom Acrylic Project Case Studies</h1>
+            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Explore custom acrylic project case studies from retail, hospitality, commercial and industrial applications — museum vitrines, office partitions, feature walls and retail display systems.</p>
           </div>
         </Container>
       </section>
@@ -92,7 +92,7 @@ export default async function ProjectsPage() {
           <div className="mb-12">
             <h2 id="gallery-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Project Gallery</h2>
             <p className="mt-3 text-gray-500 max-w-2xl leading-relaxed">
-              Browse more custom acrylic projects across industries and applications.
+              Browse more custom acrylic project case studies across industries and applications.
             </p>
           </div>
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">

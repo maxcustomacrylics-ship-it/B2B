@@ -14,9 +14,9 @@ import { SITE_URL } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Acrylic Sourcing and Fabrication Guides",
+  title: "Acrylic Sourcing & Fabrication Guides",
   description:
-    "Practical guides for buying and making custom acrylic: comparing suppliers, choosing cast or extruded sheet, designing for production, and reducing rejects.",
+    "Acrylic sourcing and fabrication guides — compare suppliers, choose cast or extruded sheet, design for production and reduce rejects.",
 };
 
 export default async function GuidesIndexPage() {
@@ -27,9 +27,9 @@ export default async function GuidesIndexPage() {
       <SchemaOrg
         data={[
           generateCollectionPageSchema({
-            name: "Acrylic Sourcing and Fabrication Guides",
+            name: "Acrylic Sourcing & Fabrication Guides",
             description:
-              "Guides for sourcing, specifying and manufacturing custom acrylic products.",
+              "Acrylic sourcing and fabrication guides — compare suppliers, choose cast or extruded sheet, design for production and reduce rejects.",
             url: `${SITE_URL}/en/blog/guides`,
           }),
           generateItemListSchema(
@@ -61,12 +61,12 @@ export default async function GuidesIndexPage() {
               id="guides-hero"
               className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight"
             >
-              Acrylic Sourcing and Fabrication Guides
+              Acrylic Sourcing &amp; Fabrication Guides
             </h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">
-              Longer, structured references on the questions that decide whether
-              a quote is comparable: what material to specify, what to ask a
-              supplier, and how to design a part so it survives production.
+              Acrylic sourcing and fabrication guides on the questions that decide whether a
+              quote is comparable: what material to specify, what to ask a supplier, and how
+              to design a part so it survives production.
             </p>
           </div>
         </Container>

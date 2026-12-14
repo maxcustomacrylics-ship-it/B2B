@@ -10,8 +10,8 @@ import { SITE_URL } from "@/lib/utils";
 import { Cog, Wrench, ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Custom Acrylic Solutions",
-  description: "OEM & ODM custom acrylic manufacturing — private label and custom fabrication, from prototype to production. Low MOQ, global shipping.",
+  title: "Custom Acrylic Solutions for B2B Projects",
+  description: "Custom acrylic solutions provider for B2B projects — OEM and ODM support, private label, prototype to production, design review and low MOQ.",
 };
 
 const solutions = [
@@ -20,14 +20,14 @@ const solutions = [
 ];
 
 export default function CustomSolutionsPage() {
-  const bcSchema = generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Custom Solutions", url: `${SITE_URL}/custom-solutions` }]);
+  const bcSchema = generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Custom Acrylic Solutions", url: `${SITE_URL}/custom-solutions` }]);
 
   return (
     <>
       <SchemaOrg data={[bcSchema]} />
       <Container className="py-12">
-        <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Solutions" }]} />
-        <SectionHeading as="h1" title="Custom Solutions" subtitle="We don't just sell acrylic products — we manufacture them. From concept to delivery, every project is built to your exact specifications." />
+        <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Acrylic Solutions" }]} />
+        <SectionHeading as="h1" title="Custom Acrylic Solutions for B2B Projects" subtitle="A custom acrylic solutions provider for B2B projects — from design review and prototyping to coordinated production and delivery, built to your exact specification." />
 
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
           {solutions.map((s) => (

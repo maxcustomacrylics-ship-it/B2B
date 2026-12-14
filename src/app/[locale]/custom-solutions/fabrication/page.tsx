@@ -10,8 +10,8 @@ import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Custom Acrylic Fabrication",
-  description: "Full in-house acrylic fabrication — laser cutting, CNC machining, diamond polishing, UV printing, hot bending, bonding, assembly, and packaging.",
+  title: "Custom Acrylic Fabrication Services",
+  description: "Custom acrylic fabrication services — cut to size, laser cutting, CNC machining, hot bending, solvent bonding, diamond edge polishing, assembly and packaging.",
 };
 
 export default function FabricationPage() {
@@ -25,15 +25,15 @@ export default function FabricationPage() {
             { name: "Fabrication", url: `${SITE_URL}/en/custom-solutions/fabrication` },
           ]),
           generateServiceSchema({
-            name: "Custom Acrylic Fabrication",
+            name: "Custom Acrylic Fabrication Services",
             description:
-              "Full in-house acrylic fabrication — laser cutting, CNC machining, diamond polishing, UV printing, hot bending, bonding, assembly, and packaging.",
+              "Custom acrylic fabrication services — cut to size, laser cutting, CNC machining, hot bending, solvent bonding, diamond edge polishing, assembly and packaging.",
             path: "/en/custom-solutions/fabrication",
           }),
         ]}
       />
       <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Solutions", href: "/en/custom-solutions" }, { label: "Fabrication" }]} />
-      <SectionHeading as="h1" title="Custom Acrylic Fabrication" subtitle="Complete in-house manufacturing capabilities. Every process under one roof — faster turnaround, better quality control, lower cost." />
+      <SectionHeading as="h1" title="Custom Acrylic Fabrication Services" subtitle="Custom acrylic fabrication from drawing to finished part — cut to size, machined, polished, bonded and packed to your specification." />
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {liveServicePages.map((s) => (

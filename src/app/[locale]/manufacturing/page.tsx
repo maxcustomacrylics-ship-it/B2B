@@ -13,13 +13,13 @@ import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Manufacturing Capabilities",
+  title: "Custom Acrylic Production & Quality Control",
   description:
-    "In-house acrylic manufacturing — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly. ISO 9001:2015 certified, from 1 piece, 24h quotation.",
+    "Custom acrylic production and quality control — ISO 9001:2015 processing, drawing tolerances, incoming checks and final QC reports. From 1 piece, 24h quotation.",
   openGraph: {
-    title: "Manufacturing Capabilities | Max Custom Acrylics",
+    title: "Custom Acrylic Production & Quality Control | Max Custom Acrylics",
     description:
-      "In-house acrylic manufacturing — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly. ISO 9001:2015 certified, from 1 piece, 24h quotation.",
+      "Custom acrylic production and quality control — ISO 9001:2015 processing, drawing tolerances, incoming checks and final QC reports. From 1 piece, 24h quotation.",
     url: `${SITE_URL}/en/manufacturing`,
   },
 };
@@ -152,15 +152,16 @@ export default function ManufacturingPage() {
         <div className="mt-6 max-w-3xl">
           <SectionHeading
             as="h1"
-            title="Manufacturing Capabilities"
-            subtitle="ISO 9001:2015 certified manufacturing with every core process in-house — so the tolerance on the drawing is the tolerance on the part."
+            title="Custom Acrylic Production & Quality Control"
+            subtitle="ISO 9001:2015 certified production with every core process in-house — so the tolerance on the drawing is the tolerance on the part."
           />
           <p className="mt-5 text-base leading-relaxed text-gray-600">
-            We manufacture custom acrylic parts rather than resell them. Laser cutting, CNC
-            machining, diamond edge polishing, UV printing, solvent bonding and assembly all
-            happen under one roof, which means a revision to your drawing does not have to
-            travel between four suppliers. Every job starts with a 24-hour quotation, and
-            prototypes are available from a single piece.
+            Custom acrylic production and quality control start with the drawing and end with
+            a documented inspection report. We manufacture custom acrylic parts rather than
+            resell them. Laser cutting, CNC machining, diamond edge polishing, UV printing,
+            solvent bonding and assembly all happen under one roof, which means a revision to
+            your drawing does not have to travel between four suppliers. Every job starts with
+            a 24-hour quotation, and prototypes are available from a single piece.
           </p>
           <p className="mt-4 text-base leading-relaxed text-gray-600">
             This page sets out what we do in-house, the tolerances each process actually

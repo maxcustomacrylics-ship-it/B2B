@@ -12,8 +12,8 @@ import {
 import { SITE_URL } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Our Capabilities",
-  description: "Custom acrylic fabrication capabilities under one roof — laser cutting, CNC machining, bonding, polishing, UV printing and OEM support.",
+  title: "Acrylic Processing Capabilities & Equipment",
+  description: "Acrylic processing capabilities under one roof — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly, with quality control at every stage.",
 };
 
 // One list, used for the visible links and for the ItemList schema, so the
@@ -33,9 +33,9 @@ export default function CapabilitiesPage() {
       <SchemaOrg
         data={[
           generateCollectionPageSchema({
-            name: "Our Capabilities",
+            name: "Acrylic Processing Capabilities & Equipment",
             description:
-              "Custom acrylic fabrication capabilities under one roof — laser cutting, CNC machining, bonding, polishing, UV printing and OEM support.",
+              "Acrylic processing capabilities under one roof — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly, with quality control at every stage.",
             url: `${SITE_URL}/en/capabilities`,
           }),
           generateItemListSchema(
@@ -52,9 +52,9 @@ export default function CapabilitiesPage() {
       />
       <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Capabilities" }]} />
       <div className="mt-6">
-        <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Our Capabilities</h1>
+        <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Acrylic Processing Capabilities & Equipment</h1>
         <p className="mt-4 max-w-2xl text-gray-500 leading-relaxed">
-          From engineering support to quality-controlled production — complete custom acrylic fabrication capabilities under one roof.
+          From engineering support to quality-controlled production — acrylic processing capabilities under one roof, with laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly covered in one place.
         </p>
       </div>
       <div className="mt-10 flex flex-wrap items-center gap-2 text-sm text-gray-500">
