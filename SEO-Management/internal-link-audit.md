@@ -1,196 +1,140 @@
-# Internal Link Audit — Max Custom Acrylics
+# 全站内链蜘蛛网审计与补充清单
 
-> 内链现状审计。**这是审计结果，不是已批准清单** —— 任何改动前先看 `internal-link-approved.md`。
-> 最后更新：2026-11-28
+生成时间：2026-12-14  
+检查范围：sitemap 中 174 个可索引页面，解析每页正文 `<main>` 区域内的内部链接；导航与页脚的全站通用链接单独剔除后统计“主题链接”。
 
----
+## 一、结论：需要补多少内链
 
-## 1. 审计方法
+| 项目 | 数量 | 说明 |
+|---|---|---|
+| 当前全部内部链接 | 4,489 | 含导航、页脚、正文 |
+| 当前正文内链 | 1,574 | 页面正文`<main>`中的链接 |
+| 当前主题内链 | **1,108** | 剔除首页/联系页/产品中心 3 个全站 CTA 后的真实主题链接 |
+| 建议补充：**必要** | **27 条** | 补完后 174 页在主题图上**全部连通** |
+| 建议补充：可选深化 | 128 条 | 进一步加密博客/案例/产品之间的主题簇，不强制 |
 
-- 源码扫描：`src/app/[locale]/**/*.tsx` 与 `src/components/**/*.tsx` 中所有 `href`
-- 线上实测：curl 抽取各页面渲染后的内部 `<a href>` 并全量测状态码
-- 覆盖：首页、产品详情、分类页、服务页、行业页、博客、案例、材料页
+**结论：只要按清单加 27 条正文内链，整个站点的主题链接图就会从 3 个连通块变成 1 个完整连通块。** 现有产品页内链其实已经不错（115 个产品页每个至少 3 条相关入链，中位数 6），真正缺的是中心页和少数冷门文章的正文入口。
 
----
+## 二、当前内链问题
 
-## 2. 关键发现汇总
+### 1. 7 个中心页没有正文相关入链
 
-| # | 发现 | 严重度 | 状态 |
+这些页面只靠导航/页脚被发现，正文里没有任何其它页面链接过来：
+
+| 页面 | 当前相关入链 | 说明 |
+|---|---|---|
+| `/en` | 0 | 仅有导航/页脚链接，正文无入口 |
+| `/en/products` | 0 | 仅有导航/页脚链接，正文无入口 |
+| `/en/about` | 0 | 仅有导航/页脚链接，正文无入口 |
+| `/en/blog/guides` | 0 | 仅有导航/页脚链接，正文无入口 |
+| `/en/capabilities` | 0 | 仅有导航/页脚链接，正文无入口 |
+| `/en/contact` | 0 | 仅有导航/页脚链接，正文无入口 |
+| `/en/quote` | 0 | 仅有导航/页脚链接，正文无入口 |
+
+其中 `/en/about` 和 `/en/quote` 在剔除全站 CTA 后是**完全孤立点** —— 既没有相关入链，也没有相关出链。
+
+### 2. 5 个页面只有 1 条相关入链
+
+| 页面 | 相关入链 |
+|---|---|
+| `/en/custom-solutions/fabrication` | 1 |
+| `/en/projects/robot-shaped-acrylic-connector-sample-boards-for-amphenol` | 1 |
+| `/en/blog/uv-resistant-vs-standard-acrylic-difference` | 1 |
+| `/en/blog/how-to-find-the-right-custom-acrylic-manufacturer-in-china` | 1 |
+| `/en/blog/developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype` | 1 |
+
+### 3. 产品页内链健康
+
+115 个产品详情页：相关入链最少 3 条，中位数 6 条，最多 14 条；每个产品都能被所属分类页和 2 个以上兄弟产品链接到。不需要批量补产品内链。
+
+## 三、必要补充清单（27 条，优先做）
+
+完整 155 条建议（含可选）在 `SEO-Management/internal-link-recommendations.csv`，可直接按“实施方式”分派。
+
+### 高优先级：补齐零入链与孤立页（16 条）
+
+| 源页面 | → 目标页面 | 建议锚文本 | 实施方式 |
 |---|---|---|---|
-| 1 | **站内链接全部缺 `/en` 前缀** — 90 条中 86 条要吃一次 307 跳转 | 高 | ✅ 2026-11-28 已修 |
-| 2 | **canonical 指向 `/en/...` 而链接指向 `/...`**，信号不一致 | 高 | ✅ 2026-11-28 已修 |
-| 3 | **`/manufacturing/{slug}` 指向不存在的路由**（10 个 slug） | 高 | ✅ 2026-11-28 改指 `/en/services/{slug}` |
-| 4 | **行业页 120 条 `featuredProducts` 链接**写死 slug、不校验存在性 | 高 | ⚠️ 待比对线上 105 个 slug 确认死链率 |
-| 5 | **`/en/cases/*` 与 `/en/projects/*` 完全重复**，两套 URL 同一内容 | 高 | ✅ 2026-11-28 已加 301 |
-| 6 | **`/en/products/1`** 与 `/en/products/acrylic-shoe-box` 重复 | 高 | ✅ 2026-11-28 已加 301 |
-| 7 | **`display-shelf` 与 `display-shelf-2`** 重复，两者都在 sitemap | 高 | ✅ 2026-11-28 已加 301 |
-| 8 | **`materials` ↔ `services/*` 零互链** — 材料页不链工艺页，工艺页不链材料页 | 中 | ⏳ 未修 |
-| 9 | **`capabilities` 只链 `/contact`**，不链任何工艺详情页 | 中 | ⏳ 未修 |
-| 10 | **`about` 页 0 条出链**到任何内容页 | 中 | ⏳ 未修 |
-| 11 | **`projects` 与 `blog` 两个 hub 互不相连** | 中 | ⏳ 未修 |
-| 12 | **`custom-solutions/*` 4 个子页互不相连**，也不链 products/services | 中 | ⏳ 未修 |
-| 13 | **`/en/quote` 是出链孤岛** — 0 出链，且导航里没有它 → 全站无页面链入 | 中 | ⏳ 未修（导航已含 /quote，但正文无链入） |
-| 14 | **`/en/contact` 是单向 sink** — 被几乎所有页面链入，自己不链出任何内容页 | 中 | ⏳ 未修 |
-| 15 | **博客内链稀疏** — 每篇仅 4-8 条，几乎不链同级博客，内容集群断裂 | 中 | ⏳ 未修 |
-| 16 | **案例页内链仅 2 条**（1 产品 + 1 服务） | 中 | ⏳ 未修 |
-| 17 | **两篇 thickness 主题文章自相竞争**（各自 200 + 自指 canonical） | 中 | ⏳ 未修 |
+| `/en/capabilities` | `/en/products` | Custom Acrylic Products | 代码页正文 |
+| `/en/materials` | `/en/products` | Custom Acrylic Products | 代码页正文 |
+| `/en/projects` | `/en/about` | About Us | 代码页正文 |
+| `/en/custom-solutions` | `/en/about` | About Us | 代码页正文 |
+| `/en/blog` | `/en/blog/guides` | Acrylic Sourcing & Fabrication Guides | 代码页正文 |
+| `/en/materials` | `/en/blog/guides` | Acrylic Sourcing & Fabrication Guides | 代码页正文 |
+| `/en/services` | `/en/capabilities` | Acrylic Processing Capabilities & Equipment | 代码页正文 |
+| `/en/manufacturing` | `/en/capabilities` | Acrylic Processing Capabilities & Equipment | 代码页正文 |
+| `/en/quote` | `/en/contact` | Contact Us — Custom Acrylic Solutions | 代码页正文 |
+| `/en/products` | `/en/quote` | Smart Quote Calculator | 代码页正文 |
+| `/en/services` | `/en/quote` | Smart Quote Calculator | 代码页正文 |
+| `/en/capabilities` | `/en/custom-solutions/fabrication` | Custom Acrylic Fabrication Services | 代码页正文 |
+| `/en/services/cnc-machining` | `/en/projects/robot-shaped-acrylic-connector-sample-boards-for-amphenol` | Robot-Shaped Acrylic Connector Sample Boards for Amphenol | 后台正文 |
+| `/en/materials` | `/en/blog/uv-resistant-vs-standard-acrylic-difference` | The Difference Between UV-Resistant Acrylic and Standard Acrylic: Which | 后台正文 |
+| `/en/custom-solutions` | `/en/blog/how-to-find-the-right-custom-acrylic-manufacturer-in-china` | How to Find the Right Custom Acrylic Manufacturer in China | 后台正文 |
+| `/en/products/custom-acrylic-products` | `/en/blog/developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype` | Developing a Custom Acrylic Map Display: From Design Drawings | 后台正文 |
 
----
+### 中优先级：主题簇交叉链接（9 条）
 
-## 3. 各页出链统计（审计时实测）
-
-| 页面 | 内部出链 | 带 `/en` | 备注 |
+| 源页面 | → 目标页面 | 建议锚文本 | 实施方式 |
 |---|---|---|---|
-| `/en` | 57 | 0 | ✅ 已修 |
-| `/en/products/{slug}` | 37 | 0 | ✅ 已修 |
-| `/en/blog/{post}` | 38 | 4 | ✅ 已修（原本就不一致） |
-| `/en/projects/{case}` | 34 | 0 | ✅ 已修 |
+| `/en/services/diamond-polishing` | `/en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications` | The Complete Guide to Acrylic Polishing Process: Methods, Benefits, | 分类页代码/服务页后台 |
+| `/en/products/protective-products-2` | `/en/blog/acrylic-vs-glass-for-custom-displays` | Acrylic vs Glass: Which Material Is Better for Custom | 分类页代码/服务页后台 |
+| `/en/services/oem-project-support` | `/en/blog/acrylic-hot-bending-temperature-control-tips-for-smooth-bubble-free-bends` | Acrylic Hot Bending: Temperature Control Tips for Smooth, Bubble-Free | 分类页代码/服务页后台 |
+| `/en/products/protective-products-2` | `/en/blog/acrylic-vs-polycarbonate-for-custom-displays` | Acrylic vs Polycarbonate: Which Material Is Better for Custom | 分类页代码/服务页后台 |
+| `/en/services/laser-cutting` | `/en/blog/a-complete-guide-to-acrylic-cutting-methods` | A Complete Guide to Acrylic Cutting Methods: Choosing the | 分类页代码/服务页后台 |
+| `/en/products/acrylic-signs-2` | `/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide` | Acrylic Signs: Types, Benefits, Applications, and Customization Guide | 分类页代码/服务页后台 |
+| `/en/blog/guides` | `/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist` | How to Choose an Acrylic Display Manufacturer in China: | 分类页代码/服务页后台 |
+| `/en/products/acrylic-boxes-2` | `/en/blog/everything-you-need-to-know-about-acrylic-display-boxes` | Everything You Need to Know About Acrylic Display Boxes | 分类页代码/服务页后台 |
+| `/en/services/uv-printing` | `/en/blog/uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project` | UV Printing vs. Laser Engraving on Acrylic: Which Is | 分类页代码/服务页后台 |
 
----
+### 低优先级：指南互链（2 条）
 
-## 4. 孤岛页面（入链 = 0 或 出链 = 0）
+| 源页面 | → 目标页面 | 建议锚文本 | 实施方式 |
+|---|---|---|---|
+| `/en/blog/uv-resistant-acrylic-board-buying-guide` | `/en/blog/guides/buying-guides` | Custom Acrylic Buying Guides | 后台指南正文 |
+| `/en/blog/developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype` | `/en/blog/guides/design-ideas` | Custom Acrylic Design Ideas | 后台指南正文 |
 
-### 入链为 0（其他页面链不到它）
-| 页面 | 应从哪里链入 |
+## 四、可选深化清单（128 条）
+
+| 类型 | 数量 | 做法 |
+|---|---|---|
+| 后台产品正文 | 103 | 按 CSV 中的源页面/目标页面/锚文本添加 |
+| 后台博客正文 | 16 | 按 CSV 中的源页面/目标页面/锚文本添加 |
+| 后台案例正文 | 9 | 按 CSV 中的源页面/目标页面/锚文本添加 |
+
+可选部分主要做三件事：
+1. **博客 → 产品**：每篇文章链到 2 个最相关产品页，把知识流量引向转化页。
+2. **案例 → 产品**：每个项目案例链到 2 个相关产品页，形成“方案 → 产品”闭环。
+3. **产品 → 博客/指南**：产品页链到 1 篇相关指南，降低跳出率；服务页链到相关案例做信任背书。
+
+## 五、补完后的效果
+
+| 指标 | 当前 | 补 27 条必要链接后 | 再补 128 条可选链接后 |
+|---|---|---|---|
+| 主题内链总数 | 1,108 | 1,135 | 1,263 |
+| 主题图连通块 | 3（172 + 1 + 1） | **1（174 页全连通）** | 1 |
+| 零相关入链页面 | 7 | 0 | 0 |
+| 平均相关出链/页 | 6.4 | 6.5 | 7.3 |
+
+## 六、执行注意
+
+- 锚文本用目标页的自然关键词短语（CSV 已给出），不要用“点击这里”。
+- 同一源页面不要为了凑数堆链接：本次清单已限制每页最多新增 3 条。
+- 不要把链接放进页脚或全局导航 —— 那不算主题内链，也不会改善连通性。
+- 代码页由我直接改代码；后台内容页（产品/案例/博客/指南/服务）可在后台对应编辑页添加。
+
+## 七、实施状态（2026-12-15）
+
+**已落地：27 条必要 + 25 条转化路径 = 52 条**，本地生产构建实测 34 个源页面、52 条链接全部渲染成功（52/52，缺失 0）。
+
+| 项目 | 说明 |
 |---|---|
-| `/en/quote` | 首页首屏 CTA 区、产品页 CTA 区、博客文末 |
-| `/en/industries/*`（20 个） | `/en/custom-solutions/industries`、相关产品页、案例页 |
-| `/en/blog/guides/*`（4 个） | 博客列表页顶部、相关博客文末 |
-| `/en/capabilities` | 顶部导航、页脚、首页 Capabilities 区 |
-| `/en/materials` | 顶部导航（已有）、6 个服务页、工艺相关内容 |
+| 实施方式 | 集中映射表 + 通用服务端组件，在 locale layout 的 `<main>` 内渲染“Explore more”区块 |
+| 映射表 | `src/lib/internal-link-boost.ts`（按源页面路径分组，锚文本用线上完整标题） |
+| 渲染组件 | `src/components/shared/InternalLinkBoost.tsx`（读 `x-pathname` header 查表，无匹配则不渲染） |
+| 接入点 | `src/app/[locale]/layout.tsx` |
+| 回滚方式 | 从 layout 移除 `<InternalLinkBoost />` 即可整批下线，页面正文与数据库均未改动 |
 
-### 出链为 0（它不链向任何地方）
-| 页面 | 应链向 |
-|---|---|
-| `/en/quote` | 材料页、工艺页、相关产品 |
-| `/en/about` | 项目案例、团队工艺、博客 |
+已落地 52 条 = 全部 27 条必要链接 + 25 条转化路径链接（16 条博客→产品、9 条案例→产品）。
 
----
-
-## 5. 内链架构建议（待批准后实施）
-
-### 层级一：产品详情页（105 个）— 内链权重主力
-每个产品页应有：
-- 同分类 4 个（现有 `ProductRelated`）
-- 所属分类页 1 个（分类页是重要落点）
-- 相关行业页 1-2 个（按 category → industry 映射）
-- 对应工艺页 1-2 个（如盒子类 → bonding-assembly）
-- 案例页 1 个（若 category 有匹配案例）
-
-### 层级二：行业页（20 个）— 长尾入口
-每个行业页应有：
-- 对应分类页 1 个
-- 6 个 featuredProducts（需先修死链）
-- 相关工艺页 1-2 个
-- 相关案例页 1 个
-
-### 层级三：能力页（6 个）
-- 相互链接（已有部分）
-- → 材料页（每页 1 个）
-- → 定制方案页
-- → 相关产品分类页
-
-### 层级四：博客（17 + 4）
-- 每篇文末「相关阅读」3 篇同级博客
-- 每篇文末「相关产品」2 个
-- 指南页 → 对应分类博客
-
----
-
-## 6. 待修正清单（需用户确认后执行）
-
-| # | 改动 | 涉及文件数 | 风险 | 状态 |
-|---|---|---|---|---|
-| A | materials 页加 6 个工艺页链接 | 1 | 低 | ⏳ 待批准 |
-| B | 6 个服务页各加「材料页」链接 | 6 | 低 | ⏳ 待批准 |
-| C | capabilities 页改为链接 6 个工艺页 | 1 | 低 | ⏳ 待批准 |
-| D | about 页加 4-6 条出链 | 1 | 低 | ⏳ 待批准 |
-| E | projects/blog hub 互链 | 2 | 低 | ⏳ 待批准 |
-| F | 博客加「相关阅读 + 相关产品」模块 | 1（组件）+ 17（数据） | 中 | ⏳ 待批准 |
-| G | 产品详情页加「分类页 + 行业页 + 工艺页」内链 | 1（组件） | 中 | ⏳ 待批准 |
-| H | 修行业页 featuredProducts 死链 | 1（数据） | 低 | ⏳ 待比对后批准 |
-| I | 合并两篇 thickness 主题文章 | 1（数据）+ 301 | 中 | ⏳ 待批准 |
-
----
-
-# Skill: linking-opportunities
-
-> 触发语："还能加哪些内链""哪里缺链接""内链机会""提升内链""关键词该链到哪里"
->
-> 与 `internal-linking` 的区别：那个**执行**已批准的改动；这个**发现**新的机会。
-
-## 铁律
-
-1. **只输出建议，不直接改代码。** 发现的每条机会先记入 `internal-link-approved.md`「待批准」区，等用户确认。
-2. 建议必须写明：来源页、目标页、锚文本、理由、风险。
-3. 锚文本必须是关键词，不能是 "read more"。
-
-## 查找机会的六个方向
-
-### 1. 孤岛页（最高优先）
-```bash
-# 找出渲染后 0 出链的页面
-for p in /en/quote /en/about /en/materials /en/capabilities; do
-  n=$(curl -s "https://www.maxcustomacrylics.com$p" | grep -oE 'href="/[a-z]' | grep -v 'href="/en/' | wc -l)
-  echo "$n  $p"
-done
-```
-当前已知：`/en/quote`、`/en/about` 出链 0；`/en/materials`、`/en/capabilities` 只链 `/contact`。
-
-### 2. 内容相关但未互链的页面对
-本项目的天然关联：
-
-| 页面 A | 应链向 |
-|---|---|
-| `/en/materials` | 6 个工艺页（材料↔工艺） |
-| 6 个工艺页 | `/en/materials` |
-| `/en/capabilities` | 6 个工艺详情页 |
-| `/en/about` | `/en/projects`、`/en/manufacturing`、`/en/blog` |
-| `/en/projects` | `/en/blog` |
-| `/en/blog` | `/en/projects` |
-| 4 个 `/en/custom-solutions/*` | 彼此 + 工艺页 + 分类页 |
-| 20 个行业页 | 分类页 + 工艺页 + 案例页 |
-
-### 3. 锚文本缺失
-产品页的 `ProductRelated` 只给产品名，没有说明"为什么相关"。可在卡片下加一句含关键词的描述。
-
-### 4. 关键词缺口
-页面上有目标词却没有对应链接 → 该词应链向哪个页。
-
-例：产品页正文出现 "museum display" 但没链到 `/en/industries/museum-art-gallery`。
-
-### 5. 锚文本重复
-```bash
-curl -s "https://www.maxcustomacrylics.com/en/products/acrylic-jewelry-box" \
-  | grep -oE '>[^<]{3,40}</a>' | sort | uniq -c | sort -rn | head -15
-```
-同一目标被不同锚文本指向 = 锚文本多样性机会。
-
-### 6. 缺失的分类页入链
-105 个产品里，只有 4 个出现在 `ProductRelated`（同分类前 4）。其余 101 个产品**没有任何页面内链指向它们**（只靠 sitemap）。
-
-→ 这是最大的单一内链缺口：每个产品页应链向所属分类页，让全部产品进入分类页的 PageRank 池。
-
-## 输出格式
-
-```
-## 内链机会 — <页面或范围>
-
-### 机会 1：<一句话描述>
-| 项 | 内容 |
-|---|---|
-| 来源页 | /en/materials |
-| 目标页 | /en/services/laser-cutting |
-| 锚文本 | acrylic laser cutting |
-| 位置 | 材料页正文，"Acrylic is ideally cut by..."段落之后 |
-| 理由 | 材料页 698 词但只链 /contact，是内容孤岛 |
-| 风险 | 低 |
-| 影响 | 工艺页获得内链权重 + 语义关联强化 |
-
-### 优先级汇总
-| 优先级 | 机会 | 影响面 |
-```
-
-## 记录
-
-每条机会同步登记到 `internal-link-approved.md`「待批准」区（编号 P-0xx）。用户批准后移到「已批准」区并可执行。
+**未落地：103 条“产品页 → 博客/指南”可选链接**（不建议做，详见对话结论）：其中 100 条集中指向 3 篇博客（78 条指向同一篇地图显示屏开发案例），配对为脚本按关键词机械生成，主题相关性弱、锚文本高度重复，批量添加存在模板化链接风险，且产品页本身入链已健康（最少 3 条、中位数 6 条）。
+- 添加后建议重新跑一次链接图检查，确认连通块保持为 1。

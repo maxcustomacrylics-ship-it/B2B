@@ -11,6 +11,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/shared/WhatsAppButton";
 import MobileCTABar from "@/components/shared/MobileCTABar";
+import InternalLinkBoost from "@/components/shared/InternalLinkBoost";
 
 export const dynamic = "force-dynamic";
 
@@ -93,7 +94,10 @@ export default async function LocaleLayout({ children, params }: Props) {
     <NextIntlClientProvider messages={messages}>
       <SettingsProvider settings={settings}>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          {children}
+          <InternalLinkBoost />
+        </main>
         <Footer email={settings.email} />
         <WhatsAppButton />
         <MobileCTABar />
