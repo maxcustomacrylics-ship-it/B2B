@@ -129,8 +129,19 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   ],
 };
 
+/**
+ * The quote calculator is the main conversion tool on the site, so every page
+ * that already renders an "Explore more" block should offer it as well.
+ * Appending here (instead of editing 30+ map entries) keeps the rule in one
+ * place and applies automatically to future entries. The calculator page
+ * itself is excluded because it already links out to the contact page.
+ */
 export function getBoostLinks(pagePath: string): BoostLink[] {
   // Trailing-slash tolerant lookup.
   const key = pagePath.length > 1 ? pagePath.replace(/\/$/, "") : pagePath;
-  return INTERNAL_LINK_BOOST[key] ?? [];
+  const links = INTERNAL_LINK_BOOST[key] ?? [];
+  if (key === "/en/quote" || links.some((link) => link.href === "/en/quote")) {
+    return links;
+  }
+  return [...links, { href: "/en/quote", anchor: "Smart Quote Calculator" }];
 }

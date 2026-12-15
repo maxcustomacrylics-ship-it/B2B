@@ -100,7 +100,13 @@ export default function Header() {
             </nav>
 
             {/* Desktop CTA */}
-            <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <div className="hidden lg:flex items-center gap-4 shrink-0">
+              <Link
+                href="/en/quote"
+                className="text-sm font-medium text-gray-500 hover:text-[#0F2744] transition-colors"
+              >
+                Price Calculator
+              </Link>
               <Link
                 href="/en/contact"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F2744] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm"
@@ -144,7 +150,8 @@ export default function Header() {
                 </div>
               );
             })}
-            <div style={{padding:"16px 20px",borderTop:"1px solid #e5e7eb",marginTop:8}}>
+            <div style={{padding:"16px 20px",borderTop:"1px solid #e5e7eb",marginTop:8,display:"flex",flexDirection:"column",gap:8}}>
+              <Link href="/en/quote" onClick={() => setMobileOpen(false)} style={{display:"block",width:"100%",padding:"12px 0",textAlign:"center",background:"#fff",color:"#0F2744",border:"1px solid #0F2744",borderRadius:8,fontSize:14,fontWeight:600,textDecoration:"none"}}>Price Calculator</Link>
               <Link href="/en/contact" onClick={() => setMobileOpen(false)} style={{display:"block",width:"100%",padding:"12px 0",textAlign:"center",background:"#0F2744",color:"#fff",borderRadius:8,fontSize:14,fontWeight:600,textDecoration:"none"}}>Request a Quote</Link>
             </div>
           </div>

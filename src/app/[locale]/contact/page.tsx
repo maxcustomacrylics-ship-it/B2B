@@ -128,6 +128,7 @@ export default async function ContactPage() {
               <h2 className="text-sm font-semibold text-foreground">While you wait for a reply</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2">
                 {[
+                  { href: "/en/quote", anchor: "price calculator", note: "Estimate your cost by size, material, process and quantity" },
                   { href: "/en/products", anchor: "custom acrylic products", note: "Displays, boxes, signs, trays and protective parts" },
                   { href: "/en/services", anchor: "acrylic fabrication services", note: "Six in-house processes and what each one holds" },
                   { href: "/en/materials", anchor: "acrylic material compatibility", note: "Grades, limits and food-contact rules" },

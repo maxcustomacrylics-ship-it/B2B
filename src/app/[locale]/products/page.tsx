@@ -71,12 +71,13 @@ export default async function ProductsPage() {
         <Container className="py-20 lg:py-28">
           <div className="max-w-[640px] mx-auto text-center">
             <h2 id="cta-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl lg:text-5xl">Need a Custom Acrylic Solution?</h2>
-            <p className="mt-5 text-base text-gray-500 leading-relaxed sm:text-lg">Tell us about your project and we'll recommend the best acrylic solution.</p>
+            <p className="mt-5 text-base text-gray-500 leading-relaxed sm:text-lg">Tell us about your project and we&apos;ll recommend the best acrylic solution.</p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#0F2744] px-8 py-4 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm">Request a Quote<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
               <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-[#0F2744] bg-white px-8 py-4 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>Upload Your Drawing</Link>
             </div>
-            <p className="mt-8 text-sm text-gray-400">Our team typically responds within one business day.</p>
+            <p className="mt-6 text-sm text-gray-500">Need a quick number first? <Link href="/en/quote" className="font-semibold text-[#0F2744] underline underline-offset-4 hover:text-blue-700">Use our free price calculator</Link> to estimate cost by size, material and quantity.</p>
+            <p className="mt-4 text-sm text-gray-400">Our team typically responds within one business day.</p>
           </div>
         </Container>
       </section>
