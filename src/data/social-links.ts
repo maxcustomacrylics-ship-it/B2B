@@ -44,8 +44,8 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: "LinkedIn",
-    handle: "in/洪涛-盛-47a133426",
-    href: "https://www.linkedin.com/in/%E6%B4%AA%E6%B6%9B-%E7%9B%9B-47a133426/",
+    handle: "Max Custom Acrylic",
+    href: "https://www.linkedin.com/company/max-custom-acrylic/",
     icon: "linkedin",
   },
   {
