@@ -2,6 +2,7 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { footerServices, footerCompany, footerLegal } from "@/data/navigation";
 import { socialLinks } from "@/data/social-links";
+import SocialIcon from "@/components/shared/SocialIcon";
 
 const productLinks = [
   { label: "Custom Acrylic Products", href: "/en/products/custom-acrylic-products" },
@@ -34,7 +35,7 @@ export default function Footer({
             ) : null}
             <div className="mt-6">
               <h4 className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-300 mb-3">Follow &amp; Chat</h4>
-              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              <ul className="flex flex-wrap gap-2">
                 {socialLinks.map((link) => (
                   <li key={link.href}>
                     <a
@@ -42,9 +43,10 @@ export default function Footer({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Max Custom Acrylics on ${link.label}`}
-                      className="text-sm text-gray-400 hover:text-white transition-colors"
+                      title={link.label}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gray-700 text-gray-400 transition-colors hover:border-gray-500 hover:bg-gray-900 hover:text-white"
                     >
-                      {link.label}
+                      <SocialIcon name={link.icon} className="h-4 w-4" />
                     </a>
                   </li>
                 ))}

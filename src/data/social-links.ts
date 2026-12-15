@@ -8,10 +8,19 @@
  * data.
  */
 
+export type SocialIconName =
+  | "instagram"
+  | "tiktok"
+  | "youtube"
+  | "linkedin"
+  | "whatsapp"
+  | "threads";
+
 export type SocialLink = {
   label: string;
   href: string;
   handle: string;
+  icon: SocialIconName;
 };
 
 export const socialLinks: SocialLink[] = [
@@ -19,31 +28,37 @@ export const socialLinks: SocialLink[] = [
     label: "Instagram",
     handle: "@sht17856929026",
     href: "https://www.instagram.com/sht17856929026/",
+    icon: "instagram",
   },
   {
     label: "TikTok",
     handle: "@maxacrylic",
     href: "https://www.tiktok.com/@maxacrylic",
+    icon: "tiktok",
   },
   {
     label: "YouTube",
     handle: "Max Custom Acrylics",
     href: "https://www.youtube.com/channel/UComCjlXdjpNRASEh0JjcC9w",
+    icon: "youtube",
   },
   {
     label: "LinkedIn",
     handle: "in/洪涛-盛-47a133426",
     href: "https://www.linkedin.com/in/%E6%B4%AA%E6%B6%9B-%E7%9B%9B-47a133426/",
+    icon: "linkedin",
   },
   {
     label: "WhatsApp",
     handle: "+86 178 5692 9026",
     href: "https://wa.me/8617856929026?text=Hello%2C%20I%27m%20interested%20in%20your%20acrylic%20products.",
+    icon: "whatsapp",
   },
   {
     label: "Threads",
     handle: "@sht17856929026",
     href: "https://www.threads.com/@sht17856929026",
+    icon: "threads",
   },
 ];
 

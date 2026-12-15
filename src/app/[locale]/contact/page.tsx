@@ -8,6 +8,7 @@ import { generateBreadcrumbSchema, generateOrganizationSchema } from "@/lib/sche
 import { buildOpenGraph } from "@/lib/opengraph";
 import { SITE_URL } from "@/lib/utils";
 import { socialLinks, whatsappLink } from "@/data/social-links";
+import SocialIcon from "@/components/shared/SocialIcon";
 import { getSettings } from "@/lib/data-store";
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 
@@ -103,9 +104,10 @@ export default async function ContactPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Max Custom Acrylics on ${link.label}`}
-                      className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium text-[#0F2744] transition-colors hover:border-primary-200 hover:bg-primary-50"
+                      title={link.label}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-[#0F2744] transition-colors hover:border-primary-200 hover:bg-primary-50 hover:text-primary-700"
                     >
-                      {link.label}
+                      <SocialIcon name={link.icon} className="h-5 w-5" />
                     </a>
                   </li>
                 ))}
