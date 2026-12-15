@@ -98,7 +98,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           {children}
           <InternalLinkBoost />
         </main>
-        <Footer email={settings.email} />
+        <Footer email={settings.email} address={settings.address} />
         <WhatsAppButton />
         <MobileCTABar />
         {/* Spacer for mobile CTA bar */}
