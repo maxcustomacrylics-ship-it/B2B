@@ -15,14 +15,7 @@ import caseDetailsJson from "@/data/case-details.json";
 import { blogPosts as seedBlogPosts } from "@/data/blogs";
 import { seedGuides } from "@/data/guides";
 import { testimonials as seedTestimonials } from "@/data/testimonials";
-import { 
-  materialRates, 
-  complexityRates, 
-  edgeTreatmentRates, 
-  surfaceFinishRates, 
-  leadTimeMultipliers, 
-  quantityDiscounts 
-} from "@/data/pricing";
+import defaultPricing from "@/data/pricing";
 
 // ─── Config ───
 // Vercel read-only FS: use /tmp; local dev: use src/data
@@ -105,14 +98,7 @@ const defaultSettings: Settings = {
   capImg1: "", capImg2: "", capImg3: "", capImg4: "", capImg5: "",
 };
 
-const defaultPricingConfig: PricingConfig = {
-  materialRates,
-  complexityRates,
-  edgeTreatmentRates,
-  surfaceFinishRates,
-  leadTimeMultipliers,
-  quantityDiscounts,
-};
+const defaultPricingConfig: PricingConfig = defaultPricing;
 
 // ─── Helpers ───
 function ensureDir(dir: string): void {
@@ -984,18 +970,27 @@ revalidateTag(TAGS.settings);
 //  PRICING
 // ═══════════════════════════════════════════
 
+const PRICING_SETTINGS_KEY = "pricing_config";
+
 async function readPricingConfig(): Promise<PricingConfig> {
-  if (hasSupabase()) {
-    const { data, error } = await getSupabase()!
-      .from("pricing_config")
-      .select("*")
-      .order("updated_at", { ascending: false })
-      .limit(1)
-      .single();
-    if (!error && data) {
-      const snakeCased = snakeToCamel(data) as unknown as PricingConfig;
-      return snakeCased;
-    }
+  // The pricing config lives in the generic `settings` key/value table as a
+  // JSON value string. This avoids a dedicated table that was never created.
+  const supabaseUrl = SUPABASE_URL;
+  const supabaseKey = SUPABASE_ANON_KEY;
+  if (supabaseUrl && supabaseKey) {
+    try {
+      const res = await fetch(
+        `${supabaseUrl}/rest/v1/settings?key=eq.${PRICING_SETTINGS_KEY}&select=value`,
+        { headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` }, cache: "no-store" },
+      );
+      if (res.ok) {
+        const rows = await res.json();
+        if (rows?.length && rows[0].value) {
+          const stored = typeof rows[0].value === "string" ? JSON.parse(rows[0].value) : rows[0].value;
+          return { ...defaultPricingConfig, ...stored } as PricingConfig;
+        }
+      }
+    } catch { /* fall back to defaults */ }
   }
   return defaultPricingConfig;
 }
@@ -1003,27 +998,43 @@ async function readPricingConfig(): Promise<PricingConfig> {
 export const getPricingConfig = cached(readPricingConfig, "getPricingConfig", TAGS.pricing);
 
 export async function savePricingConfig(config: PricingConfig): Promise<void> {
-  // Writes must use the service-role client — the anon client must never write.
-  const admin = getSupabaseAdmin();
-  if (!admin) {
+  // Store the whole config as one JSON value in the generic `settings` table.
+  // Writes must use the service-role key — the anon key must never write.
+  const supabaseUrl = SUPABASE_URL;
+  const writeKey = getSupabaseWriteKey();
+  if (!supabaseUrl || !writeKey) {
     throw new SupabaseWriteError(
       "pricing_config",
       "SUPABASE_SERVICE_ROLE_KEY is not set — the pricing config was not written.",
     );
   }
-  const row = camelToSnake(config as unknown as Record<string, unknown>);
-  row.id = "default";
-  row.updated_at = new Date().toISOString();
-  const { error } = await admin
-    .from("pricing_config")
-    .upsert(row, { onConflict: "id" });
-  if (error) {
-    throw new SupabaseWriteError("pricing_config", `Could not save the pricing config: ${error.message}`);
+  const res = await fetch(`${supabaseUrl}/rest/v1/settings`, {
+    method: "POST",
+    headers: {
+      apikey: writeKey,
+      Authorization: `Bearer ${writeKey}`,
+      "Content-Type": "application/json",
+      Prefer: "resolution=merge-duplicates",
+    },
+    body: JSON.stringify([{
+      key: PRICING_SETTINGS_KEY,
+      value: JSON.stringify(config),
+      updated_at: new Date().toISOString(),
+    }]),
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    throw new SupabaseWriteError(
+      "pricing_config",
+      "Could not save the pricing config.",
+      res.status,
+      (await res.text()).slice(0, 300),
+    );
   }
 
-// The read cache has to be dropped here, or the admin panel
-// would keep showing the old content until the time-based revalidation.
-revalidateTag(TAGS.pricing);
+  // The read cache has to be dropped here, or the admin panel
+  // would keep showing the old content until the time-based revalidation.
+  revalidateTag(TAGS.pricing);
 }
 
 // ═══════════════════════════════════════════

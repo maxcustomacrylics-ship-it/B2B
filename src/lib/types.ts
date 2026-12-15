@@ -51,39 +51,65 @@ export type Product = ProductSeoFields & {
   sort: number;
 };
 
+/** Export-market pricing: all rates are CNY; the UI converts to USD for display. */
+export type QuoteMaterial = "clear" | "colored" | "frosted" | "mirror" | "fluorescent" | "customColor" | "specialty";
+
+export type QuoteProcess =
+  | "laserCutting"
+  | "cncMachining"
+  | "edgePolish"
+  | "diamondPolish"
+  | "flamePolish"
+  | "bevel"
+  | "uvSingle"
+  | "uvDouble"
+  | "engraving"
+  | "heatBending"
+  | "assembly";
+
 export type QuoteInput = {
   name: string;
   email: string;
   company: string;
   phone?: string;
-  materialType: "clear" | "colored" | "frosted" | "mirror" | "specialty";
+  materialType: QuoteMaterial;
   width: number;
   height: number;
   thickness: number;
   quantity: number;
   complexity: "simple" | "moderate" | "complex";
-  edgeFinish: "none" | "polished" | "beveled" | "flamePolished";
-  surfaceFinish: "none" | "uvPrint" | "engraving" | "bending";
+  processes: QuoteProcess[];
   leadTime: "standard" | "express" | "rush";
   message: string;
 };
 
+/** Costs are held in CNY. The `*USD` fields are display-only conversions. */
 export type QuoteEstimate = {
-  area: number;
-  perimeter: number;
-  materialCost: number;
-  cuttingCost: number;
-  edgeCost: number;
-  surfaceCost: number;
-  setupCost: number;
+  area: number;          // m² per piece
+  perimeter: number;     // linear metres per piece
+  thicknessTier: number; // mm tier used for material pricing
+  materialCost: number;  // M — material incl. waste, whole order (CNY)
+  wasteCost: number;     // portion of M that is waste (CNY)
+  cuttingCost: number;   // laser + CNC, whole order (CNY)
+  edgeCost: number;      // edge processes, whole order (CNY)
+  surfaceCost: number;   // UV / engraving / heat bend, whole order (CNY)
+  assemblyCost: number;  // bonding + assembly, whole order (CNY)
+  packagingCost: number; // packaging, whole order (CNY)
+  setupCost: number;     // minimum processing fee top-up (CNY)
+  subtotalCNY: number;   // M + E + S + A (CNY)
+  complexityFactor: number;
+  leadTimeFactor: number;
   discountRate: number;
   discountValue: number;
-  total: number;
-  minEstimate: number;
-  maxEstimate: number;
-  pricePerUnit: number;
+  totalCNY: number;      // final whole-order price (CNY)
+  pricePerUnitCNY: number;
+  usdRate: number;       // CNY per 1 USD
+  total: number;         // USD display — whole order
+  pricePerUnit: number;  // USD display — per piece
+  minEstimate: number;   // USD display
+  maxEstimate: number;   // USD display
   quantity: number;
-  leadTimeFactor: number;
+  requiresReview: boolean;
 };
 
 export type Service = {
@@ -215,10 +241,23 @@ export type NavItem = {
 };
 
 export type PricingConfig = {
-  materialRates: Record<string, number>;
+  /** CNY per 1 USD. Editable in admin; used only for display conversion. */
+  usdRate: number;
+  /** Cast acrylic sheet, CNY per m². Key = thickness in mm, value = { clear, colored, frosted }. */
+  materialRates: Record<string, { clear: number; colored: number; frosted: number }>;
+  /** Specialty sheet multipliers vs clear at the same thickness. */
+  specialtyMultipliers: Record<string, number>; // mirror / fluorescent / customColor / specialty
+  /** Processing rates in CNY, keyed by QuoteProcess. */
+  processRates: Record<string, number>;
   complexityRates: Record<string, number>;
-  edgeTreatmentRates: Record<string, number>;
-  surfaceFinishRates: Record<string, number>;
   leadTimeMultipliers: Record<string, number>;
   quantityDiscounts: Array<{ min: number; rate: number }>;
+  /** Material waste allowance, e.g. 0.15 = +15%. */
+  wasteRate: number;
+  /** Minimum processing charge per order, CNY. */
+  minimumProcessingFee: number;
+  /** UV printing minimum charge per order, CNY. */
+  uvMinimumFee: number;
+  /** Packaging, CNY per piece (placeholder — adjust per size/protection). */
+  packagingPerPiece: number;
 };

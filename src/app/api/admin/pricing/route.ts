@@ -23,13 +23,19 @@ export async function PUT(request: Request) {
   if (unauth) return unauth;
 
   const body = await request.json();
+  const current = await getPricingConfig();
   const config: PricingConfig = {
-    materialRates: body.materialRates || {},
-    complexityRates: body.complexityRates || {},
-    edgeTreatmentRates: body.edgeTreatmentRates || {},
-    surfaceFinishRates: body.surfaceFinishRates || {},
-    leadTimeMultipliers: body.leadTimeMultipliers || {},
-    quantityDiscounts: body.quantityDiscounts || [],
+    usdRate: Number(body.usdRate) > 0 ? Number(body.usdRate) : current.usdRate,
+    materialRates: body.materialRates || current.materialRates,
+    specialtyMultipliers: body.specialtyMultipliers || current.specialtyMultipliers,
+    processRates: body.processRates || current.processRates,
+    complexityRates: body.complexityRates || current.complexityRates,
+    leadTimeMultipliers: body.leadTimeMultipliers || current.leadTimeMultipliers,
+    quantityDiscounts: body.quantityDiscounts || current.quantityDiscounts,
+    wasteRate: Number.isFinite(Number(body.wasteRate)) ? Number(body.wasteRate) : current.wasteRate,
+    minimumProcessingFee: Number.isFinite(Number(body.minimumProcessingFee)) ? Number(body.minimumProcessingFee) : current.minimumProcessingFee,
+    uvMinimumFee: Number.isFinite(Number(body.uvMinimumFee)) ? Number(body.uvMinimumFee) : current.uvMinimumFee,
+    packagingPerPiece: Number.isFinite(Number(body.packagingPerPiece)) ? Number(body.packagingPerPiece) : current.packagingPerPiece,
   };
 
   return withAdminWrite(async () => {
