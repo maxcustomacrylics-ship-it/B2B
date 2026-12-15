@@ -14,7 +14,8 @@ export type SocialIconName =
   | "youtube"
   | "linkedin"
   | "whatsapp"
-  | "threads";
+  | "threads"
+  | "pinterest";
 
 export type SocialLink = {
   label: string;
@@ -59,6 +60,12 @@ export const socialLinks: SocialLink[] = [
     handle: "@sht17856929026",
     href: "https://www.threads.com/@sht17856929026",
     icon: "threads",
+  },
+  {
+    label: "Pinterest",
+    handle: "@customacrylicsm",
+    href: "https://www.pinterest.com/customacrylicsm/",
+    icon: "pinterest",
   },
 ];
 
