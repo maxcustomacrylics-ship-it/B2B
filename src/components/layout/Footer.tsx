@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { footerServices, footerCompany, footerLegal } from "@/data/navigation";
+import { socialLinks } from "@/data/social-links";
 
 const productLinks = [
   { label: "Custom Acrylic Products", href: "/en/products/custom-acrylic-products" },
@@ -20,6 +21,24 @@ export default function Footer({ email = "info@maxcustomacrylics.com" }: { email
             <Link href="/en" className="text-2xl font-bold text-white tracking-tight">Max Custom Acrylics</Link>
             <p className="mt-4 text-sm leading-relaxed text-gray-400 max-w-sm">Custom acrylic products engineered for your business. From design review to worldwide delivery.</p>
             <a href={`mailto:${email}`} className="mt-5 inline-block text-sm text-gray-400 hover:text-white transition-colors">{email}</a>
+            <div className="mt-6">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-300 mb-3">Follow &amp; Chat</h4>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2">
+                {socialLinks.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Max Custom Acrylics on ${link.label}`}
+                      className="text-sm text-gray-400 hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Products */}

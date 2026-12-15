@@ -7,6 +7,7 @@ import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema, generateOrganizationSchema } from "@/lib/schema";
 import { buildOpenGraph } from "@/lib/opengraph";
 import { SITE_URL } from "@/lib/utils";
+import { socialLinks, whatsappLink } from "@/data/social-links";
 import { getSettings } from "@/lib/data-store";
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 
@@ -32,7 +33,7 @@ export default async function ContactPage() {
   const contactItems = [
     { icon: Phone, label: "Phone", value: settings.phone, href: `tel:${settings.phone}` },
     { icon: Mail, label: "Email", value: settings.email, href: `mailto:${settings.email}` },
-    { icon: MessageCircle, label: "WhatsApp", value: settings.phone, href: `https://wa.me/${settings.whatsapp}` },
+    { icon: MessageCircle, label: "WhatsApp", value: settings.phone, href: whatsappLink.href },
     { icon: MapPin, label: "Address", value: settings.address, href: "#" },
     { icon: Clock, label: "Hours", value: settings.businessHours, href: "#" },
   ];
@@ -84,6 +85,31 @@ export default async function ContactPage() {
                   </div>
                 </a>
               ))}
+            </div>
+
+            {/* Social & messaging profiles */}
+            <div className="mt-8 border-t border-border pt-6">
+              <h2 className="text-xl font-semibold text-foreground">
+                Social &amp; Messaging
+              </h2>
+              <p className="mt-2 text-sm text-muted">
+                Follow our updates or start a chat on the platform you prefer.
+              </p>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {socialLinks.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Max Custom Acrylics on ${link.label}`}
+                      className="inline-flex items-center rounded-full border border-border px-4 py-2 text-sm font-medium text-[#0F2744] transition-colors hover:border-primary-200 hover:bg-primary-50"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* Map placeholder */}

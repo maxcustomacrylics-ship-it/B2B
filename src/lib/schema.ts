@@ -1,6 +1,7 @@
 import type { Product, BlogPost, CaseStudy, Guide } from "@/lib/types";
 import { PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/utils";
+import { socialProfileLinks, whatsappLink } from "@/data/social-links";
 
 export function generateOrganizationSchema(settings?: Record<string, string>) {
   // Read the real company details from settings when they are available.
@@ -51,17 +52,20 @@ export function generateOrganizationSchema(settings?: Record<string, string>) {
     description: SITE_DESCRIPTION,
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.svg`,
-    ...(telephone
-      ? {
-          contactPoint: {
-            "@type": "ContactPoint",
-            telephone,
-            contactType: "sales",
-            availableLanguage: ["English"],
-            ...(email ? { email } : {}),
-          },
-        }
-      : {}),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      availableLanguage: ["English"],
+      // WhatsApp is a direct contact action, not an identity profile, so it
+      // belongs on the ContactPoint rather than in `sameAs`.
+      url: whatsappLink.href,
+      ...(telephone ? { telephone } : {}),
+      ...(email ? { email } : {}),
+    },
+    // Official profiles let search engines reconcile the website with the
+    // same organization on other platforms. Tracking parameters from the
+    // links supplied by the owner are intentionally stripped.
+    sameAs: socialProfileLinks.map((link) => link.href),
     ...(streetAddress || addressLocality
       ? {
           address: {

@@ -1,0 +1,61 @@
+/**
+ * Official social and messaging links for Max Custom Acrylics.
+ *
+ * These are the clean, canonical destinations. The URLs supplied by the
+ * owner carried QR-code, referral and in-app navigation parameters
+ * (`?dmpr=...`, `?_t=...`, `?skipRedirect=true`, etc.); those parameters are
+ * tracking/UI state and must not be published on the site or in structured
+ * data.
+ */
+
+export type SocialLink = {
+  label: string;
+  href: string;
+  handle: string;
+};
+
+export const socialLinks: SocialLink[] = [
+  {
+    label: "Instagram",
+    handle: "@sht17856929026",
+    href: "https://www.instagram.com/sht17856929026/",
+  },
+  {
+    label: "TikTok",
+    handle: "@maxacrylic",
+    href: "https://www.tiktok.com/@maxacrylic",
+  },
+  {
+    label: "YouTube",
+    handle: "Max Custom Acrylics",
+    href: "https://www.youtube.com/channel/UComCjlXdjpNRASEh0JjcC9w",
+  },
+  {
+    label: "LinkedIn",
+    handle: "in/洪涛-盛-47a133426",
+    href: "https://www.linkedin.com/in/%E6%B4%AA%E6%B6%9B-%E7%9B%9B-47a133426/",
+  },
+  {
+    label: "WhatsApp",
+    handle: "+86 178 5692 9026",
+    href: "https://wa.me/8617856929026?text=Hello%2C%20I%27m%20interested%20in%20your%20acrylic%20products.",
+  },
+  {
+    label: "Threads",
+    handle: "@sht17856929026",
+    href: "https://www.threads.com/@sht17856929026",
+  },
+];
+
+/**
+ * `sameAs` is for URLs that unambiguously identify the organization.
+ * A WhatsApp deep link is a contact action rather than an identity profile,
+ * so it is exposed as Organization.contactPoint.url instead.
+ */
+export const socialProfileLinks = socialLinks.filter(
+  (link) => link.label !== "WhatsApp"
+);
+
+export const whatsappLink = socialLinks.find(
+  (link) => link.label === "WhatsApp"
+)!;
