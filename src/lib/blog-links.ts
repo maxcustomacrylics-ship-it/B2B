@@ -203,7 +203,11 @@ const RELATED_PRODUCT_FALLBACKS: Record<string, string[]> = {
     "acrylic-display-tray",
   ],
   "acrylic-vs-pvc-sheet-differences": ["acrylic-barrier", "acrylic-display-tray"],
-  "acrylic-vs-petg-differences": ["acrylic-retail-shelves", "acrylic-display-tray"],
+  "acrylic-vs-petg-differences": [
+    "acrylic-retail-shelves",
+    "acrylic-display-tray",
+    "acrylic-bakery-display-case",
+  ],
   "acrylic-vs-polycarbonate-for-custom-displays": [
     "acrylic-specimen-display-window",
     "acrylic-display-tray",
@@ -211,11 +215,17 @@ const RELATED_PRODUCT_FALLBACKS: Record<string, string[]> = {
   "acrylic-vs-glass-for-custom-displays": [
     "acrylic-display-tray",
     "acrylic-retail-shelves",
+    "acrylic-bakery-display-case",
   ],
-  "a-complete-guide-to-acrylic-cutting-methods": ["display-stand", "acrylic-sign"],
+  "a-complete-guide-to-acrylic-cutting-methods": [
+    "display-stand",
+    "acrylic-sign",
+    "acrylic-3d-letter-sign",
+  ],
   "how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist": [
     "acrylic-retail-shelves",
     "acrylic-display-tray",
+    "acrylic-watch-display-stand",
   ],
 };
 

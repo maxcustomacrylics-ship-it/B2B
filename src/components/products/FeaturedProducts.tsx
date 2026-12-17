@@ -22,20 +22,28 @@ const FEATURED_SLUGS = [
   "display-stand",
   "counter-display",
   "acrylic-retail-display-stand",
+  "acrylic-watch-display-stand",
+  "acrylic-bakery-display-case",
+  "acrylic-led-display-tower",
   // Boxes
   "acrylic-jewelry-box",
+  "magnetic-acrylic-box",
   // Signs
   "acrylic-sign",
+  "acrylic-3d-letter-sign",
   // Trays & shelves
   "acrylic-jewelry-tray",
+  "amber-acrylic-bookshelf",
   // Protective products
   "acrylic-face-shield",
   // Furniture
   "custom-acrylic-chair",
   // Trophies
   "custom-acrylic-trophy",
+  "acrylic-award-brushed-metal-base",
   // Accessories
   "acrylic-keychain",
+  "acrylic-flowing-sand-bear-keychain",
   // Fully custom
   "custom-acrylic-display",
 ];

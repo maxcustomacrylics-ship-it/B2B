@@ -15,6 +15,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   ],
   "/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide": [
     { href: "/en/products/acrylic-table-signs", anchor: "Custom Acrylic Table Signs | Built to Your Drawings" },
+    { href: "/en/products/acrylic-3d-letter-sign", anchor: "Acrylic 3D Letter Sign | Dimensional Logo & Branding Sign" },
   ],
   "/en/blog/acrylic-vs-glass-for-custom-displays": [
     { href: "/en/products/boxed-product-acrylic-display-rack", anchor: "Custom Acrylic Display Rack For Boxed Products" },
@@ -36,6 +37,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   "/en/blog/everything-you-need-to-know-about-acrylic-display-boxes": [
     { href: "/en/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack", anchor: "Custom Inclined Acrylic Display Rack" },
     { href: "/en/products/storage-box", anchor: "Custom Acrylic Cosmetic Display Box | Built to Your Drawings" },
+    { href: "/en/products/magnetic-acrylic-box", anchor: "Magnetic Acrylic Box | Custom Display & Storage Box" },
   ],
   "/en/blog/guides": [
     { href: "/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist", anchor: "How to Choose an Acrylic Display Manufacturer in China: A Sourcing Agent’s Checklist" },
@@ -47,6 +49,11 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   "/en/blog/how-to-find-the-right-custom-acrylic-manufacturer-in-china": [
     { href: "/en/products/custom-acrylic-trophy", anchor: "Custom Acrylic Trophy | Manufacturer & Supplier" },
     { href: "/en/products/custom-acrylic-display", anchor: "Custom Acrylic Display | Manufacturer & Supplier" },
+    { href: "/en/products/acrylic-award-brushed-metal-base", anchor: "Acrylic Award with Brushed Metal Base | Corporate Trophy" },
+  ],
+  "/en/blog/acrylic-vs-petg-differences": [
+    { href: "/en/products/acrylic-bakery-display-case", anchor: "Acrylic Bakery Display Case | Countertop Showcase" },
+    { href: "/en/products/acrylic-watch-display-stand", anchor: "Acrylic Watch Display Stand | Custom Retail Display" },
   ],
   "/en/blog/uv-resistant-acrylic-board-buying-guide": [
     { href: "/en/blog/guides/buying-guides", anchor: "Custom Acrylic Buying Guides" },
@@ -72,9 +79,11 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   ],
   "/en/products/acrylic-boxes-2": [
     { href: "/en/blog/everything-you-need-to-know-about-acrylic-display-boxes", anchor: "Everything You Need to Know About Acrylic Display Boxes" },
+    { href: "/en/products/magnetic-acrylic-box", anchor: "Magnetic Acrylic Box | Custom Display & Storage Box" },
   ],
   "/en/products/acrylic-signs-2": [
     { href: "/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide", anchor: "Acrylic Signs: Types, Benefits, Applications, and Customization Guide" },
+    { href: "/en/products/acrylic-3d-letter-sign", anchor: "Acrylic 3D Letter Sign | Dimensional Logo & Branding Sign" },
   ],
   "/en/products/custom-acrylic-products": [
     { href: "/en/blog/developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype", anchor: "Developing a Custom Acrylic Map Display: From Design Drawings to the First Prototype" },
@@ -82,6 +91,25 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   "/en/products/protective-products-2": [
     { href: "/en/blog/acrylic-vs-glass-for-custom-displays", anchor: "Acrylic vs Glass: Which Material Is Better for Custom Display Products?" },
     { href: "/en/blog/acrylic-vs-polycarbonate-for-custom-displays", anchor: "Acrylic vs Polycarbonate: Which Material Is Better for Custom Displays and Commercial Products?" },
+  ],
+  "/en/products/acrylic-displays-2": [
+    { href: "/en/products/acrylic-watch-display-stand", anchor: "Acrylic Watch Display Stand | Custom Retail Display" },
+    { href: "/en/products/acrylic-bakery-display-case", anchor: "Acrylic Bakery Display Case | Countertop Showcase" },
+    { href: "/en/products/acrylic-led-display-tower", anchor: "Cylindrical Acrylic LED Display Tower | Illuminated Showcase" },
+  ],
+  "/en/products/acrylic-trays-shelves": [
+    { href: "/en/products/amber-acrylic-bookshelf", anchor: "Amber Acrylic Bookshelf | Minimalist Storage Shelving" },
+    { href: "/en/products/acrylic-reading-stand", anchor: "Acrylic Reading Stand | Desktop Book & Document Holder" },
+  ],
+  "/en/products/acrylic-furniture": [
+    { href: "/en/products/amber-acrylic-document-rack", anchor: "Amber Acrylic Document Rack | Office Organizer" },
+  ],
+  "/en/products/acrylic-trophies": [
+    { href: "/en/products/acrylic-award-brushed-metal-base", anchor: "Acrylic Award with Brushed Metal Base | Corporate Trophy" },
+  ],
+  "/en/products/acrylic-accessories": [
+    { href: "/en/products/acrylic-flowing-sand-bear-keychain", anchor: "Acrylic Flowing Sand Bear Keychain | Novelty Pendant" },
+    { href: "/en/products/acrylic-christmas-ornaments", anchor: "Acrylic Christmas Hanging Ornaments | Holiday Decor" },
   ],
   "/en/projects": [
     { href: "/en/about", anchor: "About Us" },
