@@ -42,6 +42,25 @@ export const PRODUCT_SLUG_RENAMES: Record<string, string> = {
     "acrylic-ladder-display-stand-multi-layer-display-stand",
   "transparent-acrylic-inclined-display-rack,-multi-layer-display-rack":
     "transparent-acrylic-inclined-display-rack-multi-layer-display-rack",
+  // Batch 5 — product names corrected to match their actual images.
+  // The old slugs were reassigned to unrelated products during a bulk import,
+  // so the name and the picture disagreed. Each old slug now 301s to the
+  // renamed product (see legacy-redirects.mjs for the matching rules).
+  "custom-acrylic-tray": "acrylic-led-neon-sign",
+  "menu-holder": "acrylic-tissue-box",
+  "table-sign": "acrylic-pen-holder",
+  "wall-sign": "acrylic-drawer-organizer",
+  "directional-sign": "acrylic-card-holder",
+  "machine-guard": "acrylic-face-shield",
+  "safety-screen": "acrylic-sphere-display",
+  "protective-cover": "acrylic-dome-cover",
+  "donation-box": "acrylic-grid-display-rack",
+  "brochure-holder": "acrylic-retail-display-stand",
+  "acrylic-heat-bending-stand": "acrylic-certificate-frame",
+  "display-shelf-2": "acrylic-equipment-cover",
+  "wall-shelf": "thermostat-protective-cover",
+  "acrylic-ornament-display-rack": "acrylic-display-box",
+  "oem-acrylic-product": "acrylic-partition-wall",
 };
 
 /** The slug a record should be reachable at once the migration has run. */

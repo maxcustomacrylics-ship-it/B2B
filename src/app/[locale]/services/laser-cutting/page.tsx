@@ -718,7 +718,7 @@ export default async function LaserCuttingPage() {
       <ProcessProducts
         heading="Products cut with laser"
         intro="Flat-sheet parts are the quickest route from a drawing to a finished piece — the cut edge stays flat and repeats exactly across a batch."
-        slugs={["acrylic-sign", "acrylic-wayfinding-signs", "menu-holder", "display-riser", "acrylic-keychain", "acrylic-ornaments"]}
+        slugs={["acrylic-sign", "acrylic-wayfinding-signs", "acrylic-tissue-box", "display-riser", "acrylic-keychain", "acrylic-ornaments"]}
         products={products}
       />
 

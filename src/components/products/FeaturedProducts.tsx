@@ -21,7 +21,7 @@ const FEATURED_SLUGS = [
   // Displays
   "display-stand",
   "counter-display",
-  "brochure-holder",
+  "acrylic-retail-display-stand",
   // Boxes
   "acrylic-jewelry-box",
   // Signs
@@ -29,7 +29,7 @@ const FEATURED_SLUGS = [
   // Trays & shelves
   "acrylic-jewelry-tray",
   // Protective products
-  "machine-guard",
+  "acrylic-face-shield",
   // Furniture
   "custom-acrylic-chair",
   // Trophies

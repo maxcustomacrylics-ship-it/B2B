@@ -58,6 +58,26 @@ const LEGACY_REDIRECTS = [
   ["/products/retail-display-stand", "/products/pop-display"],
   ["/products/trophy", "/products/custom-acrylic-trophy"],
 
+  // ── Batch 5: product names corrected to match their images (2026-12) ──
+  ["/products/custom-acrylic-tray", "/products/acrylic-led-neon-sign"],
+  ["/products/menu-holder", "/products/acrylic-tissue-box"],
+  ["/products/table-sign", "/products/acrylic-pen-holder"],
+  ["/products/wall-sign", "/products/acrylic-drawer-organizer"],
+  ["/products/directional-sign", "/products/acrylic-card-holder"],
+  ["/products/machine-guard", "/products/acrylic-face-shield"],
+  ["/products/safety-screen", "/products/acrylic-sphere-display"],
+  ["/products/protective-cover", "/products/acrylic-dome-cover"],
+  ["/products/donation-box", "/products/acrylic-grid-display-rack"],
+  ["/products/brochure-holder", "/products/acrylic-retail-display-stand"],
+  ["/products/acrylic-heat-bending-stand", "/products/acrylic-certificate-frame"],
+  ["/products/display-shelf-2", "/products/acrylic-equipment-cover"],
+  ["/products/wall-shelf", "/products/thermostat-protective-cover"],
+  ["/products/acrylic-ornament-display-rack", "/products/acrylic-display-box"],
+  ["/products/oem-acrylic-product", "/products/acrylic-partition-wall"],
+  // pop-display was deleted (the image was a microfluidic chip, unrelated to
+  // acrylic); redirect to the closest surviving display product.
+  ["/products/pop-display", "/products/acrylic-grid-display-rack"],
+
   // ── Legacy category pages (renamed with a "-2" suffix) ──
   ["/products/acrylic-displays", "/products/acrylic-displays-2"],
   ["/products/acrylic-boxes", "/products/acrylic-boxes-2"],

@@ -11,7 +11,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
     { href: "/en/blog/guides", anchor: "Acrylic Sourcing & Fabrication Guides" },
   ],
   "/en/blog/acrylic-hot-bending-temperature-control-tips-for-smooth-bubble-free-bends": [
-    { href: "/en/products/acrylic-heat-bending-stand", anchor: "Custom Acrylic Heat Bending Stand | Built to Your Drawings" },
+    { href: "/en/products/acrylic-certificate-frame", anchor: "Custom Acrylic Certificate Frame | Built to Your Drawings" },
   ],
   "/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide": [
     { href: "/en/products/acrylic-table-signs", anchor: "Custom Acrylic Table Signs | Built to Your Drawings" },
@@ -21,7 +21,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
     { href: "/en/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack", anchor: "Custom Inclined Acrylic Display Rack" },
   ],
   "/en/blog/acrylic-vs-polycarbonate-for-custom-displays": [
-    { href: "/en/products/oem-acrylic-product", anchor: "Custom OEM Acrylic Products | Built to Your Drawings" },
+    { href: "/en/products/acrylic-partition-wall", anchor: "Custom Acrylic Partition Wall | Built to Your Drawings" },
     { href: "/en/products/boxed-product-acrylic-display-rack", anchor: "Custom Acrylic Display Rack For Boxed Products" },
   ],
   "/en/blog/anti-static-acrylic-board-for-electronics-and-cleanroom-applications": [
@@ -31,7 +31,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   "/en/blog/developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype": [
     { href: "/en/blog/guides/design-ideas", anchor: "Custom Acrylic Design Ideas" },
     { href: "/en/products/storage-box", anchor: "Custom Acrylic Cosmetic Display Box | Built to Your Drawings" },
-    { href: "/en/products/pop-display", anchor: "Custom Acrylic POP Display | Built to Your Drawings" },
+    { href: "/en/products/acrylic-grid-display-rack", anchor: "Custom Acrylic Grid Display Rack | Built to Your Drawings" },
   ],
   "/en/blog/everything-you-need-to-know-about-acrylic-display-boxes": [
     { href: "/en/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack", anchor: "Custom Inclined Acrylic Display Rack" },
@@ -95,8 +95,8 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
     { href: "/en/products/display-stand", anchor: "Custom Acrylic Display Stand | Built to Your Drawings" },
   ],
   "/en/projects/luxury-hotel-acrylic-feature-wall": [
-    { href: "/en/products/wall-sign", anchor: "Custom Acrylic Wall Sign | Built to Your Drawings" },
-    { href: "/en/products/wall-shelf", anchor: "Custom Acrylic Wall Shelf | Built to Your Drawings" },
+    { href: "/en/products/acrylic-partition-wall", anchor: "Custom Acrylic Partition Wall | Built to Your Drawings" },
+    { href: "/en/products/thermostat-protective-cover", anchor: "Custom Thermostat Protective Cover | Built to Your Drawings" },
   ],
   "/en/projects/retail-chain-display-system": [
     { href: "/en/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack", anchor: "Custom Inclined Acrylic Display Rack" },

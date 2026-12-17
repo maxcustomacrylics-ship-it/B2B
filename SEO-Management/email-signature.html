@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Max Custom Acrylics - Email signature</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #222; padding: 24px; max-width: 760px; }
+  .panel { border: 0.5px solid #ddd; border-radius: 8px; padding: 16px 20px; margin-bottom: 20px; background: #fafafa; }
+  .hint { font-size: 13px; line-height: 1.7; margin: 6px 0 0; }
+  button { padding: 8px 14px; font-size: 13px; cursor: pointer; margin-top: 12px; }
+  #signatureWrap { border: 0.5px dashed #bbb; padding: 16px; background: #fff; }
+  code { background: #f0f0f0; padding: 1px 4px; }
+</style>
+</head>
+<body>
+
+<div class="panel">
+  <strong style="font-size:15px;">How to use this signature</strong>
+  <p class="hint">
+    1. Click "Copy signature" below.<br>
+    2. Open your Gmail mailbox &rarr; Settings &rarr; See all settings &rarr; General &rarr; Signature, paste into the editor, then save.<br>
+    3. If the editor is plain text only, use <code>email-signature.txt</code> instead.<br>
+    4. If icons do not survive the paste, use the plain-text version - the links still work.
+  </p>
+  <button onclick="copySignature()">Copy signature</button>
+  <span id="copyStatus" style="font-size:13px;color:#0a7a3d;margin-left:10px;"></span>
+</div>
+
+<div id="signatureWrap">
+<div id="signature">
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#333;line-height:1.5;">
+  <tr>
+    <td style="border-left:3px solid #0F2744;padding-left:14px;vertical-align:top;">
+      <div style="font-size:15px;font-weight:bold;color:#0F2744;line-height:1.3;">Hong Tao Sheng</div>
+      <div style="color:#555;margin-top:2px;">Sales Manager &middot; Max Custom Acrylics</div>
+      <div style="margin-top:9px;">
+        <div>Website: <a href="https://www.maxcustomacrylics.com" style="color:#0F2744;text-decoration:none;">www.maxcustomacrylics.com</a></div>
+        <div>Instant price calculator: <a href="https://www.maxcustomacrylics.com/en/quote" style="color:#0F2744;text-decoration:none;">Get a free estimate online</a></div>
+        <div>Tel / WhatsApp: +86 178 5692 9026</div>
+        <div>Email: <a href="mailto:maxcustomacrylics@gmail.com" style="color:#0F2744;text-decoration:none;">maxcustomacrylics@gmail.com</a></div>
+      </div>
+      <div style="margin-top:9px;font-size:12px;color:#666;">
+        <a href="https://www.linkedin.com/company/max-custom-acrylic/" style="color:#555;text-decoration:none;">LinkedIn</a>
+        &nbsp;|&nbsp; <a href="https://www.instagram.com/sht17856929026/" style="color:#555;text-decoration:none;">Instagram</a>
+        &nbsp;|&nbsp; <a href="https://www.tiktok.com/@maxacrylic" style="color:#555;text-decoration:none;">TikTok</a>
+        &nbsp;|&nbsp; <a href="https://www.youtube.com/channel/UComCjlXdjpNRASEh0JjcC9w" style="color:#555;text-decoration:none;">YouTube</a>
+        &nbsp;|&nbsp; <a href="https://www.pinterest.com/customacrylicsm/" style="color:#555;text-decoration:none;">Pinterest</a>
+        &nbsp;|&nbsp; <a href="https://www.threads.com/@sht17856929026" style="color:#555;text-decoration:none;">Threads</a>
+      </div>
+    </td>
+  </tr>
+</table>
+</div>
+</div>
+
+<script>
+function copySignature() {
+  var el = document.getElementById('signature');
+  var range = document.createRange();
+  range.selectNodeContents(el);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  try {
+    var ok = document.execCommand('copy');
+    document.getElementById('copyStatus').textContent = ok ? 'Copied.' : 'Press Ctrl+C to copy.';
+  } catch (e) {
+    document.getElementById('copyStatus').textContent = 'Press Ctrl+C to copy.';
+  }
+}
+</script>
+
+</body>
+</html>

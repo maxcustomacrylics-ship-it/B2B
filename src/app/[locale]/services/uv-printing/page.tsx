@@ -259,7 +259,7 @@ export default async function UvPrintingPage() {
       <ProcessProducts
         heading="Printed acrylic products"
         intro="Printing puts the artwork under the surface instead of on it, so the image cannot be scratched off and the gloss stays continuous across the printed area."
-        slugs={["brochure-holder", "pop-display", "acrylic-display-rack-for-electronic-products", "acrylic-cosmetic-display-rack", "acrylic-nail-display", "acrylic-product-display-sign"]}
+        slugs={["acrylic-retail-display-stand", "acrylic-display-rack-for-electronic-products", "acrylic-cosmetic-display-rack", "acrylic-nail-display", "acrylic-product-display-sign"]}
         products={products}
       />
 
