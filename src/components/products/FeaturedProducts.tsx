@@ -18,34 +18,31 @@ function getImgUrl(img: string | ProductImage): string {
  * rendered, so a deleted product leaves a gap instead of a 404 link.
  */
 const FEATURED_SLUGS = [
-  // Displays
-  "display-stand",
-  "counter-display",
-  "acrylic-retail-display-stand",
+  // Display stands
   "acrylic-watch-display-stand",
-  "acrylic-bakery-display-case",
   "acrylic-led-display-tower",
+  "acrylic-knife-display-stand",
+  "acrylic-shock-absorber-display-stand",
+  "acrylic-clutch-purse-display-rack",
+  "acrylic-chewing-tobacco-display-stand",
+  "acrylic-vape-display-cabinet",
+  "acrylic-countertop-wine-display-stand",
+  "acrylic-bakery-display-case",
   // Boxes
-  "acrylic-jewelry-box",
   "magnetic-acrylic-box",
   // Signs
-  "acrylic-sign",
   "acrylic-3d-letter-sign",
-  // Trays & shelves
-  "acrylic-jewelry-tray",
-  "amber-acrylic-bookshelf",
-  // Protective products
-  "acrylic-face-shield",
-  // Furniture
-  "custom-acrylic-chair",
   // Trophies
-  "custom-acrylic-trophy",
   "acrylic-award-brushed-metal-base",
+  // Home & office
+  "acrylic-reading-stand",
+  "amber-acrylic-document-rack",
+  "amber-acrylic-bookshelf",
+  "acrylic-hexagon-decor",
   // Accessories
-  "acrylic-keychain",
+  "acrylic-rocking-sand-keychain",
   "acrylic-flowing-sand-bear-keychain",
-  // Fully custom
-  "custom-acrylic-display",
+  "acrylic-christmas-ornaments",
 ];
 
 export default function FeaturedProducts({ products }: { products: Product[] }) {
