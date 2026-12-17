@@ -72,6 +72,12 @@ export async function generateMetadata({
         "x-default": canonical,
       },
     },
+    verification: {
+      // Pinterest domain verification for the business catalog.
+      other: {
+        "p:domain_verify": "ab34c024df07f3b88a6b02fe4554c772",
+      },
+    },
   };
 }
 
