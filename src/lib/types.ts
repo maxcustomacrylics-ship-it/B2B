@@ -3,7 +3,7 @@ export type ProductCategory =
   | "acrylic-boxes"
   | "acrylic-signage"
   | "acrylic-home-office"
-  | "acrylic-awards-gifts"
+  | "acrylic-protective"
   | "acrylic-furniture"
   | "acrylic-trophies"
   | "acrylic-accessories"

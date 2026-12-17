@@ -14,7 +14,7 @@ import acrylicDisplays from "@/data/product-content/_blocks/acrylic-displays.jso
 import acrylicBoxes from "@/data/product-content/_blocks/acrylic-boxes.json";
 import acrylicSignage from "@/data/product-content/_blocks/acrylic-signage.json";
 import acrylicHomeOffice from "@/data/product-content/_blocks/acrylic-home-office.json";
-import acrylicAwardsGifts from "@/data/product-content/_blocks/acrylic-awards-gifts.json";
+import acrylicProtective from "@/data/product-content/_blocks/acrylic-protective.json";
 import acrylicFurniture from "@/data/product-content/_blocks/acrylic-furniture.json";
 import acrylicTrophies from "@/data/product-content/_blocks/acrylic-trophies.json";
 import acrylicAccessories from "@/data/product-content/_blocks/acrylic-accessories.json";
@@ -62,7 +62,7 @@ const BLOCKS: Record<ProductCategory, CategoryBlocks> = {
   "acrylic-boxes": acrylicBoxes as CategoryBlocks,
   "acrylic-signage": acrylicSignage as CategoryBlocks,
   "acrylic-home-office": acrylicHomeOffice as CategoryBlocks,
-  "acrylic-awards-gifts": acrylicAwardsGifts as CategoryBlocks,
+  "acrylic-protective": acrylicProtective as CategoryBlocks,
   "acrylic-furniture": acrylicFurniture as CategoryBlocks,
   "acrylic-trophies": acrylicTrophies as CategoryBlocks,
   "acrylic-accessories": acrylicAccessories as CategoryBlocks,

@@ -10,10 +10,13 @@ import type { Product } from "@/lib/types";
 const catLabel: Record<string, string> = {
   "custom-acrylic": "Custom Acrylic Products",
   "acrylic-displays": "Acrylic Displays",
-  "acrylic-boxes": "Boxes",
-  "acrylic-signage": "Signs",
+  "acrylic-boxes": "Acrylic Boxes",
+  "acrylic-signage": "Acrylic Signage",
   "acrylic-home-office": "Trays & Shelves",
-  "acrylic-awards-gifts": "Protective Products",
+  "acrylic-protective": "Protective Products",
+  "acrylic-furniture": "Acrylic Furniture",
+  "acrylic-trophies": "Acrylic Trophies",
+  "acrylic-accessories": "Acrylic Accessories",
 };
 
 export default function AdminProductsPage() {

@@ -110,7 +110,7 @@ const catMap: Record<string, CategoryCopy> = {
   "protective-products-2": {
     title: "Protective Products",
     desc: "Protective acrylic panels and safety products for commercial and industrial use — machine guards, equipment covers, inspection windows and barriers.",
-    oldCats: ["acrylic-awards-gifts"],
+    oldCats: ["acrylic-protective"],
     body: [
       "Protective acrylic is specified for visibility, impact and compliance rather than appearance, and the material choice follows from that. A machine guard needs impact resistance and a standoff distance; a viewing window needs optical clarity and easy cleaning; a sneeze guard needs a cleanable surface and a specified gap. In each case the drawing has to state the load case, because acrylic is not a structural material and will not do the job steel does.",
       "Acrylic blocks most UV, which is why it is specified for museum and archive vitrines where glass would filter more of the spectrum. It is also lighter than glass by roughly half for the same panel area, which matters where a cover has to be lifted by hand for routine access. The trade-offs are the same in both cases: acrylic scratches more easily, attracts dust through static, and can yellow over time.",

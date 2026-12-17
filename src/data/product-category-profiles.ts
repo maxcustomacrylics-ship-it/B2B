@@ -247,7 +247,7 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
     ],
   },
 
-  "acrylic-awards-gifts": {
+  "acrylic-protective": {
     label: "acrylic protective products",
     summary:
       "Machine guards, inspection windows, equipment covers and safety screens — panels specified for impact, visibility and compliance rather than appearance.",

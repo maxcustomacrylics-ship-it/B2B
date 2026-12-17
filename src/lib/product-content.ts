@@ -4,7 +4,7 @@ import acrylicBoxesB from "@/data/product-content/acrylic-boxes-b.json";
 import acrylicDisplays from "@/data/product-content/acrylic-displays.json";
 import acrylicDisplaysB from "@/data/product-content/acrylic-displays-b.json";
 import acrylicHomeOffice from "@/data/product-content/acrylic-home-office.json";
-import acrylicAwardsGifts from "@/data/product-content/acrylic-awards-gifts.json";
+import acrylicProtective from "@/data/product-content/acrylic-protective.json";
 import acrylicSignage from "@/data/product-content/acrylic-signage.json";
 import acrylicFurniture from "@/data/product-content/acrylic-furniture.json";
 import acrylicTrophies from "@/data/product-content/acrylic-trophies.json";
@@ -62,7 +62,7 @@ const RAW: Record<string, Record<string, ProductContent>> = {
   "acrylic-displays": acrylicDisplays as Record<string, ProductContent>,
   "acrylic-displays-b": acrylicDisplaysB as Record<string, ProductContent>,
   "acrylic-home-office": acrylicHomeOffice as Record<string, ProductContent>,
-  "acrylic-awards-gifts": acrylicAwardsGifts as Record<string, ProductContent>,
+  "acrylic-protective": acrylicProtective as Record<string, ProductContent>,
   "acrylic-signage": acrylicSignage as Record<string, ProductContent>,
   "acrylic-furniture": acrylicFurniture as Record<string, ProductContent>,
   "acrylic-trophies": acrylicTrophies as Record<string, ProductContent>,

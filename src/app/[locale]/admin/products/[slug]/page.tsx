@@ -16,10 +16,10 @@ import type { Product, ProductCategory } from "@/lib/types";
 
 const CATEGORIES = [
   { value: "acrylic-displays", label: "Acrylic Displays" },
-  { value: "acrylic-boxes", label: "Boxes" },
-  { value: "acrylic-signage", label: "Signs" },
+  { value: "acrylic-boxes", label: "Acrylic Boxes" },
+  { value: "acrylic-signage", label: "Acrylic Signage" },
   { value: "acrylic-home-office", label: "Trays & Shelves" },
-  { value: "acrylic-awards-gifts", label: "Protective Products" },
+  { value: "acrylic-protective", label: "Protective Products" },
   { value: "acrylic-furniture", label: "Acrylic Furniture" },
   { value: "acrylic-trophies", label: "Acrylic Trophies" },
   { value: "acrylic-accessories", label: "Acrylic Accessories" },

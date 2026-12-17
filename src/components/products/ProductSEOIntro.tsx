@@ -7,7 +7,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   "acrylic-boxes": "Acrylic Boxes",
   "acrylic-signage": "Acrylic Signage",
   "acrylic-home-office": "Acrylic Trays & Shelves",
-  "acrylic-awards-gifts": "Acrylic Protective Products",
+  "acrylic-protective": "Acrylic Protective Products",
   "acrylic-furniture": "Acrylic Furniture",
   "acrylic-trophies": "Acrylic Trophies",
   "acrylic-accessories": "Acrylic Accessories",

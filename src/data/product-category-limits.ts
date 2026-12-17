@@ -118,7 +118,7 @@ export const CATEGORY_LIMITS: Record<ProductCategory, CategoryLimit[]> = {
     },
   ],
 
-  "acrylic-awards-gifts": [
+  "acrylic-protective": [
     {
       title: "Cleaning a guard",
       detail:

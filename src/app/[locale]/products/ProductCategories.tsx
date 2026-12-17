@@ -11,8 +11,12 @@ const categories = [
   { value: "acrylic-displays", label: "Acrylic Displays" },
   { value: "acrylic-boxes", label: "Acrylic Boxes" },
   { value: "acrylic-signage", label: "Acrylic Signage" },
-  { value: "acrylic-home-office", label: "Home & Office" },
-  { value: "acrylic-awards-gifts", label: "Awards & Gifts" },
+  { value: "acrylic-home-office", label: "Trays & Shelves" },
+  { value: "acrylic-protective", label: "Protective Products" },
+  { value: "acrylic-furniture", label: "Acrylic Furniture" },
+  { value: "acrylic-trophies", label: "Acrylic Trophies" },
+  { value: "acrylic-accessories", label: "Acrylic Accessories" },
+  { value: "custom-acrylic", label: "Custom Acrylic" },
 ];
 
 type Props = {
