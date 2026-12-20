@@ -52,13 +52,15 @@ type CategoryCopy = {
 
 const catMap: Record<string, CategoryCopy> = {
   "acrylic-displays-2": {
-    title: "Acrylic Displays",
-    desc: "Custom acrylic displays for retail, exhibitions and merchandising — counters, risers, showcases and branded fixtures in any size, with short lead time.",
+    title: "Custom Acrylic Displays",
+    desc: "Custom acrylic displays for retail stores, exhibitions and merchandising — risers, trays and display cases made to order by an acrylic display manufacturer.",
     oldCats: ["acrylic-displays"],
     body: [
       "Acrylic displays cover everything from a single countertop riser to a full retail rollout: tiered stands, product trays, illuminated light boxes, boxed display cases and window systems. The material is the same across the range — PMMA, either cell-cast for optical work or extruded for general retail — and what changes is thickness, edge finish, and how the parts are joined.",
       "We have these cut by the workshop that suits the job. Flat profiles and simple outlines go to the laser; stepped risers, pockets and radii go to the CNC router so the tier heights stay consistent across a run. Edges are flame polished as standard, or diamond polished where the part is seen close up and the edge has to disappear against the sheet.",
       "For multi-store programs we work from a master drawing and hold one specification across every location, so a fixture swapped between stores in a different country still fits. Retail display system rollouts are covered in our case studies, and the material choices are set out under material compatibility.",
+      "As an acrylic display manufacturer we make each order to drawing rather than from a catalogue — whether that is one retail acrylic display for a prototype or a run of custom acrylic display stands for a full store fit-out. Send a sketch, a dimensioned drawing or a sample to match and we will quote against it. Buyers comparing acrylic display companies usually care about three things: whether tolerances hold across a run, how the edges are finished, and whether a replacement part made months later still fits the original.",
+      "The same range serves quite different settings. Shops use clear risers and tiered stands to lift product into sight lines, trade shows use illuminated light boxes and large display cases, and hospitality venues use tinted or frosted panels where the display has to read as part of the architecture. We supply wholesale acrylic displays for multi-location programs and can build a luxury acrylic display with a diamond-polished edge and a matched finish across every unit. A custom acrylic product display stand that is in no catalogue is the normal case for us, not an exception.",
     ],
     services: [
       { href: "/en/services/laser-cutting", anchor: "acrylic laser cutting" },
@@ -66,13 +68,15 @@ const catMap: Record<string, CategoryCopy> = {
     ],
   },
   "acrylic-boxes-2": {
-    title: "Acrylic Boxes",
-    desc: "Custom acrylic boxes for display, storage and packaging — jewelry boxes, gift boxes, display cases and bespoke enclosures cut to your drawings.",
+    title: "Custom Acrylic Boxes",
+    desc: "Custom acrylic boxes for display, storage and packaging — jewelry and gift boxes, display cases and enclosures, made to order by an acrylic box manufacturer.",
     oldCats: ["acrylic-boxes"],
     body: [
       "Acrylic boxes are cut, polished and then bonded — a four-panel tray and a hinged presentation case are very different jobs. Hinged boxes need a machined hinge recess or a piano hinge fitted to a drilled boss; simple lid-and-base boxes are solvent bonded with a flood joint that gives a cleaner edge than a butt joint.",
       "Wall thickness drives everything. Above about 8 mm, solvent bonding a large flat panel becomes slow and the joint can bow as the solvent cures; below 3 mm the panels flex and a flooded joint is the only reliable way to get a flat base. We will tell you which side of those thresholds your drawing falls on, and we can specify a thicker machined base with thinner bonded walls if the design allows it.",
       "For boxes that ship in retail packaging, we also supply the foam insert or tray that holds the item in place — a box that arrives with the product rattling inside is a return, not a purchase. Bonding is managed by us, and the process is described under acrylic bonding and assembly.",
+      "Every box we make is a custom acrylic box built to a drawing, not a stock size off a shelf. As an acrylic box supplier we work from a sketch, a CAD file or a sample: you give us the internal dimensions and what the box has to hold, and we specify the wall thickness, the joint and the closure around it. That applies equally to a single custom acrylic display case for a prototype and to a repeat order of custom made acrylic boxes for a product launch.",
+      "Buyers use several names for the material — acrylic, lucite and plexi all describe the same cast or extruded sheet — so a custom lucite box and a custom plexi box are quoted the same way. What matters is the application. Jewellery and gift boxes are usually small, with a hinged lid and a foam insert; retail display cases need a clear face and a lockable access panel; packaging runs are often ordered wholesale and need a consistent fit across thousands of units. We hold one specification across the whole run so a box made in the second batch matches the first.",
     ],
     services: [
       { href: "/en/services/bonding-assembly", anchor: "acrylic bonding and assembly" },
@@ -80,13 +84,15 @@ const catMap: Record<string, CategoryCopy> = {
     ],
   },
   "acrylic-signs-2": {
-    title: "Acrylic Signs",
-    desc: "Custom acrylic signs for branding, offices, retail and hospitality — logo panels, wayfinding, room numbers and directional signage.",
+    title: "Custom Acrylic Signs",
+    desc: "Custom acrylic signs for business, offices, retail and hospitality — logo panels, wayfinding and room numbers, printed or cut to shape by a specialist sign company.",
     oldCats: ["acrylic-signage"],
     body: [
       "Acrylic signage covers three quite different jobs. Logo panels and dimensional letters are a graphic problem, solved by UV printing onto the face or by engraving into it. Custom die cut acrylic signs follow a routed or laser-cut outline, so the panel itself becomes the shape rather than a rectangle with print on it. Wayfinding and room numbers are a fabrication problem, where the finish of the edge matters more than the print. Wayfinding signage needs to be read at a distance and at an angle, which is where a frosted or tinted panel behaves very differently from a clear one.",
       "For outdoor signage the material grade is the decision that matters. Standard PMMA yellows under prolonged sun exposure — the sign does not fall off, it simply discolours unevenly while the print stays crisp, which is the worst-looking failure mode. We specify UV-stabilised grades for anything that sees daylight, and the comparison is covered in our UV resistant acrylic board buying guide.",
       "Fixing is a separate decision from fabrication. Standoff fixings leave a shadow gap and are the usual choice for a logo wall; adhesive fixings suit flat panels; through-bolted fixings suit safety signage and machine guards. Tell us the substrate — drywall, timber, steel, glass — because it changes both the fixing and the edge detail.",
+      "We make custom acrylic signs to order rather than from stock sizes. A business fitting out a new office might need a reception logo panel, a set of room numbers and a directional sign at the stairwell — all drawn from one specification so the typeface and colour match across the site. As a sign company we handle printing, engraving and fabrication under one roof, so an acrylic sign printing job and a cut dimensional letter are checked against the same artwork before either goes to the machine.",
+      "Buyers use several names for the same material: plexiglass signs, lucite signs and acrylic signs are all PMMA, and we quote them the same way. What changes the price is not the name but the grade, the thickness and the fixing. For outdoor work we specify UV-stabilised sheet; for a lobby sign we use cell-cast acrylic and diamond-polish the edge. If you are comparing custom acrylic signage suppliers, send the artwork and the substrate and we will recommend the fixing and finish rather than ask you to choose first.",
     ],
     services: [
       { href: "/en/services/uv-printing", anchor: "UV printing on acrylic" },
