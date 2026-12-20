@@ -24,6 +24,14 @@ API = "https://api.pinterest.com/v5"
 SITE = "https://www.maxcustomacrylics.com"
 BOARD_NAME = "Custom Acrylic Products"
 
+# Optional HTTP proxy for reaching api.pinterest.com (e.g. Clash on 127.0.0.1:7890).
+# Pass --proxy http://127.0.0.1:7890 to use it.
+PROXY = None
+for a in sys.argv:
+    if a.startswith("--proxy="):
+        PROXY = a.split("=", 1)[1]
+        sys.argv.remove(a)
+
 KEYWORDS = {
     "acrylic-watch-display-stand": "acrylic watch display stand, watch display, retail display stand",
     "acrylic-award-brushed-metal-base": "acrylic award trophy, corporate trophy, crystal award",
@@ -53,6 +61,14 @@ BOARD_DESC = (
 )
 
 
+def _opener():
+    if PROXY:
+        return urllib.request.build_opener(
+            urllib.request.ProxyHandler({"http": PROXY, "https": PROXY})
+        )
+    return urllib.request.build_opener()
+
+
 def api(token, path, method="GET", body=None):
     data = None
     headers = {"Authorization": f"Bearer {token}"}
@@ -61,7 +77,7 @@ def api(token, path, method="GET", body=None):
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(API + path, data=data, headers=headers, method=method)
     try:
-        r = urllib.request.urlopen(req, timeout=30)
+        r = _opener().open(req, timeout=30)
         return r.status, json.loads(r.read().decode() or "{}")
     except urllib.error.HTTPError as e:
         return e.code, json.loads(e.read().decode() or "{}")

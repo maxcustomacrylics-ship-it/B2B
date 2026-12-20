@@ -18,7 +18,7 @@ import urllib.request
 import urllib.error
 import re
 
-KEY = "f25al88ehlbbhg6l7toxwhc6to1ddlyq"
+KEY = "9mf8ma6ijxmeo86fw4wyyq1lp3rrozxq"
 SITEMAP = "https://www.maxcustomacrylics.com/sitemap.xml"
 # IndexNow endpoints. Bing is the primary; the others honor the same protocol.
 ENDPOINTS = [
