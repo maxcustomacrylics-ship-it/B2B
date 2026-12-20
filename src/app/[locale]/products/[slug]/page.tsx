@@ -57,7 +57,7 @@ const catMap: Record<string, CategoryCopy> = {
     oldCats: ["acrylic-displays"],
     body: [
       "Acrylic displays cover everything from a single countertop riser to a full retail rollout: tiered stands, product trays, illuminated light boxes, boxed display cases and window systems. The material is the same across the range — PMMA, either cell-cast for optical work or extruded for general retail — and what changes is thickness, edge finish, and how the parts are joined.",
-      "We cut these in-house. Flat profiles and simple outlines go to the laser; stepped risers, pockets and radii go to the CNC router so the tier heights stay consistent across a run. Edges are flame polished as standard, or diamond polished where the part is seen close up and the edge has to disappear against the sheet.",
+      "We have these cut by the workshop that suits the job. Flat profiles and simple outlines go to the laser; stepped risers, pockets and radii go to the CNC router so the tier heights stay consistent across a run. Edges are flame polished as standard, or diamond polished where the part is seen close up and the edge has to disappear against the sheet.",
       "For multi-store programs we work from a master drawing and hold one specification across every location, so a fixture swapped between stores in a different country still fits. Retail display system rollouts are covered in our case studies, and the material choices are set out under material compatibility.",
     ],
     services: [
@@ -71,8 +71,8 @@ const catMap: Record<string, CategoryCopy> = {
     oldCats: ["acrylic-boxes"],
     body: [
       "Acrylic boxes are cut, polished and then bonded — a four-panel tray and a hinged presentation case are very different jobs. Hinged boxes need a machined hinge recess or a piano hinge fitted to a drilled boss; simple lid-and-base boxes are solvent bonded with a flood joint that gives a cleaner edge than a butt joint.",
-      "Wall thickness drives everything. Above about 8 mm, solvent bonding a large flat panel becomes slow and the joint can bow as the solvent cures; below 3 mm the panels flex and a flooded joint is the only reliable way to get a flat base. We will tell you which side of those thresholds your drawing falls on, and we can machine a thicker base and bond thinner walls if the design allows it.",
-      "For boxes that ship in retail packaging, we also produce the foam insert or tray that holds the item in place — a box that arrives with the product rattling inside is a return, not a purchase. Bonding is done in-house, and the process is described under acrylic bonding and assembly.",
+      "Wall thickness drives everything. Above about 8 mm, solvent bonding a large flat panel becomes slow and the joint can bow as the solvent cures; below 3 mm the panels flex and a flooded joint is the only reliable way to get a flat base. We will tell you which side of those thresholds your drawing falls on, and we can specify a thicker machined base with thinner bonded walls if the design allows it.",
+      "For boxes that ship in retail packaging, we also supply the foam insert or tray that holds the item in place — a box that arrives with the product rattling inside is a return, not a purchase. Bonding is managed by us, and the process is described under acrylic bonding and assembly.",
     ],
     services: [
       { href: "/en/services/bonding-assembly", anchor: "acrylic bonding and assembly" },
@@ -84,7 +84,7 @@ const catMap: Record<string, CategoryCopy> = {
     desc: "Custom acrylic signs for branding, offices, retail and hospitality — logo panels, wayfinding, room numbers and directional signage.",
     oldCats: ["acrylic-signage"],
     body: [
-      "Acrylic signage covers three quite different jobs. Logo panels and dimensional letters are a graphic problem, solved by UV printing onto the face or by engraving into it. Wayfinding and room numbers are a fabrication problem, where the finish of the edge matters more than the print. Wayfinding signage needs to be read at a distance and at an angle, which is where a frosted or tinted panel behaves very differently from a clear one.",
+      "Acrylic signage covers three quite different jobs. Logo panels and dimensional letters are a graphic problem, solved by UV printing onto the face or by engraving into it. Custom die cut acrylic signs follow a routed or laser-cut outline, so the panel itself becomes the shape rather than a rectangle with print on it. Wayfinding and room numbers are a fabrication problem, where the finish of the edge matters more than the print. Wayfinding signage needs to be read at a distance and at an angle, which is where a frosted or tinted panel behaves very differently from a clear one.",
       "For outdoor signage the material grade is the decision that matters. Standard PMMA yellows under prolonged sun exposure — the sign does not fall off, it simply discolours unevenly while the print stays crisp, which is the worst-looking failure mode. We specify UV-stabilised grades for anything that sees daylight, and the comparison is covered in our UV resistant acrylic board buying guide.",
       "Fixing is a separate decision from fabrication. Standoff fixings leave a shadow gap and are the usual choice for a logo wall; adhesive fixings suit flat panels; through-bolted fixings suit safety signage and machine guards. Tell us the substrate — drywall, timber, steel, glass — because it changes both the fixing and the edge detail.",
     ],
@@ -100,7 +100,7 @@ const catMap: Record<string, CategoryCopy> = {
     body: [
       "Trays and shelves are the workhorses of a display programme. A tray is a flat sheet with a turned-up edge; a riser is the same part stepped; a shelf is a flat panel that has to carry load and resist deflection. That last constraint is what separates a shelf from a piece of sheet: over a 600 mm span, a 5 mm panel sags visibly under load and a 10 mm panel does not.",
       "Edge treatment is a cost decision as much as an aesthetic one. Flame polishing is fast and gives a clean glossy edge; diamond polishing takes longer and gives an edge that reads as glass. Neither changes the structural behaviour of the panel — only thickness does — so it is worth deciding the load case first and the finish second.",
-      "Wall-mounted shelves need a fixing detail as much as a panel. We machine the holes to suit your substrate and hardware rather than shipping you a sheet with a printed drill template. Standard retail shelf sizes are usually available off the shelf; anything with a custom cut-out, a cable slot or a logo cut-out goes through the CNC router.",
+      "Wall-mounted shelves need a fixing detail as much as a panel. We have the holes machined to suit your substrate and hardware rather than shipping you a sheet with a printed drill template. Standard retail shelf sizes are usually available off the shelf; anything with a custom cut-out, a cable slot or a logo cut-out goes through the CNC router.",
     ],
     services: [
       { href: "/en/services/laser-cutting", anchor: "acrylic laser cutting" },
@@ -141,7 +141,7 @@ const catMap: Record<string, CategoryCopy> = {
     oldCats: ["acrylic-trophies"],
     body: [
       "Acrylic awards work because the material takes a very clean edge and takes engraving better than almost anything else in the same price band. A laser-engraved mark on polished PMMA reads as a frosted version of the surface itself rather than an applied graphic, which is why it stays legible when a trophy is handled a lot.",
-      "Trophies are usually a stack of components — a base, a body, an engraved plate, and often a metal edge or a wood insert. The metal edge is a separate part and a separate supplier; the acrylic parts are ours, and we can either assemble the finished piece or ship you the acrylic components flat-packed with the fixings. Edges on a trophy are the part that gets looked at most closely, so this is the case where diamond polishing earns its cost.",
+      "Trophies are usually a stack of components — a base, a body, an engraved plate, and often a metal edge or a wood insert. The metal edge is a separate part and a separate supplier; the acrylic parts are ours, and we can either have the finished piece assembled or ship you the acrylic components flat-packed with the fixings. Edges on a trophy are the part that gets looked at most closely, so this is the case where diamond polishing earns its cost.",
       "We work from a template or a reference image, and we can reproduce a previous award exactly if the dimensions and material grade are specified — useful for a series where the recipients change but the trophy does not. For engraving artwork, vector files give the cleanest result; a photograph of a logo can usually be traced but the reproduction will be softer.",
     ],
     services: [
@@ -164,13 +164,13 @@ const catMap: Record<string, CategoryCopy> = {
     ],
   },
   "custom-acrylic-products": {
-    title: "Fully Custom Acrylic Products",
-    desc: "Fully custom acrylic manufacturing — from your drawings or idea to a finished product, with material selection, prototyping, tooling and QC.",
+    title: "Custom Acrylic Parts & Products",
+    desc: "Custom acrylic parts and fully custom products manufactured from your drawings — material selection, prototyping, tooling and QC for B2B orders.",
     oldCats: ["custom-acrylic"],
     body: [
-      "This is the route for anything that does not fit a standard catalogue item: a new product for a launch, a component for a machine, a bespoke enclosure, a one-off prototype that has to prove a design before tooling. We start from your drawing or from a sketch plus the dimensions you can supply, and the first deliverable is usually a prototype.",
-      "Prototypes are where the real engineering happens. A design that works on screen often fails at the joint, at the fixings, or at the point where two machined features have to line up — and finding that out on a prototype costs a fraction of finding it out on a production run. We build the prototype, you test it, and the changes are folded into the production drawing.",
-      "Everything downstream is in-house: cutting, machining, polishing, printing, bonding, assembly and export packaging. That matters most for custom work, where a part that has to be machined, then bonded to another part, then printed, crosses four suppliers in a conventional supply chain and arrives with four opportunities to go wrong. Tooling and repeat orders are handled under OEM project support, and the process is set out under our manufacturing capabilities.",
+      "This is the route for custom acrylic parts and anything that does not fit a standard catalogue item: a new product for a launch, a component for a machine, a bespoke enclosure, a one-off prototype that has to prove a design before tooling. We start from your drawing or from a sketch plus the dimensions you can supply, and the first deliverable is usually a prototype.",
+      "Prototypes are where the real engineering happens. A design that works on screen often fails at the joint, at the fixings, or at the point where two machined features have to line up — and finding that out on a prototype costs a fraction of finding it out on a production run. We have the prototype built, you test it, and the changes are folded into the production drawing.",
+      "Everything downstream is managed by us: cutting, machining, polishing, printing, bonding, assembly and export packaging. That matters most for custom work, where a part that has to be machined, then bonded to another part, then printed crosses several workshops; we manage the hand-offs and inspect between them, so you deal with one team. Tooling and repeat orders are handled under OEM project support, and the process is set out under our manufacturing capabilities.",
     ],
     services: [
       { href: "/en/services/oem-project-support", anchor: "quality control for acrylic parts" },
@@ -382,7 +382,7 @@ export default async function ProductPage({ params }: Props) {
   // boilerplate.
   const blocks = getCategoryBlocks(product.category);
   const profile = getCategoryProfile(product.category);
-  // Headings are title case ("How We Make Acrylic Display Stands"); the
+  // Headings are title case ("How We Manage Production of Acrylic Display Stands"); the
   // profile label is stored lower case because it is also used mid-sentence.
   const label = profile.label
     .split(" ")
@@ -510,7 +510,7 @@ export default async function ProductPage({ params }: Props) {
           certValidUntil={settings.isoCertValidUntil}
           items={blocks.complianceItems}
           heading={`Quality & Compliance for ${label}`}
-          intro={`What ISO 9001:2015 covers for ${profile.label}, and what it does not.`}
+          intro={`What our ISO 9001:2015 quality management system covers for ${profile.label}, and what it does not.`}
         />
         <ProductFeatures
           product={product}
@@ -521,7 +521,7 @@ export default async function ProductPage({ params }: Props) {
         />
         <ProductManufacturing
           steps={blocks.processSteps}
-          heading={`How We Make ${label}`}
+          heading={`How We Manage Production of ${label}`}
         />
         <ProductFAQ product={product} />
         <ProductRelated current={product} allProducts={allProducts} />
