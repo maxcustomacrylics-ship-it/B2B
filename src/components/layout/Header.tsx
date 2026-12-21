@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Menu, X, ChevronDown } from "lucide-react";
 import Container from "@/components/ui/Container";
@@ -37,8 +38,15 @@ export default function Header() {
         <Container>
           <div className="flex h-16 items-center justify-between">
             {/* Logo */}
-            <Link href="/en" className="text-xl font-bold text-[#0F2744] shrink-0">
-              {settings.companyName}
+            <Link href="/en" className="shrink-0 flex items-center" aria-label={settings.companyName}>
+              <Image
+                src="/images/logo-nav.png"
+                alt={settings.companyName}
+                width={180}
+                height={41}
+                priority
+                className="h-10 w-auto object-contain"
+              />
             </Link>
 
             {/* Desktop Nav */}
@@ -132,7 +140,10 @@ export default function Header() {
         <div className="lg:hidden">
           <div onClick={() => setMobileOpen(false)} style={{position:"fixed",inset:0,zIndex:9998,background:"rgba(0,0,0,0.5)"}} />
           <div style={{position:"fixed",top:0,right:0,bottom:0,zIndex:9999,width:280,background:"#fff",overflowY:"auto",WebkitOverflowScrolling:"touch"}}>
-            <div style={{display:"flex",justifyContent:"flex-end",padding:"12px 16px"}}>
+            <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"12px 16px"}}>
+              <Link href="/en" onClick={() => setMobileOpen(false)} aria-label={settings.companyName}>
+                <Image src="/images/logo-nav.png" alt={settings.companyName} width={150} height={34} className="h-8 w-auto object-contain" />
+              </Link>
               <button onClick={() => setMobileOpen(false)} style={{background:"none",border:"none",fontSize:24,color:"#333",cursor:"pointer",padding:4,lineHeight:1}}>✕</button>
             </div>
             {mainNav.map((item) => {
