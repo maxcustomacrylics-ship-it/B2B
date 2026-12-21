@@ -97,7 +97,7 @@ export default async function BlogCategoryPage({ params }: Params) {
 
       <section className="bg-gray-50" aria-labelledby="category-list-heading">
         <Container className="py-16 lg:py-20">
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
             <h2 id="category-list-heading" className="text-2xl font-bold text-[#0F2744]">
               {posts.length} {posts.length === 1 ? "article" : "articles"}
             </h2>
@@ -110,35 +110,35 @@ export default async function BlogCategoryPage({ params }: Params) {
             </Link>
           </div>
 
+          {/* Category switcher — kept above the article grid so visitors can
+              jump to another category without scrolling to the bottom. */}
+          <nav aria-label="Filter articles by category" className="mb-10 flex flex-wrap gap-2">
+            <Link
+              href="/en/blog"
+              className="rounded-full border border-gray-300 bg-white px-3 py-1.5 text-xs text-gray-600 hover:border-[#0F2744] hover:text-[#0F2744] transition-colors"
+            >
+              All articles
+            </Link>
+            {BLOG_CATEGORIES.map((c) => (
+              <Link
+                key={c.slug}
+                href={blogCategoryPath(c.slug)}
+                aria-current={c.slug === cat.slug ? "page" : undefined}
+                className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
+                  c.slug === cat.slug
+                    ? "border-[#0F2744] bg-[#0F2744] text-white"
+                    : "border-gray-300 bg-white text-gray-600 hover:border-[#0F2744] hover:text-[#0F2744]"
+                }`}
+              >
+                {c.name}
+              </Link>
+            ))}
+          </nav>
+
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
               <BlogCard key={post.slug} post={post} />
             ))}
-          </div>
-
-          <div className="mt-14 border-t border-gray-200 pt-8">
-            <h3 className="text-sm font-semibold text-[#0F2744] mb-4">Browse by category</h3>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href="/en/blog"
-                className="rounded-full border border-gray-300 bg-white px-3 py-1.5 text-xs text-gray-600 hover:border-[#0F2744] hover:text-[#0F2744] transition-colors"
-              >
-                All articles
-              </Link>
-              {BLOG_CATEGORIES.map((c) => (
-                <Link
-                  key={c.slug}
-                  href={blogCategoryPath(c.slug)}
-                  className={`rounded-full border px-3 py-1.5 text-xs transition-colors ${
-                    c.slug === cat.slug
-                      ? "border-[#0F2744] bg-[#0F2744] text-white"
-                      : "border-gray-300 bg-white text-gray-600 hover:border-[#0F2744] hover:text-[#0F2744]"
-                  }`}
-                >
-                  {c.name}
-                </Link>
-              ))}
-            </div>
           </div>
         </Container>
       </section>
