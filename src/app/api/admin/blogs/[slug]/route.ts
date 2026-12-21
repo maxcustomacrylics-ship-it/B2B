@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getBlogPosts, saveBlogPosts } from "@/lib/data-store";
 import { requireAdmin } from "@/lib/auth";
+import { withAdminWrite } from "@/lib/admin-api";
 
 export const dynamic = "force-dynamic";
 
@@ -28,9 +29,22 @@ export async function PUT(
   const index = posts.findIndex((p) => p.slug === slug);
   if (index === -1) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-  posts[index] = { ...posts[index], ...body, slug };
-  await saveBlogPosts(posts);
-  return NextResponse.json(posts[index]);
+  // The editor allows changing the slug. Honour body.slug when supplied, but
+  // reject collisions with a different post so URLs stay unique.
+  const newSlug = (body.slug || slug).trim();
+  if (!newSlug) {
+    return NextResponse.json({ error: "Slug cannot be empty" }, { status: 400 });
+  }
+  if (newSlug !== slug && posts.some((p) => p.slug === newSlug)) {
+    return NextResponse.json({ error: "A post with this slug already exists" }, { status: 409 });
+  }
+
+  const updated = { ...posts[index], ...body, slug: newSlug };
+  posts[index] = updated;
+  return withAdminWrite(async () => {
+    await saveBlogPosts(posts);
+    return { ...updated, previousSlug: slug };
+  });
 }
 
 export async function DELETE(
