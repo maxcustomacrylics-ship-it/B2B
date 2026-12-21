@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getProducts, getCaseStudies, getBlogPosts, getGuides } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
 import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
+import { BLOG_CATEGORIES, blogCategoryPath } from "@/lib/blog-categories";
 
 const BASE_URL = SITE_URL;
 // The site is served under a mandatory locale prefix ("always"), so every
@@ -132,6 +133,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     }));
 
+  // Blog category pages — only for categories that actually have posts, so
+  // Google never crawls an empty hub. Derived from the live blog rows so a
+  // newly used category is picked up without a code change.
+  const usedCategories = new Set(
+    blogs.map((b) => (b.category || "").trim().toLowerCase()).filter(Boolean)
+  );
+  const categoryRoutes = BLOG_CATEGORIES.filter((c) =>
+    usedCategories.has(c.name.toLowerCase())
+  ).map((c) => ({
+    url: toLoc(`${BASE_URL}${blogCategoryPath(c.slug)}`),
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.6,
+  }));
+
   // Buying guides
   const guides = await getGuides({ strict: true });
   const guideRoutes = guides
@@ -148,6 +164,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...productRoutes,
     ...projectRoutes,
     ...blogRoutes,
+    ...categoryRoutes,
     ...guideRoutes,
   ];
 }

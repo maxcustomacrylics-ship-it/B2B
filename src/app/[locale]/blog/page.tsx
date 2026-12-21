@@ -13,6 +13,7 @@ import {
 import { getBlogPosts, getGuides } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
 import { blogPath } from "@/lib/urls";
+import { BLOG_CATEGORIES, blogCategoryPath } from "@/lib/blog-categories";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +40,15 @@ export default async function BlogPage() {
   // posts.slice(0, 2) for its "Industry Insights" block, and reordering that
   // would change which two articles the homepage shows.
   const posts = [...allPosts].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+  // Only show a category chip when it actually has posts, so an empty
+  // taxonomy bucket never sends visitors to a dead category page.
+  const categoryCounts = new Map<string, number>();
+  for (const p of posts) {
+    const name = (p.category || "").trim();
+    if (name) categoryCounts.set(name, (categoryCounts.get(name) || 0) + 1);
+  }
+  const activeCategories = BLOG_CATEGORIES.filter((c) => categoryCounts.get(c.name));
 
   const guides = await getGuides();
 
@@ -121,12 +131,33 @@ export default async function BlogPage() {
 
       {/* ========== ARTICLES ========== */}
       <Container className="py-16 lg:py-20">
-        <div className="mb-12">
+        <div className="mb-8">
           <h2 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Latest Articles</h2>
           <p className="mt-3 text-gray-500 max-w-2xl leading-relaxed">
             Practical guides, design insights, and manufacturing knowledge for custom acrylic projects.
           </p>
         </div>
+
+        {/* Category filter — each chip is a real, indexable category page */}
+        <nav aria-label="Filter articles by category" className="mb-10 flex flex-wrap gap-2">
+          <Link
+            href="/en/blog"
+            aria-current="page"
+            className="rounded-full border border-[#0F2744] bg-[#0F2744] px-4 py-2 text-xs font-medium text-white"
+          >
+            All articles ({posts.length})
+          </Link>
+          {activeCategories.map((c) => (
+            <Link
+              key={c.slug}
+              href={blogCategoryPath(c.slug)}
+              className="rounded-full border border-gray-300 bg-white px-4 py-2 text-xs font-medium text-gray-600 hover:border-[#0F2744] hover:text-[#0F2744] transition-colors"
+            >
+              {c.name} ({categoryCounts.get(c.name)})
+            </Link>
+          ))}
+        </nav>
+
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => (
             <BlogCard key={post.slug} post={post} />

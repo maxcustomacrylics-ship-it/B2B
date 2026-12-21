@@ -18,6 +18,7 @@ import { getBlogBySlug, getBlogPosts, getProducts } from "@/lib/data-store";
 import { getRelatedPosts, getRelatedProducts } from "@/lib/blog-links";
 import { BLOG_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
 import { blogPath, productPath } from "@/lib/urls";
+import { categoryByName, blogCategoryPath } from "@/lib/blog-categories";
 import { SITE_URL } from "@/lib/utils";
 import { ArrowLeft } from "lucide-react";
 
@@ -61,6 +62,7 @@ export default async function BlogPostPage({ params }: Props) {
   // new slug afterwards. Key the corrections on the canonical slug so they
   // apply in either state.
   const postSlug = canonicalSlug(post.slug, BLOG_SLUG_RENAMES);
+  const category = categoryByName(post.category);
   const relatedPosts = getRelatedPosts(post, await getBlogPosts(), 3);
   const relatedProducts = getRelatedProducts(post, await getProducts(), 3);
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -106,9 +108,16 @@ export default async function BlogPostPage({ params }: Props) {
 
         <article className="mt-8 mx-auto max-w-3xl">
           <div className="flex items-center gap-3 text-sm">
-            <span className="font-medium text-primary-600 uppercase">
-              {post.category}
-            </span>
+            {category ? (
+              <Link
+                href={blogCategoryPath(category.slug)}
+                className="font-medium text-primary-600 uppercase hover:underline"
+              >
+                {post.category}
+              </Link>
+            ) : (
+              <span className="font-medium text-primary-600 uppercase">{post.category}</span>
+            )}
             <span className="text-border">|</span>
             <span className="text-muted">{post.date}</span>
           </div>
