@@ -5,6 +5,7 @@ import { useRouter, useParams } from "next/navigation";
 import { showToast } from "@/components/admin/Toast";
 import ConfirmDialog from "@/components/admin/ConfirmDialog";
 import BlogEditor, { type BlogFormState } from "@/components/admin/BlogEditor";
+import { clearDraft } from "@/lib/use-local-draft";
 import type { BlogPost } from "@/lib/types";
 import { Trash2 } from "lucide-react";
 
@@ -56,6 +57,7 @@ export default function AdminEditBlogPage() {
         body: JSON.stringify(form),
       });
       if (res.ok) {
+        clearDraft(slug);
         showToast("Blog post updated");
         // If the slug changed, follow the post to its new URL.
         if (form.slug && form.slug !== slug) {
@@ -76,6 +78,7 @@ export default function AdminEditBlogPage() {
     try {
       const res = await fetch(`/api/admin/blogs/${slug}`, { method: "DELETE" });
       if (res.ok) {
+        clearDraft(slug);
         showToast("Blog post deleted");
         router.push("/en/admin/blogs");
       } else {
@@ -114,6 +117,7 @@ export default function AdminEditBlogPage() {
         <BlogEditor
           mode="edit"
           initial={post}
+          draftKey={slug}
           saving={saving}
           onSubmit={handleSubmit}
           onCancel={() => router.push("/en/admin/blogs")}

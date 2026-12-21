@@ -12,12 +12,13 @@
  *   - FAQ editor with reorder/remove
  */
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FormField from "@/components/admin/FormField";
 import ImageUploader from "@/components/admin/ImageUploader";
 import BlogContentRenderer from "@/components/blog/BlogContentRenderer";
 import type { BlogPost } from "@/lib/types";
-import { Save, X, Eye, EyeOff, Link2, ImagePlus, Check, AlertTriangle } from "lucide-react";
+import { useLocalDraft, readDraft, clearDraft, type SavedDraft } from "@/lib/use-local-draft";
+import { Save, X, Eye, EyeOff, Link2, ImagePlus, Check, AlertTriangle, RotateCcw, Trash2, Clock } from "lucide-react";
 
 export type BlogFormState = {
   title: string;
@@ -35,6 +36,8 @@ type Props = {
   mode: "new" | "edit";
   initial?: BlogPost;
   saving: boolean;
+  /** Unique key for this editor's local draft ("new" or the post's slug). */
+  draftKey: string;
   onSubmit: (form: BlogFormState) => void;
   onCancel: () => void;
 };
@@ -73,7 +76,7 @@ function Metric({ label, value, ok, hint }: { label: string; value: string; ok: 
   );
 }
 
-export default function BlogEditor({ mode, initial, saving, onSubmit, onCancel }: Props) {
+export default function BlogEditor({ mode, initial, saving, draftKey, onSubmit, onCancel }: Props) {
   const [form, setForm] = useState<BlogFormState>({
     title: initial?.title || "",
     slug: initial?.slug || "",
@@ -89,6 +92,40 @@ export default function BlogEditor({ mode, initial, saving, onSubmit, onCancel }
   const [showPreview, setShowPreview] = useState(true);
   const [previewTab, setPreviewTab] = useState<"article" | "meta">("article");
   const contentRef = useRef<HTMLTextAreaElement>(null);
+
+  // ── Local draft auto-save ──
+  // A pending draft is one found on mount that differs from what we just
+  // loaded from the server. Offer to restore it; never apply silently.
+  const [pendingDraft, setPendingDraft] = useState<SavedDraft<BlogFormState> | null>(null);
+  const [draftChecked, setDraftChecked] = useState(false);
+
+  useEffect(() => {
+    const saved = readDraft<BlogFormState>(draftKey);
+    if (saved) {
+      const cur = {
+        title: initial?.title || "",
+        content: initial?.content || "",
+      };
+      // Only prompt when the draft carries writing the current form lacks.
+      if (saved.form?.title !== cur.title || saved.form?.content !== cur.content) {
+        setPendingDraft(saved);
+      }
+    }
+    setDraftChecked(true);
+  }, [draftKey, initial]);
+
+  const { savedAt, status } = useLocalDraft<BlogFormState>(draftKey, form, draftChecked && !pendingDraft);
+
+  function restoreDraft() {
+    if (!pendingDraft) return;
+    setForm(pendingDraft.form);
+    setPendingDraft(null);
+  }
+
+  function discardDraft() {
+    clearDraft(draftKey);
+    setPendingDraft(null);
+  }
 
   function updateField<K extends keyof BlogFormState>(field: K, value: BlogFormState[K]) {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -131,6 +168,50 @@ export default function BlogEditor({ mode, initial, saving, onSubmit, onCancel }
 
   return (
     <form onSubmit={handleSubmit}>
+      {/* ── Draft restore prompt ── */}
+      {pendingDraft && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3">
+          <div className="flex items-center gap-2 text-sm text-amber-900">
+            <RotateCcw className="h-4 w-4 shrink-0" />
+            <span>
+              <span className="font-medium">Unsaved draft found</span>
+              {" — saved "}
+              {new Date(pendingDraft.savedAt).toLocaleString()}
+              . Restore it to continue where you left off?
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={restoreDraft}
+              className="inline-flex items-center gap-1 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-amber-700"
+            >
+              <RotateCcw className="h-3 w-3" /> Restore draft
+            </button>
+            <button
+              type="button"
+              onClick={discardDraft}
+              className="inline-flex items-center gap-1 rounded-lg border border-amber-400 bg-white px-3 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-100"
+            >
+              <Trash2 className="h-3 w-3" /> Discard
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── Auto-save status ── */}
+      <div className="mb-4 flex items-center justify-end gap-1.5 text-xs text-gray-400">
+        {pendingDraft ? (
+          <span>Choose restore or discard to start auto-saving</span>
+        ) : status === "pending" ? (
+          <><Clock className="h-3 w-3" /> Saving draft…</>
+        ) : savedAt ? (
+          <><Check className="h-3 w-3 text-green-600" /> Draft auto-saved at {new Date(savedAt).toLocaleTimeString()}</>
+        ) : (
+          <><Check className="h-3 w-3" /> Auto-save on — your work is kept in this browser</>
+        )}
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6">
         {/* ── LEFT: form ── */}
         <div className="rounded-xl bg-white shadow-sm border border-gray-200 p-6 space-y-6">

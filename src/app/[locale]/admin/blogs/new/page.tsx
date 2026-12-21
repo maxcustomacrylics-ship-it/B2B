@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { showToast } from "@/components/admin/Toast";
 import BlogEditor, { type BlogFormState } from "@/components/admin/BlogEditor";
+import { clearDraft } from "@/lib/use-local-draft";
 
 export default function AdminNewBlogPage() {
   const router = useRouter();
@@ -26,6 +27,7 @@ export default function AdminNewBlogPage() {
         body: JSON.stringify(form),
       });
       if (res.ok) {
+        clearDraft("new");
         showToast("Blog post created");
         router.push("/en/admin/blogs");
       } else {
@@ -47,6 +49,7 @@ export default function AdminNewBlogPage() {
       </div>
       <BlogEditor
         mode="new"
+        draftKey="new"
         saving={saving}
         onSubmit={handleSubmit}
         onCancel={() => router.push("/en/admin/blogs")}
