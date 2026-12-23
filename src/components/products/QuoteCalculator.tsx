@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Textarea from "@/components/ui/Textarea";
+import DrawingUploader from "@/components/products/DrawingUploader";
 import { calculateAcrylicQuote, formatCurrency } from "@/lib/quote";
 import type { PricingConfig, QuoteInput, QuoteProcess } from "@/lib/types";
 import { quoteDefaults } from "@/data/pricing";
@@ -84,6 +85,7 @@ export default function QuoteCalculator() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [website, setWebsite] = useState("");
+  const [drawingFile, setDrawingFile] = useState<File | null>(null);
 
   useEffect(() => {
     fetch("/api/admin/pricing", { cache: "no-store" })
@@ -141,8 +143,7 @@ export default function QuoteCalculator() {
         },
       }));
       payload.append("website", website);
-      const fileInput = (event.target as HTMLFormElement).querySelector('input[type="file"]') as HTMLInputElement | null;
-      if (fileInput?.files?.[0]) payload.append("drawing", fileInput.files[0]);
+      if (drawingFile) payload.append("drawing", drawingFile);
 
       const response = await fetch("/api/quote", { method: "POST", body: payload });
       if (!response.ok) {
@@ -155,6 +156,7 @@ export default function QuoteCalculator() {
           ...current, name: "", email: "", company: "", phone: "", message: "",
         }));
         setWebsite("");
+        setDrawingFile(null);
       }
     } catch {
       setErrorMessage(t("error"));
@@ -243,19 +245,12 @@ export default function QuoteCalculator() {
             <Input label={t("company")} name="company" value={form.company} onChange={handleChange} required />
             <Input label={t("phone")} name="phone" type="tel" value={form.phone} onChange={handleChange} />
             <Textarea label={t("message")} name="message" value={form.message} onChange={handleChange} placeholder={t("message")} rows={4} />
-            <div className="rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/50 p-4">
-              <label className="block text-sm font-semibold text-foreground mb-1">
-                📐 Attach a drawing or reference file (optional)
-              </label>
-              <p className="text-xs text-muted mb-3">
-                PDF, DWG, DXF, AI, STEP, JPG, PNG — max 10 MB. A drawing gets you a far more accurate quotation.
-              </p>
-              <label className="inline-flex items-center gap-2 rounded-lg bg-white border border-border px-4 py-2.5 text-sm font-medium text-foreground hover:bg-gray-50 cursor-pointer transition-colors shadow-sm">
-                Choose File
-                <input type="file" name="drawing"
-                  accept=".pdf,.dwg,.dxf,.ai,.eps,.step,.iges,.stl,.jpg,.jpeg,.png,.webp" className="hidden" />
-              </label>
-            </div>
+            <DrawingUploader
+              value={drawingFile}
+              onChange={setDrawingFile}
+              label="📐 Attach a drawing or reference file (optional)"
+              hint="PDF, DWG, DXF, AI, STEP, JPG, PNG — max 10 MB. A drawing gets you a far more accurate quotation."
+            />
             {status === "error" && <p className="text-sm text-red-500">{errorMessage || t("error")}</p>}
             {status === "success" && (
               <div className="rounded-xl bg-green-50 border border-green-200 p-4 text-green-800">{t("success")}</div>

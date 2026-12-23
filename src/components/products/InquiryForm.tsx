@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Button from "@/components/ui/Button";
+import DrawingUploader from "@/components/products/DrawingUploader";
 import type { SpecValues } from "@/components/products/SpecSelector";
 
 type InquiryFormProps = {
@@ -54,6 +55,7 @@ export default function InquiryForm({
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [charCount, setCharCount] = useState(0);
   const [message, setMessage] = useState(prefillMessage || "");
+  const [drawingFile, setDrawingFile] = useState<File | null>(null);
 
   // The specification summary changes when the buyer edits the selector, so
   // keep the message in sync until they start typing their own text.
@@ -112,9 +114,8 @@ export default function InquiryForm({
     // Honeypot: bots fill every input, humans never see this one.
     payload.append("website", data.website || "");
 
-    const fileInput = (e.target as HTMLFormElement).querySelector('input[type="file"]') as HTMLInputElement;
-    if (fileInput?.files?.[0]) {
-      payload.append("drawing", fileInput.files[0]);
+    if (drawingFile) {
+      payload.append("drawing", drawingFile);
     }
 
     try {
@@ -128,6 +129,7 @@ export default function InquiryForm({
         setErrorMsg("");
         setFieldErrors({});
         setCharCount(0);
+        setDrawingFile(null);
         (e.target as HTMLFormElement).reset();
       } else {
         const errData = await res.json().catch(() => ({}));
@@ -169,20 +171,7 @@ export default function InquiryForm({
       </div>
 
       {/* File Upload — First */}
-      <div className="rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/50 p-5">
-        <label className="block text-sm font-semibold text-[#0F2744] mb-2">
-          📐 Upload Your Drawing / Design File
-        </label>
-        <p className="text-xs text-gray-500 mb-3">Attach your drawing, sketch or reference image for a faster quotation</p>
-        <div className="flex items-center gap-3">
-          <label className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-300 px-5 py-3 text-sm font-medium text-[#0F2744] hover:bg-gray-50 cursor-pointer transition-colors shadow-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
-            Choose File
-            <input type="file" name="drawing" accept=".pdf,.dwg,.dxf,.ai,.eps,.step,.iges,.stl,.jpg,.jpeg,.png,.webp" className="hidden" />
-          </label>
-          <span className="text-xs text-gray-400">PDF, DWG, DXF, AI, STEP, JPG, PNG (max 10MB)</span>
-        </div>
-      </div>
+      <DrawingUploader value={drawingFile} onChange={setDrawingFile} />
 
       {/* Name */}
       <div>
