@@ -7,23 +7,21 @@ import { notifyEnquiry } from "@/lib/enquiry-notify";
 
 export const dynamic = "force-dynamic";
 
-const ALLOWED_ATTACHMENT_TYPES = [
-  "application/pdf",
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/avif",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "application/vnd.ms-excel",
-  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-  "application/dxf",
-  "application/x-step",
-  "application/acad",
-  "application/octet-stream",
-  "text/plain",
-  "application/postscript",
-  "application/iges",
+// Browsers report wildly inconsistent MIME types for CAD files (.dwg/.dxf/
+// .step/.stl/.ai) — often an empty string, image/vnd.dwg, model/stl, etc.
+// Gating on both extension AND MIME rejected real customer drawings with a
+// 400 even though the file selector accepted them. The extension whitelist
+// plus private storage and signed download URLs is the real safety boundary;
+// MIME is only used to block actively dangerous types.
+const BLOCKED_ATTACHMENT_TYPES = [
+  "text/html",
+  "application/xhtml+xml",
+  "application/javascript",
+  "text/javascript",
+  "application/x-msdownload",
+  "application/x-msdos-program",
+  "application/x-sh",
+  "application/x-bat",
 ];
 const ALLOWED_ATTACHMENT_EXTENSIONS = [
   ".pdf", ".jpg", ".jpeg", ".png", ".webp", ".avif",
@@ -124,7 +122,8 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "File too large. Max 10MB." }, { status: 400 });
       }
       const ext = path.extname(drawing.name || "").toLowerCase();
-      if (!ALLOWED_ATTACHMENT_EXTENSIONS.includes(ext) || !ALLOWED_ATTACHMENT_TYPES.includes(drawing.type)) {
+      const mime = (drawing.type || "").toLowerCase();
+      if (!ALLOWED_ATTACHMENT_EXTENSIONS.includes(ext) || BLOCKED_ATTACHMENT_TYPES.includes(mime)) {
         return NextResponse.json(
           { error: `Unsupported file type. Allowed: ${ALLOWED_ATTACHMENT_EXTENSIONS.join(", ")}` },
           { status: 400 }
