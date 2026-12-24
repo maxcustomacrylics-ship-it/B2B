@@ -1,0 +1,288 @@
+=== 1. PAGE COUNTS ===
+Counter({'product': 135, 'blog': 31, 'project': 8, 'service': 7, 'corporate': 5, 'utility': 4, 'home': 1, 'catalog': 1})
+
+=== 2. COMMERCIAL INTENT WORD DENSITY (title+h1+desc) ===
+  manufacturer  :   9 pages (5%)
+  supplier      :   7 pages (4%)
+  wholesale     :   7 pages (4%)
+  factory       :   1 pages (1%)
+  bulk          : 108 pages (56%)
+  oem           :   6 pages (3%)
+  made          : 121 pages (63%)
+  china         :   2 pages (1%)
+
+=== 3. TOP TITLE/H1 SIMILAR PAIRS (Jaccard >= 0.45) ===
+total pairs >=0.45: 313
+  1.00 [product/product] /en/products/acrylic-sign  <->  /en/products/custom-acrylic-sign
+        shared: made, order, sign, wholesale
+        A: Custom Acrylic Sign | Wholesale & Made to Order | Max Custom Acrylics
+        B: Custom Acrylic Sign | Wholesale & Made to Order | Max Custom Acrylics
+  1.00 [blog/blog] /en/blog/guides/buying-guides  <->  /en/blog/category/buying-guide
+        shared: buying, guides
+        A: Custom Acrylic Buying Guides | Max Custom Acrylics
+        B: Acrylic Buying Guides | Max Custom Acrylics
+  0.80 [product/product] /en/products/acrylic-cosmetic-box  <->  /en/products/storage-box
+        shared: box, built, cosmetic, drawings
+        A: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Cosmetic Display Box | Built to Your Drawings | Max Custom Acry
+  0.80 [product/product] /en/products/acrylic-storage-box  <->  /en/products/acrylic-medicine-storage-box
+        shared: box, built, drawings, storage
+        A: Custom Acrylic Storage Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Medicine Storage Box | Built to Your Drawings | Max Custom Acry
+  0.80 [product/product] /en/products/acrylic-jersey-display-rack  <->  /en/products/display-box
+        shared: built, case, display, drawings
+        A: Custom Acrylic Jersey Display Case | Built to Your Drawings | Max Custom Acryl
+        B: Custom Acrylic Display Case | Built to Your Drawings | Max Custom Acrylics
+  0.75 [product/product] /en/products/acrylic-product-display-sign  <->  /en/products/acrylic-guide-sign
+        shared: built, drawings, sign
+        A: Custom Acrylic Product Display Sign | Built to Your Drawings | Max Custom Acry
+        B: Custom Acrylic Guide Sign | Built to Your Drawings | Max Custom Acrylics
+  0.75 [product/product] /en/products/acrylic-guide-sign  <->  /en/products/acrylic-card-holder
+        shared: built, drawings, sign
+        A: Custom Acrylic Guide Sign | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Directional Sign | Built to Your Drawings | Max Custom Acrylics
+  0.75 [product/product] /en/products/acrylic-guide-sign  <->  /en/products/acrylic-pen-holder
+        shared: built, drawings, sign
+        A: Custom Acrylic Guide Sign | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Table Sign | Built to Your Drawings | Max Custom Acrylics
+  0.75 [product/product] /en/products/acrylic-guide-sign  <->  /en/products/acrylic-drawer-organizer
+        shared: built, drawings, sign
+        A: Custom Acrylic Guide Sign | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Wall Sign | Built to Your Drawings | Max Custom Acrylics
+  0.75 [product/product] /en/products/acrylic-guide-sign  <->  /en/products/logo-sign
+        shared: built, drawings, sign
+        A: Custom Acrylic Guide Sign | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Logo Sign | Built to Your Drawings | Max Custom Acrylics
+  0.67 [project/blog] /en/projects  <->  /en/blog/category/case-studies
+        shared: case, studies
+        A: Custom Acrylic Project Case Studies | Max Custom Acrylics
+        B: Custom Acrylic Case Studies | Max Custom Acrylics
+  0.67 [product/product] /en/products/acrylic-pet-breeding-box  <->  /en/products/acrylic-pet-enclosure-box
+        shared: box, built, drawings, pet
+        A: Custom Acrylic Pet Breeding Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Pet Enclosure Box | Built to Your Drawings | Max Custom Acrylic
+  0.67 [product/product] /en/products/acrylic-candy-box  <->  /en/products/acrylic-shoe-box
+        shared: box, built, clear, drawings
+        A: Custom Clear Acrylic Candy Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Clear Acrylic Shoe Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-and-wood-trophy  <->  /en/products/custom-shaped-acrylic-trophy
+        shared: built, drawings, trophy
+        A: Custom Acrylic And Wood Trophy | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Shaped Acrylic Trophy | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-gift-boxes  <->  /en/products/acrylic-cigar-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Gift Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Cigar Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-gift-boxes  <->  /en/products/acrylic-watch-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Gift Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Watch Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-gift-boxes  <->  /en/products/acrylic-shoe-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Gift Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Shoe Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-gift-boxes  <->  /en/products/acrylic-donation-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Gift Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Donation Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-gift-boxes  <->  /en/products/acrylic-candy-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Gift Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Candy Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-gift-boxes  <->  /en/products/acrylic-food-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Gift Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Food Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cigar-boxes  <->  /en/products/acrylic-watch-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Cigar Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Watch Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cigar-boxes  <->  /en/products/acrylic-shoe-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Cigar Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Shoe Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cigar-boxes  <->  /en/products/acrylic-donation-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Cigar Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Donation Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cigar-boxes  <->  /en/products/acrylic-candy-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Cigar Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Candy Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cigar-boxes  <->  /en/products/acrylic-food-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Cigar Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Food Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-watch-boxes  <->  /en/products/acrylic-shoe-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Watch Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Shoe Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-watch-boxes  <->  /en/products/acrylic-donation-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Watch Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Donation Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-watch-boxes  <->  /en/products/acrylic-candy-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Watch Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Candy Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-watch-boxes  <->  /en/products/acrylic-food-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Watch Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Food Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-shoe-boxes  <->  /en/products/acrylic-donation-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Shoe Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Donation Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-shoe-boxes  <->  /en/products/acrylic-candy-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Shoe Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Candy Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-shoe-boxes  <->  /en/products/acrylic-food-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Shoe Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Food Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-suggestion-box  <->  /en/products/acrylic-raffle-box
+        shared: box, built, drawings
+        A: Custom Acrylic Suggestion Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Raffle Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-suggestion-box  <->  /en/products/acrylic-cosmetic-box
+        shared: box, built, drawings
+        A: Custom Acrylic Suggestion Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-suggestion-box  <->  /en/products/acrylic-storage-box
+        shared: box, built, drawings
+        A: Custom Acrylic Suggestion Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Storage Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-suggestion-box  <->  /en/products/colored-acrylic-box
+        shared: box, built, drawings
+        A: Custom Acrylic Suggestion Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Colored Acrylic Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-suggestion-box  <->  /en/products/acrylic-ballot-box
+        shared: box, built, drawings
+        A: Custom Acrylic Suggestion Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Ballot Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-suggestion-box  <->  /en/products/acrylic-jewelry-box
+        shared: box, built, drawings
+        A: Custom Acrylic Suggestion Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Jewelry Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-suggestion-box  <->  /en/products/packaging-box
+        shared: box, built, drawings
+        A: Custom Acrylic Suggestion Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Packaging Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-suggestion-box  <->  /en/products/acrylic-grid-display-rack
+        shared: box, built, drawings
+        A: Custom Acrylic Suggestion Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Donation Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-raffle-box  <->  /en/products/acrylic-cosmetic-box
+        shared: box, built, drawings
+        A: Custom Acrylic Raffle Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-raffle-box  <->  /en/products/acrylic-storage-box
+        shared: box, built, drawings
+        A: Custom Acrylic Raffle Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Storage Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-raffle-box  <->  /en/products/colored-acrylic-box
+        shared: box, built, drawings
+        A: Custom Acrylic Raffle Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Colored Acrylic Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-raffle-box  <->  /en/products/acrylic-ballot-box
+        shared: box, built, drawings
+        A: Custom Acrylic Raffle Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Ballot Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-raffle-box  <->  /en/products/acrylic-jewelry-box
+        shared: box, built, drawings
+        A: Custom Acrylic Raffle Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Jewelry Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-raffle-box  <->  /en/products/packaging-box
+        shared: box, built, drawings
+        A: Custom Acrylic Raffle Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Packaging Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-raffle-box  <->  /en/products/acrylic-grid-display-rack
+        shared: box, built, drawings
+        A: Custom Acrylic Raffle Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Donation Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-donation-boxes  <->  /en/products/acrylic-candy-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Donation Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Candy Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-donation-boxes  <->  /en/products/acrylic-food-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Donation Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Food Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-donation-boxes  <->  /en/products/acrylic-grid-display-rack
+        shared: built, donation, drawings
+        A: Custom Acrylic Donation Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Donation Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-candy-boxes  <->  /en/products/acrylic-food-boxes
+        shared: boxes, built, drawings
+        A: Custom Acrylic Candy Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Food Boxes | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-food-boxes  <->  /en/products/acrylic-food-tray
+        shared: built, drawings, food
+        A: Custom Acrylic Food Boxes | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Food Tray | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cosmetic-box  <->  /en/products/acrylic-storage-box
+        shared: box, built, drawings
+        A: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Storage Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cosmetic-box  <->  /en/products/acrylic-cosmetic-shelves
+        shared: built, cosmetic, drawings
+        A: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Cosmetic Shelves | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cosmetic-box  <->  /en/products/acrylic-cosmetic-tray
+        shared: built, cosmetic, drawings
+        A: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Cosmetic Tray | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cosmetic-box  <->  /en/products/colored-acrylic-box
+        shared: box, built, drawings
+        A: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Colored Acrylic Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cosmetic-box  <->  /en/products/acrylic-ballot-box
+        shared: box, built, drawings
+        A: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Ballot Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cosmetic-box  <->  /en/products/acrylic-jewelry-box
+        shared: box, built, drawings
+        A: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Jewelry Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cosmetic-box  <->  /en/products/packaging-box
+        shared: box, built, drawings
+        A: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Packaging Box | Built to Your Drawings | Max Custom Acrylics
+  0.60 [product/product] /en/products/acrylic-cosmetic-box  <->  /en/products/acrylic-grid-display-rack
+        shared: box, built, drawings
+        A: Custom Acrylic Cosmetic Box | Built to Your Drawings | Max Custom Acrylics
+        B: Custom Acrylic Donation Box | Built to Your Drawings | Max Custom Acrylics
+
+=== 4. PRODUCT PRIMARY KEYWORD DUPLICATES / NEAR-DUP ===
+  EXACT DUP: acrylic cake display stand [('/en/products/cake-acrylic-display-stand', 'Cake Acrylic Display Stand'), ('/en/products/acrylic-cake-display-stand', 'Acrylic Cake Display Stand')]
+  EXACT DUP: custom acrylic sign [('/en/products/acrylic-sign', 'Acrylic Sign'), ('/en/products/custom-acrylic-sign', 'Custom Acrylic Sign')]
+  TOKEN DUP: ('cake', 'display', 'stand') [('/en/products/cake-acrylic-display-stand', 'acrylic cake display stand'), ('/en/products/acrylic-cake-display-stand', 'acrylic cake display stand')]
+
+=== 5. CATEGORY PAGE vs PRODUCT PAGE TOPIC OVERLAP ===
+  /en/products/acrylic-displays-2  tokens=['displays']
+    >=2 shared tokens: 0 product pages; top: []
+  /en/products/acrylic-boxes-2  tokens=['boxes']
+    >=2 shared tokens: 0 product pages; top: []
+  /en/products/acrylic-signs-2  tokens=['signs']
+    >=2 shared tokens: 0 product pages; top: []
+  /en/products/acrylic-trays-shelves  tokens=['shelves', 'trays']
+    >=2 shared tokens: 1 product pages; top: ['acrylic-trays-shelves']
+  /en/products/protective-products-2  tokens=['protective']
+    >=2 shared tokens: 0 product pages; top: []
+  /en/products/acrylic-furniture  tokens=['furniture']
+    >=2 shared tokens: 0 product pages; top: []
+  /en/products/acrylic-trophies  tokens=['trophies']
+    >=2 shared tokens: 0 product pages; top: []
+  /en/products/acrylic-accessories  tokens=['accessories']
+    >=2 shared tokens: 0 product pages; top: []
+  /en/products/custom-acrylic-products  tokens=['parts']
+    >=2 shared tokens: 0 product pages; top: []
+
+=== 6. BLOG vs NON-BLOG HIGH OVERLAP ===
+
+=== 7. GSC TOP QUERIES MATCHING MULTIPLE PAGE TITLES ===
+  GSC query cols: ['热门查询', '点击次数', '展示', '点击率', '排名']
+  sample: {'热门查询': 'custom acrylic parts', '点击次数': '0', '展示': '192', '点击率': '0%', '排名': '15.38'}
+  sample: {'热门查询': 'custom acrylic signs', '点击次数': '0', '展示': '160', '点击率': '0%', '排名': '38.64'}
+  sample: {'热门查询': 'custom plastic displays', '点击次数': '0', '展示': '141', '点击率': '0%', '排名': '79.15'}
