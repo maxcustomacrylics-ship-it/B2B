@@ -1,6 +1,6 @@
 {
   "acrylic-medicine-storage-box": {
-    "intro": "An acrylic medicine storage box is a clear, lidded container with a latch, built so a household, a clinic, or a childcare center can keep prescriptions locked away while keeping the contents visible at a glance. The decision that shapes the quote is access. A box a small child can open on their own is a different product from one that needs a key, and the two use different hardware and different panel thicknesses.\n\nFor clinical settings the box is often wall-mounted or set on a counter in a supply room. For home use the buyer usually wants a portable unit that fits on a high shelf. We build in PMMA, and the common configuration is a 3 mm body with a 5 mm base and a hinged lid, optionally with a keyed cam lock or a slotted lid that accepts a padlock hasp.\n\nSend us the internal volume you need, what has to go in it, and whether it locks or only clips, and we will come back with a layout and a price.",
+    "intro": "An acrylic medicine storage box is a clear, lidded container with a latch, built so a household, a clinic, or a childcare center can keep prescriptions locked away while keeping the contents visible at a glance. The decision that shapes the quote is access. A box a small child can open on their own is a different product from one that needs a key, and the two use different hardware and different panel thicknesses.\n\nFor clinical settings the box is often wall-mounted or set on a counter in a supply room. For home use the buyer usually wants a portable unit that fits on a high shelf. The box is built in PMMA, and the common configuration is a 3 mm body with a 5 mm base and a hinged lid, optionally with a keyed cam lock or a slotted lid that accepts a padlock hasp.\n\nSend us the internal volume you need, what has to go in it, and whether it locks or only clips, and we will come back with a layout and a price.",
     "customization": [
       {
         "title": "Internal volume",
@@ -59,7 +59,7 @@
       },
       {
         "q": "Can I label the compartments?",
-        "a": "Yes. We can leave a frosted strip on the lid or front panel so you can write on it, or cut a slot so printed labels slide in and can be changed when the medication changes."
+        "a": "Yes. We can leave a frosted strip on the lid or front panel so you can write on it, or have a slot cut so printed labels slide in and can be changed when the medication changes."
       },
       {
         "q": "What disinfectants can I use on it?",
@@ -72,7 +72,7 @@
     ]
   },
   "acrylic-candy-box": {
-    "intro": "An acrylic candy box is a clear lidded container with a shallow insert, used by confectioners to sell loose candy, gummies, and chocolates. The real constraint is not the box but the sheet. PMMA is not automatically suitable for food contact, so for a box that holds product people eat, we work from grades we can document and confirm the source of the sheet before we cut it.\n\nMost buyers are doing one of two jobs. A retail counter box has a hinged lid and a cut-out so the customer can see the product without opening it. A shipping or subscription box is flatter, with a fitted tray and a closure that survives a courier.\n\nTell us what goes in it, how it will be sold, and whether it gets wiped down between customers, and we will recommend the construction.",
+    "intro": "An acrylic candy box is a clear lidded container with a shallow insert, used by confectioners to sell loose candy, gummies, and chocolates. The real constraint is not the box but the sheet. PMMA is not automatically suitable for food contact, so for a box that holds product people eat, we work from grades we can document and confirm the source of the sheet before it is cut.\n\nMost buyers are doing one of two jobs. A retail counter box has a hinged lid and a cut-out so the customer can see the product without opening it. A shipping or subscription box is flatter, with a fitted tray and a closure that survives a courier.\n\nTell us what goes in it, how it will be sold, and whether it gets wiped down between customers, and we will recommend the construction.",
     "customization": [
       {
         "title": "Food contact sheet",
@@ -102,7 +102,7 @@
     "limits": [
       {
         "title": "Food contact must be verified",
-        "detail": "Sheet grade and any coating have to be checked against your own contact standard. We can supply material documents for specific grades, but we do not make a general food-safe claim for every acrylic we cut."
+        "detail": "Sheet grade and any coating have to be checked against your own contact standard. We can supply material documents for specific grades, but we do not make a general food-safe claim for every acrylic that is cut."
       },
       {
         "title": "Not for hot filling",
@@ -123,7 +123,7 @@
     "faqs": [
       {
         "q": "Is acrylic safe for food contact?",
-        "a": "Not every grade automatically. PMMA is widely used in food and beverage applications, but the sheet we cut has to be a documented grade for the contact you intend. We work from that documentation and can send the material papers for the specific grade we quote."
+        "a": "Not every grade automatically. PMMA is widely used in food and beverage applications, but the sheet that is cut has to be a documented grade for the contact you intend. We work from that documentation and can send the material papers for the specific grade we quote."
       },
       {
         "q": "How deep can the box be before the walls bow?",
@@ -135,7 +135,7 @@
       },
       {
         "q": "Can the candy be seen without opening the lid?",
-        "a": "Yes. We cut a circular or rectangular window in the lid, or leave the lid fully clear. A window with a printed ring around it reads more deliberately than a bare hole, and it keeps the product in the middle of the box."
+        "a": "Yes. A circular or rectangular window is cut in the lid, or the lid is left fully clear. A window with a printed ring around it reads more deliberately than a bare hole, and it keeps the product in the middle of the box."
       },
       {
         "q": "What thickness do you normally use for a candy box?",
@@ -195,7 +195,7 @@
     "faqs": [
       {
         "q": "Do you make the ballot box tamper-evident?",
-        "a": "Not to the standard a counted election requires. We can add a numbered seal band or a hasp for a padlock, which is enough to show that a casual observer has not opened it, but it is not a validated tamper-proof system."
+        "a": "Not to the standard a counted election requires. A numbered seal band or a hasp for a padlock can be added, which is enough to show that a casual observer has not opened it, but it is not a validated tamper-proof system."
       },
       {
         "q": "Should the box be clear or frosted for a secret vote?",
@@ -203,7 +203,7 @@
       },
       {
         "q": "What slot size do I need for folded ballots?",
-        "a": "A folded A5 or A6 slip is roughly half the sheet width, so a 60 to 80 mm slot takes it cleanly while keeping it from being read from the side. Narrower slots suit single cards. Send us a sample and we will cut to it."
+        "a": "A folded A5 or A6 slip is roughly half the sheet width, so a 60 to 80 mm slot takes it cleanly while keeping it from being read from the side. Narrower slots suit single cards. Send us a sample and we will have the slot cut to it."
       },
       {
         "q": "Can the box be moved after it is sealed?",
@@ -279,7 +279,7 @@
       },
       {
         "q": "What thickness do you use for a jewelry box?",
-        "a": "3 mm is the usual choice for the walls with a heavier base, which is enough for a small piece. If the boxes will be stacked or shipped in a tall carton, we build the whole shell in 5 mm."
+        "a": "3 mm is the usual choice for the walls with a heavier base, which is enough for a small piece. If the boxes will be stacked or shipped in a tall carton, the whole shell is built in 5 mm."
       },
       {
         "q": "Can the boxes be stacked with other units?",
@@ -427,7 +427,7 @@
       },
       {
         "q": "Can you print the logo on the lid?",
-        "a": "Yes. We UV print the lid or the side panel. On a clear box a white or colored print reads through both sides, so the artwork is often reversed so it reads correctly from whichever face is up."
+        "a": "Yes. The lid or the side panel is UV printed. On a clear box a white or colored print reads through both sides, so the artwork is often reversed so it reads correctly from whichever face is up."
       }
     ]
   },
@@ -606,7 +606,7 @@
     "limits": [
       {
         "title": "Card thickness",
-        "detail": "A slot that takes 0.3 mm paper will not hold a laminated 0.5 mm menu. Give us the finished thickness of the insert and we cut the channel to it."
+        "detail": "A slot that takes 0.3 mm paper will not hold a laminated 0.5 mm menu. Give us the finished thickness of the insert and we have the channel cut to it."
       },
       {
         "title": "Heat sources",
@@ -631,7 +631,7 @@
       },
       {
         "q": "Can the holder take a laminated menu?",
-        "a": "Yes, and we build the slot to suit. A laminated 0.5 mm menu needs a slightly wider slot than plain 0.3 mm paper. Tell us the finished thickness of the insert and we cut to it."
+        "a": "Yes, and the slot is built to suit. A laminated 0.5 mm menu needs a slightly wider slot than plain 0.3 mm paper. Tell us the finished thickness of the insert and we have the slot cut to it."
       },
       {
         "q": "Which format works best on a lectern?",
@@ -643,7 +643,7 @@
       },
       {
         "q": "Can you print our menu artwork on the holder?",
-        "a": "We can UV print your artwork on the reverse of the face panel so it reads as part of the holder, or print a separate card that slides in. The second option is easier to change when the menu is re-priced."
+        "a": "We can have your artwork UV printed on the reverse of the face panel so it reads as part of the holder, or have a separate card printed that slides in. The second option is easier to change when the menu is re-priced."
       }
     ]
   },
@@ -775,11 +775,11 @@
       },
       {
         "q": "Can you make the sign lit?",
-        "a": "Yes. LED edge lighting runs around the panel, a face-lit channel puts a diffuser behind the acrylic, or we can cut the graphic into the panel so it lights up. The driver is quoted with the sign because its size depends on the panel dimensions."
+        "a": "Yes. LED edge lighting runs around the panel, a face-lit channel puts a diffuser behind the acrylic, or the graphic can be cut into the panel so it lights up. The driver is quoted with the sign because its size depends on the panel dimensions."
       },
       {
         "q": "What happens on a brick or textured wall?",
-        "a": "Adhesive fixings will not hold there. We would use a standoff frame with mechanical anchors drilled into the wall, which leaves a small visible fix point or lets the panel sit on a continuous rail with no penetrations in the face."
+        "a": "Adhesive fixings will not hold there. We would specify a standoff frame with mechanical anchors drilled into the wall, which leaves a small visible fix point or lets the panel sit on a continuous rail with no penetrations in the face."
       },
       {
         "q": "How large can a wall sign be without a frame?",
@@ -851,7 +851,7 @@
       },
       {
         "q": "How small can the lettering be?",
-        "a": "For a cut or engraved mark, keep the smallest letter height at 3 mm or more. Below that the letter loses its shape and reads as a smudge. Under 3 mm we would print the logo instead, which holds fine detail down to about 1 mm."
+        "a": "For a cut or engraved mark, keep the smallest letter height at 3 mm or more. Below that the letter loses its shape and reads as a smudge. Under 3 mm we would have the logo printed instead, which holds fine detail down to about 1 mm."
       },
       {
         "q": "Can the sign be backlit?",
@@ -859,7 +859,7 @@
       },
       {
         "q": "Will the printed color match my brand artwork?",
-        "a": "It will be close, but acrylic is a glossy clear surface and screen printing is not a press, so a solid Pantone match is not guaranteed. For an exact color we cut the mark from a tinted sheet instead, and we will send a color swatch for approval before production."
+        "a": "It will be close, but acrylic is a glossy clear surface and screen printing is not a press, so a solid Pantone match is not guaranteed. For an exact color the mark is cut from a tinted sheet instead, and we will send a color swatch for approval before production."
       }
     ]
   },
@@ -919,7 +919,7 @@
       },
       {
         "q": "How much clearance should the product have inside?",
-        "a": "3 to 5 mm around the item. Enough that it does not rattle in transit and the lid does not press on it, and not so much that the product floats and looks loose in the cavity. We cut the insert to the product, so send us the dimensions."
+        "a": "3 to 5 mm around the item. Enough that it does not rattle in transit and the lid does not press on it, and not so much that the product floats and looks loose in the cavity. The insert is cut to the product, so send us the dimensions."
       },
       {
         "q": "What closure options are available?",
@@ -927,7 +927,7 @@
       },
       {
         "q": "Can the box be printed all around?",
-        "a": "Yes. We UV print on any flat face, and for a full wrap we print on a sleeve or a separate printed piece that sits in the box. A printed sleeve is the better route when the artwork covers every side."
+        "a": "Yes. Any flat face can be UV printed, and for a full wrap the print goes on a sleeve or a separate printed piece that sits in the box. A printed sleeve is the better route when the artwork covers every side."
       },
       {
         "q": "Are tinted boxes consistent between orders?",
@@ -999,7 +999,7 @@
       },
       {
         "q": "Can the display be printed with our brand?",
-        "a": "Yes. The back panel is the usual place for brand graphics, so the print reads through the clear acrylic, and we can engrave a logo on the door. A lit header sign is another option if the unit sits below eye level."
+        "a": "Yes. The back panel is the usual place for brand graphics, so the print reads through the clear acrylic, and a logo can be engraved on the door. A lit header sign is another option if the unit sits below eye level."
       },
       {
         "q": "How do we clean acrylic without damaging it?",

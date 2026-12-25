@@ -1,8 +1,8 @@
 {
   "whyTiles": [
     {
-      "title": "Factory Direct",
-      "desc": "We laser-cut, flame-polish and print your acrylic accessories in our own Hefei workshop, so no trading margin sits between the setup cost and the unit price."
+      "title": "Production Network",
+      "desc": "Your acrylic accessories are laser-cut, flame-polished and printed by the specialist workshop we assign to the job, and we inspect the batch before it ships."
     },
     {
       "title": "OEM & ODM",
@@ -96,7 +96,7 @@
     },
     {
       "title": "Approve and produce",
-      "detail": "Pay the deposit and we cut a first article so you can approve the print and the edge, then run the batch once you have signed it off."
+      "detail": "Pay the deposit and we have a first article cut so you can approve the print and the edge, then release the batch once you have signed it off."
     }
   ],
   "orderMinimum": [

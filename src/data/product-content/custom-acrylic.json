@@ -1,10 +1,10 @@
 {
   "acrylic-guide-sign": {
-    "intro": "A guide sign is the flat panel that tells a visitor where to go: which corridor holds the restroom, where the elevator bank starts, which suite a clinic sits in, which exit a fire route follows. Buyers usually order a set rather than one piece, so the two things that shape a quote are how many panels of each size the set contains and how the text has to read from across a lobby.\n\nMounting is the other decision. A guide sign can be screwed to a wall, clipped to a rail, held between two acrylic feet on a counter, or printed on the face of a thicker block. Acrylic suits all four because a 3 mm panel with polished edges stays visually quiet next to painted drywall and does not rust or swell the way metal fittings do in a humid corridor.\n\nSend us the panel sizes, the number of signs in the set, the artwork or the list of destinations, and whether each sign faces one way or two. If your specification calls for raised characters or Braille, describe it in the drawing: we machine to the drawing you send, and we do not certify code compliance ourselves.",
+    "intro": "A guide sign is the flat panel that tells a visitor where to go: which corridor holds the restroom, where the elevator bank starts, which suite a clinic sits in, which exit a fire route follows. Buyers usually order a set rather than one piece, so the two things that shape a quote are how many panels of each size the set contains and how the text has to read from across a lobby.\n\nMounting is the other decision. A guide sign can be screwed to a wall, clipped to a rail, held between two acrylic feet on a counter, or printed on the face of a thicker block. Acrylic suits all four because a 3 mm panel with polished edges stays visually quiet next to painted drywall and does not rust or swell the way metal fittings do in a humid corridor.\n\nSend us the panel sizes, the number of signs in the set, the artwork or the list of destinations, and whether each sign faces one way or two. If your specification calls for raised characters or Braille, describe it in the drawing: the parts are machined to the drawing you send, and we do not certify code compliance ourselves.",
     "customization": [
       {
         "title": "Panel size",
-        "desc": "From A4 up to 600 x 1200 mm; we cut to the artwork grid you set rather than to a fixed format."
+        "desc": "From A4 up to 600 x 1200 mm; panels are cut to the artwork grid you set rather than to a fixed format."
       },
       {
         "title": "Mounting",
@@ -58,11 +58,11 @@
       },
       {
         "q": "How are guide signs mounted to a wall?",
-        "a": "The usual setup is a 5 mm plate with two or more countersunk holes and metal stand-offs, so the panel sits off the wall and the edges stay visible. We can machine slots or keyholes instead when a sign has to come off for cleaning."
+        "a": "The usual setup is a 5 mm plate with two or more countersunk holes and metal stand-offs, so the panel sits off the wall and the edges stay visible. Slots or keyholes can be machined instead when a sign has to come off for cleaning."
       },
       {
         "q": "Can a guide sign carry raised letters and Braille?",
-        "a": "Yes. We cut raised characters and Braille to a drawing you supply, and we can quote a tactile layout that has already been prepared for you. We machine what the drawing shows and do not certify code compliance, so that check stays with whoever wrote the specification."
+        "a": "Yes. Raised characters and Braille are cut to a drawing you supply, and we can quote a tactile layout that has already been prepared for you. What the drawing shows is machined, and we do not certify code compliance, so that check stays with whoever wrote the specification."
       }
     ]
   },
@@ -192,7 +192,7 @@
       },
       {
         "q": "Can the barrier have a hole cut for a document slot or card reader?",
-        "a": "Yes. We cut apertures and drill fixings on a CNC router, then polish the cut edge. A cut-out needs a minimum border of about 15 mm of material around it so the panel does not crack during assembly."
+        "a": "Yes. Apertures are cut and fixings drilled on a CNC router, then the cut edge is polished. A cut-out needs a minimum border of about 15 mm of material around it so the panel does not crack during assembly."
       },
       {
         "q": "How is a free-standing barrier kept from tipping?",
@@ -339,7 +339,7 @@
     ]
   },
   "custom-acrylic-cover": {
-    "intro": "Curved acrylic parts, whether a cover, a shell or a formed panel, are sheet that has been heated and bent into a three-dimensional form: a shallow dome over a product, a cylindrical cover down the side of a fixture, a scooped cradle a device sits in. The form is what makes them useful, and it is also what makes them a harder job than cutting a flat panel. Sheet heated unevenly, or cooled too quickly, keeps a memory of the process and comes out slightly out of shape.\n\nTwo processes cover most of the work. Thermoforming bends a single sheet over a matched male and female tool, which gives a smooth continuous curve and is the right choice for a shallow cover or a dome. Roll bending suits a large-radius curve such as a tall cylinder or a quarter-round panel.\n\nThe drawing has to describe the shape in a way the toolmaker can read, which means a section profile with radii rather than only a top view. Send the target radius, the sheet thickness, the finished height, and whether the part is a loose cover or a clipped-on shell, and we will tell you whether we can form it or whether a CNC-machined part would serve better.",
+    "intro": "Curved acrylic parts, whether a cover, a shell or a formed panel, are sheet that has been heated and bent into a three-dimensional form: a shallow dome over a product, a cylindrical cover down the side of a fixture, a scooped cradle a device sits in. The form is what makes them useful, and it is also what makes them a harder job than cutting a flat panel. Sheet heated unevenly, or cooled too quickly, keeps a memory of the process and comes out slightly out of shape.\n\nTwo processes cover most of the work. Thermoforming bends a single sheet over a matched male and female tool, which gives a smooth continuous curve and is the right choice for a shallow cover or a dome. Roll bending suits a large-radius curve such as a tall cylinder or a quarter-round panel.\n\nThe drawing has to describe the shape in a way the toolmaker can read, which means a section profile with radii rather than only a top view. Send the target radius, the sheet thickness, the finished height, and whether the part is a loose cover or a clipped-on shell, and we will tell you whether it can be formed or whether a CNC-machined part would serve better.",
     "customization": [
       {
         "title": "Form",
@@ -598,7 +598,7 @@
       },
       {
         "q": "Can an acrylic box be used for shipping?",
-        "a": "It can, but a loose friction-fit lid is not a shipping closure. For transit we bond or tape the base, or use a hinged lid with a latch, and we usually quote a fitted inner tray so the item cannot shift. Packing and labeling stay with you."
+        "a": "It can, but a loose friction-fit lid is not a shipping closure. For transit we have the base bonded or taped, or use a hinged lid with a latch, and we usually quote a fitted inner tray so the item cannot shift. Packing and labeling stay with you."
       },
       {
         "q": "What thickness of acrylic should a box be?",

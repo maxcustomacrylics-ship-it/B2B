@@ -92,7 +92,7 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
       },
       {
         q: "Can a display be made so the product does not move on it?",
-        a: "Yes, and it is usually a hole or a rebate rather than adhesive. We drill or route to the product's own footprint, which is why we ask for the product dimensions rather than only the panel size. Silicone feet are an alternative when the product itself changes.",
+        a: "Yes, and it is usually a hole or a rebate rather than adhesive. The hole or rebate is drilled or routed to the product's own footprint, which is why we ask for the product dimensions rather than only the panel size. Silicone feet are an alternative when the product itself changes.",
       },
       {
         q: "What is the difference between a flame polished and a diamond polished edge on a display?",
@@ -137,11 +137,11 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
     faqs: [
       {
         q: "What wall thickness should a bonded acrylic box have?",
-        a: "For a box under about 200 mm across, 3–5 mm is the usual range. Above roughly 8 mm, bonding a large flat panel becomes slow and the joint can bow while the solvent cures, so we would machine a thicker base and bond thinner walls instead. The right answer depends on the panel size, not only on the wall.",
+        a: "For a box under about 200 mm across, 3–5 mm is the usual range. Above roughly 8 mm, bonding a large flat panel becomes slow and the joint can bow while the solvent cures, so we would specify a thicker machined base with thinner bonded walls instead. The right answer depends on the panel size, not only on the wall.",
       },
       {
         q: "How do you stop a lid rattling on a box?",
-        a: "With a rebate rather than a clearance. A machined ledge around the top of the base locates the lid and takes the load; a friction fit depends on the humidity where the box ends up. We machine the rebate on the CNC router once the drawing fixes the dimensions.",
+        a: "With a rebate rather than a clearance. A machined ledge around the top of the base locates the lid and takes the load; a friction fit depends on the humidity where the box ends up. We have the rebate machined on a CNC router once the drawing fixes the dimensions.",
       },
       {
         q: "Can you fit a foam insert so the product does not move?",
@@ -238,7 +238,7 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
       },
       {
         q: "Can a wall shelf be fixed to plasterboard?",
-        a: "Yes, but the fixing has to be specified and the holes machined to suit it. We drill to your substrate and hardware rather than shipping a sheet with a printed drill template, because a template is only as accurate as the person holding the drill.",
+        a: "Yes, but the fixing has to be specified and the holes machined to suit it. We have the holes drilled to your substrate and hardware rather than shipping a sheet with a printed drill template, because a template is only as accurate as the person holding the drill.",
       },
       {
         q: "Are acrylic trays dishwasher safe?",
@@ -290,7 +290,7 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
       },
       {
         q: "How close should a guard sit to the moving part?",
-        a: "That is a decision for the machine designer rather than for us, but it changes the panel. A guard set close to the part needs a stiffer material and a thicker section, and a wider standoff lets a thinner panel do the job. We will build to the clearance you specify.",
+        a: "That is a decision for the machine designer rather than for us, but it changes the panel. A guard set close to the part needs a stiffer material and a thicker section, and a wider standoff lets a thinner panel do the job. We will have the panel built to the clearance you specify.",
       },
     ],
   },
@@ -372,7 +372,7 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
       {
         label: "Metal edging",
         value:
-          "The metal edge on a trophy is a separate part and a separate supplier. We assemble the finished piece or ship the acrylic components flat-packed with the fixings, and we say which before the order.",
+          "The metal edge on a trophy is a separate part and a separate supplier. We can have the finished piece assembled for you or ship the acrylic components flat-packed with the fixings, and we say which before the order.",
       },
     ],
     faqs: [
@@ -386,7 +386,7 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
       },
       {
         q: "Is the metal edging included?",
-        a: "Not by default. The metal edge is a separate part from a separate supplier, so we assemble the finished piece or ship the acrylic parts flat-packed with the fixings. We confirm which applies before the order is placed rather than after delivery.",
+        a: "Not by default. The metal edge is a separate part from a separate supplier, so we can have the finished piece assembled or ship the acrylic parts flat-packed with the fixings. We confirm which applies before the order is placed rather than after delivery.",
       },
     ],
   },
@@ -470,7 +470,7 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
       {
         label: "One supplier, one drawing",
         value:
-          "Everything downstream is in-house: cutting, machining, polishing, printing, bonding, assembly and export packaging. A part that is machined, then bonded to another part, then printed crosses four suppliers in a conventional supply chain and arrives with four opportunities to go wrong.",
+          "Everything downstream is managed by us: cutting, machining, polishing, printing, bonding, assembly and export packaging. A part that is machined, then bonded to another part, then printed crosses several workshops; we manage the hand-offs and inspect between them, so you deal with one team.",
       },
       {
         label: "Prototyping before production",
@@ -489,7 +489,7 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
       },
       {
         q: "Can you take over a part another supplier failed on?",
-        a: "Often, and the first step is to look at what went wrong rather than to cut it again. A part that failed in assembly, at the bond, or at a tolerance is usually a drawing problem rather than a machine problem, and we will say which we think it is before quoting.",
+        a: "Often, and the first step is to look at what went wrong rather than to have it cut again. A part that failed in assembly, at the bond, or at a tolerance is usually a drawing problem rather than a machine problem, and we will say which we think it is before quoting.",
       },
     ],
   },
@@ -499,7 +499,7 @@ export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
 export const FALLBACK_PROFILE: CategoryProfile = {
   label: "custom acrylic parts",
   summary:
-    "Acrylic parts cut, machined, polished and assembled in-house to your drawing, size and finish.",
+    "Acrylic parts made to your drawing, size and finish by specialist workshops, inspected by us before shipment.",
   material: "cast or extruded PMMA chosen against the function",
   thickness: "1–35 mm",
   tolerance:
@@ -516,9 +516,9 @@ export const FALLBACK_PROFILE: CategoryProfile = {
   mustSpecify: "the function and the tolerance that matters",
   compliance: [
     {
-      label: "In-house manufacturing",
+      label: "Production management",
       value:
-        "Cutting, machining, polishing, printing, bonding and assembly all happen under one roof, so the tolerance on the drawing is the tolerance on the part.",
+        "Cutting, machining, polishing, printing, bonding and assembly are carried out by specialist workshops we assign, and we inspect against the drawing, so the tolerance on the drawing is the tolerance we check for.",
     },
   ],
   faqs: [],

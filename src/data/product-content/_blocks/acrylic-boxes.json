@@ -1,8 +1,8 @@
 {
   "whyTiles": [
     {
-      "title": "Factory Direct",
-      "desc": "Your acrylic boxes are cut, polished and bonded in our own Hefei workshop, so the joint between the panels is made on the same floor as the panels themselves."
+      "title": "Production Network",
+      "desc": "Your acrylic boxes are cut, polished and bonded by the specialist workshop we assign to the job, so the joint between the panels is made by the same team that cut them."
     },
     {
       "title": "OEM & ODM",
@@ -66,11 +66,11 @@
   "complianceItems": [
     {
       "label": "Bonded joint life",
-      "value": "A solvent bond is a joint, and a joint has a service life. We flood-bond large panels and cut a V-groove where the joint carries load, and we say which side of that decision your drawing falls on before we cut it."
+      "value": "A solvent bond is a joint, and a joint has a service life. Large panels are flood-bonded and a V-groove is cut where the joint carries load, and we say which side of that decision your drawing falls on before the sheet is cut."
     },
     {
       "label": "Wall thickness and flatness",
-      "value": "Above about 8 mm a solvent-bonded flat panel can bow as the joint cures, and below 3 mm the walls flex. Both limits are set by the panel size, not by the box style, so we sometimes machine a thicker base and bond thinner walls instead."
+      "value": "Above about 8 mm a solvent-bonded flat panel can bow as the joint cures, and below 3 mm the walls flex. Both limits are set by the panel size, not by the box style, so we sometimes specify a thicker machined base with thinner bonded walls instead."
     },
     {
       "label": "Food-contact grade",
@@ -96,7 +96,7 @@
     },
     {
       "title": "Approve and build",
-      "detail": "Pay the deposit and we make a first box where the joint or the lid detail is unusual, then run the batch once you have approved it."
+      "detail": "Pay the deposit and we have a first box made where the joint or the lid detail is unusual, then release the batch once you have approved it."
     }
   ],
   "orderMinimum": [

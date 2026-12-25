@@ -15,11 +15,11 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 export const metadata: Metadata = {
   title: "Custom Acrylic Production & Quality Control",
   description:
-    "Custom acrylic production and quality control — ISO 9001:2015 processing, drawing tolerances, incoming checks and final QC reports. From 1 piece, 24h quotation.",
+    "Custom acrylic production and quality control — managed production with specialist partners, drawing tolerances, incoming checks and final QC reports. From 1 piece, 24h quotation.",
   openGraph: {
     title: "Custom Acrylic Production & Quality Control | Max Custom Acrylics",
     description:
-      "Custom acrylic production and quality control — ISO 9001:2015 processing, drawing tolerances, incoming checks and final QC reports. From 1 piece, 24h quotation.",
+      "Custom acrylic production and quality control — managed production with specialist partners, drawing tolerances, incoming checks and final QC reports. From 1 piece, 24h quotation.",
     url: `${SITE_URL}/en/manufacturing`,
   },
 };
@@ -137,7 +137,7 @@ export default function ManufacturingPage() {
           generateServiceSchema({
             name: "Custom Acrylic Manufacturing",
             description:
-              "In-house custom acrylic fabrication: laser cutting, CNC machining, diamond edge polishing, UV printing, solvent bonding and assembly, with in-process quality control and export packaging.",
+              "Custom acrylic production managed end to end: laser cutting, CNC machining, diamond edge polishing, UV printing, solvent bonding and assembly, with in-process quality control and export packaging.",
             path: "/en/manufacturing",
           }),
           generateBreadcrumbSchema([
@@ -153,20 +153,22 @@ export default function ManufacturingPage() {
           <SectionHeading
             as="h1"
             title="Custom Acrylic Production & Quality Control"
-            subtitle="ISO 9001:2015 certified production with every core process in-house — so the tolerance on the drawing is the tolerance on the part."
+            subtitle="Production managed under our ISO 9001:2015 certified quality management system — so the tolerance on the drawing is the tolerance we inspect against."
           />
           <p className="mt-5 text-base leading-relaxed text-gray-600">
             Custom acrylic production and quality control start with the drawing and end with
-            a documented inspection report. We manufacture custom acrylic parts rather than
-            resell them. Laser cutting, CNC machining, diamond edge polishing, UV printing,
-            solvent bonding and assembly all happen under one roof, which means a revision to
-            your drawing does not have to travel between four suppliers. Every job starts with
-            a 24-hour quotation, and prototypes are available from a single piece.
+            a documented inspection report. We are a production coordinator, not a factory:
+            each job is assigned to the specialist workshop that suits it, and we manage the
+            schedule, the hand-offs between processes and the inspection. Laser cutting, CNC
+            machining, diamond edge polishing, UV printing, solvent bonding and assembly are
+            all covered, so a revision to your drawing is handled by one team rather than by
+            four suppliers you have to chase. Every job starts with a 24-hour quotation, and
+            prototypes are available from a single piece.
           </p>
           <p className="mt-4 text-base leading-relaxed text-gray-600">
-            This page sets out what we do in-house, the tolerances each process actually
+            This page sets out which processes we coordinate, the tolerances each one actually
             holds, the material grades we work with, and how quality is checked before
-            anything leaves the factory. If you need the underlying specification for a
+            anything ships. If you need the underlying specification for a
             material, the industry-standard references are listed at the foot of the page.
           </p>
         </div>
@@ -174,12 +176,13 @@ export default function ManufacturingPage() {
         {/* ── Core processes ── */}
         <section aria-labelledby="processes-heading" className="mt-14">
           <h2 id="processes-heading" className="text-2xl font-bold tracking-tight text-[#0F2744] sm:text-3xl">
-            Core processes, all in-house
+            Core processes we coordinate
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-gray-600">
-            We deliberately keep these six under our own roof. Sub-contracting any of them
-            means a second inspection, a second packing operation and a second freight
-            leg — which is where most tolerance and finish problems originate.
+            Each of these is carried out by a workshop we have selected for that process.
+            Splitting a part across several workshops means a second inspection, a second
+            packing operation and a second freight leg — which is where most tolerance and
+            finish problems originate, so we manage those hand-offs and inspect between them.
           </p>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => {
@@ -226,7 +229,7 @@ export default function ManufacturingPage() {
             Marketing pages usually quote one tolerance for everything. It does not work
             that way — a laser-cut edge and a CNC-machined pocket are held to different
             numbers, and both have a limit where you should change process. The table below
-            is what we commit to, and what each process is not suitable for.
+            is what we specify and inspect against, and what each process is not suitable for.
           </p>
           <div className="mt-8 overflow-x-auto">
             <table className="w-full min-w-[860px] border-collapse text-left text-sm">
@@ -386,10 +389,10 @@ export default function ManufacturingPage() {
             ))}
           </ol>
           <p className="mt-5 text-sm leading-relaxed text-gray-500">
-            We are an {SUPPLY_POLICY.certification.chip} manufacturing facility. Material
-            compliance documentation such as RoHS and REACH declarations is available on
-            request for specific grades — tell us the grade and the destination market
-            rather than asking for a generic certificate.
+            Our quality management system is certified to {SUPPLY_POLICY.certification.chip}.
+            Material compliance documentation such as RoHS and REACH declarations is
+            available on request for specific grades — tell us the grade and the destination
+            market rather than asking for a generic certificate.
           </p>
         </section>
 

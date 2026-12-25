@@ -21,13 +21,13 @@ import type { Product } from "@/lib/types";
  * image area is rendered only when a slot is actually filled.
  */
 const FALLBACK_TILES = [
-  { title: "Factory Direct", desc: "No middlemen — you work directly with our ISO-certified manufacturing facility." },
+  { title: "Production Network", desc: "Your parts are made by the specialist workshop we assign to the job; we review the drawing, manage production and inspect before shipment." },
   { title: "OEM & ODM", desc: "Custom manufacturing based on your drawings, samples, or concepts." },
   { title: "Engineering Support", desc: "Our engineers review every design for manufacturability and optimization." },
   { title: "Quality Inspection", desc: "Multi-stage QC from incoming materials to final pre-shipment inspection." },
   { title: "Fast Quotation", desc: "Receive a detailed quote within 24 hours — no minimum order required." },
   { title: "Worldwide Shipping", desc: "Reliable international logistics with full tracking and insurance options." },
-  { title: "Premium Materials", desc: "High-grade cast or extruded acrylic with superior clarity and durability." },
+  { title: "Material Choice", desc: "Cast or extruded acrylic selected for the application, in the grade and thickness your part needs." },
   { title: "Export Packaging", desc: "Individual polybags, foam inserts, branded boxes, or wooden crates." },
 ];
 
@@ -55,7 +55,7 @@ export default function ProductFeatures({
       </h2>
       <p className="text-gray-500 text-sm mb-6">
         {intro ??
-          "Factory direct, engineering support, and worldwide shipping — here's why businesses choose us for custom acrylic manufacturing."}
+          "Engineering support, a managed production network, and worldwide shipping — here's why businesses choose us for custom acrylic products."}
       </p>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {list.map((f, i) => {

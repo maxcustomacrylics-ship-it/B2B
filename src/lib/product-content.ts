@@ -105,14 +105,14 @@ export function productContentCoverage(): { total: number; written: number } {
  * The company-wide questions.
  *
  * These stay identical on every page on purpose: MOQ, lead time and sampling
- * are properties of the factory, not of the product, and a buyer asking the
+ * are properties of the company, not of the product, and a buyer asking the
  * same question on 105 pages should get the same truthful answer. What makes
  * the pages different is the five product-specific questions added on top.
  */
 export function companyFaqs(product: Product): ProductContentFaq[] {
   const name = product.name.toLowerCase();
   // The policy itself is the same for every product — MOQ and lead time are
-  // properties of the factory. What differs is the sentence around it: the
+  // properties of the company. What differs is the sentence around it: the
   // answer is written for the category, so a reader on a display stand sees
   // a display stand discussed, and a reader on a trophy sees a trophy.
   // Without that, three identical answers sat on all 116 pages.
@@ -128,7 +128,7 @@ export function companyFaqs(product: Product): ProductContentFaq[] {
     },
     {
       q: `Do you provide a sample before mass production?`,
-      a: `Yes. On a ${label} we produce a pre-production sample for your review and approval before starting full production. ${SUPPLY_POLICY.sample.full}.`,
+      a: `Yes. On a ${label} we have a pre-production sample made for your review and approval before full production starts. ${SUPPLY_POLICY.sample.full}.`,
     },
   ];
 }

@@ -1,8 +1,8 @@
 {
   "whyTiles": [
     {
-      "title": "Factory Direct",
-      "desc": "We cut, polish and pack your acrylic display stands in our own Hefei workshop, with no trading company in between."
+      "title": "Production Network",
+      "desc": "Your acrylic display stands are cut, polished and packed by the specialist workshop we assign to the job; we review the drawing, manage the schedule and inspect before shipment."
     },
     {
       "title": "OEM & ODM",
@@ -78,7 +78,7 @@
     },
     {
       "label": "Quality management",
-      "value": "ISO 9001:2015 covers the manufacturing system only. It is not a chemical or food-safety certification, and we do not present it as one."
+      "value": "Our ISO 9001:2015 certificate covers our quality management system only. It is not a chemical or food-safety certification, and we do not present it as one."
     }
   ],
   "orderSteps": [
@@ -96,7 +96,7 @@
     },
     {
       "title": "Approve and produce",
-      "detail": "Pay the deposit and we make a pre-production sample where the geometry is unusual, then run the batch once you have approved it."
+      "detail": "Pay the deposit and we have a pre-production sample made where the geometry is unusual, then release the batch once you have approved it."
     }
   ],
   "orderMinimum": [

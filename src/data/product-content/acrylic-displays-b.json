@@ -1,6 +1,6 @@
 {
   "acrylic-creative-display-window": {
-    "intro": "A creative display window turns a flat graphic into an object worth looking at. It is built as a shallow box: a printed or engraved panel at the back, a clear sheet across the front, and the depth between them is what creates the shadow line that makes artwork read as floating rather than printed.\n\nThe decision that shapes the quote is depth. A 10 mm window reads as a shadow box, 30 mm reads as a display case, and anything past 60 mm needs a standoff mount rather than a wall screw. Buy the artwork, not the acrylic. The sheet is a commodity and the panel behind it is the part worth paying for.\n\nMost buyers arrive with a graphic file. We can UV print your artwork on the back panel, laser engrave it into the panel itself, or leave the panel clear and let the room behind show through for a light box.\n\nSend the artwork as a vector file if you have one, and tell us whether the window is fixed to a wall or carried to events. We come back with the panel size, the cavity depth and the mounting detail before anything is cut.",
+    "intro": "A creative display window turns a flat graphic into an object worth looking at. It is built as a shallow box: a printed or engraved panel at the back, a clear sheet across the front, and the depth between them is what creates the shadow line that makes artwork read as floating rather than printed.\n\nThe decision that shapes the quote is depth. A 10 mm window reads as a shadow box, 30 mm reads as a display case, and anything past 60 mm needs a standoff mount rather than a wall screw. Buy the artwork, not the acrylic. The sheet is a commodity and the panel behind it is the part worth paying for.\n\nMost buyers arrive with a graphic file. Your artwork can be UV printed on the back panel, laser engraved into the panel itself, or the panel left clear to let the room behind show through for a light box.\n\nSend the artwork as a vector file if you have one, and tell us whether the window is fixed to a wall or carried to events. We come back with the panel size, the cavity depth and the mounting detail before anything is cut.",
     "customization": [
       {
         "title": "Panel size and shape",
@@ -54,7 +54,7 @@
       },
       {
         "q": "Can you print my artwork on the back panel?",
-        "a": "Yes, UV print on the rear face of the panel, which puts the graphic behind the front sheet and protects it from handling. We can also laser engrave it into the panel, which gives a deeper, more durable image with no ink layer."
+        "a": "Yes, UV print on the rear face of the panel, which puts the graphic behind the front sheet and protects it from handling. It can also be laser engraved into the panel, which gives a deeper, more durable image with no ink layer."
       },
       {
         "q": "How is the window mounted on a wall?",
@@ -67,7 +67,7 @@
     ]
   },
   "acrylic-specimen-display-window": {
-    "intro": "A specimen display window is a sealed glazed enclosure built to hold one specific object and let people look at it without touching it. The use that shapes the engineering is a biological, mineral or teaching specimen that has to stay in one orientation and stay clean.\n\nThe hard part is rarely the acrylic. It is the seal and the light. A dried or preserved specimen that has to stay dry needs a gasketed or bonded closure rather than a lift-off lid, and a flat mineral photographed under a lamp needs a diffuse panel behind it, because a bare source throws a hard reflection across the surface and the detail disappears.\n\nWe build to the specimen. Send us the sample dimensions, the mounting method and the environment it lives in, and we size the cavity so the object sits at a readable depth and the front sheet stands off far enough that nothing contacts it.",
+    "intro": "A specimen display window is a sealed glazed enclosure built to hold one specific object and let people look at it without touching it. The use that shapes the engineering is a biological, mineral or teaching specimen that has to stay in one orientation and stay clean.\n\nThe hard part is rarely the acrylic. It is the seal and the light. A dried or preserved specimen that has to stay dry needs a gasketed or bonded closure rather than a lift-off lid, and a flat mineral photographed under a lamp needs a diffuse panel behind it, because a bare source throws a hard reflection across the surface and the detail disappears.\n\nThe window is built to the specimen. Send us the sample dimensions, the mounting method and the environment it lives in, and we size the cavity so the object sits at a readable depth and the front sheet stands off far enough that nothing contacts it.",
     "customization": [
       {
         "title": "Cavity depth",
@@ -113,11 +113,11 @@
     "faqs": [
       {
         "q": "Can the window be sealed airtight?",
-        "a": "A bonded gasket closure gives a close, dust-resistant fit, which is what most specimen displays need. A true airtight or evacuated seal is not something we build in acrylic, so we would not quote one for archival storage of live material."
+        "a": "A bonded gasket closure gives a close, dust-resistant fit, which is what most specimen displays need. A true airtight or evacuated seal is not something that is built in acrylic, so we would not quote one for archival storage of live material."
       },
       {
         "q": "How thick should the front sheet be?",
-        "a": "3 mm covers most windows up to about 400 mm across. Above that we move to 5 mm, and above roughly 700 mm we frame the front or split it into two panels, because a single sheet that size bows visibly and distorts the view."
+        "a": "3 mm covers most windows up to about 400 mm across. Above that we move to 5 mm, and above roughly 700 mm the front is framed or split into two panels, because a single sheet that size bows visibly and distorts the view."
       },
       {
         "q": "Can the specimen sit directly on the base?",
@@ -125,7 +125,7 @@
       },
       {
         "q": "Will internal lighting damage the specimen?",
-        "a": "LED runs far cooler than halogen or tungsten, and a low-output strip behind a diffuser is the least damaging option we can build. Where the material is light-sensitive, specify external lighting instead and leave the box unlit."
+        "a": "LED runs far cooler than halogen or tungsten, and a low-output strip behind a diffuser is the least damaging option that can be built. Where the material is light-sensitive, specify external lighting instead and leave the box unlit."
       },
       {
         "q": "How does the specimen get in and out?",
@@ -235,7 +235,7 @@
       },
       {
         "title": "Shelf deflection",
-        "detail": "A shelf carrying several folded jerseys deflects and the sag is obvious in a clear unit. We thicken the shelf and reduce the unsupported span rather than letting it bow."
+        "detail": "A shelf carrying several folded jerseys deflects and the sag is obvious in a clear unit. The shelf is thickened and the unsupported span reduced rather than letting it bow."
       }
     ],
     "applications": [
@@ -255,7 +255,7 @@
       },
       {
         "q": "Can the rack hold a framed jersey?",
-        "a": "Yes, and for a framed piece we cut the internal depth to the frame rather than to the fabric, so the frame sits flat against the back panel without touching the front sheet. Send the external frame dimensions, not just the jersey size."
+        "a": "Yes, and for a framed piece the internal depth is cut to the frame rather than to the fabric, so the frame sits flat against the back panel without touching the front sheet. Send the external frame dimensions, not just the jersey size."
       },
       {
         "q": "How many jerseys does a wall unit take?",
@@ -298,7 +298,7 @@
       },
       {
         "title": "Panel size",
-        "detail": "Beyond roughly 450 mm on a side, a single sheet of 3 mm PMMA bows visibly. We move to 5 mm or frame the panel with a rib, and we will say so at quotation rather than after the order."
+        "detail": "Beyond roughly 450 mm on a side, a single sheet of 3 mm PMMA bows visibly. We move to 5 mm or have the panel framed with a rib, and we will say so at quotation rather than after the order."
       },
       {
         "title": "Cleaning inside",
@@ -326,7 +326,7 @@
       },
       {
         "q": "Can the door be locked?",
-        "a": "Yes. We fit a tubular lock or a small cam lock with keyed or coded access, and we size the door rebate so the lock pulls the panel tight rather than relying on magnet strength alone. Tell us who holds the key."
+        "a": "Yes. A tubular lock or a small cam lock with keyed or coded access can be fitted, and we size the door rebate so the lock pulls the panel tight rather than relying on magnet strength alone. Tell us who holds the key."
       },
       {
         "q": "How is the inside of the case cleaned?",
@@ -432,7 +432,7 @@
       },
       {
         "title": "Tipping",
-        "detail": "A tall tiered stand with a wide top tier will tip if the load sits off-center. We keep the base footprint larger than the top tier footprint and add a lip where the cake meets the tier."
+        "detail": "A tall tiered stand with a wide top tier will tip if the load sits off-center. We keep the base footprint larger than the top tier footprint and have a lip added where the cake meets the tier."
       },
       {
         "title": "Food contact rules",
@@ -469,7 +469,7 @@
     ]
   },
   "acrylic-trophy-display-case": {
-    "intro": "An acrylic trophy display case is a clear cabinet, box or wall unit for holding trophies, awards, plaques and medals so they can be seen without being handled.\n\nThe fit is everything. A trophy is an awkward shape: a plinth at the bottom, a column, a bowl or a figure on top, and the widths do not stack. A case built to the bounding box of one cup has a lot of dead air around it, and a case built too tight will not close when the door swings or when the plinth is set down slightly off-center. Send the height and the base footprint of each award and we build the internal shelf positions to suit, with the door on the side that lets the heaviest piece in.\n\nThe second decision is the back and the light. Awards usually sit on a shelf against a wall, so a mirrored or frosted back panel separates the silhouette from the wall behind it. Internal LED lighting gives even light on the front face without the hard shadow a spot from above produces.",
+    "intro": "An acrylic trophy display case is a clear cabinet, box or wall unit for holding trophies, awards, plaques and medals so they can be seen without being handled.\n\nThe fit is everything. A trophy is an awkward shape: a plinth at the bottom, a column, a bowl or a figure on top, and the widths do not stack. A case built to the bounding box of one cup has a lot of dead air around it, and a case built too tight will not close when the door swings or when the plinth is set down slightly off-center. Send the height and the base footprint of each award and the internal shelf positions are built to suit, with the door on the side that lets the heaviest piece in.\n\nThe second decision is the back and the light. Awards usually sit on a shelf against a wall, so a mirrored or frosted back panel separates the silhouette from the wall behind it. Internal LED lighting gives even light on the front face without the hard shadow a spot from above produces.",
     "customization": [
       {
         "title": "Interior shelves",
@@ -570,7 +570,7 @@
       },
       {
         "title": "Damp or new notes",
-        "detail": "A slightly damp note or a polymer note will jam in a narrow slot. We specify 4 to 5 mm rather than 3 mm for exactly this reason, and we can fit a wider opening if you expect unusual currency."
+        "detail": "A slightly damp note or a polymer note will jam in a narrow slot. We specify 4 to 5 mm rather than 3 mm for exactly this reason, and a wider opening can be fitted if you expect unusual currency."
       }
     ],
     "applications": [
@@ -586,7 +586,7 @@
       },
       {
         "q": "Can the box be locked?",
-        "a": "Yes. We fit a tubular lock or a cam lock with keyed or coded access on a hinged front panel or a lockable bottom. Tell us who holds the key and how often the box is emptied, because that decides between a lock and a bead chain."
+        "a": "Yes. A tubular lock or a cam lock with keyed or coded access is fitted on a hinged front panel or a lockable bottom. Tell us who holds the key and how often the box is emptied, because that decides between a lock and a bead chain."
       },
       {
         "q": "How do we get the money out?",
@@ -603,7 +603,7 @@
     ]
   },
   "display-box": {
-    "intro": "An acrylic display case is the generic counter or cabinet unit: clear panels, a flat base, and usually a hinged or lift-off top. It is the workhorse of this category and it is the product most often bought as a set of identical units across a retail floor.\n\nWhat makes a case look right is not the acrylic. It is the base and the top edge. A case with a plain 3 mm base and an unpainted edge reads as a box. The same case with a heavier base, a polished or chamfered top edge and a set-back shadow gap at the bottom reads as a display fixture. We build in a plinth base with a recess so the case appears to float a few millimeters off the counter, which also hides the joint line where the case meets the surface.\n\nSizes run from about 150 mm cube for a small product up to 800 mm and beyond. Past 600 mm on a side, panels need to be 5 mm or thicker, or framed, because a 3 mm sheet that size shows a curve in every reflection.",
+    "intro": "An acrylic display case is the generic counter or cabinet unit: clear panels, a flat base, and usually a hinged or lift-off top. It is the workhorse of this category and it is the product most often bought as a set of identical units across a retail floor.\n\nWhat makes a case look right is not the acrylic. It is the base and the top edge. A case with a plain 3 mm base and an unpainted edge reads as a box. The same case with a heavier base, a polished or chamfered top edge and a set-back shadow gap at the bottom reads as a display fixture. A plinth base is built in with a recess so the case appears to float a few millimeters off the counter, which also hides the joint line where the case meets the surface.\n\nSizes run from about 150 mm cube for a small product up to 800 mm and beyond. Past 600 mm on a side, panels need to be 5 mm or thicker, or framed, because a 3 mm sheet that size shows a curve in every reflection.",
     "customization": [
       {
         "title": "Base style",
@@ -629,7 +629,7 @@
     "limits": [
       {
         "title": "Bow in large panels",
-        "detail": "A clear sheet above about 600 mm across in 3 mm will bow enough to be visible in reflection. We step up the thickness or frame the panel, and we would rather tell you at quotation than after the panels are cut."
+        "detail": "A clear sheet above about 600 mm across in 3 mm will bow enough to be visible in reflection. We step up the thickness or have the panel framed, and we would rather tell you at quotation than after the panels are cut."
       },
       {
         "title": "Not dustproof",
@@ -649,11 +649,11 @@
     "faqs": [
       {
         "q": "What sizes are available?",
-        "a": "From about 150 mm cube for a small item up to 800 mm and larger. We build to the internal size you need and add a few millimeters per side for the wall thickness and the edge finish, so ask us for internal dimensions."
+        "a": "From about 150 mm cube for a small item up to 800 mm and larger. The case is built to the internal size you need with a few millimeters added per side for the wall thickness and the edge finish, so ask us for internal dimensions."
       },
       {
         "q": "How do you stop the panels from bowing?",
-        "a": "Above roughly 600 mm we use 5 mm or 8 mm sheet, or we split the panel with a frame member. Under that, 3 mm is rigid enough for a case that is not being leaned on, and we will state the thickness in the quotation."
+        "a": "Above roughly 600 mm we use 5 mm or 8 mm sheet, or have the panel split with a frame member. Under that, 3 mm is rigid enough for a case that is not being leaned on, and we will state the thickness in the quotation."
       },
       {
         "q": "Is this case dustproof?",
@@ -670,7 +670,7 @@
     ]
   },
   "display-riser": {
-    "intro": "An acrylic display riser is a stepped or angled platform that lifts product up toward eye level. It is the simplest product in this group, and the difference between a good one and a poor one is almost entirely in the angle and the finish.\n\nA riser does three things: it raises the item, it tips it so the front face is visible, and it groups several items into one visual block. The tilt is normally between 10 and 30 degrees. Too shallow and the front of the product is still hidden by the base; too steep and items slide or topple. For packaged goods, a 15 to 20 degree step with a small lip at the front avoids both.\n\nThe build is a folded or bonded sheet piece. A folded riser with a visible glue line at the bend will crack under a heavy item, so we make the riser from laser-cut parts that interlock at the fold, which keeps the stress in the joint rather than in the sheet.",
+    "intro": "An acrylic display riser is a stepped or angled platform that lifts product up toward eye level. It is the simplest product in this group, and the difference between a good one and a poor one is almost entirely in the angle and the finish.\n\nA riser does three things: it raises the item, it tips it so the front face is visible, and it groups several items into one visual block. The tilt is normally between 10 and 30 degrees. Too shallow and the front of the product is still hidden by the base; too steep and items slide or topple. For packaged goods, a 15 to 20 degree step with a small lip at the front avoids both.\n\nThe build is a folded or bonded sheet piece. A folded riser with a visible glue line at the bend will crack under a heavy item, so the riser is made from laser-cut parts that interlock at the fold, which keeps the stress in the joint rather than in the sheet.",
     "customization": [
       {
         "title": "Steps",
@@ -720,11 +720,11 @@
       },
       {
         "q": "How do I stop products sliding off?",
-        "a": "With a front lip, which is the simplest fix and the one we quote most often. A lip of 5 to 15 mm is enough to hold a packaged item. Where the product must be reachable, we cut a finger notch instead so a hand can get in without pushing the item back."
+        "a": "With a front lip, which is the simplest fix and the one we quote most often. A lip of 5 to 15 mm is enough to hold a packaged item. Where the product must be reachable, a finger notch is cut instead so a hand can get in without pushing the item back."
       },
       {
         "q": "Which sheet thickness should a riser use?",
-        "a": "3 mm for a short riser up to about 250 mm long carrying light items, and 5 mm beyond that. We build the riser from interlocking laser-cut parts rather than a folded sheet, so the joint takes the load instead of a glued bend."
+        "a": "3 mm for a short riser up to about 250 mm long carrying light items, and 5 mm beyond that. The riser is built from interlocking laser-cut parts rather than a folded sheet, so the joint takes the load instead of a glued bend."
       },
       {
         "q": "Can you make a riser with several levels?",
@@ -763,7 +763,7 @@
     "limits": [
       {
         "title": "Deflection on long shelves",
-        "detail": "A 5 mm acrylic shelf spanning more than about 600 mm between supports will bow under load, and the bow is plainly visible in a clear unit. We add a mid bracket or move to 8 or 10 mm sheet rather than let it sag."
+        "detail": "A 5 mm acrylic shelf spanning more than about 600 mm between supports will bow under load, and the bow is plainly visible in a clear unit. We have a mid bracket added or move to 8 or 10 mm sheet rather than let it sag."
       },
       {
         "title": "Acrylic brackets creep",
@@ -787,7 +787,7 @@
       },
       {
         "q": "How long can an acrylic shelf be before it sags?",
-        "a": "About 600 mm between supports in 5 mm sheet is the practical limit for a shelf carrying light product. Longer spans need a mid bracket, or 8 or 10 mm sheet, and we would rather add a bracket than a heavier panel."
+        "a": "About 600 mm between supports in 5 mm sheet is the practical limit for a shelf carrying light product. Longer spans need a mid bracket, or 8 or 10 mm sheet, and we would rather have a bracket added than a heavier panel."
       },
       {
         "q": "How do you fix a shelf to a plasterboard wall?",
@@ -850,11 +850,11 @@
     "faqs": [
       {
         "q": "What sizes of leaflet fit a holder?",
-        "a": "DL, A6 and A5 are the common formats, and we cut the pocket to the finished leaflet rather than the nominal paper size, so a trimmed DL leaflet sits flush instead of rattling in the pocket."
+        "a": "DL, A6 and A5 are the common formats, and the pocket is cut to the finished leaflet rather than the nominal paper size, so a trimmed DL leaflet sits flush instead of rattling in the pocket."
       },
       {
         "q": "Can the holder carry our logo?",
-        "a": "Yes. We UV print on the base or the face, and we can engrave on the base edge for short text. A printed face panel in your brand color is also a common way to make a run of plain holders look like a set."
+        "a": "Yes. The base or the face is UV printed, and the base edge can be engraved for short text. A printed face panel in your brand color is also a common way to make a run of plain holders look like a set."
       },
       {
         "q": "How do you stop the leaflets curling?",
@@ -925,7 +925,7 @@
       },
       {
         "q": "Will it be stable on a hard counter?",
-        "a": "A unit with a broad weighted base is stable in normal use, but a tall narrow stand with heavy product at the top can tip when the counter is bumped. We add mass low in the base rather than relying on a wide, light footprint."
+        "a": "A unit with a broad weighted base is stable in normal use, but a tall narrow stand with heavy product at the top can tip when the counter is bumped. We have mass added low in the base rather than relying on a wide, light footprint."
       },
       {
         "q": "Can you print our branding on the stand?",

@@ -39,10 +39,11 @@ export const SUPPLY_POLICY = {
     chip: "Cast & Extruded PMMA",
     full: "PMMA (acrylic) — cell-cast or extruded, clear / frosted / tinted / mirrored",
   },
-  /** Certifications actually held. */
+  /** Certifications actually held. ISO 9001:2015 covers our own quality
+   *  management system; it is not a claim that we own a production facility. */
   certification: {
     chip: "ISO 9001:2015",
-    full: "ISO 9001:2015 certified manufacturing facility (quality management system). Material compliance documents such as RoHS and REACH are available on request for specific grades.",
+    full: "ISO 9001:2015 certified quality management system. Material compliance documents such as RoHS and REACH are available on request for specific grades.",
   },
 } as const;
 

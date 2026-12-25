@@ -22,8 +22,8 @@ import { SITE_URL } from "@/lib/utils";
 
 const LOCALE = "/en";
 
-const SUMMARY = `> Max Custom Acrylics is a custom acrylic products manufacturer in Hefei, Anhui, China.
-> We fabricate acrylic products to customer drawings and specifications — laser cutting,
+const SUMMARY = `> Max Custom Acrylics is a custom acrylic products supplier in Hefei, Anhui, China.
+> We coordinate the production of acrylic products to customer drawings and specifications — laser cutting,
 > CNC machining, bonding, diamond edge polishing, UV printing and assembly — with
 > flexible MOQ from 1 piece and detailed quotes within 24 hours. We supply retail,
 > commercial, hospitality, museum, medical and industrial buyers in the US, UK,
@@ -65,8 +65,8 @@ export async function buildLlmsTxt(): Promise<string> {
   ]);
 
   const company = [
-    item("About us", `${LOCALE}/about`, "who we are, the factory, and the engineering and quality capability behind each order"),
-    item("Manufacturing capabilities", `${LOCALE}/manufacturing`, "equipment, workflow, and which processes we run in-house"),
+    item("About us", `${LOCALE}/about`, "who we are, and the engineering and quality management behind each order"),
+    item("Manufacturing capabilities", `${LOCALE}/manufacturing`, "workflow, tolerances, and how production and quality control are managed"),
     item("Materials and compatibility", `${LOCALE}/materials`, "cast vs. extruded acrylic, grades, thickness range, and where acrylic is not suitable"),
     item("Request a quote", `${LOCALE}/contact`, "send drawings or photos and receive a detailed proposal within 24 hours"),
     item("Cost estimator", `${LOCALE}/quote`, "estimate acrylic board and product costs before committing to an order"),

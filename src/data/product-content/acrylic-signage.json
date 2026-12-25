@@ -55,11 +55,11 @@
       },
       {
         "q": "Will a magnetic sign hold on a glass door?",
-        "a": "A magnet needs a ferrous surface, so glass will not hold one. On glass we build the sign with an adhesive backing, double-sided foam tape, or a suction and standoff fix instead. Tell us the surface and we change the fixing method."
+        "a": "A magnet needs a ferrous surface, so glass will not hold one. On glass the sign is built with an adhesive backing, double-sided foam tape, or a suction and standoff fix instead. Tell us the surface and we change the fixing method."
       },
       {
         "q": "Can the message be replaced without buying a new sign?",
-        "a": "Yes, and that is the usual reason to order one. We build a clear face with a rear pocket so a printed sheet slides in and can be changed as often as needed. The pocket depth is set from the thickness of your paper or card."
+        "a": "Yes, and that is the usual reason to order one. A clear face is built with a rear pocket so a printed sheet slides in and can be changed as often as needed. The pocket depth is set from the thickness of your paper or card."
       },
       {
         "q": "Do magnetic signs stay put in a busy corridor?",
@@ -152,7 +152,7 @@
       },
       {
         "title": "Insert size",
-        "desc": "A5, A6, DL, or a custom card size; we cut the slot to the finished thickness of your card."
+        "desc": "A5, A6, DL, or a custom card size; the slot is cut to the finished thickness of your card."
       },
       {
         "title": "Table numbering",
@@ -203,7 +203,7 @@
       },
       {
         "q": "Can a table sign hold a laminated menu?",
-        "a": "Yes, but the slot has to be cut wider. A laminated card at 0.8 to 1 mm needs a deeper slot than plain 300 gsm paper, otherwise the card sits proud and the front panel flexes. Give us the caliper and we cut to it."
+        "a": "Yes, but the slot has to be cut wider. A laminated card at 0.8 to 1 mm needs a deeper slot than plain 300 gsm paper, otherwise the card sits proud and the front panel flexes. Give us the caliper and the slot is cut to it."
       },
       {
         "q": "How do you stop the sign sliding on a table?",
@@ -254,7 +254,7 @@
       },
       {
         "title": "Not a code-compliance package",
-        "detail": "We build the graphic, the panel, and the fixings. Braille spacing, tactile contrast, and mounting height rules vary by jurisdiction, so confirm the requirement and get it approved before production."
+        "detail": "We have the graphic, the panel, and the fixings built. Braille spacing, tactile contrast, and mounting height rules vary by jurisdiction, so confirm the requirement and get it approved before production."
       }
     ],
     "applications": [
@@ -267,7 +267,7 @@
     "faqs": [
       {
         "q": "Do you make illuminated acrylic wayfinding signs?",
-        "a": "Yes. We route a channel into the edge of a clear or color panel and fit an LED strip with a constant-voltage driver. The driver needs to be reachable for maintenance, so tell us where the sign is mounted and we plan access into the sign body."
+        "a": "Yes. A channel is routed into the edge of a clear or color panel and an LED strip fitted with a constant-voltage driver. The driver needs to be reachable for maintenance, so tell us where the sign is mounted and we plan access into the sign body."
       },
       {
         "q": "Can you match an existing signage system?",
@@ -279,7 +279,7 @@
       },
       {
         "q": "Can the signs be brailled?",
-        "a": "We can quote raised lettering and Braille dots. We build the panel and the graphics, but spacing, contrast, and mounting height come from your local code, so send us the requirement and have it approved before you order production."
+        "a": "We can quote raised lettering and Braille dots. We have the panel and the graphics built, but spacing, contrast, and mounting height come from your local code, so send us the requirement and have it approved before you order production."
       },
       {
         "q": "What size should a corridor sign be?",
@@ -343,7 +343,7 @@
       },
       {
         "q": "Can you produce a dimensional letter sign?",
-        "a": "Yes, we cut acrylic letters and mount them on an acrylic or metal backer. Send the artwork as vector and we will advise on the minimum stroke width and the smallest letter size we can still route cleanly."
+        "a": "Yes, acrylic letters are cut and mounted on an acrylic or metal backer. Send the artwork as vector and we will advise on the minimum stroke width and the smallest letter size that can still be routed cleanly."
       },
       {
         "q": "Do you supply the LED driver for backlit signs?",
@@ -491,7 +491,7 @@
       },
       {
         "q": "Can the graphic on the block be replaced?",
-        "a": "Yes, if we build it as a frame with a pocket in the front where a printed card slides in. That suits a block carrying changing information. A fixed graphic has to be engraved or printed directly onto the block."
+        "a": "Yes, if it is built as a frame with a pocket in the front where a printed card slides in. That suits a block carrying changing information. A fixed graphic has to be engraved or printed directly onto the block."
       },
       {
         "q": "Will a heavy acrylic block scratch easily?",
@@ -499,7 +499,7 @@
       },
       {
         "q": "Do you machine recesses and channels into the block?",
-        "a": "Yes, on cast acrylic. We CNC the recess or channel and polish the cut edges. The depth is limited by the block thickness, so deep detail needs a thicker block or a stacked construction with the detail on a separate face plate."
+        "a": "Yes, on cast acrylic. The recess or channel is CNC machined and the cut edges polished. The depth is limited by the block thickness, so deep detail needs a thicker block or a stacked construction with the detail on a separate face plate."
       }
     ]
   },
@@ -571,7 +571,7 @@
       },
       {
         "q": "Can the sign stand without a separate holder?",
-        "a": "A bent or folded sheet stands on its own, and a block sign does too. A flat plate needs a holder, either folded from the same material or a separate weighted base, and we build both to match."
+        "a": "A bent or folded sheet stands on its own, and a block sign does too. A flat plate needs a holder, either folded from the same material or a separate weighted base, and both are built to match."
       }
     ]
   },
@@ -639,11 +639,11 @@
       },
       {
         "q": "Will the bend line go cloudy or yellow?",
-        "a": "A properly controlled bend does not. Stress whitening appears when the radius is too tight or the heat is applied in too narrow a band. We bend within the working range of the sheet and anneal the part before finishing to clear the internal stress."
+        "a": "A properly controlled bend does not. Stress whitening appears when the radius is too tight or the heat is applied in too narrow a band. The part is bent within the working range of the sheet and annealed before finishing to clear the internal stress."
       },
       {
         "q": "Can graphics be added to a bent stand?",
-        "a": "Yes. We can UV print on the face of the sheet, or build the stand with a separate flat panel attached to the bent base, which is the cleaner route when the artwork needs a large flat printing area."
+        "a": "Yes. The face of the sheet can be UV printed, or the stand built with a separate flat panel attached to the bent base, which is the cleaner route when the artwork needs a large flat printing area."
       }
     ]
   }

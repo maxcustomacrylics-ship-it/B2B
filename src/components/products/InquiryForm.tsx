@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Button from "@/components/ui/Button";
-import DrawingUploader from "@/components/products/DrawingUploader";
+import DrawingUploader, { type UploadedAttachment } from "@/components/products/DrawingUploader";
 import type { SpecValues } from "@/components/products/SpecSelector";
 
 type InquiryFormProps = {
@@ -55,7 +55,7 @@ export default function InquiryForm({
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [charCount, setCharCount] = useState(0);
   const [message, setMessage] = useState(prefillMessage || "");
-  const [drawingFile, setDrawingFile] = useState<File | null>(null);
+  const [attachments, setAttachments] = useState<UploadedAttachment[]>([]);
 
   // The specification summary changes when the buyer edits the selector, so
   // keep the message in sync until they start typing their own text.
@@ -114,8 +114,17 @@ export default function InquiryForm({
     // Honeypot: bots fill every input, humans never see this one.
     payload.append("website", data.website || "");
 
-    if (drawingFile) {
-      payload.append("drawing", drawingFile);
+    // Files were uploaded directly to Supabase Storage by DrawingUploader;
+    // submit only their storage paths so the request stays a few KB.
+    if (attachments.length > 0) {
+      payload.append("drawingPath", attachments[0].path);
+      payload.append("drawingName", attachments[0].name);
+      if (attachments.length > 1) {
+        payload.append(
+          "extraAttachments",
+          JSON.stringify(attachments.slice(1).map(({ name, path }) => ({ name, path }))),
+        );
+      }
     }
 
     try {
@@ -129,7 +138,7 @@ export default function InquiryForm({
         setErrorMsg("");
         setFieldErrors({});
         setCharCount(0);
-        setDrawingFile(null);
+        setAttachments([]);
         (e.target as HTMLFormElement).reset();
       } else {
         const errData = await res.json().catch(() => ({}));
@@ -171,7 +180,11 @@ export default function InquiryForm({
       </div>
 
       {/* File Upload — First */}
-      <DrawingUploader value={drawingFile} onChange={setDrawingFile} />
+      <DrawingUploader
+        value={attachments}
+        onChange={setAttachments}
+        hint="Attach your drawings, sketches or reference images for a faster quotation — up to 5 files, 10 MB each"
+      />
 
       {/* Name */}
       <div>

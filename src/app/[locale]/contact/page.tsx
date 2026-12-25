@@ -130,7 +130,7 @@ export default async function ContactPage() {
                 {[
                   { href: "/en/quote", anchor: "price calculator", note: "Estimate your cost by size, material, process and quantity" },
                   { href: "/en/products", anchor: "custom acrylic products", note: "Displays, boxes, signs, trays and protective parts" },
-                  { href: "/en/services", anchor: "acrylic fabrication services", note: "Six in-house processes and what each one holds" },
+                  { href: "/en/services", anchor: "acrylic fabrication services", note: "Six processes we coordinate and what each one holds" },
                   { href: "/en/materials", anchor: "acrylic material compatibility", note: "Grades, limits and food-contact rules" },
                   { href: "/en/projects", anchor: "custom acrylic projects", note: "Retail rollout, museum vitrines and exhibition work" },
                   { href: "/en/blog", anchor: "acrylic insights", note: "Material and process guides, written by our engineers" },

@@ -53,8 +53,12 @@ export type EnquiryInput = {
   productSlug?: string;
   specs?: Record<string, string>;
   quote?: Record<string, unknown>;
-  /** Raw file bytes of an attached drawing, if any. */
+  /** Raw file bytes of an attached drawing, if any (legacy server-side upload path). */
   drawing?: { name: string; type: string; buffer: Buffer } | null;
+  /** Storage path of a file already uploaded directly to the private bucket by the browser. */
+  drawingPath?: string;
+  /** Original file name for a browser-uploaded drawing. */
+  drawingName?: string;
 };
 
 export type Enquiry = {
@@ -245,10 +249,12 @@ function fromRow(row: Record<string, unknown>): Enquiry {
 export async function saveEnquiry(input: EnquiryInput): Promise<Enquiry> {
   const createdAt = new Date().toISOString();
 
-  // Store the drawing first so the row can reference it.
-  let drawingPath = "";
-  let drawingName = "";
-  if (input.drawing && input.drawing.buffer.length > 0) {
+  // Prefer the path of a file the browser already uploaded directly to
+  // Supabase Storage (signed upload URL). Fall back to the legacy server-side
+  // upload path when raw bytes are supplied.
+  let drawingPath = input.drawingPath || "";
+  let drawingName = drawingPath ? input.drawingName || "drawing" : "";
+  if (!drawingPath && input.drawing && input.drawing.buffer.length > 0) {
     const safeName = input.drawing.name.replace(/[^a-zA-Z0-9._-]/g, "-");
     drawingName = input.drawing.name;
     const path = `${createdAt.slice(0, 10)}/${Date.now()}-${safeName}`;

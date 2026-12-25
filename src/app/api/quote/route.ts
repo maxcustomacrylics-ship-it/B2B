@@ -4,6 +4,7 @@ import path from "path";
 import { checkRateLimit, isHoneypotTripped } from "@/lib/rate-limit";
 import { saveEnquiry, updateEnquiryDelivery } from "@/lib/enquiry-store";
 import { notifyEnquiry } from "@/lib/enquiry-notify";
+import { parseDirectAttachments, type DirectAttachments } from "@/lib/direct-attachments";
 
 export const dynamic = "force-dynamic";
 
@@ -78,9 +79,10 @@ export async function POST(request: Request) {
     const contentType = request.headers.get("content-type") || "";
     let raw: Record<string, unknown> = {};
     let drawing: File | null = null;
+    let formData: FormData | null = null;
 
     if (contentType.includes("multipart/form-data")) {
-      const formData = await request.formData();
+      formData = await request.formData();
 
       // Honeypot — a hidden field real users never fill.
       if (isHoneypotTripped(formData)) {
@@ -102,6 +104,9 @@ export async function POST(request: Request) {
     }
 
     const validated = quoteSchema.parse(raw);
+    const direct: DirectAttachments = formData
+      ? await parseDirectAttachments(formData, validated.message || "")
+      : { drawingPath: "", drawingName: "", message: validated.message || "" };
 
     console.log("=== Quote Request Received ===");
     console.log("Quantity:", validated.quantity);
@@ -143,7 +148,7 @@ export async function POST(request: Request) {
       email: validated.email,
       company: validated.company,
       phone: validated.phone || "",
-      message: validated.message || "",
+      message: direct.message,
       quote: {
         materialType: validated.materialType,
         width: validated.width,
@@ -155,6 +160,8 @@ export async function POST(request: Request) {
         leadTime: validated.leadTime,
         estimate: validated.estimate ?? null,
       },
+      drawingPath: direct.drawingPath,
+      drawingName: direct.drawingName,
       drawing: drawingBuffer
         ? {
             name: drawing!.name || "drawing",
@@ -170,7 +177,7 @@ export async function POST(request: Request) {
       email: validated.email,
       company: validated.company,
       phone: validated.phone || "",
-      message: validated.message || "",
+      message: direct.message,
       quote: {
         materialType: validated.materialType,
         width: validated.width,

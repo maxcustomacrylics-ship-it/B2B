@@ -1,8 +1,8 @@
 {
   "whyTiles": [
     {
-      "title": "Factory Direct",
-      "desc": "Cutting, machining, polishing, printing, bonding and assembly happen in our own Hefei workshop, so a part that crosses four operations never crosses four suppliers."
+      "title": "Production Network",
+      "desc": "Cutting, machining, polishing, printing, bonding and assembly are carried out by the specialist workshops we assign to each operation, and we manage the hand-offs and inspect between them."
     },
     {
       "title": "OEM & ODM",
@@ -66,7 +66,7 @@
   "complianceItems": [
     {
       "label": "One supplier, one drawing",
-      "value": "Cutting, machining, polishing, printing, bonding, assembly and export packaging are all in-house, so the tolerance written on the drawing is the tolerance on the part. A part that is machined, then bonded to another, then printed would otherwise cross four suppliers and arrive with four opportunities to go wrong."
+      "value": "Cutting, machining, polishing, printing, bonding, assembly and export packaging are all managed by us, so the tolerance written on the drawing is the tolerance we inspect against. A part that is machined, then bonded to another, then printed crosses several workshops; we manage the hand-offs and inspect between them, so you deal with one team."
     },
     {
       "label": "Prototyping before production",
@@ -96,7 +96,7 @@
     },
     {
       "title": "Prototype, then produce",
-      "detail": "We build and ship the prototype, fold your changes into the production drawing, and only release the batch once the sample has been accepted."
+      "detail": "We have the prototype built and shipped, fold your changes into the production drawing, and only release the batch once the sample has been accepted."
     }
   ],
   "orderMinimum": [

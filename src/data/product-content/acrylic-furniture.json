@@ -22,10 +22,10 @@
     ],
     "faqs": [
       { "q": "Does a sliding or flip-down drawer change the nightstand dimensions?", "a": "Yes. A flip-down front occupies about 400 mm of floor space in front of the unit and needs the drawer front to clear the plinth, while a sliding drawer only needs the depth of the carcass itself. Both are usually quoted at the same overall height." },
-      { "q": "Can the drawer be locked for hotel use?", "a": "We can fit a keyed cam lock or a small latch on the drawer front. Bring your lock body or the key system specification and we will machine the front panel to suit it." },
+      { "q": "Can the drawer be locked for hotel use?", "a": "We can fit a keyed cam lock or a small latch on the drawer front. Bring your lock body or the key system specification and we will have the front panel machined to suit it." },
       { "q": "Will acrylic furniture scratch in a hotel room?", "a": "The polished edges will pick up marks from keys and luggage wheels. Every piece ships in an individual polybag, and for a full room run we can quote a boxed set so units are not scratched between the loading bay and the room." },
       { "q": "How much weight can the top panel take?", "a": "It depends on span and thickness. A 5 mm top on a 500 mm cabinet is fine for a lamp and a book, but a heavy monitor or a stack of magazines on one corner needs an 8 mm panel or a steel rail. Send the load and the layout." },
-      { "q": "Can the drawer take a lock, a charging cable, or a USB port?", "a": "Cable routing is straightforward: we drill a rear pass-through in the back panel and notch the drawer rear so a lead reaches the outlet without pinching. A lock body can be fitted if you supply it." }
+      { "q": "Can the drawer take a lock, a charging cable, or a USB port?", "a": "Cable routing is straightforward: a rear pass-through is drilled in the back panel and the drawer rear notched so a lead reaches the outlet without pinching. A lock body can be fitted if you supply it." }
     ]
   },
   "custom-acrylic-storage-cabinets": {
@@ -55,14 +55,14 @@
       { "q": "Can you match an existing run of cabinets in a hotel or store?", "a": "Send the existing unit so we can match the sheet thickness, door style and hinge spacing. We work from the same drawings, and a small run of prototypes is usual before a full production order." },
       { "q": "How are tall cabinets fixed in place?", "a": "A wall-fixed cabinet uses a machined rail or keyhole slots at the top and is screwed to studs or appropriate anchors. We will need to know the wall construction so the fixing is specified correctly." },
       { "q": "Do the doors need to stay closed to keep dust out?", "a": "They help, but a hinged acrylic door on a cam catch is a dust cover rather than a seal. For a workshop with fine dust in the air, specify a closed carcass with a rubber gasket or a metal cabinet for that zone." },
-      { "q": "Can we add lighting inside the cabinet?", "a": "Yes. A LED strip on a channel can be mounted along the top front rail with the wiring run in a rear channel, and we can cut for a driver. Specify the color temperature and we will match it." }
+      { "q": "Can we add lighting inside the cabinet?", "a": "Yes. A LED strip on a channel can be mounted along the top front rail with the wiring run in a rear channel, and an opening can be cut for a driver. Specify the color temperature and we will match it." }
     ]
   },
   "custom-acrylic-chair": {
     "intro": "A custom acrylic chair is a seat built from sheet rather than a molded shell, which makes it the right answer when a project needs a particular height, a narrow footprint, a color that matches a bar front, or a stackable frame that a molded one-piece seat cannot give.\n\nThe build is a seat panel, a back panel and a frame, and the panel thickness decides how the chair feels. A 5 mm seat over a steel or aluminum frame carries a heavier person and feels solid; a 3 mm seat needs tighter screw spacing and more careful support. Back height is the other decision: a low back for a bar counter, a mid back for dining, or a full back for a lobby or a lounge.\n\nSend us the seat height, the maximum load you need it to carry, and whether the chairs will be stacked or moved by one person. That last point changes the base, because a chair designed to be carried around and a chair designed to sit still are not built the same way.",
     "customization": [
       { "title": "Seat height", "desc": "Fixed height from about 450 mm for a dining chair up to bar counter heights, or adjustable with a gas lift." },
-      { "title": "Back panel", "desc": "Low back, mid back, or a shaped full back; we can cut a pattern from your drawing." },
+      { "title": "Back panel", "desc": "Low back, mid back, or a shaped full back; the pattern can be cut from your drawing." },
       { "title": "Panel thickness", "desc": "3 mm, 5 mm or 8 mm seat and back, with 8 mm used where the load is highest." },
       { "title": "Frame and fixings", "desc": "Aluminum or steel tube frame with bolted joints, or a fully acrylic frame bonded and screwed." },
       { "title": "Surface", "desc": "Clear, frosted, tinted or mirrored panels, with edges polished or left as cut for a utilitarian look." }
@@ -172,8 +172,8 @@
     ],
     "faqs": [
       { "q": "How high should a bedside table be?", "a": "The top should sit close to the mattress top so a phone, a glass and a book are reachable without sitting up. Most hotel rooms land between 550 and 650 mm. Give us your bed height and we will size the unit to it." },
-      { "q": "Can the table be mounted to the wall?", "a": "Yes, we machine a concealed bracket into the back of the carcass. We need the wall type and the intended load, because the bracket and the anchors differ for stud, block and drywall." },
-      { "q": "Can I hide the lamp and phone cables?", "a": "We notch the rear edge of the top and cut a pass-through in the back panel, so the leads run to the socket behind the unit without being pinched by the drawer or shelf." },
+      { "q": "Can the table be mounted to the wall?", "a": "Yes, a concealed bracket is machined into the back of the carcass. We need the wall type and the intended load, because the bracket and the anchors differ for stud, block and drywall." },
+      { "q": "Can I hide the lamp and phone cables?", "a": "The rear edge of the top is notched and a pass-through cut in the back panel, so the leads run to the socket behind the unit without being pinched by the drawer or shelf." },
       { "q": "Will a wall-mounted unit sway when the phone is picked up?", "a": "That depends on how the bracket is fixed. On a properly anchored unit there is very little movement. If the table is freestanding, we widen the base and add a rear upright to take the sideways load." },
       { "q": "Can you make one to match an existing bedroom set?", "a": "Send the pieces to match and we will match the sheet grade, tint and edge finish. If your set uses mirrored panels, we will confirm the tint we can source before the run." }
     ]

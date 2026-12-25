@@ -1,6 +1,6 @@
 {
   "acrylic-large-machine-protective-cover": {
-    "intro": "Size is the whole problem with a large machine cover. Once a panel has to span more than about 900 mm in one direction, the sheet stops being a flat plate with a small stiffness margin and becomes a panel that bows under its own weight. That bow is what pulls mounting holes out of alignment and opens a gap at the seal.\n\nMost buyers of this product are guarding equipment that has to stay visible while it runs: a laser or router bed, an inspection station, a mixing vessel. The decision that shapes the quote is whether the cover is a fixed cabinet or a set of removable panels. Fixed panels can be thinner and cheaper. Removable panels need a frame, usually aluminum or steel, plus finger clearance so an operator can lift a panel off without touching the machine.\n\nSend us the machine envelope, the clearance you need on each side, and whether the cover has to be opened during a cycle. Those three answers decide the panel layout, the sheet thickness and whether we cut vents or hinge slots.",
+    "intro": "Size is the whole problem with a large machine cover. Once a panel has to span more than about 900 mm in one direction, the sheet stops being a flat plate with a small stiffness margin and becomes a panel that bows under its own weight. That bow is what pulls mounting holes out of alignment and opens a gap at the seal.\n\nMost buyers of this product are guarding equipment that has to stay visible while it runs: a laser or router bed, an inspection station, a mixing vessel. The decision that shapes the quote is whether the cover is a fixed cabinet or a set of removable panels. Fixed panels can be thinner and cheaper. Removable panels need a frame, usually aluminum or steel, plus finger clearance so an operator can lift a panel off without touching the machine.\n\nSend us the machine envelope, the clearance you need on each side, and whether the cover has to be opened during a cycle. Those three answers decide the panel layout, the sheet thickness and whether vents or hinge slots are cut.",
     "customization": [
       {
         "title": "Panel size and shape",
@@ -62,7 +62,7 @@
       },
       {
         "q": "How is the cover fixed to the machine or the floor?",
-        "a": "Either to the machine frame with counter-sunk fixings, or to a separate aluminum or steel frame you specify. If the machine vibrates, we bond or clamp a rubber strip along the sealing edge so the panel does not rattle against the frame."
+        "a": "Either to the machine frame with counter-sunk fixings, or to a separate aluminum or steel frame you specify. If the machine vibrates, a rubber strip is bonded or clamped along the sealing edge so the panel does not rattle against the frame."
       }
     ]
   },
@@ -113,7 +113,7 @@
     "faqs": [
       {
         "q": "Will the plate fit my outlet if I send a photo?",
-        "a": "A photo lets us identify the box type and the plate proportions, but we need a dimension before cutting. Measure the distance between the fixing holes and the width of the box, and we will cut the hole pattern to suit."
+        "a": "A photo lets us identify the box type and the plate proportions, but we need a dimension before cutting. Measure the distance between the fixing holes and the width of the box, and we will have the hole pattern cut to suit."
       },
       {
         "q": "How thick should the acrylic be so the plate does not flex?",
@@ -125,7 +125,7 @@
       },
       {
         "q": "How do you fix it to a tiled wall?",
-        "a": "On tile we use an adhesive-backed plate with a full-area bond, because drilling through tile risks cracking it. On a plasterboard or drywall wall we through-drill and use screws into a suitable plug, or into the box itself."
+        "a": "On tile we use an adhesive-backed plate with a full-area bond, because drilling through tile risks cracking it. On a plasterboard or drywall wall the plate is through-drilled and screwed into a suitable plug, or into the box itself."
       },
       {
         "q": "Does the acrylic plate yellow over time?",
@@ -251,7 +251,7 @@
       },
       {
         "q": "Can you cut holes for connectors, cables and buttons?",
-        "a": "Yes. We cut round holes, slots, cable pass-throughs and mounting slots to your drawing. Tell us the connector thread or the panel size of the item and we can work from a measurement."
+        "a": "Yes. Round holes, slots, cable pass-throughs and mounting slots are cut to your drawing. Tell us the connector thread or the panel size of the item and we can work from a measurement."
       },
       {
         "q": "Does the cover come apart for cleaning?",
@@ -268,7 +268,7 @@
     ]
   },
   "acrylic-sphere-display": {
-    "intro": "A safety screen is a rigid panel used to separate people from a hazard area: a workshop bay, a machine cell, a conveyor run, a workbench with a hot process beside it. The panel stands in a frame or is fixed to a structure, and its job is to stop a person reaching in while still letting the operator see what is happening on the other side.\n\nThe material decision is the one that trips people up. Acrylic is the right choice for a screen you need to see through and wipe down, and it is far more scratch-resistant than a general-purpose plastic. It is the wrong choice where something can fly at it, because PMMA is brittle and a fragment from a struck panel is sharper than the panel was to begin with. Where impact is possible, we quote polycarbonate instead and we will say so.\n\nSend the height of the hazard zone, the opening you need for access, and how the screen will be fixed. That gives us the frame section and the panel thickness, and tells us whether we build the frame or supply panels for an existing one.",
+    "intro": "A safety screen is a rigid panel used to separate people from a hazard area: a workshop bay, a machine cell, a conveyor run, a workbench with a hot process beside it. The panel stands in a frame or is fixed to a structure, and its job is to stop a person reaching in while still letting the operator see what is happening on the other side.\n\nThe material decision is the one that trips people up. Acrylic is the right choice for a screen you need to see through and wipe down, and it is far more scratch-resistant than a general-purpose plastic. It is the wrong choice where something can fly at it, because PMMA is brittle and a fragment from a struck panel is sharper than the panel was to begin with. Where impact is possible, we quote polycarbonate instead and we will say so.\n\nSend the height of the hazard zone, the opening you need for access, and how the screen will be fixed. That gives us the frame section and the panel thickness, and tells us whether we have the frame built or supply panels for an existing one.",
     "customization": [
       {
         "title": "Panel material",
@@ -385,7 +385,7 @@
       },
       {
         "q": "Does the cover need to be grounded?",
-        "a": "Grounding the frame is good practice, because a grounded conductive path lets charge leave the panel faster than it dissipates across the surface. We can bond a stud or tab to the frame so you can tie it into the room ground."
+        "a": "Grounding the frame is good practice, because a grounded conductive path lets charge leave the panel faster than it dissipates across the surface. A stud or tab can be bonded to the frame so you can tie it into the room ground."
       },
       {
         "q": "Will a hard film change the antistatic performance?",
@@ -428,7 +428,7 @@
     "limits": [
       {
         "title": "Not a certified safeguard",
-        "detail": "We build guards to the layout you give us and to the material you specify. A risk assessment, the guarding standard and any certification of the finished guard are your responsibility, and we do not certify or mark these products."
+        "detail": "Guards are built to the layout you give us and to the material you specify. A risk assessment, the guarding standard and any certification of the finished guard are your responsibility, and we do not certify or mark these products."
       },
       {
         "title": "Brittleness under impact",
@@ -448,11 +448,11 @@
     "faqs": [
       {
         "q": "Can a machine guard include a hinged door with an interlock switch?",
-        "a": "Yes. We build the door hinge, the handle and a mounting provision for the switch, and we can machine the cut-out for a specific switch body if you send the part. The interlock itself is usually supplied and set up by your safety integrator."
+        "a": "Yes. The door hinge, the handle and a mounting provision for the switch are built in, and the cut-out can be machined for a specific switch body if you send the part. The interlock itself is usually supplied and set up by your safety integrator."
       },
       {
         "q": "How do you make sure the guard actually fits the machine?",
-        "a": "Send the machine model or a dimensioned drawing with the hazard points marked. We build the layout around the real machine rather than a standard box, which is what usually causes a panel to foul a moving part."
+        "a": "Send the machine model or a dimensioned drawing with the hazard points marked. The layout is built around the real machine rather than a standard box, which is what usually causes a panel to foul a moving part."
       },
       {
         "q": "Should I use acrylic or polycarbonate for a machine guard?",
@@ -469,7 +469,7 @@
     ]
   },
   "sneeze-guard": {
-    "intro": "A sneeze guard is a counter barrier: an upright clear panel that separates a customer from food, a service counter, or a person working with open product. It sits on a base, bolts to a counter, or hangs from a frame, and it has to be tall enough to cover the face of the person being served.\n\nThe height is the main decision, and it is governed by the customer and the staff member facing each other. A cafe pick-up counter usually needs less height than a face-to-face service counter. The second decision is how the panel is held, because a free-standing panel that is knocked sends a sheet of acrylic across a counter, and a heavy base is the cheapest way to stop that happening.\n\nSend the counter length, the height of the staff member, and whether the guard is fixed or free-standing. If there is a pass-through hatch for orders, tell us the size of it and we will cut it into the panel.",
+    "intro": "A sneeze guard is a counter barrier: an upright clear panel that separates a customer from food, a service counter, or a person working with open product. It sits on a base, bolts to a counter, or hangs from a frame, and it has to be tall enough to cover the face of the person being served.\n\nThe height is the main decision, and it is governed by the customer and the staff member facing each other. A cafe pick-up counter usually needs less height than a face-to-face service counter. The second decision is how the panel is held, because a free-standing panel that is knocked sends a sheet of acrylic across a counter, and a heavy base is the cheapest way to stop that happening.\n\nSend the counter length, the height of the staff member, and whether the guard is fixed or free-standing. If there is a pass-through hatch for orders, tell us the size of it and we will have it cut into the panel.",
     "customization": [
       {
         "title": "Height and width",
@@ -603,7 +603,7 @@
     ]
   },
   "acrylic-equipment-cover": {
-    "intro": "An acrylic display shelf panel is the flat sheet that becomes a tier inside a display cabinet, a wall unit or a countertop riser. It is the part that carries the products and sets the spacing between them, and it is usually drilled or notched to lock into the cabinet's standoffs or into a slot system.\n\nBecause a display panel is a visible flat surface, the finish matters as much as the structure. A polished edge reads as a finished retail piece; a saw-cut edge reads as a workshop offcut. Panels that sit at eye level also show fingerprints and fine scratches faster than the vertical panels around them, and a frosted or colored tier is sometimes used precisely to hide wear.\n\nSend the cabinet you are fitting the panel into, whether it drops onto standoffs or slides into a channel, and the tier height you need. We will cut the holes or slots to the standoff pattern so the panel actually drops in and cannot slide forward.",
+    "intro": "An acrylic display shelf panel is the flat sheet that becomes a tier inside a display cabinet, a wall unit or a countertop riser. It is the part that carries the products and sets the spacing between them, and it is usually drilled or notched to lock into the cabinet's standoffs or into a slot system.\n\nBecause a display panel is a visible flat surface, the finish matters as much as the structure. A polished edge reads as a finished retail piece; a saw-cut edge reads as a workshop offcut. Panels that sit at eye level also show fingerprints and fine scratches faster than the vertical panels around them, and a frosted or colored tier is sometimes used precisely to hide wear.\n\nSend the cabinet you are fitting the panel into, whether it drops onto standoffs or slides into a channel, and the tier height you need. The holes or slots will be cut to the standoff pattern so the panel actually drops in and cannot slide forward.",
     "customization": [
       {
         "title": "Tier size and thickness",
@@ -649,7 +649,7 @@
     "faqs": [
       {
         "q": "How do I know what size holes to drill for the standoffs?",
-        "a": "Send the standoff diameter and the spacing from the cabinet manufacturer, or a photograph with a ruler against it. We drill to that pattern and cut the panel so it drops straight in and sits level."
+        "a": "Send the standoff diameter and the spacing from the cabinet manufacturer, or a photograph with a ruler against it. The holes are drilled to that pattern and the panel cut so it drops straight in and sits level."
       },
       {
         "q": "What thickness should a display shelf panel be?",
@@ -657,11 +657,11 @@
       },
       {
         "q": "How do I stop the panel from sliding forward?",
-        "a": "A front lip cut into the panel, or a raised edge on the channel. If the cabinet uses standoffs with a front stop, we cut the panel to sit behind it. Send a photo of the cabinet so we can match what it already has."
+        "a": "A front lip cut into the panel, or a raised edge on the channel. If the cabinet uses standoffs with a front stop, the panel is cut to sit behind it. Send a photo of the cabinet so we can match what it already has."
       },
       {
         "q": "Can the panel have a printed backdrop behind the products?",
-        "a": "Yes. We UV-print artwork or a solid color on the reverse of the panel so it reads as a display piece. Keep in mind the print sits on the face, so it needs a slightly larger panel than the plain version."
+        "a": "Yes. Artwork or a solid color is UV-printed on the reverse of the panel so it reads as a display piece. Keep in mind the print sits on the face, so it needs a slightly larger panel than the plain version."
       },
       {
         "q": "Will the panel scratch in a shop and show fingerprints?",

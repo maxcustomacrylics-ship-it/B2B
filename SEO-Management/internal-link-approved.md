@@ -620,6 +620,17 @@ Manufacturing Parameters、Products Used、Processes Applied、Related Projects�
 - **风险**：低。法律页本来就搜不到，移出索引不影响业务
 - **核对**：4 页 `noindex, follow` 已生效；sitemap 里法律页 URL **0** 条
 
+### A-035 ✅ 锚文本改写：材料页「how we manufacture acrylic」→「how we manage acrylic production」（2026-12-20）
+
+- **用户批准**：用户在本轮对话中明确说「我不是制造商，是协调方」，
+  并同意按该定位统一全站文案（审计 `audits/technical-audit-2026-12-20/` 的第 1 项）
+- **改动**：`src/app/[locale]/materials/page.tsx` 里指向 `/en/manufacturing` 的锚文本
+  由 "how we manufacture acrylic" 改为 "how we manage acrylic production"。
+  **链接目标不变**，只改锚文本。同页表格表头 "How we cut it" → "How it is cut"（非链接）。
+- **理由**：公司是协调方，不是制造商；原锚文本与页面新口径矛盾。
+- **风险**：低。目标页不变；锚文本仍是描述性短语（4 词）。
+- **核对**：见 `seo-change-log.md` 2026-12-20 条目
+
 ## 待批准（Pending Approval）
 
 > 以下为审计建议，**未获批准前不得实施**。

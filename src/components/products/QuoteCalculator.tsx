@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Textarea from "@/components/ui/Textarea";
-import DrawingUploader from "@/components/products/DrawingUploader";
+import DrawingUploader, { type UploadedAttachment } from "@/components/products/DrawingUploader";
 import { calculateAcrylicQuote, formatCurrency } from "@/lib/quote";
 import type { PricingConfig, QuoteInput, QuoteProcess } from "@/lib/types";
 import { quoteDefaults } from "@/data/pricing";
@@ -85,7 +85,7 @@ export default function QuoteCalculator() {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [website, setWebsite] = useState("");
-  const [drawingFile, setDrawingFile] = useState<File | null>(null);
+  const [attachments, setAttachments] = useState<UploadedAttachment[]>([]);
 
   useEffect(() => {
     fetch("/api/admin/pricing", { cache: "no-store" })
@@ -143,7 +143,18 @@ export default function QuoteCalculator() {
         },
       }));
       payload.append("website", website);
-      if (drawingFile) payload.append("drawing", drawingFile);
+      // Files were uploaded directly to Supabase Storage by DrawingUploader;
+      // submit only their storage paths so the request stays a few KB.
+      if (attachments.length > 0) {
+        payload.append("drawingPath", attachments[0].path);
+        payload.append("drawingName", attachments[0].name);
+        if (attachments.length > 1) {
+          payload.append(
+            "extraAttachments",
+            JSON.stringify(attachments.slice(1).map(({ name, path }) => ({ name, path }))),
+          );
+        }
+      }
 
       const response = await fetch("/api/quote", { method: "POST", body: payload });
       if (!response.ok) {
@@ -156,7 +167,7 @@ export default function QuoteCalculator() {
           ...current, name: "", email: "", company: "", phone: "", message: "",
         }));
         setWebsite("");
-        setDrawingFile(null);
+        setAttachments([]);
       }
     } catch {
       setErrorMessage(t("error"));
@@ -246,10 +257,10 @@ export default function QuoteCalculator() {
             <Input label={t("phone")} name="phone" type="tel" value={form.phone} onChange={handleChange} />
             <Textarea label={t("message")} name="message" value={form.message} onChange={handleChange} placeholder={t("message")} rows={4} />
             <DrawingUploader
-              value={drawingFile}
-              onChange={setDrawingFile}
-              label="📐 Attach a drawing or reference file (optional)"
-              hint="PDF, DWG, DXF, AI, STEP, JPG, PNG — max 10 MB. A drawing gets you a far more accurate quotation."
+              value={attachments}
+              onChange={setAttachments}
+              label="📐 Attach drawings or reference files (optional)"
+              hint="Up to 5 files, 10 MB each — PDF, DWG, DXF, AI, STEP, JPG, PNG. A drawing gets you a far more accurate quotation."
             />
             {status === "error" && <p className="text-sm text-red-500">{errorMessage || t("error")}</p>}
             {status === "success" && (

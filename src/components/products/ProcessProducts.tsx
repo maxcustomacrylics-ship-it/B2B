@@ -11,7 +11,7 @@ function getImgUrl(img: string | ProductImage): string {
  * The products a process page points at.
  *
  * Every service page used to link out to nothing but the contact form, so
- * the six process pages — the pages that explain what the factory can do —
+ * the six process pages — the pages that explain what our production partners can do —
  * contributed almost nothing to the internal link graph (35 product links
  * across all six, measured 2026-12-08). This block gives each of them a
  * short, relevant set of products, which is also what a buyer wants to see

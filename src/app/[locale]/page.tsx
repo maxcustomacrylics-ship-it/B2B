@@ -16,10 +16,10 @@ export const metadata: Metadata = {
   // route whose metadata stack is too short for the locale layout template to
   // be stashed, so it needs to own its title outright.
   title: {
-    absolute: "Custom Acrylic Products Manufacturer | Max Custom Acrylics",
+    absolute: "Custom Acrylic Products & Sourcing | Max Custom Acrylics",
   },
   description:
-    "Custom acrylic products manufactured from your drawings — laser cutting, CNC machining, UV printing, bonding and polishing. Small-batch MOQ, worldwide delivery.",
+    "Custom acrylic products made to your drawings — laser cutting, CNC machining, UV printing, bonding and polishing. Managed from review to delivery.",
 };
 
 export default async function HomePage() {
@@ -56,7 +56,7 @@ export default async function HomePage() {
             {s.heroHeadline || "Custom Acrylic Products Designed Around Your Business"}
           </h1>
           <p className="mt-5 text-base text-blue-200 leading-relaxed sm:text-lg max-w-[560px] mx-auto">
-            {s.heroSubheadline || "From concept to delivery, we manufacture premium custom acrylic products for retail, commercial and industrial applications."}
+            {s.heroSubheadline || "From concept to delivery, we coordinate custom acrylic production for retail, commercial and industrial buyers."}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm">Request a Quote<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>
@@ -104,7 +104,7 @@ export default async function HomePage() {
       <section className="bg-gray-50" aria-labelledby="categories-heading">
         <Container className="py-[120px]">
           <div className="max-w-[520px] mb-12">
-            <h2 id="categories-heading" className="text-3xl font-bold tracking-tight text-[#0F2744] sm:text-4xl">{s.catTitle || "What We Make"}</h2>
+            <h2 id="categories-heading" className="text-3xl font-bold tracking-tight text-[#0F2744] sm:text-4xl">{s.catTitle || "What We Supply"}</h2>
             <p className="mt-3 text-gray-500 leading-relaxed">{s.catSub || "Browse our range of custom acrylic products designed for commercial and industrial applications."}</p>
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">

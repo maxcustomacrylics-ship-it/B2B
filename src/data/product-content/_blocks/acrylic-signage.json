@@ -1,8 +1,8 @@
 {
   "whyTiles": [
     {
-      "title": "Factory Direct",
-      "desc": "Your acrylic signs are cut, printed and engraved in our own Hefei workshop, so the artwork and the fixings are checked by the same team that cuts the panel."
+      "title": "Production Network",
+      "desc": "Your acrylic signs are cut, printed and engraved by the specialist workshop we assign to the job, and the artwork and the fixings are checked against the same proof."
     },
     {
       "title": "OEM & ODM",
@@ -96,7 +96,7 @@
     },
     {
       "title": "Approve and print",
-      "detail": "Pay the deposit and we print or engrave a first sign for approval where the artwork is new, then run the batch once you have signed off the colour."
+      "detail": "Pay the deposit and we have a first sign printed or engraved for approval where the artwork is new, then release the batch once you have signed off the colour."
     }
   ],
   "orderMinimum": [

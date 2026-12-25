@@ -1,8 +1,8 @@
 {
   "whyTiles": [
     {
-      "title": "Factory Direct",
-      "desc": "Your acrylic trays and shelves are cut, drilled and polished in our own Hefei workshop, with no trading company between the sheet and the finished part."
+      "title": "Production Network",
+      "desc": "Your acrylic trays and shelves are cut, drilled and polished by the specialist workshop we assign to the job, and we check the hole pattern and the edges before they ship."
     },
     {
       "title": "OEM & ODM",
@@ -70,7 +70,7 @@
     },
     {
       "label": "Fixing substrate",
-      "value": "A wall shelf fixed to plasterboard needs anchors and a hole pattern matched to them. We drill to your substrate and hardware rather than shipping a sheet with a printed drill template, because a template is only as accurate as the person holding the drill."
+      "value": "A wall shelf fixed to plasterboard needs anchors and a hole pattern matched to them. We have the holes drilled to your substrate and hardware rather than shipping a sheet with a printed drill template, because a template is only as accurate as the person holding the drill."
     },
     {
       "label": "Trays that hold food",
@@ -96,7 +96,7 @@
     },
     {
       "title": "Approve and cut",
-      "detail": "Pay the deposit and we cut and test a first piece where the span or the fixing detail is unusual, then run the batch once you have approved it."
+      "detail": "Pay the deposit and we have a first piece cut and tested where the span or the fixing detail is unusual, then release the batch once you have approved it."
     }
   ],
   "orderMinimum": [

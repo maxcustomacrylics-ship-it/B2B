@@ -57,6 +57,9 @@ next-env.d.ts
 # Audit raw crawl artifacts (regenerate with the technical-audit skill)
 /audits/**/pages.jsonl
 /audits/**/links.csv
+/audits/technical-audit-*/
+# Temporary local production build verification directories
+/.next-verify*/
 
 # Python bytecode
 __pycache__/

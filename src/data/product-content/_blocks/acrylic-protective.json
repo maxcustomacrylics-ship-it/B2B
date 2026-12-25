@@ -1,8 +1,8 @@
 {
   "whyTiles": [
     {
-      "title": "Factory Direct",
-      "desc": "We route, polish and assemble your machine guards and inspection panels in our own Hefei workshop, with no trading company between the sheet and the frame."
+      "title": "Production Network",
+      "desc": "Your machine guards and inspection panels are routed, polished and assembled by the specialist workshop we assign to the job, and we inspect them against the drawing before they ship."
     },
     {
       "title": "OEM & ODM",
@@ -78,7 +78,7 @@
     },
     {
       "label": "Quality management",
-      "value": "Our certification is ISO 9001:2015 for the manufacturing system. It carries no impact rating and no machine-safety approval, so a guard specified against it is specified on the load case and the material grade instead."
+      "value": "Our certification is ISO 9001:2015 for our quality management system. It carries no impact rating and no machine-safety approval, so a guard specified against it is specified on the load case and the material grade instead."
     }
   ],
   "orderSteps": [
@@ -96,7 +96,7 @@
     },
     {
       "title": "Approve and produce",
-      "detail": "Pay the deposit and we cut a pre-production panel for you to fit to the frame, then run the batch once you have approved it."
+      "detail": "Pay the deposit and we have a pre-production panel cut for you to fit to the frame, then release the batch once you have approved it."
     }
   ],
   "orderMinimum": [

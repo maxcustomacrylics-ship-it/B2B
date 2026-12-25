@@ -161,10 +161,8 @@ export function generateProductSchema(
       "@type": "Brand",
       name: SITE_NAME,
     },
-    manufacturer: {
-      "@type": "Organization",
-      name: SITE_NAME,
-    },
+    // No `manufacturer`: Max Custom Acrylics coordinates production with partner
+    // workshops and is not the manufacturer of the parts it supplies.
   };
 }
 

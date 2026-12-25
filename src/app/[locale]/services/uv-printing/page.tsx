@@ -41,8 +41,8 @@ export default async function UvPrintingPage() {
   // must never drift apart, so both read this array.
   const faqs = [
     { q: "How durable is UV printing on acrylic?", a: "UV-cured inks form a strong mechanical and chemical bond with acrylic. The print is scratch-resistant and suitable for indoor and covered outdoor applications." },
-    { q: "Can you print white on clear acrylic?", a: "Yes. Our printers include white ink capability for solid white underlayers, white text on clear backgrounds, and layered effects combining white with CMYK for translucent graphics." },
-    { q: "What resolution do you print at?", a: "We print at up to 1,440 dpi for photo-quality output. Color matching to Pantone references is available for brand-critical applications." },
+    { q: "Can you print white on clear acrylic?", a: "Yes. The printers used for this work include white ink capability for solid white underlayers, white text on clear backgrounds, and layered effects combining white with CMYK for translucent graphics." },
+    { q: "What resolution do you print at?", a: "Printing is done at up to 1,440 dpi for photo-quality output. Color matching to Pantone references is available for brand-critical applications." },
     { q: "Can you match brand colors?", a: "Yes. Provide Pantone references for critical brand colors and our pre-press team will match them. Print proofs are available for your approval before production runs." },
     { q: "What's the maximum print size?", a: "Up to 2.5m × 1.3m in a single pass. Larger projects can be produced across multiple panels with precise registration." },
     { q: "Do you provide print proofs?", a: "Yes. We recommend print proofs for color-critical projects. You can approve the proof before we proceed with full production." },

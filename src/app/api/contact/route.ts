@@ -3,6 +3,7 @@ import path from "path";
 import { checkRateLimit, isHoneypotTripped } from "@/lib/rate-limit";
 import { saveEnquiry, updateEnquiryDelivery } from "@/lib/enquiry-store";
 import { notifyEnquiry } from "@/lib/enquiry-notify";
+import { parseDirectAttachments } from "@/lib/direct-attachments";
 
 export const dynamic = "force-dynamic";
 // Browsers report wildly inconsistent MIME types for CAD files (.dwg/.dxf/
@@ -101,6 +102,10 @@ export async function POST(request: Request) {
       } catch (e) { console.error("File read failed:", e); }
     }
 
+    // Resolve browser-direct uploads (up to 10 MB each, bypassing Vercel's
+    // 4.5 MB body limit). Legacy multipart `drawing` uploads remain supported.
+    const direct = await parseDirectAttachments(formData, message);
+
     // ── Persist first, then notify ──────────────────────────────────────
     // The enquiry is written to the durable store BEFORE the mail attempt.
     // Mail delivery is unreliable here (the domain has no MX record), so the
@@ -111,10 +116,12 @@ export async function POST(request: Request) {
       email,
       company,
       phone,
-      message,
+      message: direct.message,
       productInterest,
       productSlug,
       specs,
+      drawingPath: direct.drawingPath,
+      drawingName: direct.drawingName,
       drawing: drawingBuffer
         ? {
             name: drawing!.name || "drawing",
@@ -133,7 +140,7 @@ export async function POST(request: Request) {
       email,
       company,
       phone,
-      message,
+      message: direct.message,
       productInterest,
       productSlug,
       specs,

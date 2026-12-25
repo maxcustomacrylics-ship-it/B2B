@@ -130,7 +130,7 @@ if (i < metadataItems.length - 2) { titleTemplates.stash(...) }
 | `/en/blog/uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project` | UV Printing vs. Laser Engraving on Acrylic: Which Is the Better Choice for Your Project? \| Max Custom Acrylics (110) | `UV Printing vs. Laser Engraving on Acrylic` | UV Printing vs. Laser Engraving on Acrylic \| Max Custom Acrylics | 62 🔶 | 搜索意图是「对比选型」，副标题 "Which Is the Better Choice for Your Project?" 属冗余修饰，Google 不索引这类问句修饰语。保留两个工艺词 + 品类词即覆盖主意图 |
 | `/en/blog/cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose` | Cast Acrylic vs Extruded Acrylic: What's the Difference and Which Should You Choose? \| Max Custom Acrylics (106) | `Cast vs. Extruded Acrylic: Differences` | Cast vs. Extruded Acrylic: Differences \| Max Custom Acrylics | 56 | 主关键词是 "cast acrylic vs extruded acrylic"。压成 `Cast vs. Extruded Acrylic` 会丢 "cast acrylic" 的完整词组，优先保完整词组；副题问句删除 |
 | `/en/blog/developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype` | Developing a Custom Acrylic Map Display: From Design Drawings to the First Prototype \| Max Custom Acrylics (106) | `Custom Acrylic Map Display: Design to Prototype` | Custom Acrylic Map Display: Design to Prototype \| Max Custom Acrylics | 64 🔶 | 前半句是主关键词（custom acrylic map display），后半句是流程修饰。压缩后仍保留全流程语义，且更接近"案例/工艺"查询意图 |
-| `/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist` | How to Choose an Acrylic Display Manufacturer in China: A Sourcing Agent's Checklist \| Max Custom Acrylics (106) | `Choosing an Acrylic Display Manufacturer in China` | Choosing an Acrylic Display Manufacturer in China \| Max Custom Acrylics | 61 🔶 | "A Sourcing Agent's Checklist" 是作者身份修饰词，对采购方搜索无价值；正文已含 checklist 内容。保留完整主关键词 "acrylic display manufacturer" |
+| `/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist` | How to Choose an Acrylic Display Manufacturer in China: A Sourcing Agent's Checklist \| Max Custom Acrylics (106) | ~~`Choosing an Acrylic Display Manufacturer in China`~~ **⛔ 暂停执行，见 §10** | ~~Choosing an Acrylic Display Manufacturer in China \| Max Custom Acrylics~~ | 61 🔶 | "A Sourcing Agent's Checklist" 是作者身份修饰词，对采购方搜索无价值；正文已含 checklist 内容。**但 2026-12-25 关键词互抢检查发现此改名会与 `how-to-find-the-right-custom-acrylic-manufacturer-in-china` 正面竞争，暂缓；应先做漏斗差异化（见 §10）** |
 | `/en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications` | The Complete Guide to Acrylic Polishing Process: Methods, Benefits, and Applications \| Max Custom Acrylics (106) | `Acrylic Polishing Process: Methods and Uses` | Acrylic Polishing Process: Methods and Uses \| Max Custom Acrylics | 57 | "The Complete Guide to" 是典型低价值前缀（Google 不对 "complete guide" 加权），删掉后主关键词 "acrylic polishing process" 完整保留 |
 | `/en/blog/acrylic-hot-bending-temperature-control-tips-for-smooth-bubble-free-bends` | Acrylic Hot Bending: Temperature Control Tips for Smooth, Bubble-Free Bends \| Max Custom Acrylics (97) | `Acrylic Hot Bending: Temperature Control` | Acrylic Hot Bending: Temperature Control \| Max Custom Acrylics | 60 | 后半句 "for Smooth, Bubble-Free Bends" 是结果修饰。核心意图是"热弯温度控制"，删修饰后正好 60 |
 | `/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide` | Acrylic Signs: Types, Benefits, Applications, and Customization Guide \| Max Custom Acrylics (91) | `Acrylic Signs: Types and Customization` | Acrylic Signs: Types and Customization \| Max Custom Acrylics | 56 | 4 个并列名词砍到 2 个。"Applications" 在正文与 description 中覆盖；保留 "Customization" 因为那是 B2B 采购方的实际关切 |
@@ -322,3 +322,16 @@ SEO-RULES §2.3 要求 `{工艺} for Custom Acrylic {用途}`。
 2. **🔶 标记的 5 行（最终 61–65 字符）** —— 是否允许略超 60，还是要求压到 ≤60（需砍主关键词）？
 3. **品牌统一** —— 是否确认全站统一为 `Max Custom Acrylics`（页脚版权、schema 文案、settings 种子）？
    生产库 `settings` 表是否另出一条 SQL 一并核对？
+
+---
+
+## 10. 暂停项与关键词互抢修正（2026-12-25）
+
+结合 GSC 28 天导出（2026-11-23 ~ 12-20）与 19 篇博客正文相似度检查，以下条目**暂停执行**：
+
+- **⛔ 暂停 §8 中 `how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist` 的改名计划**（原拟改为 `Choosing an Acrylic Display Manufacturer in China`）。
+  该标题与 `how-to-find-the-right-custom-acrylic-manufacturer-in-china` 同属「怎么在中国挑亚克力制造商」，两者共同竞争 `acrylic display manufacturer`（60 展示 / 排名 64.72）等 28 个 B2B 词、184 次展示；直接改名会加剧互抢。
+  **正确顺序**：先把本篇收窄为「展架/展示盒质检与避坑清单」，标题改为 `Acrylic Display Quality Checklist: Avoid Cracking, Cheap Sheets & Polishing Shortcuts | Max Custom Acrylics`，把 `in China` 降到正文；再按新定位决定是否缩短标题。
+- **⛔ 暂停 `uv-resistant-acrylic-board-buying-guide` 的独立推广**：与 `uv-resistant-vs-standard-acrylic-difference` 定位重叠（标题/定位相似度 0.492、正文 0.586），应合并到后者并对旧 URL 做 301。
+
+详见工作区 `seo-actions/` 下的后台文案与内链清单。

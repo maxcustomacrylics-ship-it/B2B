@@ -8,7 +8,7 @@ import { getCategoryLimits } from "@/lib/product-blocks";
  * Stating where a product is *not* suitable looks like a weaker pitch but
  * does the opposite: it reads as engineering competence, and it filters out
  * enquiries that could never have produced a good order. The material
- * limitations are properties of PMMA itself, not of this factory.
+ * limitations are properties of PMMA itself, not of this company.
  *
  * SEO-RULES §6.1 requires every product page to say what acrylic is not
  * suitable for — chemical crazing, the UV ceiling, food contact, the limits

@@ -114,7 +114,7 @@ export const CATEGORY_LIMITS: Record<ProductCategory, CategoryLimit[]> = {
     {
       title: "Flame-polished edges on thin sheet",
       detail:
-        "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. We flame polish a 3 mm tray edge as standard; where the edge is handled every day or the corner is tight, we will advise a different finish.",
+        "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. A 3 mm tray edge is flame polished as standard; where the edge is handled every day or the corner is tight, we will advise a different finish.",
     },
   ],
 
@@ -137,7 +137,7 @@ export const CATEGORY_LIMITS: Record<ProductCategory, CategoryLimit[]> = {
     {
       title: "Flame-polished edges near hands",
       detail:
-        "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. Where a hand reaches the panel we usually radius or round the edge instead, and we will advise on the finish for your geometry.",
+        "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. Where a hand reaches the panel the edge is usually radiused or rounded instead, and we will advise on the finish for your geometry.",
     },
   ],
 
@@ -183,7 +183,7 @@ export const CATEGORY_LIMITS: Record<ProductCategory, CategoryLimit[]> = {
     {
       title: "Flame-polished edges on a thick body",
       detail:
-        "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. On a trophy body the edge is the part that is looked at most closely, so we diamond polish it rather than flame polish it, and we will advise for your geometry.",
+        "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. On a trophy body the edge is the part that is looked at most closely, so it is diamond polished rather than flame polished, and we will advise for your geometry.",
     },
   ],
 
@@ -206,7 +206,7 @@ export const CATEGORY_LIMITS: Record<ProductCategory, CategoryLimit[]> = {
     {
       title: "Flame-polished edges on thin sheet",
       detail:
-        "Flame polishing is limited by thickness and geometry, and on a 2 mm edge it costs more in setup than it adds. Tight radii and acute corners can distort or crack, so we flame polish small parts and advise a different finish where the geometry needs it.",
+        "Flame polishing is limited by thickness and geometry, and on a 2 mm edge it costs more in setup than it adds. Tight radii and acute corners can distort or crack, so small parts are flame polished, and we advise a different finish where the geometry needs it.",
     },
   ],
 
@@ -229,7 +229,7 @@ export const CATEGORY_LIMITS: Record<ProductCategory, CategoryLimit[]> = {
     {
       title: "Flame-polished edges",
       detail:
-        "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. We will advise on the right edge finish for your geometry, and where the edge is functional we would machine and diamond polish it instead.",
+        "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. We will advise on the right edge finish for your geometry, and where the edge is functional we would have it machined and diamond polished instead.",
     },
   ],
 };

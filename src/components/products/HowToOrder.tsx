@@ -37,7 +37,7 @@ const FALLBACK_STEPS = [
     step: "04",
     title: "Approve and produce",
     detail:
-      "Pay the deposit, we produce a pre-production sample for your approval, then run the batch. You approve the sample before mass production begins.",
+      "Pay the deposit, we have a pre-production sample made for your approval, then release the batch. You approve the sample before mass production begins.",
   },
 ];
 

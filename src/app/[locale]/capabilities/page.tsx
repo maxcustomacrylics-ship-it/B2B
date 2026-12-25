@@ -12,8 +12,8 @@ import {
 import { SITE_URL } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Acrylic Processing Capabilities & Equipment",
-  description: "Acrylic processing capabilities under one roof — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly, with quality control at every stage.",
+  title: "Acrylic Processing Capabilities",
+  description: "Acrylic processing capabilities we coordinate — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly, with quality control at every stage.",
 };
 
 // One list, used for the visible links and for the ItemList schema, so the
@@ -33,9 +33,9 @@ export default function CapabilitiesPage() {
       <SchemaOrg
         data={[
           generateCollectionPageSchema({
-            name: "Acrylic Processing Capabilities & Equipment",
+            name: "Acrylic Processing Capabilities",
             description:
-              "Acrylic processing capabilities under one roof — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly, with quality control at every stage.",
+              "Acrylic processing capabilities we coordinate — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly, with quality control at every stage.",
             url: `${SITE_URL}/en/capabilities`,
           }),
           generateItemListSchema(
@@ -52,9 +52,9 @@ export default function CapabilitiesPage() {
       />
       <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Capabilities" }]} />
       <div className="mt-6">
-        <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Acrylic Processing Capabilities & Equipment</h1>
+        <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Acrylic Processing Capabilities</h1>
         <p className="mt-4 max-w-2xl text-gray-500 leading-relaxed">
-          From engineering support to quality-controlled production — acrylic processing capabilities under one roof, with laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly covered in one place.
+          From engineering support to quality-controlled production — the acrylic processing capabilities we coordinate for you, with laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly covered in one place.
         </p>
       </div>
       <div className="mt-10 flex flex-wrap items-center gap-2 text-sm text-gray-500">
@@ -71,9 +71,10 @@ export default function CapabilitiesPage() {
           What each process covers
         </h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-gray-500">
-          All six of these run in our own factory rather than being sub-contracted, so a
-          change to your drawing does not have to be passed between suppliers. Each page
-          states the tolerance the process holds and where it stops being the right choice.
+          Each of these is carried out by a specialist workshop we assign to the job, and we
+          manage the hand-offs between them, so a change to your drawing is handled by one
+          team rather than passed between suppliers. Each page states the tolerance the
+          process holds and where it stops being the right choice.
         </p>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {capabilityPages.map((item) => (

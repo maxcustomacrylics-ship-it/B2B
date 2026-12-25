@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const solutions = [
   { title: "OEM & ODM", href: "/en/custom-solutions/oem-odm", desc: "Private label manufacturing, custom design, prototyping, and mass production for brands worldwide.", icon: Cog },
-  { title: "Custom Fabrication", href: "/en/custom-solutions/fabrication", desc: "Laser cutting, CNC machining, diamond polishing, UV printing — full in-house manufacturing capabilities.", icon: Wrench },
+  { title: "Custom Fabrication", href: "/en/custom-solutions/fabrication", desc: "Laser cutting, CNC machining, diamond polishing, UV printing — full manufacturing capabilities, managed for you.", icon: Wrench },
 ];
 
 export default function CustomSolutionsPage() {

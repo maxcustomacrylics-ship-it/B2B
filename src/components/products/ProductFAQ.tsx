@@ -4,7 +4,7 @@ import { buildProductFaqs } from "@/lib/product-content";
 
 export default function ProductFAQ({ product }: { product: Product }) {
   // Three company-wide questions (MOQ, lead time, sampling — true for the
-  // factory regardless of the product), three written for this product's
+  // company regardless of the product), three written for this product's
   // category, and five written for this product. The list used to be eight
   // generic questions, six of which were identical on all 116 pages.
   const faqs = buildProductFaqs(product);

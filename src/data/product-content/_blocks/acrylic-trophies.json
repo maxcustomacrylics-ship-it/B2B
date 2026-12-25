@@ -1,8 +1,8 @@
 {
   "whyTiles": [
     {
-      "title": "Factory Direct",
-      "desc": "We diamond polish, engrave and assemble your trophies and plaques in our own Hefei workshop, with no middleman pricing the piece."
+      "title": "Production Network",
+      "desc": "Your trophies and plaques are diamond polished, engraved and assembled by the specialist workshop we assign to the job, and every piece is checked against the approved artwork."
     },
     {
       "title": "OEM & ODM",
@@ -10,7 +10,7 @@
     },
     {
       "title": "Engineering Support",
-      "desc": "Our technicians check the base footprint, the plate recess and the component stack so the finished award stands square."
+      "desc": "We check the base footprint, the plate recess and the component stack so the finished award stands square."
     },
     {
       "title": "Quality Inspection",
@@ -70,7 +70,7 @@
     },
     {
       "label": "Metal edging",
-      "value": "The metal edge on a trophy is a separate part and a separate supplier. We assemble the finished piece or ship the acrylic components flat-packed with the fixings, and we say which before the order is placed."
+      "value": "The metal edge on a trophy is a separate part and a separate supplier. We can have the finished piece assembled for you or ship the acrylic components flat-packed with the fixings, and we say which before the order is placed."
     },
     {
       "label": "Reproducing a previous award",
@@ -78,7 +78,7 @@
     },
     {
       "label": "Quality management",
-      "value": "We hold ISO 9001:2015 for the manufacturing system. That is not an award-scheme certification, and a judging panel should not read it as one."
+      "value": "We hold ISO 9001:2015 for our quality management system. That is not an award-scheme certification, and a judging panel should not read it as one."
     }
   ],
   "orderSteps": [
@@ -96,7 +96,7 @@
     },
     {
       "title": "Approve and produce",
-      "detail": "Pay the deposit and we make one trophy for your approval, then run the series once you have signed off the artwork."
+      "detail": "Pay the deposit and we have one trophy made for your approval, then release the series once you have signed off the artwork."
     }
   ],
   "orderMinimum": [

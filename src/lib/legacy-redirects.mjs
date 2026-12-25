@@ -135,15 +135,21 @@ const LEGACY_REDIRECTS = [
   ["/products/transparent-acrylic-inclined-display-rack,-multi-layer-display-rack", "/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack"],
 
   // ── Blog slugs that no longer match the article title ──
-  // Each article's body matches its title; only the slug was left over from an
-  // earlier draft. The old URLs are redirected so the ranking signal follows.
-  ["/blog/he-complete-guide-to-custom-acrylic-products", "/blog/acrylic-vs-polycarbonate-for-custom-displays"],
+  // Corrected 2026-12-25: the previous targets pointed to unrelated articles
+  // (e.g. cast-vs-extruded → UV vs Standard), which sent ranking signals and
+  // visitors to the wrong topic. Each old URL now points to the article that
+  // actually covers its subject; retired topics go to the pillar guide.
+  ["/blog/he-complete-guide-to-custom-acrylic-products", "/blog/complete-guide-to-custom-acrylic-products"],
   ["/blog/a-complete-guide-to-acrylic-cutting-methods-choosing-the-best-process-for-every-project-meta-description", "/blog/a-complete-guide-to-acrylic-cutting-methods"],
-  ["/blog/acrylic-sustainability-recycling", "/blog/uv-resistant-acrylic-board-buying-guide"],
-  ["/blog/cast-vs-extruded-acrylic", "/blog/uv-resistant-vs-standard-acrylic-difference"],
-  ["/blog/choosing-the-right-acrylic-thickness", "/blog/acrylic-vs-pvc-sheet-differences"],
-  ["/blog/maximizing-roi-custom-acrylic-displays", "/blog/acrylic-vs-glass-for-custom-displays"],
-  ["/blog/why-acrylic-is-the-future-of-retail-displays", "/blog/acrylic-vs-petg-differences"],
+  ["/blog/acrylic-sustainability-recycling", "/blog/complete-guide-to-custom-acrylic-products"],
+  ["/blog/cast-vs-extruded-acrylic", "/blog/cast-acrylic-vs-extruded-acrylic-what-s-the-difference-and-which-should-you-choose"],
+  ["/blog/choosing-the-right-acrylic-thickness", "/blog/how-to-choose-acrylic-thickness-for-your-project"],
+  ["/blog/maximizing-roi-custom-acrylic-displays", "/blog/complete-guide-to-custom-acrylic-products"],
+  ["/blog/why-acrylic-is-the-future-of-retail-displays", "/blog/complete-guide-to-custom-acrylic-products"],
+  // 2026-12-25: UV buying guide merged into the UV vs Standard article to
+  // stop keyword cannibalization. Deploy this rule AFTER the merged copy is
+  // published on the destination article.
+  ["/blog/uv-resistant-acrylic-board-buying-guide", "/blog/uv-resistant-vs-standard-acrylic-difference"],
 
   // ── Duplicate product: same name and category as acrylic-storage-box ──
   ["/products/lockable-box", "/products/acrylic-storage-box"],
@@ -194,7 +200,12 @@ export function getLegacyRedirects() {
     rules.push({ source, destination, statusCode: 301 });
     // Locale-prefixed variant — next-intl redirects /x → /en/x, so the
     // explicit rule is needed for /en/x to reach the target directly.
-    rules.push({ source: `/en${source}`, destination: `/en${destination}`, statusCode: 301 });
+    // Guard against "/en/en/..." when a destination already carries the
+    // locale prefix.
+    const enDestination = destination.startsWith("/en/") || destination === "/en"
+      ? destination
+      : `/en${destination}`;
+    rules.push({ source: `/en${source}`, destination: enDestination, statusCode: 301 });
   }
 
   for (const [source, destination] of LEGACY_REDIRECT_PATTERNS) {

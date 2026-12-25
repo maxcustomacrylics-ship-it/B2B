@@ -1,20 +1,23 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createClient } from "@supabase/supabase-js";
+import {
+  ALLOWED_DRAWING_EXTENSIONS,
+  MAX_ATTACHMENT_COUNT,
+  isAllowedAttachment,
+  type UploadedAttachment,
+} from "@/lib/attachment-rules";
 
-export const ALLOWED_DRAWING_EXTENSIONS = [
-  ".pdf", ".jpg", ".jpeg", ".png", ".webp", ".avif",
-  ".doc", ".docx", ".xls", ".xlsx", ".dxf", ".dwg", ".ai", ".eps",
-  ".stp", ".step", ".igs", ".iges", ".stl", ".txt",
-];
+export { ALLOWED_DRAWING_EXTENSIONS };
+export type { UploadedAttachment };
 
 const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
-const MAX_SERVER_BYTES = 10 * 1024 * 1024; // /api/contact & /api/quote
-const SAFE_REQUEST_BYTES = 4 * 1024 * 1024; // Vercel serverless body limit ~4.5MB
+const ENQUIRY_BUCKET = "enquiries";
 
 type Props = {
-  value: File | null;
-  onChange: (file: File | null) => void;
+  value: UploadedAttachment[];
+  onChange: (files: UploadedAttachment[]) => void;
   label?: string;
   hint?: string;
 };
@@ -25,61 +28,26 @@ function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
-function isImageFile(file: File): boolean {
-  if (file.type.startsWith("image/")) return true;
+function isImageFile(file: { name: string; type?: string }): boolean {
+  if (file.type?.startsWith("image/")) return true;
   const lower = file.name.toLowerCase();
   return IMAGE_EXTENSIONS.some((ext) => lower.endsWith(ext));
 }
 
-/**
- * Shrink large photos in the browser so they stay under Vercel's ~4.5 MB
- * request body limit. CAD/PDF files are never altered.
- */
-async function compressImage(file: File): Promise<File | null> {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-      const el = new Image();
-      el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error("Could not read image"));
-      el.src = url;
-    });
-
-    let maxSide = 2200;
-    let quality = 0.82;
-    let blob: Blob | null = null;
-
-    for (let attempt = 0; attempt < 5; attempt++) {
-      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
-      const width = Math.max(1, Math.round(img.naturalWidth * scale));
-      const height = Math.max(1, Math.round(img.naturalHeight * scale));
-      const canvas = document.createElement("canvas");
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return null;
-      ctx.drawImage(img, 0, 0, width, height);
-      blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, "image/jpeg", quality),
-      );
-      if (blob && blob.size < SAFE_REQUEST_BYTES) break;
-      maxSide = Math.round(maxSide * 0.75);
-      quality = Math.max(0.5, quality - 0.12);
-    }
-
-    if (!blob || blob.size >= file.size) return null;
-    const baseName = file.name.replace(/\.[^.]+$/, "");
-    return new File([blob], `${baseName}.jpg`, {
-      type: "image/jpeg",
-      lastModified: Date.now(),
-    });
-  } catch {
-    return null;
-  } finally {
-    URL.revokeObjectURL(url);
-  }
+function getBrowserSupabase() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) return null;
+  return createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
+/**
+ * Uploads files directly from the browser to the private Supabase Storage
+ * bucket using a signed upload URL issued by /api/upload-url. This bypasses
+ * Vercel's ~4.5 MB serverless request body limit, so files up to 10 MB (the
+ * size advertised on the form) really do upload, and multiple files (e.g. a
+ * photo plus a DWG drawing) can be attached at once.
+ */
 export default function DrawingUploader({
   value,
   onChange,
@@ -87,78 +55,102 @@ export default function DrawingUploader({
   hint = "Attach your drawing, sketch or reference image for a faster quotation",
 }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const valueRef = useRef<UploadedAttachment[]>(value);
+  valueRef.current = value;
+  const previewsRef = useRef<Record<string, string>>({});
+  const [previews, setPreviews] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
-  const [notice, setNotice] = useState("");
-  const [processing, setProcessing] = useState(false);
+  const [uploading, setUploading] = useState<string[]>([]);
 
   useEffect(() => {
-    if (!value && inputRef.current) inputRef.current.value = "";
-    if (!value || (!isImageFile(value) && !value.name.toLowerCase().endsWith(".pdf"))) {
-      setPreviewUrl(null);
-      return;
-    }
-    const url = URL.createObjectURL(value);
-    setPreviewUrl(url);
-    return () => URL.revokeObjectURL(url);
-  }, [value]);
+    return () => {
+      Object.values(previewsRef.current).forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, []);
 
   const clear = () => {
-    onChange(null);
+    Object.values(previewsRef.current).forEach((url) => URL.revokeObjectURL(url));
+    previewsRef.current = {};
+    setPreviews({});
+    onChange([]);
     setError("");
-    setNotice("");
     if (inputRef.current) inputRef.current.value = "";
   };
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] || null;
+  const handleFilesChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const picked = Array.from(e.target.files || []);
+    if (inputRef.current) inputRef.current.value = "";
     setError("");
-    setNotice("");
-    if (!file) return;
+    if (picked.length === 0) return;
 
-    const ext = file.name.includes(".") ? `.${file.name.split(".").pop()?.toLowerCase()}` : "";
-    if (!ALLOWED_DRAWING_EXTENSIONS.includes(ext)) {
-      setError(`Unsupported file type (${ext || "unknown"}). Allowed: PDF, DWG, DXF, AI, EPS, STEP, IGES, STL, JPG, PNG, WEBP, AVIF, DOC, XLS, TXT.`);
-      onChange(null);
-      e.target.value = "";
-      return;
-    }
-    if (file.size > MAX_SERVER_BYTES) {
-      setError("File too large. Maximum size is 10 MB.");
-      onChange(null);
-      e.target.value = "";
+    const sb = getBrowserSupabase();
+    if (!sb) {
+      setError("Upload is temporarily unavailable. Please email your drawing instead.");
       return;
     }
 
-    let finalFile = file;
-    if (file.size > SAFE_REQUEST_BYTES && isImageFile(file)) {
-      setProcessing(true);
-      const compressed = await compressImage(file);
-      setProcessing(false);
-      if (compressed) {
-        finalFile = compressed;
-        setNotice(
-          `Image automatically resized for upload: ${formatBytes(file.size)} → ${formatBytes(compressed.size)}`,
-        );
-      } else {
-        setNotice(
-          `Large image (${formatBytes(file.size)}). If submission fails, please resize it below 4 MB.`,
-        );
+    const remainingSlots = MAX_ATTACHMENT_COUNT - valueRef.current.length;
+    if (remainingSlots <= 0) {
+      setError(`You can attach up to ${MAX_ATTACHMENT_COUNT} files.`);
+      return;
+    }
+    if (picked.length > remainingSlots) {
+      setError(`Only the first ${remainingSlots} file(s) were added (limit: ${MAX_ATTACHMENT_COUNT}).`);
+    }
+
+    const batch = picked.slice(0, remainingSlots);
+    const errors: string[] = [];
+    setUploading(batch.map((f) => f.name));
+
+    for (const file of batch) {
+      const validationError = isAllowedAttachment(file.name, file.size, file.type);
+      if (validationError) {
+        errors.push(`${file.name}: ${validationError}`);
+        continue;
       }
-    } else if (file.size > SAFE_REQUEST_BYTES) {
-      setNotice(
-        `Large file (${formatBytes(file.size)}). CAD/PDF files above 4 MB may not upload on mobile networks.`,
-      );
+
+      try {
+        const signRes = await fetch("/api/upload-url", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: file.name, size: file.size, type: file.type }),
+        });
+        const signData = await signRes.json().catch(() => ({}));
+        if (!signRes.ok || !signData?.path || !signData?.token) {
+          errors.push(`${file.name}: ${signData?.error || "Could not prepare upload."}`);
+          continue;
+        }
+
+        const { error: uploadError } = await sb.storage
+          .from(ENQUIRY_BUCKET)
+          .uploadToSignedUrl(signData.path, signData.token, file, {
+            contentType: file.type || "application/octet-stream",
+          });
+        if (uploadError) {
+          errors.push(`${file.name}: ${uploadError.message || "Upload failed."}`);
+          continue;
+        }
+
+        const attachment: UploadedAttachment = {
+          name: file.name,
+          path: signData.path,
+          size: file.size,
+          type: file.type || "application/octet-stream",
+        };
+        if (isImageFile(file)) {
+          const previewUrl = URL.createObjectURL(file);
+          previewsRef.current[attachment.path] = previewUrl;
+          setPreviews({ ...previewsRef.current });
+        }
+        onChange([...valueRef.current, attachment]);
+      } catch {
+        errors.push(`${file.name}: Upload failed. Please try again.`);
+      }
     }
 
-    onChange(finalFile);
+    setUploading([]);
+    if (errors.length > 0) setError(errors.join(" "));
   };
-
-  const showImage = !!value && !!previewUrl && isImageFile(value);
-  const isPdf = !!value && value.name.toLowerCase().endsWith(".pdf");
-  const extLabel = value?.name.includes(".")
-    ? value.name.split(".").pop()?.toUpperCase()
-    : "FILE";
 
   return (
     <div className="rounded-xl border-2 border-dashed border-blue-300 bg-blue-50/50 p-5">
@@ -168,78 +160,93 @@ export default function DrawingUploader({
       <div className="flex flex-wrap items-center gap-3">
         <label className="inline-flex items-center gap-2 rounded-lg bg-white border border-gray-300 px-5 py-3 text-sm font-medium text-[#0F2744] hover:bg-gray-50 cursor-pointer transition-colors shadow-sm">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
-          {processing ? "Processing..." : value ? "Change File" : "Choose File"}
+          {uploading.length > 0 ? "Uploading..." : value.length > 0 ? "Add More Files" : "Choose File"}
           <input
             ref={inputRef}
             type="file"
             name="drawing"
+            multiple
             accept={ALLOWED_DRAWING_EXTENSIONS.join(",")}
-            onChange={handleFileChange}
+            onChange={handleFilesChange}
+            disabled={uploading.length > 0}
             className="hidden"
           />
         </label>
-        <span className="text-xs text-gray-400">PDF, DWG, DXF, AI, STEP, JPG, PNG (max 10 MB)</span>
+        <span className="text-xs text-gray-400">
+          PDF, DWG, DXF, AI, EPS, STEP, IGES, STL, JPG, PNG, WEBP — up to {MAX_ATTACHMENT_COUNT} files, 10 MB each
+        </span>
       </div>
 
-      {value && (
-        <div className="mt-4 rounded-lg border border-blue-200 bg-white p-3 flex items-start gap-3">
-          {showImage ? (
-            <a
-              href={previewUrl!}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Open full-size preview"
-              className="shrink-0 block h-20 w-20 overflow-hidden rounded-md border border-gray-200 bg-gray-50"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={previewUrl!} alt="Selected drawing preview" className="h-full w-full object-contain" />
-            </a>
-          ) : (
-            <div className="shrink-0 flex h-20 w-20 flex-col items-center justify-center rounded-md border border-gray-200 bg-gray-50 text-[#0F2744]">
-              <span className="text-sm font-bold tracking-wide">{extLabel}</span>
-              {isPdf && <span className="text-[10px] text-gray-400 mt-0.5">PDF</span>}
-            </div>
-          )}
+      {uploading.length > 0 && (
+        <p className="mt-3 text-xs text-blue-700">Uploading: {uploading.join(", ")}...</p>
+      )}
 
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-[#0F2744]" title={value.name}>
-              {value.name}
-            </p>
-            <p className="text-xs text-gray-500 mt-0.5">{formatBytes(value.size)}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-3">
-              {showImage && previewUrl && (
-                <a
-                  href={previewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-medium text-blue-600 hover:underline"
-                >
-                  View full image
-                </a>
-              )}
-              {isPdf && previewUrl && (
-                <a
-                  href={previewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-medium text-blue-600 hover:underline"
-                >
-                  Preview PDF
-                </a>
-              )}
-              <button
-                type="button"
-                onClick={clear}
-                className="text-xs font-medium text-red-600 hover:underline"
-              >
-                Remove
-              </button>
-            </div>
-          </div>
+      {value.length > 0 && (
+        <div className="mt-4 space-y-2">
+          {value.map((file) => {
+            const previewUrl = previews[file.path];
+            const showImage = !!previewUrl && isImageFile(file);
+            const isPdf = file.name.toLowerCase().endsWith(".pdf");
+            const extLabel = file.name.includes(".")
+              ? file.name.split(".").pop()?.toUpperCase()
+              : "FILE";
+            return (
+              <div key={file.path} className="rounded-lg border border-blue-200 bg-white p-3 flex items-start gap-3">
+                {showImage ? (
+                  <a
+                    href={previewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 block h-20 w-20 overflow-hidden rounded-md border border-gray-200 bg-gray-50"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={previewUrl} alt="Selected drawing preview" className="h-full w-full object-contain" />
+                  </a>
+                ) : (
+                  <div className="shrink-0 flex h-20 w-20 flex-col items-center justify-center rounded-md border border-gray-200 bg-gray-50 text-[#0F2744]">
+                    <span className="text-sm font-bold tracking-wide">{extLabel}</span>
+                    {isPdf && <span className="text-[10px] text-gray-400 mt-0.5">PDF</span>}
+                  </div>
+                )}
+
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-[#0F2744]" title={file.name}>
+                    {file.name}
+                  </p>
+                  <p className="text-xs text-gray-500 mt-0.5">{formatBytes(file.size)} · Uploaded</p>
+                  <div className="mt-2 flex flex-wrap items-center gap-3">
+                    {showImage && (
+                      <a
+                        href={previewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium text-blue-600 hover:underline"
+                      >
+                        View full image
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (previewsRef.current[file.path]) {
+                          URL.revokeObjectURL(previewsRef.current[file.path]);
+                          delete previewsRef.current[file.path];
+                          setPreviews({ ...previewsRef.current });
+                        }
+                        onChange(value.filter((item) => item.path !== file.path));
+                      }}
+                      className="text-xs font-medium text-red-600 hover:underline"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       )}
 
-      {notice && <p className="mt-2 text-xs text-amber-700">{notice}</p>}
       {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
     </div>
   );
