@@ -43,12 +43,12 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
     { href: "/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist", anchor: "How to Choose an Acrylic Display Manufacturer in China: A Sourcing Agent’s Checklist" },
   ],
   "/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist": [
-    { href: "/en/products/custom-acrylic-display", anchor: "Custom Acrylic Display | Manufacturer & Supplier" },
+    { href: "/en/products/acrylic-displays-2", anchor: "Custom Acrylic Displays" },
     { href: "/en/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack", anchor: "Custom Inclined Acrylic Display Rack" },
   ],
   "/en/blog/how-to-find-the-right-custom-acrylic-manufacturer-in-china": [
     { href: "/en/products/custom-acrylic-trophy", anchor: "Custom Acrylic Trophy | Manufacturer & Supplier" },
-    { href: "/en/products/custom-acrylic-display", anchor: "Custom Acrylic Display | Manufacturer & Supplier" },
+    { href: "/en/products/acrylic-displays-2", anchor: "Custom Acrylic Displays" },
     { href: "/en/products/acrylic-award-brushed-metal-base", anchor: "Acrylic Award with Brushed Metal Base | Corporate Trophy" },
   ],
   "/en/blog/acrylic-vs-petg-differences": [

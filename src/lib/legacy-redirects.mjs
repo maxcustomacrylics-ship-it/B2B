@@ -38,7 +38,10 @@ const LEGACY_REDIRECTS = [
   ["/products/employee-recognition-plaque", "/products/name-plate"],
   ["/products/event-souvenir-product", "/products/acrylic-ornaments"],
   ["/products/earring-display-rack", "/products/acrylic-cosmetic-display-rack"],
-  ["/products/custom-illuminated-display", "/products/custom-acrylic-display"],
+  // Both of these used to land on the generic /products/custom-acrylic-*
+  // pages. Those are now folded into their category (see the Phase 0 block
+  // below), so pointing at the old target would leave a second hop.
+  ["/products/custom-illuminated-display", "/products/acrylic-displays-2"],
   ["/products/luxury-brand-pedestal", "/products/counter-display"],
   ["/products/personalized-photo-frame", "/products/acrylic-keychain"],
   ["/products/personalized-trophy", "/products/custom-shaped-acrylic-trophy"],
@@ -50,7 +53,7 @@ const LEGACY_REDIRECTS = [
   ["/products/interactive-display-component", "/products/acrylic-color-swatch-display-rack"],
   ["/products/school-wayfinding-signage", "/products/acrylic-wayfinding-signs"],
   ["/products/library-display-case", "/products/acrylic-baseball-display-case"],
-  ["/products/custom-classroom-door-sign", "/products/custom-acrylic-sign"],
+  ["/products/custom-classroom-door-sign", "/products/acrylic-signs-2"],
   ["/products/laboratory-equipment-enclosure", "/products/machine-guard"],
   ["/products/reception-protective-barrier", "/products/acrylic-barrier"],
   ["/products/notice-board-cover", "/products/acrylic-specimen-display-window"],
@@ -150,6 +153,19 @@ const LEGACY_REDIRECTS = [
   // stop keyword cannibalization. Deploy this rule AFTER the merged copy is
   // published on the destination article.
   ["/blog/uv-resistant-acrylic-board-buying-guide", "/blog/uv-resistant-vs-standard-acrylic-difference"],
+
+  // ── Phase 0 keyword ownership (2026-12-25): generic "custom acrylic X"
+  // product pages folded into their category page. Three product rows were
+  // built to target the same head terms as the category (custom acrylic
+  // displays / signs / boxes) with a single product photo; GSC showed 3–10
+  // impressions each while the category pages hold 140–726. A 301 passes
+  // whatever signal they earned to the category and removes the duplicate
+  // from every product grid at once. The rows stay in the products table but
+  // are hidden from the catalogue by RETIRED_PRODUCT_SLUGS
+  // (src/lib/retired-products.ts) — keep the two lists in sync.
+  ["/products/custom-acrylic-display", "/products/acrylic-displays-2"],
+  ["/products/custom-acrylic-sign", "/products/acrylic-signs-2"],
+  ["/products/custom-acrylic-box", "/products/acrylic-boxes-2"],
 
   // ── Duplicate product: same name and category as acrylic-storage-box ──
   ["/products/lockable-box", "/products/acrylic-storage-box"],

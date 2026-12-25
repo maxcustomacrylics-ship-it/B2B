@@ -90,9 +90,9 @@
     "from": [
       "/en/products/acrylic-retail-display-stand"
     ],
-    "href": "/en/products/custom-acrylic-display",
-    "anchorText": "custom acrylic display",
-    "reason": "锚文本说奢华展示位，目标却是宣传册夹",
+    "href": "/en/products/acrylic-displays-2",
+    "anchorText": "custom acrylic displays",
+    "reason": "锚文本说奢华展示位，目标却是宣传册夹；2026-12-25 起泛定制产品页 custom-acrylic-display 已 301 到分类页，这里直接指向分类页",
     "also": []
   },
   {
@@ -101,8 +101,8 @@
     "from": [
       "/en/products/colored-acrylic-box"
     ],
-    "href": "/en/products/custom-acrylic-box",
-    "reason": "锚文本说 clear，落地页是有色亚克力盒",
+    "href": "/en/products/acrylic-boxes-2",
+    "reason": "锚文本说 clear，落地页是有色亚克力盒；2026-12-25 起泛定制产品页 custom-acrylic-box 已 301 到分类页，这里直接指向分类页",
     "also": []
   },
   {

@@ -20,9 +20,10 @@ const p = (slug: string, name: string, category: ProductCategory, description: s
 
 export const products: Product[] = [
   // ═══ 1. Custom Acrylic Products ═══
-  p("custom-acrylic-display", "Custom Acrylic Display", "custom-acrylic", "Fully customized acrylic display manufactured to your exact drawings and specifications."),
-  p("custom-acrylic-box", "Custom Acrylic Box", "custom-acrylic", "Bespoke acrylic box designed and fabricated according to your requirements."),
-  p("custom-acrylic-sign", "Custom Acrylic Sign", "custom-acrylic", "Custom acrylic sign manufactured to your design with logo printing and finishing."),
+  // 2026-12-25: custom-acrylic-display / -box / -sign were removed — three
+  // generic pages competing with the category pages for the head terms. Their
+  // URLs 301 to /products/acrylic-displays-2, /acrylic-boxes-2, /acrylic-signs-2
+  // (src/lib/legacy-redirects.mjs).
   p("acrylic-led-neon-sign", "Acrylic LED Neon Sign", "acrylic-signage", "Custom acrylic LED neon sign with a transparent backing panel, cut to the shape of your lettering or logo and edge-lit for a warm glow."),
   p("custom-acrylic-cover", "Custom Acrylic Cover", "custom-acrylic", "Custom-fabricated acrylic protective cover manufactured to your specifications."),
   p("acrylic-partition-wall", "Acrylic Partition Wall", "acrylic-furniture", "Custom acrylic partition wall combining clear panels with tinted translucent inserts for modern office and interior space division."),

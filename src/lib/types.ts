@@ -49,6 +49,9 @@ export type Product = ProductSeoFields & {
   images: (string | ProductImage)[];   // string = legacy format, ProductImage = new structured format
   featured: boolean;
   sort: number;
+  /** Present on records read from Supabase (snake_case columns → camelCase). */
+  createdAt?: string;
+  updatedAt?: string;
 };
 
 /** Export-market pricing: all rates are CNY; the UI converts to USD for display. */

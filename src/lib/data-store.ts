@@ -5,6 +5,7 @@ import { getSupabase, getSupabaseAdmin, hasSupabase } from "@/lib/supabase";
 import { cached, TAGS } from "@/lib/data-cache";
 import { revalidateTag } from "next/cache";
 import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, pendingSlug } from "@/lib/slug-renames";
+import { RETIRED_PRODUCT_SLUGS } from "@/lib/retired-products";
 import type { Product, Service, CaseStudy, CaseDocument, BlogPost, Guide, Testimonial, PricingConfig } from "@/lib/types";
 
 // ─── Seed data ───
@@ -190,7 +191,11 @@ async function readProducts(opts: ReadOptions = {}): Promise<Product[]> {
       });
       if (res.ok) {
         const data = await res.json();
-        if (data && data.length > 0) return data.map((r: any) => snakeToCamel(r) as unknown as Product);
+        if (data && data.length > 0) {
+          return (data.map((r: any) => snakeToCamel(r) as unknown as Product)).filter(
+            (p: Product) => !RETIRED_PRODUCT_SLUGS.has(p.slug),
+          );
+        }
       }
     } catch {}
   }
@@ -199,11 +204,17 @@ async function readProducts(opts: ReadOptions = {}): Promise<Product[]> {
   // development conveniences and neither reflects the live database.
   if (opts.strict) refuseSeedData("products");
 
-  // Read local JSON
+  // Read local JSON (the retired-product filter also applies to this mirror,
+  // see src/lib/retired-products.ts)
   const fp = path.join(DATA_DIR, "products.json");
-  try { if (fs.existsSync(fp)) return JSON.parse(fs.readFileSync(fp, "utf-8")); } catch {}
+  try {
+    if (fs.existsSync(fp)) {
+      const local = JSON.parse(fs.readFileSync(fp, "utf-8")) as Product[];
+      return local.filter((p) => !RETIRED_PRODUCT_SLUGS.has(p.slug));
+    }
+  } catch {}
 
-  return seedProducts;
+  return seedProducts.filter((p) => !RETIRED_PRODUCT_SLUGS.has(p.slug));
 }
 
 export const getProducts = cached(readProducts, "getProducts", TAGS.products);
@@ -823,6 +834,34 @@ async function readGuides(opts: ReadOptions = {}): Promise<Guide[]> {
 }
 
 export const getGuides = cached(readGuides, "getGuides", TAGS.guides);
+
+/**
+ * When the guides blob was last written.
+ *
+ * All featured guides live in one `settings` row (`key = 'guides_data'`), so
+ * the row's `updated_at` is the only honest timestamp the guides have — the
+ * guide objects themselves carry no date. The sitemap uses it as `lastmod`
+ * for the guide pages instead of stamping them with the request time.
+ */
+async function readGuidesUpdatedAt(): Promise<string | undefined> {
+  const supabaseUrl = SUPABASE_URL;
+  const supabaseKey = SUPABASE_ANON_KEY;
+  if (!supabaseUrl || !supabaseKey) return undefined;
+  try {
+    const res = await fetch(`${supabaseUrl}/rest/v1/settings?key=eq.guides_data&select=updated_at`, {
+      headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
+      cache: "no-store",
+    });
+    if (!res.ok) return undefined;
+    const rows = await res.json();
+    const value = rows?.[0]?.updated_at;
+    return typeof value === "string" ? value : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export const getGuidesUpdatedAt = cached(readGuidesUpdatedAt, "getGuidesUpdatedAt", TAGS.guides);
 
 async function readGuideBySlug(slug: string): Promise<Guide | undefined> {
   const all = await getGuides();

@@ -261,7 +261,7 @@ export default async function QualityControlPage() {
       <ProcessProducts
         heading="OEM and repeat-order production"
         intro="For buyers running the same part every month, we hold the specification, the tooling and the inspection plan so each repeat order matches the last one."
-        slugs={["acrylic-partition-wall", "custom-acrylic-display", "packaging-box", "custom-acrylic-cover", "acrylic-light-box", "custom-acrylic-sign"]}
+        slugs={["acrylic-partition-wall", "acrylic-retail-display-stand", "packaging-box", "custom-acrylic-cover", "acrylic-light-box", "acrylic-3d-letter-sign"]}
         products={products}
       />
 
