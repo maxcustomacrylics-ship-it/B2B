@@ -322,6 +322,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </Container>
         </section>
+        {slug !== "custom-acrylic-products" && (
         <section className="bg-white" aria-labelledby="products-heading">
           <Container className="py-16 lg:py-20">
             <div className="mb-12"><h2 id="products-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Product Collection</h2><p className="mt-3 text-gray-500 max-w-2xl leading-relaxed">Browse our {cat.title.toLowerCase()} range. Click any product to view details.</p></div>
@@ -337,6 +338,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </Container>
         </section>
+        )}
         {slug === "custom-acrylic-products" && (
           <AllCustomizableProducts products={allSorted} groups={categoryGroups} />
         )}
