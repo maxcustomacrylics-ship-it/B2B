@@ -55,9 +55,9 @@ export const BLOG_CATEGORIES: BlogCategory[] = [
   {
     name: "Case Studies",
     slug: "case-studies",
-    title: "Custom Acrylic Case Studies",
+    title: "Acrylic Case Study Articles",
     description:
-      "Step-by-step case studies of finished custom acrylic projects, from the first drawing and prototype through tooling, production and QC.",
+      "Written articles examining finished custom acrylic projects, from the first drawing and prototype through tooling, production and QC.",
   },
   {
     name: "FAQs",

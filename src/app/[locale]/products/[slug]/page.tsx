@@ -44,6 +44,8 @@ function getImgAlt(img: string | ProductImage, fallback: string): string {
 // `services` links each category to the two process pages that actually produce it.
 type CategoryCopy = {
   title: string;
+  /** Optional title tag override so the H1 stays natural while the title tag carries the commercial keyword. */
+  seoTitle?: string;
   desc: string;
   oldCats: string[];
   body: string[];
@@ -53,6 +55,7 @@ type CategoryCopy = {
 const catMap: Record<string, CategoryCopy> = {
   "acrylic-displays-2": {
     title: "Custom Acrylic Displays",
+    seoTitle: "Custom Acrylic Displays Manufacturer",
     desc: "Custom acrylic displays for retail stores, exhibitions and merchandising — risers, trays and display cases made to order by an acrylic display manufacturer.",
     oldCats: ["acrylic-displays"],
     body: [
@@ -69,6 +72,7 @@ const catMap: Record<string, CategoryCopy> = {
   },
   "acrylic-boxes-2": {
     title: "Custom Acrylic Boxes",
+    seoTitle: "Custom Acrylic Boxes Manufacturer",
     desc: "Custom acrylic boxes for display, storage and packaging — jewelry and gift boxes, display cases and enclosures, made to order by an acrylic box manufacturer.",
     oldCats: ["acrylic-boxes"],
     body: [
@@ -85,6 +89,7 @@ const catMap: Record<string, CategoryCopy> = {
   },
   "acrylic-signs-2": {
     title: "Custom Acrylic Signs",
+    seoTitle: "Custom Acrylic Signs Manufacturer",
     desc: "Custom acrylic signs for business, offices, retail and hospitality — logo panels, wayfinding and room numbers, printed or cut to shape by a specialist sign company.",
     oldCats: ["acrylic-signage"],
     body: [
@@ -192,11 +197,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (catMap[slug]) {
     const c = catMap[slug];
     // The layout template already appends the brand, so don't repeat it here.
+    const metaTitle = c.seoTitle || c.title;
     return {
-      title: c.title,
+      title: metaTitle,
       description: c.desc,
       openGraph: buildOpenGraph({
-        title: `${c.title} | Max Custom Acrylics`,
+        title: `${metaTitle} | Max Custom Acrylics`,
         description: c.desc,
         path: `/en/products/${slug}`,
       }),

@@ -43,7 +43,7 @@ export default async function AssemblyPage() {
   const faqs = [
     { q: "What types of hardware can you integrate?", a: "We integrate hinges, locks, handles, standoffs, threaded inserts and custom hardware. We can also source specialty hardware based on your requirements." },
     { q: "How strong are solvent-bonded joints?", a: "Solvent-bonded joints achieve approximately 80% of the base material strength. For most display and enclosure applications, this is more than sufficient." },
-    { q: "Will the bond line be visible?", a: "When done correctly by our experienced technicians, solvent-bonded joints are completely transparent with no visible bond line — a key advantage over adhesive-based joining." },
+    { q: "Will the bond line be visible?", a: "When done correctly by experienced technicians, solvent-bonded joints are completely transparent with no visible bond line — a key advantage over adhesive-based joining." },
     { q: "Can you package for retail?", a: "Yes. We offer branded retail boxes, barcode labeling, individual polybagging and custom foam inserts. Products arrive ready for retail display or distribution." },
     { q: "Do you offer export crating?", a: "Yes. Custom foam inserts and wooden crates are available for international shipping. Packaging is designed based on product fragility, shipping method and destination." },
     { q: "What's the minimum order for assembly?", a: "No strict minimum. We handle single prototypes to mass production. Assembly pricing becomes more economical at higher quantities." },
@@ -260,7 +260,7 @@ export default async function AssemblyPage() {
       <ProcessProducts
         heading="Bonded and assembled products"
         intro="Bonding turns flat cut parts into a finished box or display — solvent-welded seams, a polished external edge and a clean internal corner."
-        slugs={["acrylic-magnetic-gift-box", "cake-acrylic-display-stand", "counter-display", "acrylic-business-card-holder", "acrylic-cigar-boxes", "acrylic-watch-boxes"]}
+        slugs={["acrylic-magnetic-gift-box", "acrylic-jewelry-box", "acrylic-gift-boxes", "acrylic-business-card-holder", "acrylic-cigar-boxes", "acrylic-watch-boxes"]}
         products={products}
       />
 

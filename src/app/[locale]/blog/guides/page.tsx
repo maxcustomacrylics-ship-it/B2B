@@ -14,9 +14,9 @@ import { SITE_URL } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Acrylic Sourcing & Fabrication Guides",
+  title: "Acrylic Sourcing & Fabrication Handbook",
   description:
-    "Acrylic sourcing and fabrication guides — compare suppliers, choose cast or extruded sheet, design for production and reduce rejects.",
+    "In-depth handbooks on specifying acrylic, comparing material grades, preparing production files and evaluating supplier quotes.",
 };
 
 export default async function GuidesIndexPage() {
@@ -27,9 +27,9 @@ export default async function GuidesIndexPage() {
       <SchemaOrg
         data={[
           generateCollectionPageSchema({
-            name: "Acrylic Sourcing & Fabrication Guides",
+            name: "Acrylic Sourcing & Fabrication Handbook",
             description:
-              "Acrylic sourcing and fabrication guides — compare suppliers, choose cast or extruded sheet, design for production and reduce rejects.",
+              "In-depth handbooks on specifying acrylic, comparing material grades, preparing production files and evaluating supplier quotes.",
             url: `${SITE_URL}/en/blog/guides`,
           }),
           generateItemListSchema(
@@ -61,7 +61,7 @@ export default async function GuidesIndexPage() {
               id="guides-hero"
               className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight"
             >
-              Acrylic Sourcing &amp; Fabrication Guides
+              Acrylic Sourcing &amp; Fabrication Handbook
             </h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">
               Acrylic sourcing and fabrication guides on the questions that decide whether a

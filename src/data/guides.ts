@@ -3,8 +3,8 @@ import type { Guide } from "@/lib/types";
 export const seedGuides: Guide[] = [
   {
     slug: "buying-guides",
-    title: "Custom Acrylic Buying Guides",
-    desc: "Custom acrylic buying guides — material grade, thickness, tooling, tolerances, samples and how to compare supplier quotes step by step.",
+    title: "Custom Acrylic Buying Process: Specs, Samples & Quotes",
+    desc: "How to specify custom acrylic, evaluate manufacturing partners, request samples and compare quotes step by step.",
     image: "",
     imageColor: "from-blue-100 to-blue-200/60",
     sections: [
@@ -17,8 +17,8 @@ export const seedGuides: Guide[] = [
   },
   {
     slug: "material-guides",
-    title: "Acrylic Material Guides & Grade Comparison",
-    desc: "Acrylic material guides and grade comparison — cast vs extruded sheet, PETG, polycarbonate, thickness selection and behaviour under load, heat and UV.",
+    title: "Acrylic Grade Comparison: Cast, Extruded, PETG & Polycarbonate",
+    desc: "Compare cast vs extruded acrylic, PETG and polycarbonate by clarity, impact, heat and UV, plus thickness selection.",
     image: "",
     imageColor: "from-emerald-100 to-emerald-200/60",
     sections: [
@@ -31,8 +31,8 @@ export const seedGuides: Guide[] = [
   },
   {
     slug: "design-ideas",
-    title: "Custom Acrylic Design Ideas",
-    desc: "Custom acrylic design ideas for retail displays, office signage, hospitality fixtures, exhibition stands and branded packaging.",
+    title: "Custom Acrylic Design Ideas for Retail, Office & Hospitality",
+    desc: "Custom acrylic design concepts for retail displays, corporate offices, hospitality and trade shows, with material and finish choices.",
     image: "",
     imageColor: "from-amber-100 to-amber-200/60",
     sections: [
@@ -45,8 +45,8 @@ export const seedGuides: Guide[] = [
   },
   {
     slug: "manufacturing-tips",
-    title: "Acrylic Fabrication & Manufacturing Tips",
-    desc: "Acrylic fabrication tips — design files, laser cutting, CNC machining, edge finishing, bonding and quality checks that reduce rejects.",
+    title: "Acrylic Design Files & Production Tips",
+    desc: "Prepare design files for production, understand laser cutting and CNC limits, choose edge finishes and pass quality inspection.",
     image: "",
     imageColor: "from-purple-100 to-purple-200/60",
     sections: [

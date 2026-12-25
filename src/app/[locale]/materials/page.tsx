@@ -207,7 +207,7 @@ export default async function MaterialsPage() {
             Material reference
           </h2>
           <p className="mt-3 max-w-3xl leading-relaxed text-gray-500">
-            The six materials we machine and cut most often, compared on the properties that
+            The six materials we work with most often, compared on the properties that
             actually decide whether a part works. Figures are the range across the grades
             we hold rather than a single number — specify the grade on the drawing and we
             will confirm the value against the sheet we intend to use.
@@ -224,7 +224,7 @@ export default async function MaterialsPage() {
                   <th scope="col" className="py-3 pr-4 font-semibold">Heat</th>
                   <th scope="col" className="py-3 pr-4 font-semibold">Chemical</th>
                   <th scope="col" className="py-3 pr-4 font-semibold">Food contact</th>
-                  <th scope="col" className="py-3 font-semibold">How we cut it</th>
+                  <th scope="col" className="py-3 font-semibold">How it is cut</th>
                 </tr>
               </thead>
               <tbody>
@@ -292,7 +292,7 @@ export default async function MaterialsPage() {
             </h2>
             <p className="mt-3 leading-relaxed text-gray-500">
               Material and process are decided together. These are the routes we use most
-              often — all of them run in-house.
+              often — all of them are available through the workshops we work with.
             </p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {SERVICE_LINKS.map((link) => (
@@ -305,10 +305,10 @@ export default async function MaterialsPage() {
               ))}
             </ul>
             <p className="mt-6 text-sm leading-relaxed text-gray-500">
-              How these processes run day to day — including the in-house QC gates and
+              How these processes are managed day to day — including the QC gates and
               export packaging — is set out under{" "}
               <Link href="/en/manufacturing" className="font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
-                how we manufacture acrylic
+                how we manage acrylic production
               </Link>
               .
             </p>
@@ -349,7 +349,7 @@ export default async function MaterialsPage() {
       <ProcessProducts
         heading="Products by material"
         intro="The same drawing in a different grade changes the weight, the edge and the price. These are the products where the choice of sheet is most visible."
-        slugs={["custom-acrylic-cover", "acrylic-light-box", "acrylic-food-tray", "acrylic-sign", "acrylic-display-riser", "acrylic-storage-tray"]}
+        slugs={["custom-acrylic-cover", "acrylic-light-box", "acrylic-food-tray", "acrylic-sign", "acrylic-jewelry-box", "acrylic-storage-tray"]}
         products={products}
       />
 

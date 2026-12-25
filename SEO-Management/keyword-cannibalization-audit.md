@@ -5,6 +5,8 @@
 > `product-keyword-mapping.csv`（116 条产品关键词映射）；GSC 导出（528 个查询词，2026-12-20 / 12-22）。
 > 配套原始数据：`SEO-Management/live-page-meta.csv`、`SEO-Management/cannibalization-raw.txt`。
 
+> **修复状态（2026-12-25）**：P0 四项已处理完毕，见文末《七、修复记录》。原文保留诊断时的现状，便于对照。
+
 ---
 
 ## 一、核心结论
@@ -39,9 +41,9 @@
 
 ### 🔴 P0-1　产品页身份错乱 + 完全重复（必须先修）
 
-抽查证实：`/en/products/acrylic-led-neon-sign` 的图片 alt 是 *Floating Illuminated Acrylic Billboard*，但数据库 `name` / `h1` / `seoTitle` / `description` 全部写成了 *Custom Acrylic Tray*；`/en/products/acrylic-face-shield` 图片是 *Acrylic protective face shield*，标题却是 *Custom Acrylic Machine Guard*。这是产品上架或批量回填 SEO 字段时的**行错位**，不是关键词策略问题，但造成的 SEO 伤害最大。
+抽查证实：`/en/products/acrylic-led-neon-sign` 的数据库 `name`、`description`、`category`、`specs`、`images` 都正确（图片 alt 为 *Floating Illuminated Acrylic Billboard*），只有回填的 `h1` / `seoTitle` / `metaDescription` / `primaryKeyword` 等 SEO 字段被行错位写成了 *Custom Acrylic Tray*；`/en/products/acrylic-face-shield` 同样只是 SEO 字段错位为 *Custom Acrylic Machine Guard*。这是 SEO 字段批量回填时的**行错位**，不是关键词策略问题，但造成的 SEO 伤害最大。
 
-疑似错配的 14 个页面（需在后台逐条核对产品名与图片后修正）：
+经全量比对 126 个产品，确认 **12 个** SEO 字段错位（另 2 个 `storage-box`、`custom-acrylic-cover` 的标题与图片一致，仅 slug 语义略泛，无需修改）：
 
 | URL (slug) | 当前实际显示的标题 | 应核对的方向 |
 |---|---|---|
@@ -53,18 +55,18 @@
 | `/en/products/acrylic-pen-holder` | Custom Acrylic Table Sign | 笔筒 |
 | `/en/products/acrylic-tissue-box` | Custom Acrylic Menu Holder | 纸巾盒 |
 | `/en/products/acrylic-drawer-organizer` | Custom Acrylic Wall Sign | 抽屉收纳 |
-| `/en/products/storage-box` | Custom Acrylic Cosmetic Display Box | 储物盒 |
+| ~~`/en/products/storage-box`~~ | Custom Acrylic Cosmetic Display Box | **核实后字段正确，未改** |
 | `/en/products/acrylic-grid-display-rack` | Custom Acrylic Donation Box | 展示架 |
 | `/en/products/acrylic-retail-display-stand` | Custom Acrylic Brochure Holder | 零售展示架 |
 | `/en/products/acrylic-partition-wall` | Custom OEM Acrylic Products | 隔断墙 |
-| `/en/products/custom-acrylic-cover` | Custom Curved Acrylic \| Manufacturer & Supplier | 定制罩 |
+| ~~`/en/products/custom-acrylic-cover`~~ | Custom Curved Acrylic \| Manufacturer & Supplier | **核实后字段正确，仅标题后缀含 Manufacturer 已清理** |
 | `/en/products/acrylic-led-neon-sign` | Custom Acrylic Tray \| Wholesale & Made to Order | LED 霓虹灯牌 |
 
 **完全重复的一对**：
 - `/en/products/acrylic-sign` 与 `/en/products/custom-acrylic-sign`：标题、H1、主关键词（`custom acrylic sign`）完全相同，描述仅差 "general signage" / "custom signage"。两者都是可索引页，属于教科书级互抢。
 - 建议：**保留 `/en/products/custom-acrylic-sign` 作为唯一目标页**（主词更完整，且 GSC 已有 `custom-acrylic-sign` 点击），将 `/en/products/acrylic-sign` 301 到它，或若确为两个不同产品，则把其中一页主词改为更具体的属性词（如 `engraved acrylic sign` / `acrylic door sign`）并重写首段与描述。
 
-**主关键词重复第二组**：`acrylic cake display stand` 同时属于 `/en/products/cake-acrylic-display-stand` 与 `/en/products/acrylic-cake-display-stand`。前者已是 canonical，后者在 `next.config.mjs` 中已配 301，但 sitemap 仍输出该 URL（实测 404）——需从 sitemap 移除，避免继续提交死链。
+**主关键词重复第二组**：`acrylic cake display stand` 曾同时属于 `/en/products/cake-acrylic-display-stand` 与 `/en/products/acrylic-cake-display-stand`。两个产品行均已下架，实测 sitemap 已不含这两个 URL 及另外 3 个 404（12-20 的 197 条 → 当前 192 条）；但 `next.config.mjs` 中旧 301 的目标本身是 404，且服务页/材料页仍有 2 处失效 slug 内链，需一并修复。
 
 ### 🔴 P0-2　博客两套分类体系并存（4 组直接重复）
 
@@ -79,7 +81,7 @@
 | `/en/blog/guides` — Acrylic Sourcing & Fabrication Guides | 上述 4 页 + `/en/blog` | 中心页再叠一层 |
 | `/en/blog/category/case-studies` — Custom Acrylic Case Studies | `/en/projects` — Custom Acrylic Project Case Studies | 案例主题重叠 |
 
-**建议**：保留新的 `/en/blog/category/*`（与前台筛选栏、博客卡片分类链接、sitemap 已打通），把旧 `/en/blog/guides/*` 4 个中心页 301 到对应 category 页；`/en/blog/guides` 若仍有外链则 301 到 `/en/blog`，否则 noindex；`/en/blog/category/case-studies` 定位为"案例类文章"集合，与 `/en/projects`（真实项目案例）在文案上明确区分，或合并到 `/en/projects`。
+**建议（实际采用方案）**：核查后发现旧 `/en/blog/guides/*` 4 页每篇约 4500 词、含 5–7 个章节，是实质深度指南而非空壳分类页，**不能 301 删除**。改为关键词差异化共存：旧 guides 改成「深度流程/选购/对比」标题（如 `Custom Acrylic Buying Process: Specs, Samples & Quotes`），新 `/en/blog/category/*` 保留「文章索引」标题；`/en/blog/guides` 中心页改名 `Acrylic Sourcing & Fabrication Handbook`；`/en/blog/category/case-studies` 改名 `Acrylic Case Study Articles`，与 `/en/projects` 错开。
 
 ### 🟠 P1-3　泛商业词：4–7 个"公司/目录"页共抢同一批词
 
@@ -163,11 +165,11 @@
 
 ## 六、整改顺序与验收
 
-**P0（本周，直接修数据/路由，收益最快）**
-1. 按产品图片与分类逐条核对并修复 14 个错位产品页的 `name` / `h1` / `seoTitle` / `description`（先修 GSC 已有展示的 `acrylic-led-neon-sign`、`acrylic-face-shield`、`acrylic-partition-wall` 等）。
-2. 合并 `acrylic-sign` 与 `custom-acrylic-sign`（301 或重写其一）。
-3. 旧 `/en/blog/guides/*` 4 页 301 到对应 `/en/blog/category/*`；从 sitemap 移除 5 个 404（含 `acrylic-cake-display-stand`）。
-4. 清理产品 description 中 107 页共用的 `Bulk orders, fast sampling and worldwide shipping` 模板句，改为产品-specific 的材质/结构/用途描述，同时移除品类泛词与 manufacturer/wholesale。
+**P0（2026-12-25 已执行，详见第七节）**
+1. ✅ 修复 12 个产品页错位的 `h1` / `seoTitle` / `metaDescription` / 关键词字段（数据库 `name` / `description` / `images` 原本正确，未动）。
+2. ✅ 区分 `acrylic-sign`（改为 `printed acrylic sign`）与 `custom-acrylic-sign`（保留 `custom acrylic sign`），两个商品都保留，完全重复标题已消除。
+3. ✅ 核对旧 `/en/blog/guides/*` 为 4500 词深度内容，改为标题差异化共存（不 301）；修复坏掉的 cake 301 与 2 处前台死链内链；确认 5 个 404 已不在 sitemap。
+4. ✅ 清理 94 条产品 `metaDescription` 模板句 + 8 条产品标题中的 manufacturer/supplier/wholesale；顺带把 3 张主力分类页标题与 3 个博客 Pillar 标题错开。
 
 **P1（2–4 周，调整关键词归属）**
 5. 三张主力分类页标题加采购修饰词（如 `Custom Acrylic Signs Manufacturer & Supplier`），正文首段与 H1 对齐（注意标题长度）。
@@ -182,3 +184,18 @@
 **验收方法**
 - 用 `scripts/fetch_live_page_meta.py` 重抓全站，确认：0 个完全重复标题、0 个 slug/标题错配、0 个 404 留在 sitemap、产品描述模板重复率 < 20%。
 - GSC 观察 4–8 周：看原排名 70–94 位的泛词是否收敛到单一 URL、平均排名是否前移、已发现未索引的 132 页是否开始被编入索引。互抢修复通常不会立刻涨点击，但会先表现为「同一查询的展示 URL 收敛」和「排名波动变小」。
+
+---
+
+## 七、修复记录（2026-12-25）
+
+| # | 对应问题 | 实际处理 | 落地方式 |
+|---|---|---|---|
+| 1 | 12 个产品 SEO 字段错位 | 按数据库真实 `name` / `description` / 图片 alt 重写 `h1`、`seoTitle`、`metaDescription`、`primaryKeyword`、`secondaryKeywords`、`longTailKeywords`；线上抽查 `acrylic-led-neon-sign`、`acrylic-face-shield` 已显示正确标题与 H1 | 线上 admin API，脚本 `scripts/fix-mismatched-product-seo.py`；全量检测脚本 `scripts/audit-product-seo-mismatch.py` |
+| 2 | `acrylic-sign` ↔ `custom-acrylic-sign` 完全重复 | 保留两个商品，`custom-acrylic-sign` 继续主攻 `custom acrylic sign`，`acrylic-sign` 改为 `Printed & Engraved Acrylic Sign` / `printed acrylic sign` | 线上 admin API |
+| 3 | 主词重复第二组 / 404 | 5 个 404 已不在 sitemap（192 条）；修复 `next.config.mjs` 中指向 404 的 cake 301（改指 `/en/products/acrylic-displays-2`）；替换 `bonding-assembly` 与 `materials` 页各 1–2 个失效产品 slug | 代码提交 |
+| 4 | 博客双分类重复 | 未删除旧 guides（每篇约 4500 词，属实质内容）：4 篇改为深度流程/对比标题；`/en/blog/guides` 改名 `Acrylic Sourcing & Fabrication Handbook`；`/en/blog/category/case-studies` 改名 `Acrylic Case Study Articles` | 线上 admin API + `src/data/guides.ts`、`src/app/[locale]/blog/guides/page.tsx`、`src/lib/blog-categories.ts` |
+| 5 | 产品模板描述 / 商业词标题 | 94 条含 `Bulk orders, fast sampling and worldwide shipping` 的 `metaDescription` 改为各产品专属描述；8 条含 `manufacturer/supplier/wholesale` 的产品标题后缀改为产品属性词 | 线上 admin API，脚本 `scripts/clean-product-template-seo.py`（keep-alive 单次连接，96 条 0 失败） |
+| 6 | 分类页 ↔ 博客 Pillar 泛词冲突 | 三张分类页 `<title>` 加 `Manufacturer`（H1 保持自然）；3 个博客 Pillar 改为 types / sizes / selection / materials 信息型标题 | `CategoryCopy.seoTitle` + 线上 admin API |
+
+**尚未执行（P1/P2）**：5 个企业能力页首段按 L4 唯一主词重写、服务页放弃 `polisher/machine` 设备词、博客集群新文按唯一落点表发布。
