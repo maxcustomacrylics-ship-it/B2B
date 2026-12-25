@@ -13,6 +13,7 @@ import { PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductSEOIntro from "@/components/products/ProductSEOIntro";
+import AllCustomizableProducts from "@/components/products/AllCustomizableProducts";
 
 import ProductFeatures from "@/components/products/ProductFeatures";
 import ProductSpecsTable from "@/components/products/ProductSpecsTable";
@@ -242,14 +243,21 @@ export default async function ProductPage({ params }: Props) {
     const all = await getProducts();
     const settings = await getSettings();
     const products = all.filter((p) => cat.oldCats.includes(p.category));
+    const allSorted = [...all];
     try {
       const order: string[] = JSON.parse(settings.productOrder || "[]");
       if (order.length > 0) {
         const orderMap: Record<string, number> = {};
         order.forEach((slug, i) => { orderMap[slug] = i; });
         products.sort((a, b) => (orderMap[a.slug] ?? 999) - (orderMap[b.slug] ?? 999));
+        allSorted.sort((a, b) => (orderMap[a.slug] ?? 999) - (orderMap[b.slug] ?? 999));
       }
     } catch {}
+    const categoryGroups = Object.entries(catMap).map(([groupSlug, c]) => ({
+      slug: groupSlug,
+      title: c.title,
+      oldCats: c.oldCats,
+    }));
     const bcSchema = generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Products", url: `${SITE_URL}/products` }, { name: cat.title, url: `${SITE_URL}/products/${slug}` }]);
 
     // ItemList tells search engines this page is a collection of specific
@@ -329,6 +337,9 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </Container>
         </section>
+        {slug === "custom-acrylic-products" && (
+          <AllCustomizableProducts products={allSorted} groups={categoryGroups} />
+        )}
         <section className="bg-white" aria-labelledby="cta-heading">
           <Container className="py-20 lg:py-28">
             <div className="max-w-[640px] mx-auto text-center">
