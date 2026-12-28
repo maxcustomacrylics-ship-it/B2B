@@ -13,7 +13,7 @@ import {
 import { SITE_URL } from "@/lib/utils";
 import { ArrowRight, Upload } from "lucide-react";
 
-export type CapabilityRow = { title: string; note?: string };
+export type CapabilityRow = { title: string; note?: string; href?: string };
 
 export type CapabilityColumn = {
   heading: string;
@@ -35,6 +35,7 @@ export type CapabilityPageConfig = {
   material: CapabilityColumn;
   combination: CapabilityColumn;
   sampleSlugs: string[];
+  proofLabel?: string;
   cta: { heading: string; intro: string };
 };
 
@@ -61,7 +62,18 @@ function ColumnBody({ column }: { column: CapabilityColumn }) {
         <dl className="mt-7 divide-y divide-gray-200 border-t border-gray-200">
           {column.rows.map((row) => (
             <div key={row.title} className="py-3">
-              <dt className="text-sm font-semibold text-[#0F2744]">{row.title}</dt>
+              <dt className="text-sm font-semibold text-[#0F2744]">
+                {row.href ? (
+                  <Link
+                    href={row.href}
+                    className="underline underline-offset-2 hover:text-blue-700"
+                  >
+                    {row.title}
+                  </Link>
+                ) : (
+                  row.title
+                )}
+              </dt>
               {row.note && (
                 <dd className="mt-0.5 text-sm text-gray-500 leading-relaxed">
                   {row.note}
@@ -201,7 +213,7 @@ export default async function CapabilityPage({
       <section className="bg-gray-50" aria-labelledby="capability-cta-heading">
         <Container className="py-14 lg:py-20">
           <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">
-            Parts produced with this capability
+            {config.proofLabel ?? "Parts produced with this capability"}
           </p>
           <div className="mt-5 grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
             {sampleParts.map((p) => {
