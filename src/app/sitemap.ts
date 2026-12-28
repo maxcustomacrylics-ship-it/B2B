@@ -8,6 +8,7 @@ import {
 } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
 import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
+import { PART_PRODUCT_SLUGS } from "@/lib/category-groups";
 import { BLOG_CATEGORIES, blogCategoryPath } from "@/lib/blog-categories";
 
 const BASE_URL = SITE_URL;
@@ -186,7 +187,7 @@ const CATEGORY_PAGE_CATEGORIES: { slug: string; categories: string[] }[] = [
   { slug: "acrylic-furniture", categories: ["acrylic-furniture"] },
   { slug: "acrylic-trophies", categories: ["acrylic-trophies"] },
   { slug: "acrylic-accessories", categories: ["acrylic-accessories"] },
-  { slug: "custom-acrylic-products", categories: ["custom-acrylic"] },
+  { slug: "custom-acrylic-parts", categories: [] },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -227,7 +228,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   const categoryRoutes: MetadataRoute.Sitemap = CATEGORY_PAGE_CATEGORIES.map(({ slug, categories }) => {
-    const inCategory = productRows.filter((p) => categories.includes(p.category));
+    const inCategory = slug === "custom-acrylic-parts"
+      ? productRows.filter((p) => PART_PRODUCT_SLUGS.has(p.slug))
+      : productRows.filter((p) => categories.includes(p.category));
     const lastModified = latest(...inCategory.map((p) => p.updatedAt ?? p.createdAt));
     return entry(`${BASE_URL}/${LOCALE}/products/${slug}`, "weekly", 0.8, lastModified);
   });

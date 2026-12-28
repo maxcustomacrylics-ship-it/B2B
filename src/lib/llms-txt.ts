@@ -82,8 +82,8 @@ export async function buildLlmsTxt(): Promise<string> {
   ];
 
   const products = [
-    item("All products", `${LOCALE}/products`, "105 custom acrylic products across nine categories, all made to size"),
-    item("Custom acrylic products", `${LOCALE}/products/custom-acrylic-products`, "fully custom manufacturing from drawings or idea to finished part"),
+    item("All products", `${LOCALE}/products`, "our full custom acrylic range across nine categories, all made to size"),
+    item("Custom acrylic parts", `${LOCALE}/products/custom-acrylic-parts`, "engineered acrylic components, covers, guards and plates manufactured from your drawings"),
     item("Acrylic displays", `${LOCALE}/products/acrylic-displays-2`, "retail display stands, risers, showcases and branded fixtures"),
     item("Acrylic boxes", `${LOCALE}/products/acrylic-boxes-2`, "jewelry boxes, gift boxes, display cases and bespoke enclosures"),
     item("Acrylic signs", `${LOCALE}/products/acrylic-signs-2`, "logo panels, wayfinding, room numbers and directional signage"),

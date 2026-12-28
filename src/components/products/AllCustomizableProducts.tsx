@@ -19,9 +19,10 @@ function getImgUrl(img: string | ProductImage): string {
 }
 
 /**
- * Full-range index shown on /en/products/custom-acrylic-products.
+ * Full-range index shown on /en/products (the product hub).
  * Every link points to the product's single canonical detail page — no
  * duplicate product URLs are created, and category ownership is untouched.
+ * The custom-acrylic-parts landing page shows only engineered parts instead.
  */
 export default function AllCustomizableProducts({ products, groups }: Props) {
   const grouped = groups

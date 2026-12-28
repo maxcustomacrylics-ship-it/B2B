@@ -81,7 +81,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
     { href: "/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide", anchor: "Types of Acrylic Signs" },
     { href: "/en/products/acrylic-3d-letter-sign", anchor: "Acrylic 3D Letter Sign | Dimensional Logo & Branding Sign" },
   ],
-  "/en/products/custom-acrylic-products": [
+  "/en/products/custom-acrylic-parts": [
     { href: "/en/blog/developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype", anchor: "Developing a Custom Acrylic Map Display: From Design Drawings to the First Prototype" },
   ],
   "/en/products/protective-products-2": [

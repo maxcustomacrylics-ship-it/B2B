@@ -5,7 +5,7 @@ import { socialLinks } from "@/data/social-links";
 import SocialIcon from "@/components/shared/SocialIcon";
 
 const productLinks = [
-  { label: "Custom Acrylic Parts", href: "/en/products/custom-acrylic-products" },
+  { label: "Custom Acrylic Parts", href: "/en/products/custom-acrylic-parts" },
   { label: "Custom Acrylic Displays", href: "/en/products/acrylic-displays-2" },
   { label: "Custom Acrylic Boxes", href: "/en/products/acrylic-boxes-2" },
   { label: "Custom Acrylic Signs", href: "/en/products/acrylic-signs-2" },

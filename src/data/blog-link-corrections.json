@@ -35,7 +35,7 @@
     "post": "uv-resistant-acrylic-board-buying-guide",
     "anchor": "retail displays",
     "from": [
-      "en/products/custom-acrylic-products"
+      "en/products/custom-acrylic-parts"
     ],
     "href": "/en/products/acrylic-displays-2",
     "reason": "缺前导斜杠 → 渲染成相对路径 → 404",
@@ -129,7 +129,7 @@
     "post": "uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project",
     "anchor": "light boxes",
     "from": [
-      "/en/products/custom-acrylic-products"
+      "/en/products/custom-acrylic-parts"
     ],
     "href": "/en/products/acrylic-light-box",
     "reason": "指向的是分类页而不是具体产品页",
@@ -203,7 +203,7 @@
     "post": "acrylic-vs-glass-for-custom-displays",
     "anchor": "display stands",
     "from": [
-      "/en/products/custom-acrylic-products",
+      "/en/products/custom-acrylic-parts",
       "/en/products/acrylic-display-rack-for-electronic-products"
     ],
     "href": "/en/products/acrylic-display-rack-for-electronic-products",
@@ -216,7 +216,7 @@
     "post": "acrylic-vs-polycarbonate-for-custom-displays",
     "anchor": "display stands",
     "from": [
-      "/en/products/custom-acrylic-products"
+      "/en/products/custom-acrylic-parts"
     ],
     "href": "/en/products/display-stand",
     "reason": "锚文本说展示架，目标却是分类页",
@@ -226,7 +226,7 @@
     "post": "acrylic-vs-petg-differences",
     "anchor": "display stands",
     "from": [
-      "/en/products/custom-acrylic-products"
+      "/en/products/custom-acrylic-parts"
     ],
     "href": "/en/products/display-stand",
     "reason": "锚文本说展示架，目标却是分类页",

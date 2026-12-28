@@ -350,7 +350,7 @@ export default function ManufacturingPage() {
           <p className="mt-4 text-sm leading-relaxed text-gray-500">
             Sample fees are credited toward the first bulk order. We ship to the United
             States, the United Kingdom, Canada, Australia and mainland Europe; a full{" "}
-            <Link href="/en/products/custom-acrylic-products" className="font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
+            <Link href="/en/products" className="font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
               fully custom acrylic products
             </Link>{" "}
             brief can be handled from a single drawing, and multi-store rollouts are covered

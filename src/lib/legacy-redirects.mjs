@@ -167,6 +167,13 @@ const LEGACY_REDIRECTS = [
   ["/products/custom-acrylic-sign", "/products/acrylic-signs-2"],
   ["/products/custom-acrylic-box", "/products/acrylic-boxes-2"],
 
+  // ── Phase 1 follow-up (2026-12-28): the custom-parts landing page was
+  // previously /products/custom-acrylic-products, which doubled as the full
+  // site-wide catalogue index. Its primary keyword is now "custom acrylic
+  // parts" (GSC: 184 impressions, position 13.14), so the URL follows the
+  // keyword and the all-products index moved to /en/products.
+  ["/products/custom-acrylic-products", "/products/custom-acrylic-parts"],
+
   // ── Duplicate product: same name and category as acrylic-storage-box ──
   ["/products/lockable-box", "/products/acrylic-storage-box"],
 

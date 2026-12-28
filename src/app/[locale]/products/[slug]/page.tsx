@@ -13,7 +13,7 @@ import { PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductSEOIntro from "@/components/products/ProductSEOIntro";
-import AllCustomizableProducts from "@/components/products/AllCustomizableProducts";
+import { PART_PRODUCT_SLUGS } from "@/lib/category-groups";
 
 import ProductFeatures from "@/components/products/ProductFeatures";
 import ProductSpecsTable from "@/components/products/ProductSpecsTable";
@@ -246,7 +246,7 @@ const catMap: Record<string, CategoryCopy> = {
       { href: "/en/services/uv-printing", anchor: "UV printing on acrylic" },
     ],
   },
-  "custom-acrylic-products": {
+  "custom-acrylic-parts": {
     title: "Custom Acrylic Parts",
     seoTitle: "Custom Acrylic Parts Manufacturer",
     desc: "Custom acrylic parts manufactured from your drawings — material selection, prototyping, tooling and QC for B2B orders.",
@@ -330,22 +330,17 @@ export default async function ProductPage({ params }: Props) {
     const cat = catMap[slug];
     const all = await getProducts();
     const settings = await getSettings();
-    const products = all.filter((p) => cat.oldCats.includes(p.category));
-    const allSorted = [...all];
+    const products = slug === "custom-acrylic-parts"
+      ? all.filter((p) => PART_PRODUCT_SLUGS.has(p.slug))
+      : all.filter((p) => cat.oldCats.includes(p.category));
     try {
       const order: string[] = JSON.parse(settings.productOrder || "[]");
       if (order.length > 0) {
         const orderMap: Record<string, number> = {};
         order.forEach((slug, i) => { orderMap[slug] = i; });
         products.sort((a, b) => (orderMap[a.slug] ?? 999) - (orderMap[b.slug] ?? 999));
-        allSorted.sort((a, b) => (orderMap[a.slug] ?? 999) - (orderMap[b.slug] ?? 999));
       }
     } catch {}
-    const categoryGroups = Object.entries(catMap).map(([groupSlug, c]) => ({
-      slug: groupSlug,
-      title: c.title,
-      oldCats: c.oldCats,
-    }));
     const bcSchema = generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Products", url: `${SITE_URL}/products` }, { name: cat.title, url: `${SITE_URL}/products/${slug}` }]);
 
     // ItemList tells search engines this page is a collection of specific
@@ -436,7 +431,6 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </Container>
         </section>
-        {slug !== "custom-acrylic-products" && (
         <section className="bg-white" aria-labelledby="products-heading">
           <Container className="py-16 lg:py-20">
             <div className="mb-12"><h2 id="products-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Product Collection</h2><p className="mt-3 text-gray-500 max-w-2xl leading-relaxed">Browse our {cat.title.toLowerCase()} range. Click any product to view details.</p></div>
@@ -452,10 +446,6 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </Container>
         </section>
-        )}
-        {slug === "custom-acrylic-products" && (
-          <AllCustomizableProducts products={allSorted} groups={categoryGroups} />
-        )}
         <section className="bg-white" aria-labelledby="cta-heading">
           <Container className="py-20 lg:py-28">
             <div className="max-w-[640px] mx-auto text-center">

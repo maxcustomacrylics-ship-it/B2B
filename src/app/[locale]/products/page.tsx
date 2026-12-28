@@ -4,7 +4,9 @@ import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema, generateOrganizationSchema } from "@/lib/schema";
-import { getSettings } from "@/lib/data-store";
+import { getProducts, getSettings } from "@/lib/data-store";
+import { CATEGORY_GROUPS } from "@/lib/category-groups";
+import AllCustomizableProducts from "@/components/products/AllCustomizableProducts";
 import { SITE_URL } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -23,11 +25,21 @@ const categories = [
   { title: "Acrylic Furniture", slug: "acrylic-furniture", desc: "Modern acrylic furniture for residential and commercial spaces — tables, chairs, shelves and decorative pieces made to your dimensions.", color: "from-teal-100 to-teal-200/60", imgKey: "catImg8" },
   { title: "Custom Acrylic Trophies", slug: "acrylic-trophies", desc: "Custom acrylic trophies, plaques and recognition awards for corporate events, competitions and celebrations — engraved, printed or metal-edged.", color: "from-yellow-100 to-yellow-200/60", imgKey: "catImg9" },
   { title: "Custom Acrylic Accessories", slug: "acrylic-accessories", desc: "Acrylic stands, holders, organizers and decorative accessories for retail counters, offices and homes — custom sizes, colors and branding.", color: "from-orange-100 to-orange-200/60", imgKey: "catImg10" },
-  { title: "Custom Acrylic Parts", slug: "custom-acrylic-products", desc: "Fully custom acrylic products made from your drawings, ideas and project requirements.", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
+  { title: "Custom Acrylic Parts", slug: "custom-acrylic-parts", desc: "Engineered acrylic components, covers, machine guards and plates manufactured to your drawings, tolerances and material grade.", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
 ];
 
 export default async function ProductsPage() {
   const s = await getSettings();
+  const all = await getProducts();
+  const allSorted = [...all];
+  try {
+    const order: string[] = JSON.parse(s.productOrder || "[]");
+    if (order.length > 0) {
+      const orderMap: Record<string, number> = {};
+      order.forEach((slug, i) => { orderMap[slug] = i; });
+      allSorted.sort((a, b) => (orderMap[a.slug] ?? 999) - (orderMap[b.slug] ?? 999));
+    }
+  } catch {}
   return (
     <>
       <SchemaOrg data={[generateOrganizationSchema(s), generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Products", url: `${SITE_URL}/en/products` }])]} />
@@ -65,6 +77,9 @@ export default async function ProductsPage() {
           </div>
         </Container>
       </section>
+
+      {/* ========== FULL CUSTOMISABLE INDEX ========== */}
+      <AllCustomizableProducts products={allSorted} groups={[...CATEGORY_GROUPS]} />
 
       {/* ========== CTA ========== */}
       <section className="bg-white" aria-labelledby="cta-heading">
