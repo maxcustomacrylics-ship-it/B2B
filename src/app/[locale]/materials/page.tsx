@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Material Compatibility",
   description:
-    "Cast acrylic, extruded acrylic, PETG, polycarbonate, PVC foam board and ABS compared by density, transmission, UV, heat, chemical and food-contact limits — with the process each suits.",
+    "Cast acrylic, extruded acrylic, PETG, polycarbonate, PVC foam board and ABS compared by density, transmission, UV, heat, chemical and food-contact limits.",
 };
 
 const MATERIAL_REFERENCE = [

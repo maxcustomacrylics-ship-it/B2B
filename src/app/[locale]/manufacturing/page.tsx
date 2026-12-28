@@ -15,11 +15,11 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 export const metadata: Metadata = {
   title: "Custom Acrylic Production & Quality Control",
   description:
-    "Custom acrylic production and quality control — managed production with specialist partners, drawing tolerances, incoming checks and final QC reports. From 1 piece, 24h quotation.",
+    "Custom acrylic production and quality control — managed production with specialist partners, drawing tolerances, incoming checks and final QC reports.",
   openGraph: {
     title: "Custom Acrylic Production & Quality Control | Max Custom Acrylics",
     description:
-      "Custom acrylic production and quality control — managed production with specialist partners, drawing tolerances, incoming checks and final QC reports. From 1 piece, 24h quotation.",
+      "Custom acrylic production and quality control — managed production with specialist partners, drawing tolerances, incoming checks and final QC reports.",
     url: `${SITE_URL}/en/manufacturing`,
   },
 };

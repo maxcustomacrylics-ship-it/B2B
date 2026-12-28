@@ -14,7 +14,7 @@ import { getCaseStudies } from "@/lib/data-store";
 
 export const metadata: Metadata = {
   title: "Custom Acrylic Project Case Studies",
-  description: "Custom acrylic project case studies across retail, hospitality, commercial and industrial applications — vitrines, partitions, feature walls and display systems.",
+  description: "Custom acrylic project case studies across retail, hospitality, commercial and industrial sites — vitrines, partitions, feature walls and display systems.",
 };
 
 export default async function ProjectsPage() {

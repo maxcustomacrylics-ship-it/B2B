@@ -774,7 +774,11 @@ function applyBlogTitleOverrides(posts: BlogPost[]): BlogPost[] {
     posts.map((p) => {
       const override = BLOG_TITLE_OVERRIDES[p.slug];
       return override
-        ? { ...p, title: override.title, ...(override.excerpt ? { excerpt: override.excerpt } : {}) }
+        ? {
+            ...p,
+            ...(override.title ? { title: override.title } : {}),
+            ...(override.excerpt ? { excerpt: override.excerpt } : {}),
+          }
         : p;
     }),
   );

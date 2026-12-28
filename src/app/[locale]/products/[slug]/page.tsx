@@ -10,6 +10,7 @@ import { getProductBySlug, getProducts, getSettings } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
 import { productPath } from "@/lib/urls";
 import { PRODUCT_SLUG_RENAMES, canonicalSlug } from "@/lib/slug-renames";
+import { PRODUCT_META_OVERRIDES } from "@/lib/product-meta-overrides";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductSEOIntro from "@/components/products/ProductSEOIntro";
@@ -302,7 +303,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Manual SEO overrides take priority; empty values fall back to the legacy
   // fields so the existing 116 products render exactly as before.
   const metaTitle = p.seoTitle || p.name;
-  const metaDesc = p.metaDescription || p.description;
+  const metaDesc =
+    PRODUCT_META_OVERRIDES[p.slug] || p.metaDescription || p.description;
   const image = p.images.length > 0 ? getImgUrl(p.images[0]) : undefined;
   return {
     title: metaTitle,
@@ -497,7 +499,10 @@ export default async function ProductPage({ params }: Props) {
     categoryTitle,
     {
       name: product.h1 || product.seoTitle || product.name,
-      description: product.metaDescription || product.description,
+      description:
+        PRODUCT_META_OVERRIDES[product.slug] ||
+        product.metaDescription ||
+        product.description,
     }
   );
 

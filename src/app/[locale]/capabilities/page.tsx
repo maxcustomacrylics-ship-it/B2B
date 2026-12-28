@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Acrylic Processing Capabilities",
-  description: "Acrylic processing capabilities we coordinate — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly, with quality control at every stage.",
+  description: "Acrylic processing capabilities we coordinate — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly, with QC at every stage.",
 };
 
 // One list, used for the visible links and for the ItemList schema, so the

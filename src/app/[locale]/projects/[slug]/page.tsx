@@ -55,11 +55,21 @@ function buildDescription(p: {
   return (trimmed + suffix).slice(0, 160).replace(/\s+\S*$/, "");
 }
 
+// Hand-written meta descriptions that exceeded 160 characters in the case
+// study record are trimmed here so they are not cut off in search results.
+const CASE_META_OVERRIDES: Record<string, string> = {
+  "robot-shaped-acrylic-connector-sample-boards-for-amphenol":
+    "A robot-shaped blue acrylic board holding 22 client-supplied connectors, each with its series name engraved above it, produced from the client's vector file.",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getCaseBySlug(slug);
   if (!p) return {};
-  return { title: p.title, description: buildDescription(p) };
+  return {
+    title: p.title,
+    description: CASE_META_OVERRIDES[slug] ?? buildDescription(p),
+  };
 }
 
 export default async function ProjectDetail({ params }: Props) {
