@@ -1,297 +1,111 @@
-export const dynamic = "force-dynamic";
-
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSettings, getProducts } from "@/lib/data-store";
-import ProcessProducts from "@/components/products/ProcessProducts";
-import Container from "@/components/ui/Container";
-import Breadcrumb from "@/components/ui/Breadcrumb";
-import {
-  ArrowRight, Upload, Cog, Wrench, ShieldCheck, Globe,
-  Gem, Sparkles, Eye, Award, ShoppingBag, ClipboardCheck, AlertTriangle,
-  Layers, Star,
-  FileText, Ruler, ScanEye, Puzzle, MessageSquare, XCircle, ClipboardList, Check, FlaskConical,
-} from "lucide-react";
+import CapabilityPage, {
+  type CapabilityPageConfig,
+} from "@/components/services/CapabilityPage";
 
-import SchemaOrg from "@/components/shared/SchemaOrg";
-import {
-  generateBreadcrumbSchema,
-  generateFAQSchema,
-  generateServiceSchema,
-} from "@/lib/schema";
-import { SITE_URL } from "@/lib/utils";
+export const dynamic = "force-dynamic";
 
-
-const SERVICE_INFO = {
+const CONFIG: CapabilityPageConfig = {
   slug: "diamond-polishing",
-  name: "Diamond Edge Polishing for Acrylic",
+  title: "Acrylic Edge Polishing & Diamond Polishing Capabilities",
   description:
-    "Diamond edge polishing for acrylic — a glass-like transparent finish on cut edges, for displays, awards and retail products that sit close to the eye.",
-  breadcrumbLabel: "Diamond Edge Polishing",
+    "Acrylic edge polishing & diamond polishing capabilities — optical-grade transparent edges on 3–50 mm sheet, flat, beveled, rounded or stepped for B2B parts.",
+  breadcrumbLabel: "Acrylic Edge Polishing",
+  hero: "Multi-stage diamond polishing brings cut acrylic edges to optical-grade transparency — the clarity rivals the sheet surface itself.",
+  highlights: [
+    { k: "Finish quality", v: "Optical-grade" },
+    { k: "Thickness range", v: "3–50 mm" },
+    { k: "Edge profiles", v: "Flat, beveled, rounded, stepped" },
+    { k: "Lead time impact", v: "+3–5 business days" },
+  ],
+  process: {
+    heading: "Process & Precision",
+    intro:
+      "Progressively finer diamond abrasives remove cutting marks from coarse through ultra-fine grit until the edge reaches optical-grade transparency, with no visible tool marks.",
+    list: [
+      "Glass-like transparent edges that rival the sheet surface",
+      "Smooth to the touch — no burrs, sharp edges or roughness",
+      "Consistent finish across every edge of a part",
+      "Works on flat, beveled, rounded and stepped edge profiles",
+    ],
+    note: (
+      <>
+        Straight external edges polish best; sharp internal corners and
+        intricate profiles have geometric limits. Where a glossy rather than
+        optical-grade edge is enough, the flame-polished finish from{" "}
+        <Link
+          href="/en/services/laser-cutting"
+          className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700"
+        >
+          laser cutting
+        </Link>{" "}
+        is faster and more economical.
+      </>
+    ),
+  },
+  material: {
+    heading: "Material Capability",
+    intro:
+      "Cast acrylic gives the best polishing results because of its hardness and optical properties. Other grades can be polished with different achievable clarity.",
+    rows: [
+      { title: "Cast Acrylic", note: "Best results due to material hardness and optical properties" },
+      { title: "Extruded Acrylic", note: "Good results for non-premium applications" },
+      { title: "PETG", note: "Can be polished but results vary" },
+      { title: "Polycarbonate", note: "Polishable with specialized techniques" },
+    ],
+    note: "Cast acrylic is the recommended spec when edge appearance drives perceived product value.",
+  },
+  combination: {
+    heading: "Combined Processes",
+    intro:
+      "Edge polishing follows cutting and precedes assembly, so finished edges stay pristine through the rest of production.",
+    rows: [
+      { title: "Laser cutting", note: "Creates the 2D profile before visible edges are diamond polished." },
+      { title: "CNC machining", note: "Produces beveled and stepped edge profiles for polishing." },
+      { title: "UV printing", note: "Adds branding to the face while edges carry the optical finish." },
+      { title: "Bonding and assembly", note: "Joins polished components into finished cases and displays." },
+    ],
+    note: (
+      <>
+        See all{" "}
+        <Link
+          href="/en/capabilities"
+          className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700"
+        >
+          fabrication capabilities
+        </Link>{" "}
+        and our{" "}
+        <Link
+          href="/en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications"
+          className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700"
+        >
+          guide to acrylic polishing methods
+        </Link>
+        .
+      </>
+    ),
+  },
+  sampleSlugs: [
+    "acrylic-display-box",
+    "acrylic-jewelry-display-stand",
+    "acrylic-watch-display-stand",
+    "acrylic-product-display-sign",
+    "acrylic-retail-display-stand",
+    "logo-sign",
+  ],
+  cta: {
+    heading: "Specify optical-grade edges",
+    intro:
+      "Send your drawing with visible edges marked. We confirm the achievable edge profile and finish level before production.",
+  },
 };
 
 export const metadata: Metadata = {
-  title: SERVICE_INFO.name,
-  description: SERVICE_INFO.description,
+  title: CONFIG.title,
+  description: CONFIG.description,
 };
 
-export default async function DiamondPolishingPage() {
-  const s = await getSettings();
-  const products = await getProducts();
-  // Single source of truth: the visible FAQ list and the FAQPage schema
-  // must never drift apart, so both read this array.
-  const faqs = [
-    { q: "How does diamond polishing compare to flame polishing?", a: "Diamond polishing produces optical-grade clarity — the highest quality edge finish available. Flame polishing provides a glossy finish that is faster and more economical for production volumes." },
-    { q: "Can all edges be diamond polished?", a: "Straight external edges polish best. Internal corners, sharp angles and complex profiles may have limitations. Our engineers can advise on achievable results for your specific design." },
-    { q: "Which acrylic grade polishes best?", a: "Cast acrylic produces superior diamond polishing results due to its material hardness and optical properties. Extruded acrylic can be polished but may not achieve the same clarity." },
-    { q: "Does polishing affect part dimensions?", a: "Diamond polishing removes an extremely thin surface layer with negligible impact on dimensions. For tight-tolerance parts, our process accounts for material removal in the cutting stage." },
-    { q: "How long does polishing add to lead time?", a: "Typically 3–5 additional business days depending on the number of edges and quantity. For large orders, we allocate dedicated polishing stations to maintain schedule." },
-    { q: "Can you polish complex shapes?", a: "Straight edges and gentle external curves are ideal. Sharp internal corners and intricate profiles are better suited to flame polishing or alternative finishing methods." },
-    { q: "Is diamond polishing worth the cost?", a: "For luxury displays, awards, architectural features and premium retail products where edge appearance directly impacts perceived value — absolutely. It is the gold standard for edge finishing." },
-    { q: "How do I start my project?", a: "Send your design with edge finish requirements clearly marked. Our engineering team will recommend the optimal polishing approach and provide a quotation within 24 hours." },
-  ];
-
-  return (
-    <>
-      <SchemaOrg
-        data={[
-          generateBreadcrumbSchema([
-            { name: "Home", url: SITE_URL },
-            { name: "Services", url: `${SITE_URL}/services` },
-            {
-              name: SERVICE_INFO.breadcrumbLabel,
-              url: `${SITE_URL}/services/${SERVICE_INFO.slug}`,
-            },
-          ]),
-          generateServiceSchema({
-            name: SERVICE_INFO.name,
-            description: SERVICE_INFO.description,
-            path: `/en/services/${SERVICE_INFO.slug}`,
-          }),
-          generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
-        ]}
-      />
-            {/* ========== HERO SECTION ========== */}
-      <section className="relative bg-white" aria-labelledby="diamond-polishing-hero-heading">
-        <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Diamond Edge Polishing" }]} />
-          <div className="mt-6 max-w-3xl">
-            <h1 id="diamond-polishing-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Diamond Edge Polishing for Acrylic</h1>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Optical-grade edge finishing using progressive diamond abrasives — the premium choice for luxury displays, awards and high-end retail products.</p>
-          </div>
-        </Container>
-      </section>
-
-{/* ========== WHEN TO CHOOSE SECTION ========== */}
-      <section className="bg-gray-50" aria-labelledby="dp-when-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]">
-            <h2 id="dp-when-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">
-              When Should You Choose Diamond Polishing?
-            </h2>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">
-              Diamond polishing delivers the highest quality edge finish available for acrylic products. Understanding when to invest in this premium process helps you balance visual impact and production cost.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-10 lg:grid-cols-[7fr_5fr]">
-            <div>
-              <h3 className="text-xl font-semibold text-[#0F2744]">Best Applications</h3>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                {[
-                  { icon: Gem, title: "Luxury Retail Displays", desc: "Premium edge finish that elevates perceived product value." },
-                  { icon: Award, title: "Corporate Awards & Trophies", desc: "Flawless presentation for high-visibility recognition pieces." },
-                  { icon: Eye, title: "Architectural Features", desc: "Optical-grade clarity where edge finish is a design element." },
-                  { icon: ShoppingBag, title: "High-End Retail Products", desc: "Jewelry cases, vitrines and premium point-of-sale displays." },
-                  { icon: Sparkles, title: "Museum Exhibits", desc: "Crystal-clear vitrines and display cases for artifact presentation." },
-                  { icon: ClipboardCheck, title: "Premium Gift Products", desc: "Elevate corporate gifts with glass-like edge transparency." },
-                ].map((item) => (
-                  <div key={item.title} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-                    <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 text-[#0F2744]">
-                      <item.icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <h4 className="mt-3 text-sm font-semibold text-[#0F2744]">{item.title}</h4>
-                    <p className="mt-1 text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold text-[#0F2744]">Consider Other Processes If</h3>
-              <div className="mt-6 space-y-4">
-                {[
-                  { title: "Budget Is the Priority", desc: "Flame polishing offers a cost-effective glossy alternative." },
-                  { title: "Edges Are Not Visible", desc: "Standard as-cut edges may be sufficient for hidden surfaces." },
-                  { title: "Production Speed Matters", desc: "Flame polishing processes edges significantly faster." },
-                  { title: "Complex Internal Cutouts", desc: "Internal edge polishing has geometric limitations." },
-                ].map((item) => (
-                  <div key={item.title} className="rounded-xl border border-amber-200 bg-amber-50/50 p-5">
-                    <div className="flex gap-3">
-                      <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                      <div>
-                        <h4 className="text-sm font-semibold text-[#0F2744]">{item.title}</h4>
-                        <p className="mt-1 text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="mt-14 rounded-2xl border border-blue-200 bg-blue-50/60 p-8 md:p-10 text-center">
-            <h3 className="text-xl font-bold text-[#0F2744] sm:text-2xl">Not sure which finish is right for your product?</h3>
-            <p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">
-              Our engineering team can review your design and recommend the optimal edge finishing approach based on your product positioning and budget.
-            </p>
-            <Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2">
-              <Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ==========
-
-      {/* ========== DESIGN GUIDELINES SECTION ========== */}
-      <section className="bg-white" aria-labelledby="dp-design-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]">
-            <h2 id="dp-design-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Design Guidelines for Better Diamond Polishing Results</h2>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Following good design practices helps achieve optical-grade edge quality, reduce processing time and ensure consistent finishing results.</p>
-          </div>
-          <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16 items-start">
-            <div className="space-y-4">
-              {[
-                { icon: FileText, title: "Specify Edge Geometry", desc: "Define whether edges should be flat, beveled or rounded. Clear edge profile specifications help us select the right diamond tooling and polishing sequence." },
-                { icon: ScanEye, title: "Identify Visible Edges", desc: "Mark which edges require optical-grade finish versus standard finish. Focusing premium polishing on visible surfaces helps manage cost while maximizing visual impact." },
-                { icon: Ruler, title: "Choose Cast Acrylic for Best Results", desc: "Cast acrylic produces superior polishing results due to its hardness and optical properties. Extruded acrylic can be polished but may not achieve the same clarity." },
-                { icon: Puzzle, title: "Allow for Process Sequence", desc: "Polish after cutting and before assembly. Planning the manufacturing sequence correctly ensures polished edges remain pristine through subsequent processes." },
-                { icon: MessageSquare, title: "Consult Engineering Early", desc: "Early design review ensures achievable edge quality targets. Our engineers can recommend the optimal edge profile and finish level for your product positioning." },
-              ].map((item, i) => (
-                <div key={item.title} className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#0F2744] text-white flex items-center justify-center text-xs font-bold">{i + 1}</div>
-                    <div>
-                      <div className="flex items-center gap-2"><item.icon className="h-4 w-4 text-[#0F2744]" aria-hidden="true" /><h3 className="text-sm font-semibold text-[#0F2744]">{item.title}</h3></div>
-                      <p className="mt-1.5 text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="relative" aria-hidden="true">
-              <div className="sticky top-24 rounded-2xl border border-gray-200 bg-gradient-to-br from-slate-50 to-blue-50 overflow-hidden">
-                <div className="aspect-[4/5] flex items-center justify-center p-8">
-                  <svg className="w-full h-full max-w-[320px]" viewBox="0 0 200 260" fill="none" stroke="#0F2744" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="20" y="20" width="160" height="220" rx="4" stroke="#cbd5e1" strokeWidth="1" />
-                    <rect x="50" y="50" width="100" height="80" rx="2" stroke="#0F2744" strokeWidth="1.2" />
-                    <path d="M50 50 C50 30,60 20,80 20" stroke="#f59e0b" strokeWidth="2" fill="none" />
-                    <circle cx="78" cy="22" r="2" fill="#f59e0b" stroke="none" />
-                    <line x1="78" y1="22" x2="78" y2="42" stroke="#94a3b8" strokeWidth="0.5" strokeDasharray="3 2" />
-                    <line x1="40" y1="85" x2="40" y2="95" stroke="#0F2744" strokeWidth="1.5" />
-                    <line x1="50" y1="88" x2="40" y2="88" stroke="#94a3b8" strokeWidth="0.5" />
-                    <rect x="30" y="120" width="25" height="25" rx="10" stroke="#0F2744" strokeWidth="0.8" fill="#f8fafc" />
-                    <rect x="30" y="120" width="25" height="25" rx="10" stroke="#f59e0b" strokeWidth="1.2" fill="none" />
-                  </svg>
-                </div>
-                <div className="px-6 pb-6 text-center"><p className="text-xs text-gray-400">Recommended: mark edges requiring optical-grade finish on your drawing</p></div>
-              </div>
-            </div>
-          </div>
-          <div className="mt-12 rounded-2xl border border-blue-200 bg-blue-50/60 p-8 md:p-10 text-center">
-            <h3 className="text-xl font-bold text-[#0F2744] sm:text-2xl">Need help reviewing your design?</h3>
-            <p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">Our engineering team can review your drawings and recommend the optimal edge finishing approach for your product.</p>
-            <Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"><Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing</Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========== COMMON DESIGN MISTAKES SECTION ========== */}
-      <section className="bg-gray-50" aria-labelledby="dp-mistakes-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]"><h2 id="dp-mistakes-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Common Design Mistakes to Avoid</h2><p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Understanding common finishing issues helps achieve the desired edge quality and avoid unnecessary rework.</p></div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { title: "Unspecified Edge Requirements", desc: "Not identifying which edges need polishing leads to inconsistent results. Clearly mark edges requiring optical-grade finish versus standard finish on your drawings." },
-              { title: "Sharp Internal Corners", desc: "Internal corners cannot be polished effectively with diamond tooling. Design with adequate internal radii to enable consistent polishing access and quality." },
-              { title: "Wrong Material Selection", desc: "Extruded acrylic produces inferior polish results compared to cast acrylic. For premium edge clarity, specify cast acrylic for parts requiring diamond polishing." },
-              { title: "Overlooking Process Sequence", desc: "Polishing at the wrong production stage leads to rework. Always polish after cutting and before assembly to maintain edge quality through subsequent processes." },
-              { title: "Unrealistic Expectations", desc: "Not all geometries can achieve optical-grade clarity. Consult with engineering early to understand achievable finish levels for your specific design." },
-              { title: "Skipping Engineering Review", desc: "Early review clarifies achievable finish levels and helps set realistic quality targets. Our engineers can recommend the optimal polishing approach for your product." },
-            ].map((item) => (
-              <div key={item.title} className="group rounded-xl border border-rose-200 bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-start gap-3"><XCircle className="h-5 w-5 text-rose-400 flex-shrink-0 mt-0.5" aria-hidden="true" /><div><h3 className="text-sm font-semibold text-[#0F2744]">{item.title}</h3><p className="mt-1.5 text-sm text-gray-500 leading-relaxed">{item.desc}</p></div></div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 rounded-2xl border border-blue-200 bg-blue-50/60 p-8 md:p-10 text-center">
-            <h3 className="text-xl font-bold text-[#0F2744] sm:text-2xl">Good design starts with good communication.</h3>
-            <p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">Our engineering team is happy to review your drawings before production.</p>
-            <Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"><Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing</Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========== FILE PREPARATION GUIDE SECTION ========== */}
-      <section className="bg-gray-50" aria-labelledby="dp-files-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]"><h2 id="dp-files-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Preparing Your Files for Diamond Polishing</h2><p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Providing clear edge finish specifications helps speed up engineering review and ensures the desired result.</p></div>
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            <div className="rounded-2xl border border-gray-200 bg-white p-6"><div className="flex items-center gap-2 mb-5"><FileText className="h-5 w-5 text-[#0F2744]" aria-hidden="true" /><h3 className="text-lg font-semibold text-[#0F2744]">Accepted File Formats</h3></div><div className="grid grid-cols-3 gap-3">{["AI", "PDF", "DXF", "DWG", "STEP", "IGES"].map((fmt) => (<div key={fmt} className="flex items-center justify-center rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-semibold text-[#0F2744]">{fmt}</div>))}</div></div>
-            <div className="rounded-2xl border border-gray-200 bg-white p-6"><div className="flex items-center gap-2 mb-5"><ClipboardList className="h-5 w-5 text-[#0F2744]" aria-hidden="true" /><h3 className="text-lg font-semibold text-[#0F2744]">Drawing Checklist</h3></div><ul className="space-y-3">{["Mark edges requiring optical-grade polish.","Specify edge profile — flat, bevel or round.","Indicate visible surfaces vs hidden edges.","Define required finish level per edge.","Include material specification (cast recommended).","Note process sequence requirements."].map((item) => (<li key={item} className="flex items-start gap-2.5 text-sm text-gray-500"><Check className="h-4 w-4 text-green-600 flex-shrink-0 mt-0.5" aria-hidden="true" />{item}</li>))}</ul></div>
-          </div>
-          <div className="mt-10 rounded-2xl border border-blue-200 bg-blue-50/60 p-8 md:p-10 text-center"><h3 className="text-xl font-bold text-[#0F2744] sm:text-2xl">Need help preparing your files?</h3><p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">Our engineering team can review your edge finish specifications and recommend the optimal approach.</p><Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"><Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing</Link></div>
-        </Container>
-      </section>
-
-      {/* ========== FAQ SECTION ========== */}
-      <section className="py-16 lg:py-24 bg-gray-50" aria-labelledby="dp-faq-heading">
-        <Container>
-          <div className="text-center mb-12"><h2 id="dp-faq-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Frequently Asked Questions</h2><p className="mt-3 text-gray-500 max-w-2xl mx-auto leading-relaxed">Find answers to common questions about diamond edge polishing, finish quality and project delivery.</p></div>
-          <div className="max-w-4xl mx-auto grid gap-4 sm:grid-cols-2">
-            {faqs.map((faq, i) => (
-              <details key={i} className="group rounded-xl border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden">
-                <summary className="cursor-pointer px-5 py-4 text-sm font-semibold text-[#0F2744] list-none flex items-start justify-between gap-3"><span>{faq.q}</span><span className="shrink-0 text-gray-400 group-open:hidden text-lg leading-none mt-0.5">+</span><span className="shrink-0 text-gray-400 hidden group-open:block text-lg leading-none mt-0.5">−</span></summary>
-                <p className="px-5 pb-4 text-sm text-gray-500 leading-relaxed">{faq.a}</p>
-              </details>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <ProcessProducts
-        heading="Products with a polished edge"
-        intro="A flame-polished edge is the difference between a machined part and a finished product: a clear line, a smooth touch, and the right edge grade for the thickness."
-        slugs={["high-grade-acrylic-table", "acrylic-movable-coffee-table", "acrylic-bedside-table", "acrylic-service-tray", "acrylic-cosmetic-tray", "acrylic-display-tray"]}
-        products={products}
-      />
-
-      {/* ========== FINAL CTA SECTION ========== */}
-      <section className="bg-white" aria-labelledby="dp-cta-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]"><h2 id="dp-cta-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Ready to Discuss Your Project?</h2><p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Whether you already have detailed drawings or just an initial concept, our engineering team is ready to help you evaluate your project and recommend the most suitable manufacturing solution.</p></div>
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            <div className="space-y-4">
-              {[
-                { icon: Cog, title: "Engineering Review", desc: "Your design reviewed by experienced engineers for manufacturability and cost optimization." },
-                { icon: Layers, title: "Material Recommendation", desc: "Expert guidance on material selection based on your application and performance requirements." },
-                { icon: FlaskConical, title: "Prototype Support", desc: "Prototyping and sampling available to validate your design before full production." },
-                { icon: Globe, title: "Worldwide Delivery", desc: "Export-ready packaging and international logistics to over 30 countries." },
-              ].map((item) => (
-                <div key={item.title} className="flex gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm"><div className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center"><item.icon className="h-5 w-5 text-[#0F2744]" aria-hidden="true" /></div><div><h3 className="text-sm font-semibold text-[#0F2744]">{item.title}</h3><p className="mt-0.5 text-sm text-gray-500 leading-relaxed">{item.desc}</p></div></div>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-[#0F2744] to-[#1a3a5c] p-8 text-white flex flex-col justify-center">
-              <h3 className="text-xl font-bold">Start Your Project Today</h3>
-              <p className="mt-3 text-blue-200 leading-relaxed text-sm">Send us your drawings or project brief. Our team will review your requirements and respond with a detailed quotation and manufacturing recommendations.</p>
-              <div className="mt-6 flex flex-col gap-3">
-                <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2744]">Request a Quote<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/30 bg-transparent px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2744]"><Upload className="h-4 w-4" aria-hidden="true" />Upload Your Drawing</Link>
-              </div>
-            </div>
-          </div>
-          <p className="mt-8 text-center text-sm text-gray-400">Our team typically responds within one business day.</p>
-        </Container>
-      </section>
-    </>
-  );
+export default function DiamondPolishingPage() {
+  return <CapabilityPage config={CONFIG} />;
 }

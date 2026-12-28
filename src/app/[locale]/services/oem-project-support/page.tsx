@@ -1,297 +1,109 @@
-export const dynamic = "force-dynamic";
-
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSettings, getProducts } from "@/lib/data-store";
-import ProcessProducts from "@/components/products/ProcessProducts";
-import Container from "@/components/ui/Container";
-import Breadcrumb from "@/components/ui/Breadcrumb";
-import {
-  ArrowRight, Upload, Cog, Wrench, ShieldCheck, Globe,
-  FileCheck, Search, ClipboardList, BarChart3, MessageSquare, Users, AlertTriangle,
-  Layers, Star,
-  FileText, Ruler, ScanEye, Puzzle, XCircle, Check, FlaskConical,
-} from "lucide-react";
+import CapabilityPage, {
+  type CapabilityPageConfig,
+} from "@/components/services/CapabilityPage";
 
-import SchemaOrg from "@/components/shared/SchemaOrg";
-import {
-  generateBreadcrumbSchema,
-  generateFAQSchema,
-  generateServiceSchema,
-} from "@/lib/schema";
-import { SITE_URL } from "@/lib/utils";
+export const dynamic = "force-dynamic";
 
-
-const SERVICE_INFO = {
+const CONFIG: CapabilityPageConfig = {
   slug: "oem-project-support",
-  name: "Acrylic Quality Control and OEM Support",
+  title: "Acrylic Quality Control & OEM Fabrication Capabilities",
   description:
-    "Acrylic quality control and OEM project support — incoming material checks, in-process inspection and documented final QC reports.",
+    "Acrylic quality control and OEM fabrication capabilities — incoming checks, in-process dimensions, documented photo QC reports and multi-process coordination.",
   breadcrumbLabel: "Acrylic Quality Control",
+  hero: "Documented multi-stage inspection from incoming sheet to pre-shipment — coordinated across specialist workshops under one engineering review.",
+  highlights: [
+    { k: "Inspection stages", v: "Incoming, in-process, final" },
+    { k: "QC documentation", v: "Measurements + photo reports" },
+    { k: "Project types", v: "OEM, ongoing supply, one-off" },
+    { k: "Volume", v: "Prototype to mass production" },
+  ],
+  process: {
+    heading: "Inspection & Coordination",
+    intro:
+      "We coordinate production across specialist workshops rather than running our own factory, so inspection is managed at every stage and every hand-off between processes.",
+    list: [
+      "Incoming material check before cutting or machining begins",
+      "In-process dimensional verification at key production stages",
+      "Final dimensional and visual inspection with documented photo reports",
+      "Quality issues logged and corrected before shipment",
+    ],
+    note: (
+      <>
+        How tolerances and process hand-offs are managed is set out on our{" "}
+        <Link
+          href="/en/manufacturing"
+          className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700"
+        >
+          manufacturing and quality control
+        </Link>{" "}
+        page.
+      </>
+    ),
+  },
+  material: {
+    heading: "Project Scope",
+    intro:
+      "From a single prototype to repeat OEM supply, one engineering review covers the material, tolerance and inspection plan for the whole project.",
+    rows: [
+      { title: "New product development", note: "Design review, prototyping and sampling before production." },
+      { title: "Ongoing supply programmes", note: "Held specifications and inspection plans for repeat batches." },
+      { title: "Export and distribution orders", note: "Pre-shipment inspection with photo documentation." },
+      { title: "Materials covered", note: "Cast and extruded acrylic, PETG, polycarbonate, PVC, ABS and custom finishes." },
+    ],
+  },
+  combination: {
+    heading: "Coordinated Capabilities",
+    intro:
+      "Every process in the production chain is coordinated under the same inspection plan, so a multi-stage part is checked as one product.",
+    rows: [
+      { title: "Laser cutting", note: "Flat profiles with flame-polished edges." },
+      { title: "CNC machining", note: "3D features, bevels and threaded holes." },
+      { title: "Diamond edge polishing", note: "Optical-grade edge finish for premium parts." },
+      { title: "UV printing", note: "CMYK plus white graphics and branding." },
+      { title: "Bonding and assembly", note: "Solvent welding, hardware fitting and packaging." },
+    ],
+    note: (
+      <>
+        See all{" "}
+        <Link
+          href="/en/capabilities"
+          className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700"
+        >
+          fabrication capabilities
+        </Link>{" "}
+        and our{" "}
+        <Link
+          href="/en/blog/acrylic-hot-bending-temperature-control-tips-for-smooth-bubble-free-bends"
+          className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700"
+        >
+          hot bending temperature control guide
+        </Link>
+        .
+      </>
+    ),
+  },
+  sampleSlugs: [
+    "acrylic-partition-wall",
+    "acrylic-retail-display-stand",
+    "acrylic-display-rack-for-electronic-products",
+    "acrylic-large-machine-protective-cover",
+    "sneeze-guard",
+    "acrylic-wayfinding-signs",
+  ],
+  cta: {
+    heading: "Start a managed project",
+    intro:
+      "Send your specification and acceptance criteria. We confirm the inspection plan and production route before quoting.",
+  },
 };
 
 export const metadata: Metadata = {
-  title: SERVICE_INFO.name,
-  description: SERVICE_INFO.description,
+  title: CONFIG.title,
+  description: CONFIG.description,
 };
 
-export default async function QualityControlPage() {
-  const s = await getSettings();
-  const products = await getProducts();
-  // Single source of truth: the visible FAQ list and the FAQPage schema
-  // must never drift apart, so both read this array.
-  const faqs = [
-    { q: "What QC processes do you follow?", a: "We follow a multi-stage QC process — incoming material inspection, in-process checks at key production stages, and final dimensional and visual inspection before shipment." },
-    { q: "Do you provide inspection reports?", a: "Yes. We provide documented inspection reports including dimensional measurements and photo documentation. You know exactly what you are receiving." },
-    { q: "Can I approve samples before production?", a: "Yes. We strongly recommend pre-production samples for approval. This allows you to verify dimensions, finish quality and workmanship before full production." },
-    { q: "How do you handle quality issues?", a: "Issues identified during inspection are documented and corrected before shipment. Our multi-stage QC process is designed to catch and resolve issues early." },
-    { q: "What if products don't meet specifications?", a: "We work with you to resolve any quality concerns promptly. Clear acceptance criteria defined upfront help prevent misunderstandings and ensure alignment." },
-    { q: "Can you match existing products?", a: "Yes. Send us a sample or detailed specifications of your current product, and we will provide a quotation with equivalent or improved quality." },
-    { q: "Do you offer NDA protection?", a: "Yes. We regularly sign non-disclosure agreements with clients. Your designs, specifications and project details remain confidential throughout our engagement." },
-    { q: "How do I start my project?", a: "Contact our engineering team to discuss your quality requirements and project goals. We will recommend an appropriate QC plan and provide a quotation within 24 hours." },
-  ];
-
-  return (
-    <>
-      <SchemaOrg
-        data={[
-          generateBreadcrumbSchema([
-            { name: "Home", url: SITE_URL },
-            { name: "Services", url: `${SITE_URL}/services` },
-            {
-              name: SERVICE_INFO.breadcrumbLabel,
-              url: `${SITE_URL}/services/${SERVICE_INFO.slug}`,
-            },
-          ]),
-          generateServiceSchema({
-            name: SERVICE_INFO.name,
-            description: SERVICE_INFO.description,
-            path: `/en/services/${SERVICE_INFO.slug}`,
-          }),
-          generateFAQSchema(faqs.map((f) => ({ question: f.q, answer: f.a }))),
-        ]}
-      />
-            {/* ========== HERO SECTION ========== */}
-      <section className="relative bg-white" aria-labelledby="oem-project-support-hero-heading">
-        <Container className="py-12 lg:py-16">
-          <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Services", href: "/en/services" }, { label: "Acrylic Quality Control" }]} />
-          <div className="mt-6 max-w-3xl">
-            <h1 id="oem-project-support-hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Acrylic Quality Control and OEM Support</h1>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Multi-stage inspection throughout production with documented reports — from incoming materials to pre-shipment approval.</p>
-          </div>
-        </Container>
-      </section>
-
-{/* ========== WHEN TO CHOOSE SECTION ========== */}
-      <section className="bg-gray-50" aria-labelledby="qc-when-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]">
-            <h2 id="qc-when-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">
-              When Should You Invest in Quality Control & Project Support?
-            </h2>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">
-              Multi-stage quality control and dedicated project support provide confidence that your custom acrylic products meet specifications before they ship — especially valuable for complex projects and brand-critical applications.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-10 lg:grid-cols-[7fr_5fr]">
-            <div>
-              <h3 className="text-xl font-semibold text-[#0F2744]">Best Applications</h3>
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                {[
-                  { icon: ClipboardList, title: "New Product Development", desc: "Engineering review and prototyping support to get your design production-ready." },
-                  { icon: Search, title: "Critical Tolerance Parts", desc: "Documented measurement reports for parts with tight dimensional requirements." },
-                  { icon: FileCheck, title: "Export & Overseas Orders", desc: "Pre-shipment inspection and photo reports before products leave the facility." },
-                  { icon: MessageSquare, title: "Brand-Critical Products", desc: "Consistent quality across production for brand-sensitive applications." },
-                  { icon: BarChart3, title: "Ongoing Supply Programs", desc: "Reliable repeat production with documented consistency across batches." },
-                  { icon: Users, title: "Complex Multi-Process Projects", desc: "Single-point coordination across multiple manufacturing processes." },
-                ].map((item) => (
-                  <div key={item.title} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-                    <div className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-blue-50 text-[#0F2744]">
-                      <item.icon className="h-4 w-4" aria-hidden="true" />
-                    </div>
-                    <h4 className="mt-3 text-sm font-semibold text-[#0F2744]">{item.title}</h4>
-                    <p className="mt-1 text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold text-[#0F2744]">Consider Other Processes If</h3>
-              <div className="mt-6 space-y-4">
-                {[
-                  { title: "Simple Standard Parts", desc: "Basic quality checks may be sufficient for commodity components." },
-                  { title: "Informal QC Is Acceptable", desc: "In-house inspection may be adequate for non-critical applications." },
-                  { title: "Single Prototype Orders", desc: "Full QC documentation may not be needed for concept samples." },
-                  { title: "Direct Supplier Relationship", desc: "You may already have established quality protocols with your supplier." },
-                ].map((item) => (
-                  <div key={item.title} className="rounded-xl border border-amber-200 bg-amber-50/50 p-5">
-                    <div className="flex gap-3">
-                      <AlertTriangle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" aria-hidden="true" />
-                      <div>
-                        <h4 className="text-sm font-semibold text-[#0F2744]">{item.title}</h4>
-                        <p className="mt-1 text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="mt-14 rounded-2xl border border-blue-200 bg-blue-50/60 p-8 md:p-10 text-center">
-            <h3 className="text-xl font-bold text-[#0F2744] sm:text-2xl">Not sure what level of quality control your project needs?</h3>
-            <p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">
-              Our engineering team can recommend the most appropriate quality assurance plan based on your product requirements, target market and budget.
-            </p>
-            <Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2">
-              <Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ==========
-
-      {/* ========== DESIGN GUIDELINES SECTION ========== */}
-      <section className="bg-white" aria-labelledby="qc-design-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]">
-            <h2 id="qc-design-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Design Guidelines for Better Quality Control Results</h2>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Clear quality specifications and documentation requirements help ensure your products meet expectations before they ship.</p>
-          </div>
-          <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-16 items-start">
-            <div className="space-y-4">
-              {[
-                { icon: FileText, title: "Define Acceptance Criteria", desc: "Specify critical dimensions, surface quality requirements and allowable tolerances. Clear criteria enable consistent inspection and reduce ambiguity in quality decisions." },
-                { icon: Ruler, title: "Document Inspection Points", desc: "Identify key stages for in-process and final inspection. Early-stage checks catch issues before value-added processing, reducing waste and rework." },
-                { icon: ScanEye, title: "Provide Reference Samples", desc: "Approved physical samples serve as quality benchmarks. Reference samples help align expectations and provide a tangible standard for production batches." },
-                { icon: Puzzle, title: "Plan for Documentation Needs", desc: "Specify report format, photo documentation and measurement data requirements. Structured documentation supports traceability and quality assurance processes." },
-                { icon: MessageSquare, title: "Consult Engineering Early", desc: "Early QC planning reduces rejection rates and helps establish realistic quality targets aligned with your product positioning and budget." },
-              ].map((item, i) => (
-                <div key={item.title} className="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="flex gap-4">
-                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#0F2744] text-white flex items-center justify-center text-xs font-bold">{i + 1}</div>
-                    <div>
-                      <div className="flex items-center gap-2"><item.icon className="h-4 w-4 text-[#0F2744]" aria-hidden="true" /><h3 className="text-sm font-semibold text-[#0F2744]">{item.title}</h3></div>
-                      <p className="mt-1.5 text-sm text-gray-500 leading-relaxed">{item.desc}</p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="relative" aria-hidden="true">
-              <div className="sticky top-24 rounded-2xl border border-gray-200 bg-gradient-to-br from-slate-50 to-blue-50 overflow-hidden">
-                <div className="aspect-[4/5] flex items-center justify-center p-8">
-                  <svg className="w-full h-full max-w-[320px]" viewBox="0 0 200 260" fill="none" stroke="#0F2744" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="20" y="20" width="160" height="220" rx="4" stroke="#cbd5e1" strokeWidth="1" />
-                    <rect x="50" y="50" width="100" height="80" rx="2" stroke="#0F2744" strokeWidth="1.2" />
-                    <path d="M55 55 L75 70 L95 60" stroke="#22c55e" strokeWidth="1.2" fill="none" />
-                    <circle cx="95" cy="60" r="3" stroke="#22c55e" strokeWidth="1" fill="none" />
-                    <line x1="55" y1="105" x2="145" y2="105" stroke="#94a3b8" strokeWidth="0.5" />
-                    <rect x="50" y="120" width="100" height="50" rx="2" stroke="#94a3b8" strokeWidth="0.8" fill="#f8fafc" />
-                    <line x1="60" y1="133" x2="140" y2="133" stroke="#94a3b8" strokeWidth="0.4" />
-                    <line x1="60" y1="146" x2="140" y2="146" stroke="#94a3b8" strokeWidth="0.4" />
-                    <line x1="60" y1="159" x2="120" y2="159" stroke="#94a3b8" strokeWidth="0.4" />
-                  </svg>
-                </div>
-                <div className="px-6 pb-6 text-center"><p className="text-xs text-gray-400">Recommended: provide acceptance criteria and reference samples</p></div>
-              </div>
-            </div>
-          </div>
-          <div className="mt-12 rounded-2xl border border-blue-200 bg-blue-50/60 p-8 md:p-10 text-center">
-            <h3 className="text-xl font-bold text-[#0F2744] sm:text-2xl">Need help setting quality standards?</h3>
-            <p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">Our engineering team can help define appropriate quality criteria and inspection plans for your custom acrylic products.</p>
-            <Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"><Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing</Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========== COMMON DESIGN MISTAKES SECTION ========== */}
-      <section className="bg-gray-50" aria-labelledby="qc-mistakes-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]"><h2 id="qc-mistakes-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Common Design Mistakes to Avoid</h2><p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Understanding common quality issues helps establish effective inspection processes and ensure products meet expectations.</p></div>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { title: "Vague Acceptance Criteria", desc: "\"Good quality\" is not a measurable standard. Define specific, measurable acceptance criteria for critical dimensions, surface quality and functional requirements." },
-              { title: "No Inspection Documentation", desc: "Without records, quality trends cannot be tracked. Structured documentation supports traceability and helps identify systematic issues before they affect entire production runs." },
-              { title: "Skipping In-Process Checks", desc: "Waiting until final QC catches issues too late. Implement inspection points at key production stages when corrections are still cost-effective and feasible." },
-              { title: "No Reference Samples", desc: "Without physical benchmarks, quality judgments become subjective. Approved reference samples provide a tangible standard that aligns expectations across teams." },
-              { title: "Inconsistent Measurement Methods", desc: "Different tools and techniques produce different results. Standardize measurement equipment and methods to ensure consistent, comparable quality data." },
-              { title: "Skipping Engineering Review", desc: "Early QC planning prevents systematic issues and reduces rejection rates. Our engineers can help establish appropriate quality protocols for your project." },
-            ].map((item) => (
-              <div key={item.title} className="group rounded-xl border border-rose-200 bg-white p-5 shadow-sm hover:shadow-md transition-shadow">
-                <div className="flex items-start gap-3"><XCircle className="h-5 w-5 text-rose-400 flex-shrink-0 mt-0.5" aria-hidden="true" /><div><h3 className="text-sm font-semibold text-[#0F2744]">{item.title}</h3><p className="mt-1.5 text-sm text-gray-500 leading-relaxed">{item.desc}</p></div></div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 rounded-2xl border border-blue-200 bg-blue-50/60 p-8 md:p-10 text-center">
-            <h3 className="text-xl font-bold text-[#0F2744] sm:text-2xl">Good design starts with good communication.</h3>
-            <p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">Our engineering team is happy to review your drawings before production.</p>
-            <Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"><Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing</Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* ========== FILE PREPARATION GUIDE SECTION ========== */}
-      <section className="bg-gray-50" aria-labelledby="qc-files-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]"><h2 id="qc-files-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Preparing Your Quality Control Documentation</h2><p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Providing clear quality specifications helps establish inspection protocols and ensures products meet your expectations.</p></div>
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            <div className="rounded-2xl border border-gray-200 bg-white p-6"><div className="flex items-center gap-2 mb-5"><FileText className="h-5 w-5 text-[#0F2744]" aria-hidden="true" /><h3 className="text-lg font-semibold text-[#0F2744]">Accepted Document Formats</h3></div><div className="grid grid-cols-3 gap-3">{["PDF", "XLSX", "DOCX", "DXF", "STEP", "IGES"].map((fmt) => (<div key={fmt} className="flex items-center justify-center rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm font-semibold text-[#0F2744]">{fmt}</div>))}</div></div>
-            <div className="rounded-2xl border border-gray-200 bg-white p-6"><div className="flex items-center gap-2 mb-5"><ClipboardList className="h-5 w-5 text-[#0F2744]" aria-hidden="true" /><h3 className="text-lg font-semibold text-[#0F2744]">Documentation Checklist</h3></div><ul className="space-y-3">{["Define acceptance criteria per dimension.","List critical dimensions with tolerances.","Include reference photos or samples.","Specify surface quality requirements.","Define sampling plan and AQL levels.","Provide testing requirements if applicable."].map((item) => (<li key={item} className="flex items-start gap-2.5 text-sm text-gray-500"><Check className="h-4 w-4 text-green-600 flex-shrink-0 mt-0.5" aria-hidden="true" />{item}</li>))}</ul></div>
-          </div>
-          <div className="mt-10 rounded-2xl border border-blue-200 bg-blue-50/60 p-8 md:p-10 text-center"><h3 className="text-xl font-bold text-[#0F2744] sm:text-2xl">Need help setting quality standards?</h3><p className="mt-2 text-gray-500 max-w-lg mx-auto leading-relaxed">Our engineering team can help define appropriate QC documentation for your custom acrylic products.</p><Link href="/en/contact" className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#0F2744] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1a3a5c] transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2744] focus-visible:ring-offset-2"><Upload className="h-4 w-4" aria-hidden="true" /> Upload Your Drawing</Link></div>
-        </Container>
-      </section>
-
-      {/* ========== FAQ SECTION ========== */}
-      <section className="py-16 lg:py-24 bg-gray-50" aria-labelledby="qc-faq-heading">
-        <Container>
-          <div className="text-center mb-12"><h2 id="qc-faq-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Frequently Asked Questions</h2><p className="mt-3 text-gray-500 max-w-2xl mx-auto leading-relaxed">Find answers to common questions about quality control, project support and engineering review.</p></div>
-          <div className="max-w-4xl mx-auto grid gap-4 sm:grid-cols-2">
-            {faqs.map((faq, i) => (
-              <details key={i} className="group rounded-xl border border-gray-200 bg-white [&_summary::-webkit-details-marker]:hidden">
-                <summary className="cursor-pointer px-5 py-4 text-sm font-semibold text-[#0F2744] list-none flex items-start justify-between gap-3"><span>{faq.q}</span><span className="shrink-0 text-gray-400 group-open:hidden text-lg leading-none mt-0.5">+</span><span className="shrink-0 text-gray-400 hidden group-open:block text-lg leading-none mt-0.5">−</span></summary>
-                <p className="px-5 pb-4 text-sm text-gray-500 leading-relaxed">{faq.a}</p>
-              </details>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <ProcessProducts
-        heading="OEM and repeat-order production"
-        intro="For buyers running the same part every month, we hold the specification, the tooling and the inspection plan so each repeat order matches the last one."
-        slugs={["acrylic-partition-wall", "acrylic-retail-display-stand", "packaging-box", "custom-acrylic-cover", "acrylic-light-box", "acrylic-3d-letter-sign"]}
-        products={products}
-      />
-
-      {/* ========== FINAL CTA SECTION ========== */}
-      <section className="bg-white" aria-labelledby="qc-cta-heading">
-        <Container className="py-16 lg:py-24">
-          <div className="max-w-[720px]"><h2 id="qc-cta-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Ready to Discuss Your Project?</h2><p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Whether you already have detailed drawings or just an initial concept, our engineering team is ready to help you evaluate your project and recommend the most suitable manufacturing solution.</p></div>
-          <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            <div className="space-y-4">
-              {[
-                { icon: Cog, title: "Engineering Review", desc: "Your design reviewed by experienced engineers for manufacturability and cost optimization." },
-                { icon: Layers, title: "Material Recommendation", desc: "Expert guidance on material selection based on your application and performance requirements." },
-                { icon: FlaskConical, title: "Prototype Support", desc: "Prototyping and sampling available to validate your design before full production." },
-                { icon: Globe, title: "Worldwide Delivery", desc: "Export-ready packaging and international logistics to over 30 countries." },
-              ].map((item) => (
-                <div key={item.title} className="flex gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm"><div className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center"><item.icon className="h-5 w-5 text-[#0F2744]" aria-hidden="true" /></div><div><h3 className="text-sm font-semibold text-[#0F2744]">{item.title}</h3><p className="mt-0.5 text-sm text-gray-500 leading-relaxed">{item.desc}</p></div></div>
-              ))}
-            </div>
-            <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-[#0F2744] to-[#1a3a5c] p-8 text-white flex flex-col justify-center">
-              <h3 className="text-xl font-bold">Start Your Project Today</h3>
-              <p className="mt-3 text-blue-200 leading-relaxed text-sm">Send us your drawings or project brief. Our team will review your requirements and respond with a detailed quotation and manufacturing recommendations.</p>
-              <div className="mt-6 flex flex-col gap-3">
-                <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2744]">Request a Quote<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/30 bg-transparent px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2744]"><Upload className="h-4 w-4" aria-hidden="true" />Upload Your Drawing</Link>
-              </div>
-            </div>
-          </div>
-          <p className="mt-8 text-center text-sm text-gray-400">Our team typically responds within one business day.</p>
-        </Container>
-      </section>
-    </>
-  );
+export default function QualityControlPage() {
+  return <CapabilityPage config={CONFIG} />;
 }

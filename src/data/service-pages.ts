@@ -33,8 +33,8 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["cnc-machining","diamond-polishing","uv-printing","oem-project-support"],
   },
   {
-    slug: "cnc-machining", title: "CNC Machining", h1: "CNC Machining for Acrylic Parts",
-    metaDesc: "Multi-axis CNC machining for acrylic parts — 3D contouring, beveling, drilling, tapping. Tight tolerances, consistent quality for industrial and commercial applications.",
+    slug: "cnc-machining", title: "CNC Machining", h1: "Acrylic CNC Machining Capabilities",
+    metaDesc: "Acrylic CNC machining capabilities — multi-axis routing up to 50 mm, ±0.2 mm machined tolerance, M2–M12 threading and 2,000 × 3,000 mm bed for B2B parts.",
     intro: "Our CNC machining service handles complex 3D acrylic fabrication that goes beyond flat sheet cutting. The multi-axis CNC routers our partners run produce beveled edges, V-grooves, drilled and tapped holes, 3D contours, and precision mechanical features. This capability enables sophisticated acrylic components for industrial, commercial, and architectural applications.",
     whatIs: "CNC (Computer Numerical Control) machining uses rotating cutting tools guided by computer programs to remove material from acrylic sheets and blocks. Unlike laser cutting which is limited to 2D profiles, CNC machining can create 3D features including angled edges, pockets, threaded holes, and contoured surfaces. This makes it the preferred method for parts requiring mechanical assembly, structural features, or three-dimensional geometry.",
     overview: {
@@ -54,8 +54,8 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["laser-cutting","diamond-polishing","uv-printing","bonding-assembly"],
   },
   {
-    slug: "diamond-polishing", title: "Diamond Polishing", h1: "Diamond Edge Polishing for Acrylic",
-    metaDesc: "Diamond edge polishing for acrylic — a glass-like transparent finish on cut edges, for displays, awards and retail products that sit close to the eye.",
+    slug: "diamond-polishing", title: "Diamond Polishing", h1: "Acrylic Edge Polishing & Diamond Polishing Capabilities",
+    metaDesc: "Acrylic edge polishing & diamond polishing capabilities — optical-grade transparent edges on 3–50 mm sheet, flat, beveled, rounded or stepped for B2B parts.",
     intro: "Diamond polishing delivers the highest quality edge finish available for acrylic products. Using progressively finer diamond abrasives, we achieve optical-grade transparency on cut edges — the clarity rivals the sheet surface itself. This labor-intensive process is the gold standard for luxury retail displays, premium awards, architectural features, and any application where edge appearance is critical.",
     whatIs: "Diamond polishing is a multi-stage abrasive process that progressively smooths acrylic edges using diamond-impregnated tools of increasingly fine grit. Starting with coarse grit to remove cutting marks, the process advances through medium, fine, and ultra-fine stages until the edge achieves optical clarity. The result is a completely transparent, glass-like edge that enhances the premium appearance of acrylic products.",
     overview: {
@@ -96,8 +96,8 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["laser-cutting","cnc-machining","diamond-polishing","bonding-assembly"],
   },
   {
-    slug: "uv-printing", title: "UV Printing", h1: "UV Digital Printing on Acrylic",
-    metaDesc: "UV flatbed printing on acrylic — CMYK plus white ink, up to 2.5m x 1.3m, instant curing. Full-colour graphics that withstand handling.",
+    slug: "uv-printing", title: "UV Printing", h1: "UV Printing on Acrylic Capabilities",
+    metaDesc: "UV printing on acrylic capabilities — CMYK plus white ink, up to 2,500 × 1,300 mm print area, 1,440 dpi, instant UV curing on 1–50 mm sheet for B2B parts.",
     intro: "Our UV digital printing service delivers stunning full-color graphics printed directly onto acrylic surfaces. Industrial UV flatbed printers apply CMYK and white inks that cure instantly under UV light, producing vibrant, scratch-resistant, and weather-durable results. Perfect for branded retail displays, custom signage, decorative panels, and personalized products.",
     whatIs: "UV digital printing uses piezoelectric print heads to deposit UV-curable inks directly onto acrylic surfaces. The inks are cured instantly by UV LED lamps mounted on the print carriage, creating a durable bond without the need for drying time, lamination, or protective coatings. White ink capability enables printing on clear, colored, and dark acrylic with full opacity control — from transparent effects to solid opaque graphics.",
     overview: {
@@ -138,8 +138,8 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["laser-cutting","cnc-machining","uv-printing","bonding-assembly"],
   },
   {
-    slug: "bonding-assembly", title: "Bonding & Assembly", h1: "Acrylic Bonding and Assembly Services",
-    metaDesc: "Seamless solvent bonding and precision assembly for acrylic products — crystal-clear joints, structural strength, hardware integration. Complete product assembly from components to finished goods.",
+    slug: "bonding-assembly", title: "Bonding & Assembly", h1: "Acrylic Bonding & Assembly Capabilities",
+    metaDesc: "Acrylic bonding and assembly capabilities — seamless solvent welds up to 80% of base strength, UV-cure and structural bonding, hardware fitting and kitting.",
     intro: "Our bonding and assembly service transforms individual acrylic components into complete, finished products. Using solvent bonding techniques that create molecular-level welds, the workshop produces crystal-clear, structurally sound joints. Combined with hardware integration, quality inspection, cleaning, and packaging, we deliver products ready for retail display, distribution, or end-use installation.",
     whatIs: "Solvent bonding uses a chemical solvent that temporarily dissolves the surface of acrylic components at the joint interface. When the solvent evaporates, the materials re-solidify as a single piece — creating a bond as strong as the acrylic itself. This technique produces completely transparent, bubble-free joints that maintain the optical clarity of the product. For non-acrylic materials or specialized applications, we also use UV-cure and structural adhesives.",
     overview: {
@@ -159,8 +159,8 @@ export const servicePages: ServicePageData[] = [
     relatedServices: ["laser-cutting","cnc-machining","diamond-polishing","oem-project-support"],
   },
   {
-    slug: "oem-project-support", title: "OEM Project Support", h1: "OEM Acrylic Project Support",
-    metaDesc: "End-to-end OEM acrylic project management — design support, engineering review, manufacturing coordination, quality control, and global delivery for custom acrylic products.",
+    slug: "oem-project-support", title: "OEM Project Support", h1: "Acrylic Quality Control & OEM Fabrication Capabilities",
+    metaDesc: "Acrylic quality control and OEM fabrication capabilities — incoming checks, in-process dimensions, documented photo QC reports and multi-process coordination.",
     intro: "Our OEM project support service provides comprehensive management for custom acrylic product development and delivery. From initial design consultation through engineering review, prototyping, production coordination, quality inspection, and international logistics — we handle every aspect of your project. Whether you are launching a new product line or need reliable supply for existing designs, our team ensures consistent quality and on-time delivery.",
     whatIs: "OEM project support is a full-service approach to custom acrylic manufacturing. Rather than simply executing production orders, we partner with you throughout the entire product lifecycle. Our engineering team reviews designs for manufacturability, recommends material and process optimizations, coordinates prototyping and sampling, manages production scheduling, conducts quality inspections, and arranges international shipping. You receive professional project management without the overhead of maintaining an in-house supply chain team.",
     overview: {
