@@ -174,6 +174,13 @@ const LEGACY_REDIRECTS = [
   // keyword and the all-products index moved to /en/products.
   ["/products/custom-acrylic-products", "/products/custom-acrylic-parts"],
 
+  // ── Four industrial parts (2026-12-28): admin generated two slugs with a
+  // trailing "-" / "-parts" suffix because Product Name had a trailing space
+  // and included "Parts". Route the clean checklist URLs to the live rows so
+  // no 404 is published; the parts page whitelist uses the exact DB slugs.
+  ["/products/custom-acrylic-tube-sleeve-component", "/products/custom-acrylic-tube-sleeve-component-"],
+  ["/products/custom-acrylic-square-and-hex-nut", "/products/custom-acrylic-square-and-hex-nut-parts"],
+
   // ── Duplicate product: same name and category as acrylic-storage-box ──
   ["/products/lockable-box", "/products/acrylic-storage-box"],
 

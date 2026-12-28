@@ -29,28 +29,21 @@ export const CATEGORY_GROUPS: ReadonlyArray<{
  *
  * The catalogue has no "parts" category column: rows are grouped by finished
  * product type (displays, boxes, signs, ...). This explicit whitelist keeps
- * the parts landing page honest — only engineered components, covers, guards
- * and plates that a B2B buyer would specify from a drawing appear here, not
- * the entire 120-item catalogue. The full customisable index lives on
- * /en/products instead.
+ * the parts landing page honest — only the four engineered industrial acrylic
+ * parts created from E:\独立站\亚克力盒子\亚克力零件 appear here, not the
+ * existing catalogue's covers, shields or plates. The full customisable index
+ * lives on /en/products instead.
+ *
+ * Slugs are the exact values stored in the products table. Two differ from the
+ * original upload checklist because admin derives the slug from Product Name
+ * verbatim (`name.toLowerCase().replace(/\s+/g, "-")`): a trailing space on
+ * "Custom Acrylic Tube Sleeve Component " and "Parts" in the name of the square
+ * & hex nut product. Clean URLs are 301-redirected to these in
+ * legacy-redirects.mjs; do not edit the slugs here unless the rows are recreated.
  */
 export const PART_PRODUCT_SLUGS: ReadonlySet<string> = new Set([
-  // Four industrial acrylic parts to be created in admin from
-  // E:\独立站\亚克力盒子\亚克力零件 — the intended permanent contents of this page.
-  // Slugs match the ones admin generates from the English Product Name.
   "custom-acrylic-air-shaft-stop-disc",
-  "custom-acrylic-tube-sleeve-component",
-  "custom-acrylic-square-and-hex-nut",
+  "custom-acrylic-tube-sleeve-component-",
+  "custom-acrylic-square-and-hex-nut-parts",
   "custom-acrylic-heat-bent-cover",
-  // Transition products from the existing catalogue, shown until the four
-  // industrial parts above are published. Remove this block once they are live
-  // so the page contains only the four parts.
-  "custom-acrylic-cover",
-  "acrylic-large-machine-protective-cover",
-  "acrylic-protective-cover-for-mechanical-equipment",
-  "acrylic-waterproof-cover-plate-for-socket",
-  "protective-shield",
-  "thermostat-protective-cover",
-  "acrylic-dome-cover",
-  "name-plate",
 ]);
