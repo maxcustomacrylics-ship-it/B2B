@@ -76,7 +76,7 @@ const catMap: Record<string, CategoryCopy> = {
   "acrylic-displays-2": {
     title: "Custom Acrylic Displays",
     seoTitle: "Custom Acrylic Displays Manufacturer",
-    desc: "Custom acrylic displays for retail stores, exhibitions and merchandising — risers, trays and display cases made to order by an acrylic display manufacturer.",
+    desc: "Custom acrylic displays made to your drawing — risers, tiered stands, light boxes and display cases with flame- or diamond-polished edges. Request a quote.",
     oldCats: ["acrylic-displays"],
     body: [
       "Acrylic displays cover everything from a single countertop riser to a full retail rollout: tiered stands, product trays, illuminated light boxes, boxed display cases and window systems. The material is the same across the range — PMMA, either cell-cast for optical work or extruded for general retail — and what changes is thickness, edge finish, and how the parts are joined.",
@@ -141,11 +141,11 @@ const catMap: Record<string, CategoryCopy> = {
   "acrylic-boxes-2": {
     title: "Custom Acrylic Boxes",
     seoTitle: "Custom Acrylic Boxes Manufacturer",
-    desc: "Custom acrylic boxes for display, storage and packaging — jewelry and gift boxes, display cases and enclosures, made to order by an acrylic box manufacturer.",
+    desc: "Custom acrylic boxes made to your dimensions — hinged gift boxes, display cases and retail packaging with polished edges and foam inserts. Request a quote.",
     oldCats: ["acrylic-boxes"],
     body: [
       "Acrylic boxes are cut, polished and then bonded — a four-panel tray and a hinged presentation case are very different jobs. Hinged boxes need a machined hinge recess or a piano hinge fitted to a drilled boss; simple lid-and-base boxes are solvent bonded with a flood joint that gives a cleaner edge than a butt joint.",
-      "Wall thickness drives everything. Above about 8 mm, solvent bonding a large flat panel becomes slow and the joint can bow as the solvent cures; below 3 mm the panels flex and a flooded joint is the only reliable way to get a flat base. We will tell you which side of those thresholds your drawing falls on, and we can specify a thicker machined base with thinner bonded walls if the design allows it.",
+      "Wall thickness drives everything. Above about 8 mm, solvent bonding a large flat panel becomes slow and the joint can bow as the solvent cures; below 3 mm the panels flex and a flooded joint is the only reliable way to get a flat base. We will tell you which side of those thresholds your drawing falls on, and we can specify a thicker machined base with thinner bonded walls if the design allows it. If you are unsure how thick acrylic box walls should be for a given panel size, send the internal dimensions and load and we will specify the grade.",
       "For boxes that ship in retail packaging, we also supply the foam insert or tray that holds the item in place — a box that arrives with the product rattling inside is a return, not a purchase. Bonding is managed by us, and the process is described under acrylic bonding and assembly.",
       "Every box we make is a custom acrylic box built to a drawing, not a stock size off a shelf. As an acrylic box supplier we work from a sketch, a CAD file or a sample: you give us the internal dimensions and what the box has to hold, and we specify the wall thickness, the joint and the closure around it. That applies equally to a single custom acrylic display case for a prototype and to a repeat order of custom made acrylic boxes for a product launch.",
       "Buyers use several names for the material — acrylic, lucite and plexi all describe the same cast or extruded sheet — so a custom lucite box and a custom plexi box are quoted the same way. What matters is the application. Jewellery and gift boxes are usually small, with a hinged lid and a foam insert; retail display cases need a clear face and a lockable access panel; packaging runs are often ordered wholesale and need a consistent fit across thousands of units. We hold one specification across the whole run so a box made in the second batch matches the first.",
@@ -158,13 +158,13 @@ const catMap: Record<string, CategoryCopy> = {
   "acrylic-signs-2": {
     title: "Custom Acrylic Signs",
     seoTitle: "Custom Acrylic Signs Manufacturer",
-    desc: "Custom acrylic signs for business, offices, retail and hospitality — logo panels, wayfinding and room numbers, printed or cut to shape by a specialist sign company.",
+    desc: "Custom acrylic signs made to your artwork — reception logo panels, dimensional letters, wayfinding and room numbers in UV-stabilised sheet. Request a quote.",
     oldCats: ["acrylic-signage"],
     body: [
       "Acrylic signage covers three quite different jobs. Logo panels and dimensional letters are a graphic problem, solved by UV printing onto the face or by engraving into it. Custom die cut acrylic signs follow a routed or laser-cut outline, so the panel itself becomes the shape rather than a rectangle with print on it. Wayfinding and room numbers are a fabrication problem, where the finish of the edge matters more than the print. Wayfinding signage needs to be read at a distance and at an angle, which is where a frosted or tinted panel behaves very differently from a clear one.",
       "For outdoor signage the material grade is the decision that matters. Standard PMMA yellows under prolonged sun exposure — the sign does not fall off, it simply discolours unevenly while the print stays crisp, which is the worst-looking failure mode. We specify UV-stabilised grades for anything that sees daylight, and the comparison is covered in our UV resistant acrylic vs standard acrylic guide.",
-      "Fixing is a separate decision from fabrication. Standoff fixings leave a shadow gap and are the usual choice for a logo wall; adhesive fixings suit flat panels; through-bolted fixings suit safety signage and machine guards. Tell us the substrate — drywall, timber, steel, glass — because it changes both the fixing and the edge detail.",
-      "We make custom acrylic signs to order rather than from stock sizes. A business fitting out a new office might need a reception logo panel, a set of room numbers and a directional sign at the stairwell — all drawn from one specification so the typeface and colour match across the site. As a sign company we handle printing, engraving and fabrication under one roof, so an acrylic sign printing job and a cut dimensional letter are checked against the same artwork before either goes to the machine.",
+      "Fixing is a separate decision from fabrication. Standoff fixings leave a shadow gap and are the usual choice for an acrylic reception logo panel or logo wall; adhesive fixings suit flat panels; through-bolted fixings suit safety signage and machine guards. Tell us the substrate — drywall, timber, steel, glass — because it changes both the fixing and the edge detail.",
+      "We make custom acrylic signs to order rather than from stock sizes. A business fitting out a new office might need a reception logo panel, a set of room numbers and a directional sign at the stairwell — all drawn from one specification so the typeface and colour match across the site. As a sign company we handle printing, engraving and fabrication under one roof, so UV printed acrylic signs for offices and cut dimensional letters are checked against the same artwork before either goes to the machine.",
       "Buyers use several names for the same material: plexiglass signs, lucite signs and acrylic signs are all PMMA, and we quote them the same way. What changes the price is not the name but the grade, the thickness and the fixing. For outdoor work we specify UV-stabilised sheet; for a lobby sign we use cell-cast acrylic and diamond-polish the edge. If you are comparing custom acrylic signage suppliers, send the artwork and the substrate and we will recommend the fixing and finish rather than ask you to choose first.",
     ],
     services: [
@@ -175,10 +175,10 @@ const catMap: Record<string, CategoryCopy> = {
   "acrylic-trays-shelves": {
     title: "Custom Acrylic Shelves & Trays",
     seoTitle: "Custom Acrylic Shelves & Trays Manufacturer",
-    desc: "Custom acrylic shelves and trays for retail, office and commercial use — cut-to-size trays, risers and wall shelves in clear, frosted or color.",
+    desc: "Custom acrylic shelves and trays cut to your dimensions — wall shelves, countertop risers and retail trays in clear, frosted or tinted PMMA. Request a quote.",
     oldCats: ["acrylic-home-office"],
     body: [
-      "Trays and shelves are the workhorses of a display programme. A tray is a flat sheet with a turned-up edge; a riser is the same part stepped; a shelf is a flat panel that has to carry load and resist deflection. That last constraint is what separates a shelf from a piece of sheet: over a 600 mm span, a 5 mm panel sags visibly under load and a 10 mm panel does not.",
+      "Trays and shelves are the workhorses of a display programme. A tray is a flat sheet with a turned-up edge; a riser is the same part stepped; a shelf is a flat panel that has to carry load and resist deflection. That last constraint is what separates a shelf from a piece of sheet: over a 600 mm span, a 5 mm panel sags visibly under load and a 10 mm panel does not. For retail counters, custom acrylic trays group small items into a movable unit, while clear acrylic risers lift cosmetics and other products into the sight line.",
       "Edge treatment is a cost decision as much as an aesthetic one. Flame polishing is fast and gives a clean glossy edge; diamond polishing takes longer and gives an edge that reads as glass. Neither changes the structural behaviour of the panel — only thickness does — so it is worth deciding the load case first and the finish second.",
       "Wall-mounted shelves need a fixing detail as much as a panel. We have the holes machined to suit your substrate and hardware rather than shipping you a sheet with a printed drill template. Standard retail shelf sizes are usually available off the shelf; anything with a custom cut-out, a cable slot or a logo cut-out goes through the CNC router.",
     ],
@@ -190,7 +190,7 @@ const catMap: Record<string, CategoryCopy> = {
   "protective-products-2": {
     title: "Custom Acrylic Protective Products",
     seoTitle: "Custom Acrylic Protective Products Manufacturer",
-    desc: "Custom acrylic protective products for commercial and industrial use — machine guards, equipment covers, inspection windows and barriers.",
+    desc: "Custom acrylic protective products for industrial use — machine guards, equipment covers, inspection windows and barriers made to drawing. Request a quote.",
     oldCats: ["acrylic-protective"],
     body: [
       "Protective acrylic is specified for visibility, impact and compliance rather than appearance, and the material choice follows from that. A machine guard needs impact resistance and a standoff distance; a viewing window needs optical clarity and easy cleaning; a sneeze guard needs a cleanable surface and a specified gap. In each case the drawing has to state the load case, because acrylic is not a structural material and will not do the job steel does.",
@@ -204,7 +204,7 @@ const catMap: Record<string, CategoryCopy> = {
   },
   "acrylic-furniture": {
     title: "Acrylic Furniture",
-    desc: "Modern acrylic furniture for residential and commercial spaces — tables, chairs, shelves and decorative pieces made to your dimensions.",
+    desc: "Custom acrylic furniture made to your dimensions — tables, shelves and display pieces in thick bonded PMMA panels with polished edges. Request a quote.",
     oldCats: ["acrylic-furniture"],
     body: [
       "Acrylic furniture sits between a display fixture and a structural product, and the two pull in opposite directions. A table top has to carry load and resist creep over years; a display riser only has to hold a product. Full acrylic furniture is normally specified in 10–25 mm panels and either bonded or mechanically fixed, because a bonded joint on a large panel is subject to the same stress as the panel itself.",
@@ -219,10 +219,10 @@ const catMap: Record<string, CategoryCopy> = {
   "acrylic-trophies": {
     title: "Custom Acrylic Trophies",
     seoTitle: "Custom Acrylic Trophies Manufacturer",
-    desc: "Custom acrylic trophies, plaques and recognition awards for corporate events, competitions and celebrations — engraved, printed or metal-edged.",
+    desc: "Custom acrylic trophies, plaques and recognition awards — laser engraved, UV printed or metal-edged, made to your artwork and shape. Request a quote.",
     oldCats: ["acrylic-trophies"],
     body: [
-      "Acrylic awards work because the material takes a very clean edge and takes engraving better than almost anything else in the same price band. A laser-engraved mark on polished PMMA reads as a frosted version of the surface itself rather than an applied graphic, which is why it stays legible when a trophy is handled a lot.",
+      "Acrylic awards work because the material takes a very clean edge and takes engraving better than almost anything else in the same price band. A laser-engraved mark on polished PMMA reads as a frosted version of the surface itself rather than an applied graphic, which is why it stays legible when a trophy is handled a lot. For custom shaped acrylic awards, the outline is routed or laser-cut to your template before the edges are finished.",
       "Trophies are usually a stack of components — a base, a body, an engraved plate, and often a metal edge or a wood insert. The metal edge is a separate part and a separate supplier; the acrylic parts are ours, and we can either have the finished piece assembled or ship you the acrylic components flat-packed with the fixings. Edges on a trophy are the part that gets looked at most closely, so this is the case where diamond polishing earns its cost.",
       "We work from a template or a reference image, and we can reproduce a previous award exactly if the dimensions and material grade are specified — useful for a series where the recipients change but the trophy does not. For engraving artwork, vector files give the cleanest result; a photograph of a logo can usually be traced but the reproduction will be softer.",
     ],
@@ -234,7 +234,7 @@ const catMap: Record<string, CategoryCopy> = {
   "acrylic-accessories": {
     title: "Custom Acrylic Accessories",
     seoTitle: "Custom Acrylic Accessories Manufacturer",
-    desc: "Custom acrylic accessories — stands, holders, organizers and decorative pieces for retail counters, offices and homes, in custom sizes, colors and branding.",
+    desc: "Custom acrylic accessories in matched sets — card holders, brochure pockets, counter stands and organizers with UV printing or laser engraving. Get a quote.",
     oldCats: ["acrylic-accessories"],
     body: [
       "Accessories are the smallest and most numerous items in a range, and the ones most often ordered on repeat. A card holder, a pen stand, a brochure pocket, a tiered riser — each is a simple profile, but the economics live in the batch: nesting the parts tightly on the sheet, keeping the setup to one operation and finishing the edges once.",
@@ -249,7 +249,7 @@ const catMap: Record<string, CategoryCopy> = {
   "custom-acrylic-parts": {
     title: "Custom Acrylic Parts",
     seoTitle: "Custom Acrylic Parts Manufacturer",
-    desc: "Custom acrylic parts manufactured from your drawings — material selection, prototyping, tooling and QC for B2B orders.",
+    desc: "Custom acrylic parts manufactured from your drawings — CNC machining, heat bending, bonding and prototypes for B2B components. Send a drawing for a quote.",
     oldCats: ["custom-acrylic"],
     body: [
       "This is the route for custom acrylic parts and anything that does not fit a standard catalogue item: a new product for a launch, a component for a machine, a bespoke enclosure, a one-off prototype that has to prove a design before tooling. We start from your drawing or from a sketch plus the dimensions you can supply, and the first deliverable is usually a prototype.",
