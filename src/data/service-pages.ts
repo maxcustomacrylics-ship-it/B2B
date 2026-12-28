@@ -11,8 +11,8 @@ export type ServicePageData = {
 
 export const servicePages: ServicePageData[] = [
   {
-    slug: "laser-cutting", title: "Laser Cutting", h1: "Acrylic Laser Cutting Service",
-    metaDesc: "Custom acrylic laser cutting to your drawing — CO₂ cut displays, signage and industrial parts in 1–25 mm sheet, ±0.1 mm tolerance. Request a quote.",
+    slug: "laser-cutting", title: "Laser Cutting", h1: "Acrylic Laser Cutting Capabilities",
+    metaDesc: "CO₂ acrylic laser cutting capabilities — 1–25 mm sheet, 2,500 × 1,300 mm bed, ±0.1 mm tolerance, flame-polished edges. Cast, extruded, PETG and polycarbonate.",
     intro: "Precision laser cutting solutions for custom acrylic displays, signage, retail fixtures, protective panels and industrial components. Our engineering team reviews every project and coordinates the most suitable manufacturing process to deliver accurate, production-ready acrylic products with consistent quality and worldwide delivery support.",
     whatIs: "Laser cutting uses a focused high-power CO2 laser beam to vaporize acrylic material along a programmed path. Unlike mechanical cutting, laser cutting produces no physical contact with the material, resulting in clean, stress-free edges that require minimal post-processing. The concentrated heat of the laser beam simultaneously cuts and polishes the edge, creating a glossy, transparent finish directly from the machine.",
     overview: {
