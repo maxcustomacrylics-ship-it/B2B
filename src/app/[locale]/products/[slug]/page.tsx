@@ -95,7 +95,7 @@ const catMap: Record<string, CategoryCopy> = {
     oldCats: ["acrylic-signage"],
     body: [
       "Acrylic signage covers three quite different jobs. Logo panels and dimensional letters are a graphic problem, solved by UV printing onto the face or by engraving into it. Custom die cut acrylic signs follow a routed or laser-cut outline, so the panel itself becomes the shape rather than a rectangle with print on it. Wayfinding and room numbers are a fabrication problem, where the finish of the edge matters more than the print. Wayfinding signage needs to be read at a distance and at an angle, which is where a frosted or tinted panel behaves very differently from a clear one.",
-      "For outdoor signage the material grade is the decision that matters. Standard PMMA yellows under prolonged sun exposure — the sign does not fall off, it simply discolours unevenly while the print stays crisp, which is the worst-looking failure mode. We specify UV-stabilised grades for anything that sees daylight, and the comparison is covered in our UV resistant acrylic board buying guide.",
+      "For outdoor signage the material grade is the decision that matters. Standard PMMA yellows under prolonged sun exposure — the sign does not fall off, it simply discolours unevenly while the print stays crisp, which is the worst-looking failure mode. We specify UV-stabilised grades for anything that sees daylight, and the comparison is covered in our UV resistant acrylic vs standard acrylic guide.",
       "Fixing is a separate decision from fabrication. Standoff fixings leave a shadow gap and are the usual choice for a logo wall; adhesive fixings suit flat panels; through-bolted fixings suit safety signage and machine guards. Tell us the substrate — drywall, timber, steel, glass — because it changes both the fixing and the edge detail.",
       "We make custom acrylic signs to order rather than from stock sizes. A business fitting out a new office might need a reception logo panel, a set of room numbers and a directional sign at the stairwell — all drawn from one specification so the typeface and colour match across the site. As a sign company we handle printing, engraving and fabrication under one roof, so an acrylic sign printing job and a cut dimensional letter are checked against the same artwork before either goes to the machine.",
       "Buyers use several names for the same material: plexiglass signs, lucite signs and acrylic signs are all PMMA, and we quote them the same way. What changes the price is not the name but the grade, the thickness and the fixing. For outdoor work we specify UV-stabilised sheet; for a lobby sign we use cell-cast acrylic and diamond-polish the edge. If you are comparing custom acrylic signage suppliers, send the artwork and the substrate and we will recommend the fixing and finish rather than ask you to choose first.",
@@ -106,8 +106,9 @@ const catMap: Record<string, CategoryCopy> = {
     ],
   },
   "acrylic-trays-shelves": {
-    title: "Acrylic Trays & Shelves",
-    desc: "Custom acrylic trays and shelving for retail, office and commercial use — cut-to-size trays, risers and wall shelves in clear, frosted or color.",
+    title: "Custom Acrylic Shelves & Trays",
+    seoTitle: "Custom Acrylic Shelves & Trays Manufacturer",
+    desc: "Custom acrylic shelves and trays for retail, office and commercial use — cut-to-size trays, risers and wall shelves in clear, frosted or color.",
     oldCats: ["acrylic-home-office"],
     body: [
       "Trays and shelves are the workhorses of a display programme. A tray is a flat sheet with a turned-up edge; a riser is the same part stepped; a shelf is a flat panel that has to carry load and resist deflection. That last constraint is what separates a shelf from a piece of sheet: over a 600 mm span, a 5 mm panel sags visibly under load and a 10 mm panel does not.",
@@ -120,8 +121,9 @@ const catMap: Record<string, CategoryCopy> = {
     ],
   },
   "protective-products-2": {
-    title: "Protective Products",
-    desc: "Protective acrylic panels and safety products for commercial and industrial use — machine guards, equipment covers, inspection windows and barriers.",
+    title: "Custom Acrylic Protective Products",
+    seoTitle: "Custom Acrylic Protective Products Manufacturer",
+    desc: "Custom acrylic protective products for commercial and industrial use — machine guards, equipment covers, inspection windows and barriers.",
     oldCats: ["acrylic-protective"],
     body: [
       "Protective acrylic is specified for visibility, impact and compliance rather than appearance, and the material choice follows from that. A machine guard needs impact resistance and a standoff distance; a viewing window needs optical clarity and easy cleaning; a sneeze guard needs a cleanable surface and a specified gap. In each case the drawing has to state the load case, because acrylic is not a structural material and will not do the job steel does.",
@@ -148,7 +150,8 @@ const catMap: Record<string, CategoryCopy> = {
     ],
   },
   "acrylic-trophies": {
-    title: "Acrylic Trophies",
+    title: "Custom Acrylic Trophies",
+    seoTitle: "Custom Acrylic Trophies Manufacturer",
     desc: "Custom acrylic trophies, plaques and recognition awards for corporate events, competitions and celebrations — engraved, printed or metal-edged.",
     oldCats: ["acrylic-trophies"],
     body: [
@@ -162,8 +165,9 @@ const catMap: Record<string, CategoryCopy> = {
     ],
   },
   "acrylic-accessories": {
-    title: "Acrylic Accessories",
-    desc: "Acrylic stands, holders, organizers and decorative accessories for retail counters, offices and homes — custom sizes, colors and branding.",
+    title: "Custom Acrylic Accessories",
+    seoTitle: "Custom Acrylic Accessories Manufacturer",
+    desc: "Custom acrylic accessories — stands, holders, organizers and decorative pieces for retail counters, offices and homes, in custom sizes, colors and branding.",
     oldCats: ["acrylic-accessories"],
     body: [
       "Accessories are the smallest and most numerous items in a range, and the ones most often ordered on repeat. A card holder, a pen stand, a brochure pocket, a tiered riser — each is a simple profile, but the economics live in the batch: nesting the parts tightly on the sheet, keeping the setup to one operation and finishing the edges once.",
@@ -176,8 +180,9 @@ const catMap: Record<string, CategoryCopy> = {
     ],
   },
   "custom-acrylic-products": {
-    title: "Custom Acrylic Parts & Products",
-    desc: "Custom acrylic parts and fully custom products manufactured from your drawings — material selection, prototyping, tooling and QC for B2B orders.",
+    title: "Custom Acrylic Parts",
+    seoTitle: "Custom Acrylic Parts Manufacturer",
+    desc: "Custom acrylic parts manufactured from your drawings — material selection, prototyping, tooling and QC for B2B orders.",
     oldCats: ["custom-acrylic"],
     body: [
       "This is the route for custom acrylic parts and anything that does not fit a standard catalogue item: a new product for a launch, a component for a machine, a bespoke enclosure, a one-off prototype that has to prove a design before tooling. We start from your drawing or from a sketch plus the dimensions you can supply, and the first deliverable is usually a prototype.",

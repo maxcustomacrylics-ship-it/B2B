@@ -6,6 +6,7 @@ import { cached, TAGS } from "@/lib/data-cache";
 import { revalidateTag } from "next/cache";
 import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, pendingSlug } from "@/lib/slug-renames";
 import { RETIRED_PRODUCT_SLUGS } from "@/lib/retired-products";
+import { BLOG_TITLE_OVERRIDES } from "@/lib/blog-title-overrides";
 import type { Product, Service, CaseStudy, CaseDocument, BlogPost, Guide, Testimonial, PricingConfig } from "@/lib/types";
 
 // ─── Seed data ───
@@ -767,13 +768,28 @@ revalidateTag(TAGS.cases);
 //  BLOG POSTS
 // ═══════════════════════════════════════════
 
+function applyBlogTitleOverrides(posts: BlogPost[]): BlogPost[] {
+  return posts.map((p) => {
+    const override = BLOG_TITLE_OVERRIDES[p.slug];
+    return override
+      ? { ...p, title: override.title, ...(override.excerpt ? { excerpt: override.excerpt } : {}) }
+      : p;
+  });
+}
+
 async function readBlogPosts(opts: ReadOptions = {}): Promise<BlogPost[]> {
   const supabase = await supabaseGet("blog_posts");
-  if (supabase) return supabase.map((r) => blogImageToArray(snakeToCamel(r)) as unknown as BlogPost);
+  if (supabase) {
+    return applyBlogTitleOverrides(
+      supabase.map((r) => blogImageToArray(snakeToCamel(r)) as unknown as BlogPost),
+    );
+  }
   if (opts.strict) refuseSeedData("blog_posts");
   const fp = path.join(DATA_DIR, "blogs.json");
-  try { if (fs.existsSync(fp)) return JSON.parse(fs.readFileSync(fp, "utf-8")); } catch {}
-  return seedBlogPosts;
+  try {
+    if (fs.existsSync(fp)) return applyBlogTitleOverrides(JSON.parse(fs.readFileSync(fp, "utf-8")));
+  } catch {}
+  return applyBlogTitleOverrides(seedBlogPosts);
 }
 
 export const getBlogPosts = cached(readBlogPosts, "getBlogPosts", TAGS.blog);

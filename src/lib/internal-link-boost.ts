@@ -40,39 +40,35 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
     { href: "/en/products/magnetic-acrylic-box", anchor: "Magnetic Acrylic Box | Custom Display & Storage Box" },
   ],
   "/en/blog/guides": [
-    { href: "/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist", anchor: "How to Choose an Acrylic Display Manufacturer in China: A Sourcing Agent’s Checklist" },
+    { href: "/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist", anchor: "Acrylic Display Quality Checklist" },
   ],
   "/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist": [
     { href: "/en/products/acrylic-displays-2", anchor: "Custom Acrylic Displays" },
     { href: "/en/products/transparent-acrylic-inclined-display-rack-multi-layer-display-rack", anchor: "Custom Inclined Acrylic Display Rack" },
   ],
   "/en/blog/how-to-find-the-right-custom-acrylic-manufacturer-in-china": [
-    { href: "/en/products/custom-acrylic-trophy", anchor: "Custom Acrylic Trophy | Manufacturer & Supplier" },
+    { href: "/en/blog/how-to-choose-an-acrylic-display-manufacturer-in-china-a-sourcing-agent-s-checklist", anchor: "Acrylic Display Quality Checklist" },
     { href: "/en/products/acrylic-displays-2", anchor: "Custom Acrylic Displays" },
-    { href: "/en/products/acrylic-award-brushed-metal-base", anchor: "Acrylic Award with Brushed Metal Base | Corporate Trophy" },
   ],
   "/en/blog/acrylic-vs-petg-differences": [
     { href: "/en/products/acrylic-bakery-display-case", anchor: "Acrylic Bakery Display Case | Countertop Showcase" },
     { href: "/en/products/acrylic-watch-display-stand", anchor: "Acrylic Watch Display Stand | Custom Retail Display" },
   ],
-  "/en/blog/uv-resistant-acrylic-board-buying-guide": [
-    { href: "/en/blog/guides/buying-guides", anchor: "Custom Acrylic Buying Guides" },
-  ],
   "/en/capabilities": [
-    { href: "/en/products", anchor: "Custom Acrylic Products" },
+    { href: "/en/products", anchor: "Custom Acrylic Product Categories" },
     { href: "/en/custom-solutions/fabrication", anchor: "Custom Acrylic Fabrication Services" },
   ],
   "/en/custom-solutions": [
     { href: "/en/about", anchor: "About Us" },
-    { href: "/en/blog/how-to-find-the-right-custom-acrylic-manufacturer-in-china", anchor: "How to Find the Right Custom Acrylic Manufacturer in China" },
+    { href: "/en/blog/how-to-find-the-right-custom-acrylic-manufacturer-in-china", anchor: "Custom Acrylic Manufacturer in China" },
   ],
   "/en/manufacturing": [
     { href: "/en/capabilities", anchor: "Acrylic Processing Capabilities & Equipment" },
   ],
   "/en/materials": [
-    { href: "/en/products", anchor: "Custom Acrylic Products" },
+    { href: "/en/products", anchor: "Custom Acrylic Product Categories" },
     { href: "/en/blog/guides", anchor: "Acrylic Sourcing & Fabrication Guides" },
-    { href: "/en/blog/uv-resistant-vs-standard-acrylic-difference", anchor: "The Difference Between UV-Resistant Acrylic and Standard Acrylic: Which One Should You Choose?" },
+    { href: "/en/blog/uv-resistant-vs-standard-acrylic-difference", anchor: "UV Resistant Acrylic Board" },
   ],
   "/en/products": [
     { href: "/en/quote", anchor: "Smart Quote Calculator" },
@@ -82,7 +78,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
     { href: "/en/products/magnetic-acrylic-box", anchor: "Magnetic Acrylic Box | Custom Display & Storage Box" },
   ],
   "/en/products/acrylic-signs-2": [
-    { href: "/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide", anchor: "Acrylic Signs: Types, Benefits, Applications, and Customization Guide" },
+    { href: "/en/blog/acrylic-signs-types-benefits-applications-and-customization-guide", anchor: "Types of Acrylic Signs" },
     { href: "/en/products/acrylic-3d-letter-sign", anchor: "Acrylic 3D Letter Sign | Dimensional Logo & Branding Sign" },
   ],
   "/en/products/custom-acrylic-products": [
@@ -105,6 +101,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
     { href: "/en/products/amber-acrylic-document-rack", anchor: "Amber Acrylic Document Rack | Office Organizer" },
   ],
   "/en/products/acrylic-trophies": [
+    { href: "/en/products/custom-shaped-acrylic-trophy", anchor: "Custom Shaped Acrylic Trophy" },
     { href: "/en/products/acrylic-award-brushed-metal-base", anchor: "Acrylic Award with Brushed Metal Base | Corporate Trophy" },
   ],
   "/en/products/acrylic-accessories": [

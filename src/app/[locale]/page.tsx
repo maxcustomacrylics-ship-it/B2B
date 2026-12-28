@@ -109,15 +109,15 @@ export default async function HomePage() {
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { title: "Acrylic Displays", slug: "/en/products/acrylic-displays-2", color: "from-sky-100 to-sky-200/60", imgKey: "catImg2" },
-              { title: "Acrylic Boxes", slug: "/en/products/acrylic-boxes-2", color: "from-indigo-100 to-indigo-200/60", imgKey: "catImg3" },
-              { title: "Acrylic Signs", slug: "/en/products/acrylic-signs-2", color: "from-emerald-100 to-emerald-200/60", imgKey: "catImg4" },
-              { title: "Acrylic Trays & Shelves", slug: "/en/products/acrylic-trays-shelves", color: "from-amber-100 to-amber-200/60", imgKey: "catImg5" },
-              { title: "Protective Products", slug: "/en/products/protective-products-2", color: "from-purple-100 to-purple-200/60", imgKey: "catImg6" },
+              { title: "Custom Acrylic Displays", slug: "/en/products/acrylic-displays-2", color: "from-sky-100 to-sky-200/60", imgKey: "catImg2" },
+              { title: "Custom Acrylic Boxes", slug: "/en/products/acrylic-boxes-2", color: "from-indigo-100 to-indigo-200/60", imgKey: "catImg3" },
+              { title: "Custom Acrylic Signs", slug: "/en/products/acrylic-signs-2", color: "from-emerald-100 to-emerald-200/60", imgKey: "catImg4" },
+              { title: "Custom Acrylic Shelves & Trays", slug: "/en/products/acrylic-trays-shelves", color: "from-amber-100 to-amber-200/60", imgKey: "catImg5" },
+              { title: "Custom Acrylic Protective Products", slug: "/en/products/protective-products-2", color: "from-purple-100 to-purple-200/60", imgKey: "catImg6" },
               { title: "Acrylic Furniture", slug: "/en/products/acrylic-furniture", color: "from-teal-100 to-teal-200/60", imgKey: "catImg8" },
-              { title: "Acrylic Trophies", slug: "/en/products/acrylic-trophies", color: "from-yellow-100 to-yellow-200/60", imgKey: "catImg9" },
-              { title: "Acrylic Accessories", slug: "/en/products/acrylic-accessories", color: "from-orange-100 to-orange-200/60", imgKey: "catImg10" },
-              { title: "Custom Acrylic Products", slug: "/en/products/custom-acrylic-products", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
+              { title: "Custom Acrylic Trophies", slug: "/en/products/acrylic-trophies", color: "from-yellow-100 to-yellow-200/60", imgKey: "catImg9" },
+              { title: "Custom Acrylic Accessories", slug: "/en/products/acrylic-accessories", color: "from-orange-100 to-orange-200/60", imgKey: "catImg10" },
+              { title: "Custom Acrylic Parts", slug: "/en/products/custom-acrylic-products", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
             ].map((cat) => (
               <Link key={cat.slug} href={cat.slug} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-all">
                 <div className={`relative overflow-hidden bg-gradient-to-br ${cat.color}`} style={{ paddingBottom: "100%" }}>

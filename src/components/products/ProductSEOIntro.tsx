@@ -3,15 +3,15 @@ import { getProductContent } from "@/lib/product-content";
 import { buildFieldIntro } from "@/lib/product-seo-content";
 
 const CATEGORY_LABELS: Record<string, string> = {
-  "acrylic-displays": "Acrylic Displays",
-  "acrylic-boxes": "Acrylic Boxes",
-  "acrylic-signage": "Acrylic Signage",
-  "acrylic-home-office": "Acrylic Trays & Shelves",
-  "acrylic-protective": "Acrylic Protective Products",
+  "acrylic-displays": "Custom Acrylic Displays",
+  "acrylic-boxes": "Custom Acrylic Boxes",
+  "acrylic-signage": "Custom Acrylic Signs",
+  "acrylic-home-office": "Custom Acrylic Shelves & Trays",
+  "acrylic-protective": "Custom Acrylic Protective Products",
   "acrylic-furniture": "Acrylic Furniture",
-  "acrylic-trophies": "Acrylic Trophies",
-  "acrylic-accessories": "Acrylic Accessories",
-  "custom-acrylic": "Custom Acrylic Products",
+  "acrylic-trophies": "Custom Acrylic Trophies",
+  "acrylic-accessories": "Custom Acrylic Accessories",
+  "custom-acrylic": "Custom Acrylic Parts",
 };
 
 export default function ProductSEOIntro({ product }: { product: Product }) {
