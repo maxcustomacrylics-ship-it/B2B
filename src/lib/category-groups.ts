@@ -35,6 +35,16 @@ export const CATEGORY_GROUPS: ReadonlyArray<{
  * /en/products instead.
  */
 export const PART_PRODUCT_SLUGS: ReadonlySet<string> = new Set([
+  // Four industrial acrylic parts to be created in admin from
+  // E:\独立站\亚克力盒子\亚克力零件 — the intended permanent contents of this page.
+  // Slugs match the ones admin generates from the English Product Name.
+  "custom-acrylic-air-shaft-stop-disc",
+  "custom-acrylic-tube-sleeve-component",
+  "custom-acrylic-square-and-hex-nut",
+  "custom-acrylic-heat-bent-cover",
+  // Transition products from the existing catalogue, shown until the four
+  // industrial parts above are published. Remove this block once they are live
+  // so the page contains only the four parts.
   "custom-acrylic-cover",
   "acrylic-large-machine-protective-cover",
   "acrylic-protective-cover-for-mechanical-equipment",
