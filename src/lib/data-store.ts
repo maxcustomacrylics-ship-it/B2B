@@ -7,6 +7,7 @@ import { revalidateTag } from "next/cache";
 import { BLOG_SLUG_RENAMES, PRODUCT_SLUG_RENAMES, pendingSlug } from "@/lib/slug-renames";
 import { RETIRED_PRODUCT_SLUGS } from "@/lib/retired-products";
 import { BLOG_TITLE_OVERRIDES } from "@/lib/blog-title-overrides";
+import { applyBlogContentOverrides } from "@/lib/blog-content-overrides";
 import type { Product, Service, CaseStudy, CaseDocument, BlogPost, Guide, Testimonial, PricingConfig } from "@/lib/types";
 
 // ─── Seed data ───
@@ -769,12 +770,14 @@ revalidateTag(TAGS.cases);
 // ═══════════════════════════════════════════
 
 function applyBlogTitleOverrides(posts: BlogPost[]): BlogPost[] {
-  return posts.map((p) => {
-    const override = BLOG_TITLE_OVERRIDES[p.slug];
-    return override
-      ? { ...p, title: override.title, ...(override.excerpt ? { excerpt: override.excerpt } : {}) }
-      : p;
-  });
+  return applyBlogContentOverrides(
+    posts.map((p) => {
+      const override = BLOG_TITLE_OVERRIDES[p.slug];
+      return override
+        ? { ...p, title: override.title, ...(override.excerpt ? { excerpt: override.excerpt } : {}) }
+        : p;
+    }),
+  );
 }
 
 async function readBlogPosts(opts: ReadOptions = {}): Promise<BlogPost[]> {

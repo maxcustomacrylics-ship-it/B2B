@@ -4,7 +4,7 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SchemaOrg from "@/components/shared/SchemaOrg";
-import { generateBreadcrumbSchema, generateCollectionPageSchema, generateItemListSchema, generateProductSchema } from "@/lib/schema";
+import { generateBreadcrumbSchema, generateCollectionPageSchema, generateFAQSchema, generateItemListSchema, generateProductSchema } from "@/lib/schema";
 import { buildOpenGraph } from "@/lib/opengraph";
 import { getProductBySlug, getProducts, getSettings } from "@/lib/data-store";
 import { SITE_URL } from "@/lib/utils";
@@ -50,8 +50,27 @@ type CategoryCopy = {
   desc: string;
   oldCats: string[];
   body: string[];
+  /** Optional H2 sections appended after the About paragraphs. Inline [anchor](/en/...) links are supported. */
+  sections?: { heading: string; paragraphs: string[] }[];
+  /** Optional FAQ block; also emits FAQPage schema. Answers support inline [anchor](/en/...) links. */
+  faqs?: { q: string; a: string }[];
   services: { href: string; anchor: string }[];
 };
+
+/** Render safe internal [anchor](/en/...) links inside category copy. */
+function renderCategoryText(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\(\/en\/[^)]+\))/g);
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((\/en\/[^)]+)\)$/);
+    return m ? (
+      <Link key={i} href={m[2]} className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700">
+        {m[1]}
+      </Link>
+    ) : (
+      part
+    );
+  });
+}
 
 const catMap: Record<string, CategoryCopy> = {
   "acrylic-displays-2": {
@@ -65,6 +84,54 @@ const catMap: Record<string, CategoryCopy> = {
       "For multi-store programs we work from a master drawing and hold one specification across every location, so a fixture swapped between stores in a different country still fits. Retail display system rollouts are covered in our case studies, and the material choices are set out under material compatibility.",
       "As an acrylic display manufacturer we make each order to drawing rather than from a catalogue — whether that is one retail acrylic display for a prototype or a run of custom acrylic display stands for a full store fit-out. Send a sketch, a dimensioned drawing or a sample to match and we will quote against it. Buyers comparing acrylic display companies usually care about three things: whether tolerances hold across a run, how the edges are finished, and whether a replacement part made months later still fits the original.",
       "The same range serves quite different settings. Shops use clear risers and tiered stands to lift product into sight lines, trade shows use illuminated light boxes and large display cases, and hospitality venues use tinted or frosted panels where the display has to read as part of the architecture. We supply wholesale acrylic displays for multi-location programs and can build a luxury acrylic display with a diamond-polished edge and a matched finish across every unit. A custom acrylic product display stand that is in no catalogue is the normal case for us, not an exception.",
+    ],
+    sections: [
+      {
+        heading: "What Counts as a Custom Acrylic Display?",
+        paragraphs: [
+          "Buyers use 'display' for several different formats, and the drawing has to name the right one before a quote means anything. A [display stand](/en/products/acrylic-retail-display-stand) holds a product upright or at a deliberate angle on a counter or floor; a [display case](/en/products/acrylic-bakery-display-case) encloses it behind clear panels, usually with an access door or lid. The distinction matters because a case adds panels, joints and a closure, while a stand is a single formed or assembled profile.",
+          "The remaining four formats solve different merchandising problems. [Shelves](/en/products/display-shelf) stack stock vertically against a wall or inside a fixture; [trays](/en/products/acrylic-display-tray) group small items into a movable unit; [risers](/en/products/display-riser) lift one product above its neighbours without adding a full stand; and an [acrylic light box](/en/products/acrylic-light-box) adds internal illumination to a graphic or product panel. Most multi-store programs combine two or three of these rather than a single type — for example a riser on a shelf, or a tray inside a case.",
+          "If you are still deciding which format fits a product, our [complete guide to custom acrylic products](/en/blog/complete-guide-to-custom-acrylic-products) sets out how product size, weight and viewing distance narrow the choice, and the [acrylic display boxes guide](/en/blog/everything-you-need-to-know-about-acrylic-display-boxes) covers enclosed formats in more detail.",
+        ],
+      },
+      {
+        heading: "How Custom Acrylic Displays Are Specified",
+        paragraphs: [
+          "**Size and thickness.** Start with the footprint available and the load the display has to carry. A countertop riser holding a single cosmetic item can use thin sheet; a long shelf carrying stacked boxes needs a deeper section or a support, because span matters more than sheet grade. Our [acrylic thickness guide](/en/blog/how-to-choose-acrylic-thickness-for-your-project) gives the practical thickness ranges by application, and [material compatibility](/en/materials) explains how the same grade behaves indoors and outdoors.",
+          "**Edge and surface finish.** Clear, frosted, tinted and mirrored sheet all read differently under store lighting. A clear edge disappears into a shelf; a polished edge catches light and is usually chosen where the display is seen close up. Branded panels add a second decision — full-colour print, a monochrome engraved mark, or an applied vinyl graphic — and the print method has to match the expected cleaning and life of the fixture.",
+          "**Logo, lighting and fixing.** Tell us whether the logo is printed on the face or cut through the panel, whether the unit is backlit or edge-lit, and what it mounts to (counter, wall, slatwall or freestanding base). Outdoor or window displays need a UV-stabilised grade so the panel does not yellow while the graphic stays crisp; the comparison is in our [UV-resistant vs. standard acrylic guide](/en/blog/uv-resistant-vs-standard-acrylic-difference). Our [fabrication capabilities](/en/capabilities) page lists the processes used to combine these details in one build.",
+        ],
+      },
+      {
+        heading: "Custom Acrylic Displays for Retail, Exhibition and Hospitality",
+        paragraphs: [
+          "**Retail stores.** Countertop risers, tiered stands and product trays are the workhorses of a shop floor: they lift products into the sight line and keep a small footprint tidy. When a range rolls out across many stores, one master drawing controls the dimensions and finish so a replacement unit made months later still fits the same counter. See how one [cosmetics brand retail display program](/en/projects/cosmetics-brand-retail-displays) was specified across formats.",
+          "**Trade shows and exhibitions.** Here the display has to be visible from several metres and often has to travel. Illuminated light boxes, tall display towers and large enclosed cases carry the branding, while knock-down construction keeps shipping manageable. Our [exhibition stand acrylic construction](/en/projects/exhibition-stand-acrylic-construction) case shows how clear panels were combined with lighting and structural support.",
+          "**Hospitality and interior spaces.** Hotels, restaurants and bars use tinted or frosted acrylic where the display should read as part of the interior rather than as retail hardware — menu holders, bar risers, bottle presents and architectural feature panels. The [luxury hotel acrylic feature wall](/en/projects/luxury-hotel-acrylic-feature-wall) case illustrates the larger end of that range. To price a custom format, send a dimensioned sketch or an existing sample through the [quote calculator](/en/quote).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the minimum order quantity for custom acrylic displays?",
+        a: "There is no fixed minimum for made-to-order displays. A single prototype or one countertop unit can be produced to drawing, and unit cost falls as the run increases because setup and nesting are shared across the batch. Tell us the quantity and repeat frequency in your RFQ and we will quote per unit at each tier.",
+      },
+      {
+        q: "How long does a custom acrylic display sample take?",
+        a: "A simple cut-and-polish sample is typically ready within a few working days once the drawing is confirmed. A display that needs bonding, printing or an illuminated base takes longer because each process has to be checked before assembly. We confirm the sample lead time in the quotation before production starts.",
+      },
+      {
+        q: "Can you make just one custom acrylic display?",
+        a: "Yes. One-off units are common for prototypes, trade shows and store fixtures where the drawing is finalised before a larger rollout. The same drawing is kept on file so the display can be reproduced exactly when you place a repeat order.",
+      },
+      {
+        q: "Can custom acrylic displays be used outdoors or in a sunny window?",
+        a: "Yes, provided the sheet is specified correctly. Standard acrylic can yellow and lose clarity under prolonged UV exposure, so we specify a UV-stabilised grade for window and outdoor displays and pair it with UV-resistant print or graphics. State the location and expected service life in your enquiry.",
+      },
+      {
+        q: "Is acrylic better than glass for custom displays?",
+        a: "For most retail and exhibition displays, acrylic is preferred: it is roughly half the weight of glass, has far higher impact resistance, and is easier to cut, bend and print. Glass is heavier and more scratch-resistant, so it still suits fixed architectural glazing. See our acrylic vs. glass comparison for the full trade-off.",
+      },
     ],
     services: [
       { href: "/en/services/laser-cutting", anchor: "acrylic laser cutting" },
@@ -189,6 +256,22 @@ const catMap: Record<string, CategoryCopy> = {
       "Prototypes are where the real engineering happens. A design that works on screen often fails at the joint, at the fixings, or at the point where two machined features have to line up — and finding that out on a prototype costs a fraction of finding it out on a production run. We have the prototype built, you test it, and the changes are folded into the production drawing.",
       "Everything downstream is managed by us: cutting, machining, polishing, printing, bonding, assembly and export packaging. That matters most for custom work, where a part that has to be machined, then bonded to another part, then printed crosses several workshops; we manage the hand-offs and inspect between them, so you deal with one team. Tooling and repeat orders are handled under OEM project support, and the process is set out under our manufacturing capabilities.",
     ],
+    sections: [
+      {
+        heading: "What Custom Acrylic Parts Are Used For",
+        paragraphs: [
+          "Custom acrylic parts are specified wherever a clear, rigid component has to do a real job rather than simply look good: machine guards and inspection windows, equipment covers, instrument panels, viewing ports, jigs and fixtures, and enclosures for electronics or laboratory hardware. Buyers often describe the same order as custom acrylic components, precision-cut acrylic parts or machined PMMA components — the drawing, not the label, is what we quote against.",
+          "Because these parts usually have to fit an existing assembly, the critical details are hole positions, edge tolerances, bend radii and the flatness of a mating face. A display panel that is 1 mm out of square is a cosmetic issue; a component that bolts into a housing is not. That is why we review the mating surfaces and the fixing method before cutting, and recommend a prototype when the part is going into a production assembly.",
+        ],
+      },
+      {
+        heading: "Specifying a Custom Acrylic Part",
+        paragraphs: [
+          "Send a 2D or 3D drawing with dimensions, tolerances, material grade, thickness, quantity and any finishing requirements. If you only have a sketch or a sample, we can work from that and fill in the fabrication details. Thickness drives both stiffness and machining behaviour, so our [acrylic thickness guide](/en/blog/how-to-choose-acrylic-thickness-for-your-project) is a useful starting point before the drawing is finalised.",
+          "For parts with pockets, stepped profiles, drilled bosses or tight tolerances, [CNC machining](/en/services/cnc-machining) holds the geometry that a laser cut alone cannot. When the part becomes a repeat order, [OEM project support](/en/services/oem-project-support) covers tooling, first-article inspection and batch consistency. Upload your drawing or use the [quote calculator](/en/quote) to start, and we will confirm material, lead time and unit price before production.",
+        ],
+      },
+    ],
     services: [
       { href: "/en/services/oem-project-support", anchor: "quality control for acrylic parts" },
       { href: "/en/services/cnc-machining", anchor: "acrylic CNC machining" },
@@ -282,10 +365,13 @@ export default async function ProductPage({ params }: Props) {
       description: cat.desc,
       url: `${SITE_URL}/en/products/${slug}`,
     });
+    const faqSchema = cat.faqs?.length
+      ? generateFAQSchema(cat.faqs.map((f) => ({ question: f.q, answer: f.a })))
+      : null;
 
     return (
       <>
-        <SchemaOrg data={[bcSchema, itemListSchema, collectionPageSchema]} />
+        <SchemaOrg data={[bcSchema, itemListSchema, collectionPageSchema, ...(faqSchema ? [faqSchema] : [])]} />
         <section className="relative bg-white" aria-labelledby="cat-hero">
           <Container className="py-12 lg:py-16">
             <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Products", href: "/en/products" }, { label: cat.title }]} />
@@ -301,9 +387,32 @@ export default async function ProductPage({ params }: Props) {
               <h2 id="cat-body" className="sr-only">About {cat.title}</h2>
               {cat.body.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-relaxed text-gray-600 first:mt-0">
-                  {paragraph}
+                  {renderCategoryText(paragraph)}
                 </p>
               ))}
+              {cat.sections?.map((sec) => (
+                <div key={sec.heading} className="mt-10">
+                  <h2 className="text-2xl font-bold text-[#0F2744]">{sec.heading}</h2>
+                  {sec.paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-relaxed text-gray-600">
+                      {renderCategoryText(paragraph)}
+                    </p>
+                  ))}
+                </div>
+              ))}
+              {cat.faqs && cat.faqs.length > 0 && (
+                <div className="mt-10">
+                  <h2 className="text-2xl font-bold text-[#0F2744]">FAQs</h2>
+                  <dl className="mt-4 divide-y divide-gray-200 border-t border-gray-200">
+                    {cat.faqs.map((f) => (
+                      <div key={f.q} className="py-4">
+                        <dt className="font-semibold text-[#0F2744]">{f.q}</dt>
+                        <dd className="mt-2 text-base leading-relaxed text-gray-600">{renderCategoryText(f.a)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
               <ul className="mt-6 flex flex-wrap gap-2">
                 {cat.services.map((s) => (
                   <li key={s.href}>
