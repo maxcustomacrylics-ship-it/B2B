@@ -246,6 +246,12 @@ const catMap: Record<string, CategoryCopy> = {
     seoTitle: "Custom Acrylic Signs Manufacturer",
     desc: "Custom acrylic signs made to your artwork — reception logo panels, dimensional letters, wayfinding and room numbers in UV-stabilised sheet. Request a quote.",
     oldCats: ["acrylic-signage"],
+    heroPoints: [
+      { k: "Made to artwork", v: "UV printed, engraved or die-cut to your outline" },
+      { k: "Outdoor grade", v: "UV-stabilised sheet specified for daylight use" },
+      { k: "Fixing matched", v: "Standoff, adhesive or bolted to your substrate" },
+    ],
+    introAfterGrid: true,
     body: [
       "Acrylic signage covers three quite different jobs. Logo panels and dimensional letters are a graphic problem, solved by UV printing onto the face or by engraving into it. Custom die cut acrylic signs follow a routed or laser-cut outline, so the panel itself becomes the shape rather than a rectangle with print on it. Wayfinding and room numbers are a fabrication problem, where the finish of the edge matters more than the print. Wayfinding signage needs to be read at a distance and at an angle, which is where a frosted or tinted panel behaves very differently from a clear one.",
       "For outdoor signage the material grade is the decision that matters. Standard PMMA yellows under prolonged sun exposure — the sign does not fall off, it simply discolours unevenly while the print stays crisp, which is the worst-looking failure mode. We specify UV-stabilised grades for anything that sees daylight, and the comparison is covered in our UV resistant acrylic vs standard acrylic guide.",
@@ -263,6 +269,12 @@ const catMap: Record<string, CategoryCopy> = {
     seoTitle: "Custom Acrylic Shelves & Trays Manufacturer",
     desc: "Custom acrylic shelves and trays cut to your dimensions — wall shelves, countertop risers and retail trays in clear, frosted or tinted PMMA. Request a quote.",
     oldCats: ["acrylic-home-office"],
+    heroPoints: [
+      { k: "Load specified", v: "Thickness calculated for span and load" },
+      { k: "Edge finish", v: "Flame-polished or diamond-polished edges" },
+      { k: "Fixing machined", v: "Holes, slots and cut-outs to your hardware" },
+    ],
+    introAfterGrid: true,
     body: [
       "Trays and shelves are the workhorses of a display programme. A tray is a flat sheet with a turned-up edge; a riser is the same part stepped; a shelf is a flat panel that has to carry load and resist deflection. That last constraint is what separates a shelf from a piece of sheet: over a 600 mm span, a 5 mm panel sags visibly under load and a 10 mm panel does not. For retail counters, custom acrylic trays group small items into a movable unit, while clear acrylic risers lift cosmetics and other products into the sight line.",
       "Edge treatment is a cost decision as much as an aesthetic one. Flame polishing is fast and gives a clean glossy edge; diamond polishing takes longer and gives an edge that reads as glass. Neither changes the structural behaviour of the panel — only thickness does — so it is worth deciding the load case first and the finish second.",
@@ -278,6 +290,12 @@ const catMap: Record<string, CategoryCopy> = {
     seoTitle: "Custom Acrylic Protective Products Manufacturer",
     desc: "Custom acrylic protective products for industrial use — machine guards, equipment covers, inspection windows and barriers made to drawing. Request a quote.",
     oldCats: ["acrylic-protective"],
+    heroPoints: [
+      { k: "Specified by load case", v: "Guards, windows and barriers to drawing" },
+      { k: "Right material grade", v: "Acrylic or polycarbonate for the impact required" },
+      { k: "CNC machined detail", v: "Cut-outs, hinges and fixings to your drawing" },
+    ],
+    introAfterGrid: true,
     body: [
       "Protective acrylic is specified for visibility, impact and compliance rather than appearance, and the material choice follows from that. A machine guard needs impact resistance and a standoff distance; a viewing window needs optical clarity and easy cleaning; a sneeze guard needs a cleanable surface and a specified gap. In each case the drawing has to state the load case, because acrylic is not a structural material and will not do the job steel does.",
       "Acrylic blocks most UV, which is why it is specified for museum and archive vitrines where glass would filter more of the spectrum. It is also lighter than glass by roughly half for the same panel area, which matters where a cover has to be lifted by hand for routine access. The trade-offs are the same in both cases: acrylic scratches more easily, attracts dust through static, and can yellow over time.",
@@ -292,6 +310,12 @@ const catMap: Record<string, CategoryCopy> = {
     title: "Acrylic Furniture",
     desc: "Custom acrylic furniture made to your dimensions — tables, shelves and display pieces in thick bonded PMMA panels with polished edges. Request a quote.",
     oldCats: ["acrylic-furniture"],
+    heroPoints: [
+      { k: "Thick bonded panels", v: "10–25 mm PMMA, bonded or mechanically fixed" },
+      { k: "Span checked", v: "Thickness or support sized for load and creep" },
+      { k: "Joint detail", v: "Counterbores and bonded corners solved in the drawing" },
+    ],
+    introAfterGrid: true,
     body: [
       "Acrylic furniture sits between a display fixture and a structural product, and the two pull in opposite directions. A table top has to carry load and resist creep over years; a display riser only has to hold a product. Full acrylic furniture is normally specified in 10–25 mm panels and either bonded or mechanically fixed, because a bonded joint on a large panel is subject to the same stress as the panel itself.",
       "The honest limitation is that acrylic is not as stiff as wood or steel at the same thickness, so spans have to be shorter or the section deeper. In practice that means a 1200 mm table top needs a thicker panel or a supporting frame. We would rather tell you that at quotation stage than have a top bow after it is installed.",
@@ -307,6 +331,12 @@ const catMap: Record<string, CategoryCopy> = {
     seoTitle: "Custom Acrylic Trophies Manufacturer",
     desc: "Custom acrylic trophies, plaques and recognition awards — laser engraved, UV printed or metal-edged, made to your artwork and shape. Request a quote.",
     oldCats: ["acrylic-trophies"],
+    heroPoints: [
+      { k: "Artwork to award", v: "Laser engraving, UV printing or custom-shaped outlines" },
+      { k: "Multi-part builds", v: "Bases, plates, metal edges and wood inserts" },
+      { k: "Repeatable series", v: "Reproduced from dimensions and material grade" },
+    ],
+    introAfterGrid: true,
     body: [
       "Acrylic awards work because the material takes a very clean edge and takes engraving better than almost anything else in the same price band. A laser-engraved mark on polished PMMA reads as a frosted version of the surface itself rather than an applied graphic, which is why it stays legible when a trophy is handled a lot. For custom shaped acrylic awards, the outline is routed or laser-cut to your template before the edges are finished.",
       "Trophies are usually a stack of components — a base, a body, an engraved plate, and often a metal edge or a wood insert. The metal edge is a separate part and a separate supplier; the acrylic parts are ours, and we can either have the finished piece assembled or ship you the acrylic components flat-packed with the fixings. Edges on a trophy are the part that gets looked at most closely, so this is the case where diamond polishing earns its cost.",
@@ -322,6 +352,12 @@ const catMap: Record<string, CategoryCopy> = {
     seoTitle: "Custom Acrylic Accessories Manufacturer",
     desc: "Custom acrylic accessories in matched sets — card holders, brochure pockets, counter stands and organizers with UV printing or laser engraving. Get a quote.",
     oldCats: ["acrylic-accessories"],
+    heroPoints: [
+      { k: "Matched sets", v: "Card holders, pockets, stands and organizers" },
+      { k: "Branding method", v: "UV printing, laser engraving or screen printing" },
+      { k: "Batch economics", v: "Sheet nesting and consistent tint across the run" },
+    ],
+    introAfterGrid: true,
     body: [
       "Accessories are the smallest and most numerous items in a range, and the ones most often ordered on repeat. A card holder, a pen stand, a brochure pocket, a tiered riser — each is a simple profile, but the economics live in the batch: nesting the parts tightly on the sheet, keeping the setup to one operation and finishing the edges once.",
       "For retail accessories the decisive detail is usually the branding method. UV printing allows full colour and photographs but adds a white underbase on clear sheet, which slightly changes the tone; laser engraving gives a monochrome frosted mark that reads as premium and needs no ink. Screen printing is the cheapest per unit above a few hundred pieces, and we can set that up for a volume run.",
@@ -337,6 +373,12 @@ const catMap: Record<string, CategoryCopy> = {
     seoTitle: "Custom Acrylic Parts Manufacturer",
     desc: "Custom acrylic parts manufactured from your drawings — CNC machining, heat bending, bonding and prototypes for B2B components. Send a drawing for a quote.",
     oldCats: ["custom-acrylic"],
+    heroPoints: [
+      { k: "From your drawing", v: "Prototype first, then production drawing" },
+      { k: "Tolerance-led", v: "Hole positions, edge tolerances and mating faces" },
+      { k: "One-team production", v: "Cut, machine, bond, print and package" },
+    ],
+    introAfterGrid: true,
     body: [
       "This is the route for custom acrylic parts and anything that does not fit a standard catalogue item: a new product for a launch, a component for a machine, a bespoke enclosure, a one-off prototype that has to prove a design before tooling. We start from your drawing or from a sketch plus the dimensions you can supply, and the first deliverable is usually a prototype.",
       "Prototypes are where the real engineering happens. A design that works on screen often fails at the joint, at the fixings, or at the point where two machined features have to line up — and finding that out on a prototype costs a fraction of finding it out on a production run. We have the prototype built, you test it, and the changes are folded into the production drawing.",
