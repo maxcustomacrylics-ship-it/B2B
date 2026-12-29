@@ -62,18 +62,26 @@ type CategoryCopy = {
   introAfterGrid?: boolean;
 };
 
-/** Render safe internal [anchor](/en/...) links inside category copy. */
-function renderCategoryText(text: string) {
-  const parts = text.split(/(\[[^\]]+\]\(\/en\/[^)]+\))/g);
+/** Render safe internal [anchor](/en/...) links and **bold** inside category copy. */
+function renderCategoryText(text: string): React.ReactNode {
+  const parts = text.split(/(\[[^\]]+\]\(\/en\/[^)]+\)|\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\((\/en\/[^)]+)\)$/);
-    return m ? (
-      <Link key={i} href={m[2]} className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700">
-        {m[1]}
-      </Link>
-    ) : (
-      part
-    );
+    if (m) {
+      return (
+        <Link key={i} href={m[2]} className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700">
+          {renderCategoryText(m[1])}
+        </Link>
+      );
+    }
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return (
+        <strong key={i} className="font-semibold text-[#0F2744]">
+          {renderCategoryText(part.slice(2, -2))}
+        </strong>
+      );
+    }
+    return part;
   });
 }
 
