@@ -223,6 +223,12 @@ const catMap: Record<string, CategoryCopy> = {
     seoTitle: "Custom Acrylic Boxes Manufacturer",
     desc: "Custom acrylic boxes made to your dimensions — hinged gift boxes, display cases and retail packaging with polished edges and foam inserts. Request a quote.",
     oldCats: ["acrylic-boxes"],
+    heroPoints: [
+      { k: "Made to drawing", v: "Sketch, CAD file or sample to your dimensions" },
+      { k: "Bonded & finished", v: "Flood joints, machined hinges, polished edges" },
+      { k: "Packaging ready", v: "Foam inserts and consistent fit across repeat runs" },
+    ],
+    introAfterGrid: true,
     body: [
       "Acrylic boxes are cut, polished and then bonded — a four-panel tray and a hinged presentation case are very different jobs. Hinged boxes need a machined hinge recess or a piano hinge fitted to a drilled boss; simple lid-and-base boxes are solvent bonded with a flood joint that gives a cleaner edge than a butt joint.",
       "Wall thickness drives everything. Above about 8 mm, solvent bonding a large flat panel becomes slow and the joint can bow as the solvent cures; below 3 mm the panels flex and a flooded joint is the only reliable way to get a flat base. We will tell you which side of those thresholds your drawing falls on, and we can specify a thicker machined base with thinner bonded walls if the design allows it. If you are unsure how thick acrylic box walls should be for a given panel size, send the internal dimensions and load and we will specify the grade.",
