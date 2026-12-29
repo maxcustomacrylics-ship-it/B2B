@@ -56,6 +56,10 @@ type CategoryCopy = {
   /** Optional FAQ block; also emits FAQPage schema. Answers support inline [anchor](/en/...) links. */
   faqs?: { q: string; a: string }[];
   services: { href: string; anchor: string }[];
+  /** Three compact capability points shown under the hero description. */
+  heroPoints?: { k: string; v: string }[];
+  /** Render the long About/FAQ/service block after the product grid instead of before it. */
+  introAfterGrid?: boolean;
 };
 
 /** Render safe internal [anchor](/en/...) links inside category copy. */
@@ -73,12 +77,79 @@ function renderCategoryText(text: string) {
   });
 }
 
+/** Long-form category introduction: body, spec sections, FAQ and process links. */
+function renderCategoryIntro(cat: CategoryCopy) {
+  return (
+    <section className="bg-gray-50" aria-labelledby="cat-body">
+      <Container className="py-14 lg:py-16">
+        <div className="max-w-3xl">
+          <h2 id="cat-body" className="sr-only">About {cat.title}</h2>
+          {cat.body.map((paragraph) => (
+            <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-relaxed text-gray-600 first:mt-0">
+              {renderCategoryText(paragraph)}
+            </p>
+          ))}
+          {cat.sections?.map((sec) => (
+            <div key={sec.heading} className="mt-10">
+              <h2 className="text-2xl font-bold text-[#0F2744]">{sec.heading}</h2>
+              {sec.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-relaxed text-gray-600">
+                  {renderCategoryText(paragraph)}
+                </p>
+              ))}
+            </div>
+          ))}
+          {cat.faqs && cat.faqs.length > 0 && (
+            <div className="mt-10">
+              <h2 className="text-2xl font-bold text-[#0F2744]">FAQs</h2>
+              <dl className="mt-4 divide-y divide-gray-200 border-t border-gray-200">
+                {cat.faqs.map((f) => (
+                  <div key={f.q} className="py-4">
+                    <dt className="font-semibold text-[#0F2744]">{f.q}</dt>
+                    <dd className="mt-2 text-base leading-relaxed text-gray-600">{renderCategoryText(f.a)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {cat.services.map((s) => (
+              <li key={s.href}>
+                <Link
+                  href={s.href}
+                  className="inline-block rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-[#0F2744] transition-colors hover:border-[#0F2744] hover:bg-white"
+                >
+                  {s.anchor}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/en/materials"
+                className="inline-block rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-[#0F2744] transition-colors hover:border-[#0F2744] hover:bg-white"
+              >
+                acrylic material compatibility
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 const catMap: Record<string, CategoryCopy> = {
   "acrylic-displays-2": {
     title: "Custom Acrylic Displays",
     seoTitle: "Custom Acrylic Displays Manufacturer",
     desc: "Custom acrylic displays made to your drawing — risers, tiered stands, light boxes and display cases with flame- or diamond-polished edges. Request a quote.",
     oldCats: ["acrylic-displays"],
+    heroPoints: [
+      { k: "Made to drawing", v: "One prototype or a multi-store rollout" },
+      { k: "Cut & edge finish", v: "Laser or CNC, flame- or diamond-polished" },
+      { k: "Repeatable fit", v: "One master drawing across locations" },
+    ],
+    introAfterGrid: true,
     body: [
       "Acrylic displays cover everything from a single countertop riser to a full retail rollout: tiered stands, product trays, illuminated light boxes, boxed display cases and window systems. The material is the same across the range — PMMA, either cell-cast for optical work or extruded for general retail — and what changes is thickness, edge finish, and how the parts are joined.",
       "We have these cut by the workshop that suits the job. Flat profiles and simple outlines go to the laser; stepped risers, pockets and radii go to the CNC router so the tier heights stay consistent across a run. Edges are flame polished as standard, or diamond polished where the part is seen close up and the edge has to disappear against the sheet.",
@@ -375,64 +446,20 @@ export default async function ProductPage({ params }: Props) {
             <div className="mt-6 max-w-3xl">
               <h1 id="cat-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{cat.title}</h1>
               <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{cat.desc}</p>
-            </div>
-          </Container>
-        </section>
-        <section className="bg-gray-50" aria-labelledby="cat-body">
-          <Container className="py-14 lg:py-16">
-            <div className="max-w-3xl">
-              <h2 id="cat-body" className="sr-only">About {cat.title}</h2>
-              {cat.body.map((paragraph) => (
-                <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-relaxed text-gray-600 first:mt-0">
-                  {renderCategoryText(paragraph)}
-                </p>
-              ))}
-              {cat.sections?.map((sec) => (
-                <div key={sec.heading} className="mt-10">
-                  <h2 className="text-2xl font-bold text-[#0F2744]">{sec.heading}</h2>
-                  {sec.paragraphs.map((paragraph) => (
-                    <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-relaxed text-gray-600">
-                      {renderCategoryText(paragraph)}
-                    </p>
+              {cat.heroPoints && (
+                <dl className="mt-8 grid grid-cols-1 border-t border-gray-200 sm:grid-cols-3">
+                  {cat.heroPoints.map((item) => (
+                    <div key={item.k} className="border-b border-gray-200 py-4 sm:border-b-0 sm:pr-6">
+                      <dt className="text-xs uppercase tracking-wider text-gray-400">{item.k}</dt>
+                      <dd className="mt-1 text-sm font-semibold text-[#0F2744]">{item.v}</dd>
+                    </div>
                   ))}
-                </div>
-              ))}
-              {cat.faqs && cat.faqs.length > 0 && (
-                <div className="mt-10">
-                  <h2 className="text-2xl font-bold text-[#0F2744]">FAQs</h2>
-                  <dl className="mt-4 divide-y divide-gray-200 border-t border-gray-200">
-                    {cat.faqs.map((f) => (
-                      <div key={f.q} className="py-4">
-                        <dt className="font-semibold text-[#0F2744]">{f.q}</dt>
-                        <dd className="mt-2 text-base leading-relaxed text-gray-600">{renderCategoryText(f.a)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
+                </dl>
               )}
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {cat.services.map((s) => (
-                  <li key={s.href}>
-                    <Link
-                      href={s.href}
-                      className="inline-block rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-[#0F2744] transition-colors hover:border-[#0F2744] hover:bg-white"
-                    >
-                      {s.anchor}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link
-                    href="/en/materials"
-                    className="inline-block rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-[#0F2744] transition-colors hover:border-[#0F2744] hover:bg-white"
-                  >
-                    acrylic material compatibility
-                  </Link>
-                </li>
-              </ul>
             </div>
           </Container>
         </section>
+        {!cat.introAfterGrid && renderCategoryIntro(cat)}
         <section className="bg-white" aria-labelledby="products-heading">
           <Container className="py-16 lg:py-20">
             <div className="mb-12"><h2 id="products-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Product Collection</h2><p className="mt-3 text-gray-500 max-w-2xl leading-relaxed">Browse our {cat.title.toLowerCase()} range. Click any product to view details.</p></div>
@@ -440,7 +467,7 @@ export default async function ProductPage({ params }: Props) {
               {products.map((p, i) => (
                 <Link key={p.slug} href={productPath(p.slug)} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col">
                   <div className={`aspect-square flex items-center justify-center overflow-hidden ${["bg-gradient-to-br from-blue-50 to-blue-200/50","bg-gradient-to-br from-sky-50 to-sky-200/50","bg-gradient-to-br from-indigo-50 to-indigo-200/50","bg-gradient-to-br from-emerald-50 to-emerald-200/50"][i % 4]}`}>
-                    {p.images?.[0] ? <img src={getImgUrl(p.images[0])} alt={p.name} className="w-full h-full object-contain" /> : <svg className="w-10 h-10 text-gray-400/25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>}
+                    {p.images?.[0] ? <img src={getImgUrl(p.images[0])} alt={p.name} className="w-full h-full object-contain" loading="lazy" decoding="async" /> : <svg className="w-10 h-10 text-gray-400/25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>}
                   </div>
                   <div className="p-4"><h3 className="text-sm font-semibold text-[#0F2744] group-hover:text-blue-700 transition-colors">{p.name}</h3><span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#0F2744] group-hover:text-blue-700 transition-colors">View Details<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></div>
                 </Link>
@@ -448,6 +475,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </Container>
         </section>
+        {cat.introAfterGrid && renderCategoryIntro(cat)}
         <section className="bg-white" aria-labelledby="cta-heading">
           <Container className="py-20 lg:py-28">
             <div className="max-w-[640px] mx-auto text-center">
