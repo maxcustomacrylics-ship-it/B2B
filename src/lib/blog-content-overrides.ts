@@ -62,7 +62,7 @@ export const BLOG_CONTENT_INSERTS: Record<
     {
       afterHeading: "## How to Order Custom Acrylic Products",
       markdown:
-        "For a worked example of how a drawing becomes a first prototype, see [developing a custom acrylic map display from drawings to the first prototype](/en/blog/developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype).",
+        "For a worked example of how a drawing becomes a first prototype, see [developing a custom acrylic map display from drawings to the first prototype](/en/blog/developing-a-custom-acrylic-map-display-from-design-drawings-to-the-first-prototype). For machined components, covers and jigs made to a drawing rather than a catalogue item, see our [custom acrylic parts](/en/products/custom-acrylic-parts) range.",
     },
     {
       afterHeading: "## How to Choose an Acrylic Product Supplier",

@@ -64,6 +64,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   ],
   "/en/manufacturing": [
     { href: "/en/capabilities", anchor: "Acrylic Processing Capabilities & Equipment" },
+    { href: "/en/products/custom-acrylic-parts", anchor: "custom acrylic parts" },
   ],
   "/en/materials": [
     { href: "/en/products", anchor: "Custom Acrylic Product Categories" },
@@ -139,6 +140,7 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   ],
   "/en/services/cnc-machining": [
     { href: "/en/projects/robot-shaped-acrylic-connector-sample-boards-for-amphenol", anchor: "Robot-Shaped Acrylic Connector Sample Boards for Amphenol" },
+    { href: "/en/products/custom-acrylic-parts", anchor: "custom acrylic parts" },
   ],
   "/en/services/diamond-polishing": [
     { href: "/en/blog/the-complete-guide-to-acrylic-polishing-process-methods-benefits-and-applications", anchor: "The Complete Guide to Acrylic Polishing Process: Methods, Benefits, and Applications" },
