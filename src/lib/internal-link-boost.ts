@@ -10,6 +10,9 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
   "/en/blog": [
     { href: "/en/blog/guides", anchor: "Acrylic Sourcing & Fabrication Guides" },
   ],
+  "/en/blog/complete-guide-to-custom-acrylic-products": [
+    { href: "/en/products/custom-acrylic-parts", anchor: "custom acrylic parts" },
+  ],
   "/en/blog/acrylic-hot-bending-temperature-control-tips-for-smooth-bubble-free-bends": [
     { href: "/en/products/acrylic-certificate-frame", anchor: "Custom Acrylic Certificate Frame | Built to Your Drawings" },
   ],
