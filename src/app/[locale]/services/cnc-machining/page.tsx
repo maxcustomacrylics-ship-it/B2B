@@ -38,7 +38,16 @@ const CONFIG: CapabilityPageConfig = {
         >
           acrylic laser cutting
         </Link>{" "}
-        is the faster route. Many parts combine both processes.
+        is the faster route. Many parts combine both processes. Where a drawing calls
+        for threaded, bevelled or pocketed mechanical features, CNC is the route we
+        use to manufacture{" "}
+        <Link
+          href="/en/products/custom-acrylic-parts"
+          className="font-medium text-[#0F2744] underline underline-offset-2 hover:text-blue-700"
+        >
+          custom acrylic parts
+        </Link>{" "}
+        to tolerance.
       </>
     ),
   },

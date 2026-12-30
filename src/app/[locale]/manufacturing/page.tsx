@@ -273,7 +273,12 @@ export default function ManufacturingPage() {
             <Link href="/en/materials" className="font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
               acrylic material compatibility
             </Link>
-            .
+            . For machined components, covers and jigs specified from a drawing rather
+            than a catalogue item, see our{" "}
+            <Link href="/en/products/custom-acrylic-parts" className="font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700">
+              custom acrylic parts
+            </Link>{" "}
+            range.
           </p>
         </section>
 
