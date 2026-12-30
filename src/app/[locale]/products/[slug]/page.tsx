@@ -563,16 +563,20 @@ export default async function ProductPage({ params }: Props) {
 
   // Category landing page for this product — used in the breadcrumb so the
   // category page (an important internal-link target) is one click away.
+  // The four uploaded industrial parts have no legacy category column, so
+  // they point directly to the canonical /en/products/custom-acrylic-parts.
+  const isPartProduct = PART_PRODUCT_SLUGS.has(product.slug);
   const categoryEntry = Object.entries(catMap).find(
     ([, c]) => c.oldCats.includes(product.category)
   );
-  const categorySlug = categoryEntry?.[0];
-  const categoryTitle = categoryEntry?.[1].title;
+  const categorySlug = isPartProduct ? "custom-acrylic-parts" : categoryEntry?.[0];
+  const categoryTitle = isPartProduct ? "Custom Acrylic Parts" : categoryEntry?.[1].title;
+  const categoryHref = categorySlug ? `/en/products/${categorySlug}` : undefined;
   const bcSchema = generateBreadcrumbSchema([
     { name: "Home", url: SITE_URL },
     { name: "Products", url: `${SITE_URL}/en/products` },
-    ...(categoryTitle
-      ? [{ name: categoryTitle, url: `${SITE_URL}/en/products/${categorySlug}` }]
+    ...(categoryTitle && categoryHref
+      ? [{ name: categoryTitle, url: `${SITE_URL}${categoryHref}` }]
       : []),
     { name: product.name, url: `${SITE_URL}${productPath(product.slug)}` },
   ]);
@@ -635,12 +639,18 @@ export default async function ProductPage({ params }: Props) {
           items={[
             { label: "Home", href: "/en" },
             { label: "Products", href: "/en/products" },
-            ...(categoryTitle
-              ? [{ label: categoryTitle, href: `/products/${categorySlug}` }]
+            ...(categoryTitle && categoryHref
+              ? [{ label: categoryTitle, href: categoryHref }]
               : []),
             { label: product.name },
           ]}
         />
+        {isPartProduct && (
+          <Link href="/en/products/custom-acrylic-parts" className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-[#0F2744] underline underline-offset-4 hover:text-blue-700 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            Back to Custom Acrylic Parts
+          </Link>
+        )}
         <h1 className="mt-4 text-3xl font-bold text-[#0F2744] sm:text-4xl">{product.h1 || product.name}</h1>
         <p className="mt-2 text-sm text-gray-500 max-w-2xl">{product.description}</p>
 
