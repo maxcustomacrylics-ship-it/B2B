@@ -230,11 +230,23 @@ const catMap: Record<string, CategoryCopy> = {
     ],
     introAfterGrid: true,
     body: [
-      "Acrylic boxes are cut, polished and then bonded — a four-panel tray and a hinged presentation case are very different jobs. Hinged boxes need a machined hinge recess or a piano hinge fitted to a drilled boss; simple lid-and-base boxes are solvent bonded with a flood joint that gives a cleaner edge than a butt joint.",
-      "Wall thickness drives everything. Above about 8 mm, solvent bonding a large flat panel becomes slow and the joint can bow as the solvent cures; below 3 mm the panels flex and a flooded joint is the only reliable way to get a flat base. We will tell you which side of those thresholds your drawing falls on, and we can specify a thicker machined base with thinner bonded walls if the design allows it. If you are unsure how thick acrylic box walls should be for a given panel size, send the internal dimensions and load and we will specify the grade.",
-      "For boxes that ship in retail packaging, we also supply the foam insert or tray that holds the item in place — a box that arrives with the product rattling inside is a return, not a purchase. Bonding is managed by us, and the process is described under acrylic bonding and assembly.",
-      "Every box we make is a custom acrylic box built to a drawing, not a stock size off a shelf. As an acrylic box supplier we work from a sketch, a CAD file or a sample: you give us the internal dimensions and what the box has to hold, and we specify the wall thickness, the joint and the closure around it. That applies equally to a single custom acrylic display case for a prototype and to a repeat order of custom made acrylic boxes for a product launch.",
-      "Buyers use several names for the material — acrylic, lucite and plexi all describe the same cast or extruded sheet — so a custom lucite box and a custom plexi box are quoted the same way. What matters is the application. Jewellery and gift boxes are usually small, with a hinged lid and a foam insert; retail display cases need a clear face and a lockable access panel; packaging runs are often ordered wholesale and need a consistent fit across thousands of units. We hold one specification across the whole run so a box made in the second batch matches the first.",
+      "Acrylic boxes are cut, polished and then bonded — a four-panel tray and a hinged presentation case are different jobs. Hinged boxes need a machined hinge recess or a piano hinge on a drilled boss; lid-and-base boxes are solvent bonded with a flood joint for a cleaner edge than a butt joint. Wall thickness drives everything: above 8 mm a large flat panel can bow as the solvent cures, below 3 mm panels flex, so a thicker machined base with thinner bonded walls is often the answer. Unsure how thick acrylic box walls should be? Send the internal dimensions and load and we will specify the grade.",
+      "As an acrylic box supplier we make every custom acrylic box to a drawing — a sketch, CAD file or sample — not a stock size. Give us the internal dimensions and what the box has to hold; we specify the wall thickness, joint and closure. That covers hinged gift boxes, jewellery and gift boxes with a hinged lid and foam inserts, retail packaging boxes and custom display cases: from a single display case or custom acrylic display case for a prototype to custom made acrylic boxes and custom museum display cases with lockable access panels. Acrylic, plexiglass, lucite and plexi are the same sheet, so a custom plexiglass display case, custom lucite box or custom plexi box is quoted the same way.",
+      "We also supply the foam insert or tray that keeps the product from rattling in retail packaging. Bonding is described under [acrylic bonding and assembly](/en/services/bonding-assembly). From one prototype to wholesale acrylic boxes across thousands of units, we hold one specification across the whole run for a consistent fit, so the second batch matches the first.",
+    ],
+    faqs: [
+      {
+        q: "What is the difference between a custom acrylic box and a custom display case?",
+        a: "A custom acrylic box is built around the product — a hinged gift box, jewellery box or retail packaging box with a foam insert. A custom display case adds a clear face and often a lockable access panel, for retail display cases or museum display cases. Both are made to your internal dimensions from the same PMMA sheet.",
+      },
+      {
+        q: "Can you make custom museum display cases?",
+        a: "Yes. Custom museum display cases are quoted to the object's dimensions, with bonded joints, polished edges and optional UV-filtering sheet. Send the internal dimensions and access requirements.",
+      },
+      {
+        q: "Is plexiglass the same as acrylic for a custom display case?",
+        a: "Yes. Acrylic, plexiglass, lucite and PMMA are the same material, so a custom plexiglass display case is quoted the same way as a custom acrylic display case.",
+      },
     ],
     services: [
       { href: "/en/services/bonding-assembly", anchor: "acrylic bonding and assembly" },
