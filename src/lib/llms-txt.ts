@@ -82,7 +82,7 @@ export async function buildLlmsTxt(): Promise<string> {
   ];
 
   const products = [
-    item("All products", `${LOCALE}/products`, "our full custom acrylic range across nine categories, all made to size"),
+    item("All products", `${LOCALE}/products`, "our full custom acrylic range across ten categories, all made to size"),
     item("Custom acrylic parts", `${LOCALE}/products/custom-acrylic-parts`, "engineered acrylic components, covers, guards and plates manufactured from your drawings"),
     item("Acrylic displays", `${LOCALE}/products/acrylic-displays-2`, "retail display stands, risers, showcases and branded fixtures"),
     item("Acrylic boxes", `${LOCALE}/products/acrylic-boxes-2`, "jewelry boxes, gift boxes, display cases and bespoke enclosures"),
@@ -92,6 +92,7 @@ export async function buildLlmsTxt(): Promise<string> {
     item("Acrylic furniture", `${LOCALE}/products/acrylic-furniture`, "tables, chairs, shelving and decorative pieces made to your dimensions"),
     item("Acrylic trophies", `${LOCALE}/products/acrylic-trophies`, "plaques and recognition awards, engraved, printed or metal-edged"),
     item("Acrylic accessories", `${LOCALE}/products/acrylic-accessories`, "stands, holders, organizers and decorative accents"),
+    item("Custom acrylic keychains", `${LOCALE}/products/custom-acrylic-keychain`, "shaped keyrings, UV printed or laser engraved, with polished edges and hardware options"),
   ];
 
   // Featured projects first — they are the strongest evidence pages.

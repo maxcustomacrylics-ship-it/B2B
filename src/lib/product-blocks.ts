@@ -66,6 +66,7 @@ const BLOCKS: Record<ProductCategory, CategoryBlocks> = {
   "acrylic-furniture": acrylicFurniture as CategoryBlocks,
   "acrylic-trophies": acrylicTrophies as CategoryBlocks,
   "acrylic-accessories": acrylicAccessories as CategoryBlocks,
+  "acrylic-keychains": acrylicAccessories as CategoryBlocks,
   "custom-acrylic": customAcrylic as CategoryBlocks,
 };
 

@@ -187,6 +187,7 @@ const CATEGORY_PAGE_CATEGORIES: { slug: string; categories: string[] }[] = [
   { slug: "acrylic-furniture", categories: ["acrylic-furniture"] },
   { slug: "acrylic-trophies", categories: ["acrylic-trophies"] },
   { slug: "acrylic-accessories", categories: ["acrylic-accessories"] },
+  { slug: "custom-acrylic-keychain", categories: ["acrylic-keychains"] },
   { slug: "custom-acrylic-parts", categories: [] },
 ];
 

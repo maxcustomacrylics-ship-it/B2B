@@ -123,6 +123,7 @@ export default async function HomePage() {
               { title: "Acrylic Furniture", slug: "/en/products/acrylic-furniture", color: "from-teal-100 to-teal-200/60", imgKey: "catImg8" },
               { title: "Custom Acrylic Trophies", slug: "/en/products/acrylic-trophies", color: "from-yellow-100 to-yellow-200/60", imgKey: "catImg9" },
               { title: "Custom Acrylic Accessories", slug: "/en/products/acrylic-accessories", color: "from-orange-100 to-orange-200/60", imgKey: "catImg10" },
+              { title: "Custom Acrylic Keychain", slug: "/en/products/custom-acrylic-keychain", color: "from-rose-100 to-rose-200/60", imgKey: "catImg11" },
               { title: "Custom Acrylic Parts", slug: "/en/products/custom-acrylic-parts", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
             ].map((cat) => (
               <Link key={cat.slug} href={cat.slug} className="group rounded-2xl border border-gray-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-all">

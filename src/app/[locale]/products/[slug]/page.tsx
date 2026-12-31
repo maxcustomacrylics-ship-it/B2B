@@ -402,6 +402,41 @@ const catMap: Record<string, CategoryCopy> = {
       { href: "/en/services/uv-printing", anchor: "UV printing on acrylic" },
     ],
   },
+  "custom-acrylic-keychain": {
+    title: "Custom Acrylic Keychain",
+    seoTitle: "Custom Acrylic Keychains Manufacturer",
+    desc: "Custom acrylic keychains made to your shape — UV printed, laser engraved or embedded, with polished edges, drilled holes and hardware options. Request a quote.",
+    oldCats: ["acrylic-keychains"],
+    heroPoints: [
+      { k: "Shape & size", v: "Die-cut outlines, standard blanks or your CAD file" },
+      { k: "Branding method", v: "UV printing, laser engraving or embedded artwork" },
+      { k: "Batch repeats", v: "One master drawing across reorders and colourways" },
+    ],
+    introAfterGrid: true,
+    body: [
+      "Custom acrylic keychains are small, high-volume branded pieces cut from clear, tinted or frosted PMMA. They take printing and engraving cleanly, and the same drawing can be repeated across colours, shapes and retail or promotional runs.",
+      "Most keychains are 2–5 mm sheet cut on the [laser](/en/services/laser-cutting) for clean outlines and small internal radii, then flame polished so the edge does not snag. A drilled hole, recessed charm pocket or split-ring fixing is added to the same drawing. For a small part the marking is most of what the buyer sees: [UV printing](/en/services/uv-printing) carries full colour and photographs, while laser engraving gives a frosted monochrome mark with no ink or underbase; the [printing vs engraving guide](/en/blog/uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project) compares both by run size.",
+      "As a custom acrylic keychain manufacturer we work from vector artwork or a dimensioned drawing — a logo, a character outline, a shaped blank or a sample to match. We can hold a specific tint across a batch, add a backing print or protective film, and pack each piece individually for retail or event distribution. Thickness and finish guidance is in the [acrylic thickness guide](/en/blog/how-to-choose-acrylic-thickness-for-your-project), material grades in [acrylic material compatibility](/en/materials), and our smaller branded items sit alongside [custom acrylic accessories](/en/products/acrylic-accessories). Send the quantity and artwork to the [quote calculator](/en/quote) for a batch price.",
+    ],
+    faqs: [
+      {
+        q: "What is the minimum order quantity for custom acrylic keychains?",
+        a: "One prototype piece can be made to drawing. Unit pricing is batch-led, because laser cutting, edge finishing and print setup are shared across the run — tell us the quantity and repeat frequency in your RFQ and we will quote per tier.",
+      },
+      {
+        q: "Should I choose UV printing or laser engraving for a keychain?",
+        a: "For full-colour logos or photographs, UV printing is the right choice; on clear sheet it adds a white underbase that changes the tone slightly. Laser engraving gives a monochrome frosted mark that reads as part of the acrylic and needs no ink, and is usually preferred for a premium or heavily handled piece.",
+      },
+      {
+        q: "What artwork and fixing details do you need for a quote?",
+        a: "Send vector artwork (AI, SVG or PDF) plus the finished width and height, sheet thickness, hole position and hardware type — split ring, ball chain, lobster clasp or none. If you already have a physical sample, we can measure and reproduce it.",
+      },
+    ],
+    services: [
+      { href: "/en/services/laser-cutting", anchor: "acrylic laser cutting" },
+      { href: "/en/services/uv-printing", anchor: "UV printing on acrylic" },
+    ],
+  },
   "custom-acrylic-parts": {
     title: "Custom Acrylic Parts",
     seoTitle: "Custom Acrylic Parts Manufacturer",

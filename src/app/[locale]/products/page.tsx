@@ -29,6 +29,7 @@ const categories = [
   { title: "Acrylic Furniture", slug: "acrylic-furniture", desc: "Modern acrylic furniture for residential and commercial spaces — tables, chairs, shelves and decorative pieces made to your dimensions.", color: "from-teal-100 to-teal-200/60", imgKey: "catImg8" },
   { title: "Custom Acrylic Trophies", slug: "acrylic-trophies", desc: "Custom acrylic trophies, plaques and recognition awards for corporate events, competitions and celebrations — engraved, printed or metal-edged.", color: "from-yellow-100 to-yellow-200/60", imgKey: "catImg9" },
   { title: "Custom Acrylic Accessories", slug: "acrylic-accessories", desc: "Acrylic stands, holders, organizers and decorative accessories for retail counters, offices and homes — custom sizes, colors and branding.", color: "from-orange-100 to-orange-200/60", imgKey: "catImg10" },
+  { title: "Custom Acrylic Keychain", slug: "custom-acrylic-keychain", desc: "Custom acrylic keychains cut to your shape and artwork — UV printed, laser engraved or embedded, with polished edges and hardware options.", color: "from-rose-100 to-rose-200/60", imgKey: "catImg11" },
   { title: "Custom Acrylic Parts", slug: "custom-acrylic-parts", desc: "Engineered acrylic components, covers, machine guards and plates manufactured to your drawings, tolerances and material grade.", color: "from-blue-100 to-blue-200/60", imgKey: "catImg1" },
 ];
 

@@ -11,6 +11,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   "acrylic-furniture": "Acrylic Furniture",
   "acrylic-trophies": "Custom Acrylic Trophies",
   "acrylic-accessories": "Custom Acrylic Accessories",
+  "acrylic-keychains": "Custom Acrylic Keychain",
   "custom-acrylic": "Custom Acrylic Parts",
 };
 

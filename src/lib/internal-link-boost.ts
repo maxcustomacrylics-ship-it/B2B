@@ -108,6 +108,10 @@ const INTERNAL_LINK_BOOST: Record<string, BoostLink[]> = {
     { href: "/en/products/acrylic-flowing-sand-bear-keychain", anchor: "Acrylic Flowing Sand Bear Keychain | Novelty Pendant" },
     { href: "/en/products/acrylic-christmas-ornaments", anchor: "Acrylic Christmas Hanging Ornaments | Holiday Decor" },
   ],
+  "/en/products/custom-acrylic-keychain": [
+    { href: "/en/products/acrylic-keychain", anchor: "Acrylic Keychain" },
+    { href: "/en/products/acrylic-rocking-sand-keychain", anchor: "Acrylic Rocking Sand Keychain" },
+  ],
   "/en/projects": [
     { href: "/en/about", anchor: "About Us" },
   ],

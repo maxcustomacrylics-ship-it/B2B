@@ -21,7 +21,7 @@ export default function MobileCTABar() {
   // pages under /products/ do not.
   const isProductDetail =
     /\/products\/[^/]+$/.test(pathname) &&
-    !/\/products\/(acrylic-displays-2|acrylic-boxes-2|acrylic-signs-2|acrylic-trays-shelves|protective-products-2|acrylic-furniture|acrylic-trophies|acrylic-accessories|custom-acrylic-parts)\/?$/.test(
+    !/\/products\/(acrylic-displays-2|acrylic-boxes-2|acrylic-signs-2|acrylic-trays-shelves|protective-products-2|acrylic-furniture|acrylic-trophies|acrylic-accessories|custom-acrylic-keychain|custom-acrylic-parts)\/?$/.test(
       pathname
     );
 

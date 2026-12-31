@@ -21,6 +21,7 @@ export const CATEGORY_GROUPS: ReadonlyArray<{
   { slug: "acrylic-furniture", title: "Acrylic Furniture", oldCats: ["acrylic-furniture"] },
   { slug: "acrylic-trophies", title: "Custom Acrylic Trophies", oldCats: ["acrylic-trophies"] },
   { slug: "acrylic-accessories", title: "Custom Acrylic Accessories", oldCats: ["acrylic-accessories"] },
+  { slug: "custom-acrylic-keychain", title: "Custom Acrylic Keychain", oldCats: ["acrylic-keychains"] },
   { slug: "custom-acrylic-parts", title: "Custom Acrylic Parts", oldCats: [] },
 ];
 

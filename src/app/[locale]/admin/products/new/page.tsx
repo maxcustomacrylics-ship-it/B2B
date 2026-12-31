@@ -21,6 +21,7 @@ const CATEGORIES = [
   { value: "acrylic-furniture", label: "Acrylic Furniture" },
   { value: "acrylic-trophies", label: "Acrylic Trophies" },
   { value: "acrylic-accessories", label: "Acrylic Accessories" },
+  { value: "acrylic-keychains", label: "Custom Acrylic Keychain" },
   { value: "custom-acrylic", label: "Custom Acrylic Products" },
 ];
 

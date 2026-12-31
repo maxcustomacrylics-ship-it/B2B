@@ -17,6 +17,7 @@ const catLabel: Record<string, string> = {
   "acrylic-furniture": "Acrylic Furniture",
   "acrylic-trophies": "Acrylic Trophies",
   "acrylic-accessories": "Acrylic Accessories",
+  "acrylic-keychains": "Custom Acrylic Keychain",
 };
 
 // images[0] may be a plain string (legacy) or a { src } object (structured).

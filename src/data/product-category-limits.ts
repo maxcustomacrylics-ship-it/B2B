@@ -25,7 +25,7 @@ import type { ProductCategory } from "@/lib/types";
  */
 export type CategoryLimit = { title: string; detail: string };
 
-export const CATEGORY_LIMITS: Record<ProductCategory, CategoryLimit[]> = {
+const BASE_LIMITS: Omit<Record<ProductCategory, CategoryLimit[]>, "acrylic-keychains"> = {
   "acrylic-displays": [
     {
       title: "Cleaners on a display face",
@@ -257,3 +257,9 @@ export const FALLBACK_LIMITS: CategoryLimit[] = [
       "Flame polishing is limited by thickness and geometry — tight radii and acute corners can distort or crack. We will advise on the right edge finish for your geometry.",
   },
 ];
+
+export const CATEGORY_LIMITS: Record<ProductCategory, CategoryLimit[]> = {
+  ...BASE_LIMITS,
+  // Keychains share the small-part accessory limitations.
+  "acrylic-keychains": BASE_LIMITS["acrylic-accessories"],
+};

@@ -7,6 +7,7 @@ export type ProductCategory =
   | "acrylic-furniture"
   | "acrylic-trophies"
   | "acrylic-accessories"
+  | "acrylic-keychains"
   | "custom-acrylic";
 
 export type ProductImageType = "gallery";

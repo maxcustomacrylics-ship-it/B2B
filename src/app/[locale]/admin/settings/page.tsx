@@ -147,7 +147,7 @@ export default function AdminSettingsPage() {
           <div className={sec}><h2 className="text-lg font-semibold text-gray-900 mb-4">Why Choose Us (4)</h2><div className="grid grid-cols-2 sm:grid-cols-4 gap-4">{["Fully Customized", "Premium Materials", "OEM & ODM", "Worldwide Delivery"].map((l, i) => (<SettingsImageField key={i} label={l} value={form[`whyImg${i + 1}`] || ""} onChange={(v) => update(`whyImg${i + 1}`, v)} />))}</div></div>
           <div className={sec}><h2 className="text-lg font-semibold text-gray-900 mb-4">Capabilities (7)</h2><div className="grid grid-cols-2 sm:grid-cols-3 gap-4">{["Materials", "Laser Cutting", "CNC Machining", "Diamond Polishing", "UV Printing", "Assembly & Packaging", "Quality Control"].map((l, i) => (<SettingsImageField key={i} label={l} value={form[`capImg${i + 1}`] || ""} onChange={(v) => update(`capImg${i + 1}`, v)} />))}</div></div>
           <div className={sec}><h2 className="text-lg font-semibold text-gray-900 mb-4">Why Choose Us — Product Page (8)</h2><div className="grid grid-cols-2 sm:grid-cols-4 gap-4">{["Factory Direct","OEM & ODM","Engineering Support","Quality Inspection","Fast Quotation","Worldwide Shipping","Premium Materials","Export Packaging"].map((l, i) => (<SettingsImageField key={`wc-${i}`} label={l} value={form[`whyChooseImg${i + 1}`] || ""} onChange={(v) => update(`whyChooseImg${i + 1}`, v)} />))}</div></div>
-          <div className={sec}><h2 className="text-lg font-semibold text-gray-900 mb-4">Product Categories (9)</h2><div className="grid grid-cols-2 sm:grid-cols-3 gap-4">{[
+          <div className={sec}><h2 className="text-lg font-semibold text-gray-900 mb-4">Product Categories (10)</h2><div className="grid grid-cols-2 sm:grid-cols-3 gap-4">{[
             { label: "Acrylic Displays", key: "catImg2" },
             { label: "Acrylic Boxes", key: "catImg3" },
             { label: "Acrylic Signs", key: "catImg4" },
@@ -156,6 +156,7 @@ export default function AdminSettingsPage() {
             { label: "Acrylic Furniture", key: "catImg8" },
             { label: "Acrylic Trophies", key: "catImg9" },
             { label: "Acrylic Accessories", key: "catImg10" },
+            { label: "Custom Acrylic Keychain", key: "catImg11" },
             { label: "Custom Acrylic Products", key: "catImg1" },
           ].map((cat) => (<SettingsImageField key={cat.key} label={cat.label} value={form[cat.key] || ""} onChange={(v) => update(cat.key, v)} />))}</div></div>
         </div>

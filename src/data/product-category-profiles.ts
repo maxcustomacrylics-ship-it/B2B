@@ -52,7 +52,7 @@ export type CategoryProfile = {
   faqs: { q: string; a: string }[];
 };
 
-export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
+const BASE_PROFILES: Omit<Record<ProductCategory, CategoryProfile>, "acrylic-keychains"> = {
   "acrylic-displays": {
     label: "acrylic display stands",
     summary:
@@ -522,4 +522,11 @@ export const FALLBACK_PROFILE: CategoryProfile = {
     },
   ],
   faqs: [],
+};
+
+export const CATEGORY_PROFILES: Record<ProductCategory, CategoryProfile> = {
+  ...BASE_PROFILES,
+  // Keychains are small branded accessories; share the accessory profile until
+  // a dedicated keychain product spec profile is written.
+  "acrylic-keychains": BASE_PROFILES["acrylic-accessories"],
 };
