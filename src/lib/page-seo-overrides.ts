@@ -72,7 +72,16 @@ export function applySeoOverride(
   if (!title && !description) return meta;
 
   const out: Metadata = { ...meta };
-  if (title) out.title = title;
+  if (title) {
+    // Keep the layout's title.template when present — replacing the whole
+    // title object with a string would drop " | Max Custom Acrylics" from
+    // every child page whose generateMetadata returns a plain string.
+    if (meta.title && typeof meta.title === "object" && "template" in meta.title) {
+      out.title = { ...meta.title, default: title };
+    } else {
+      out.title = title;
+    }
+  }
   if (description) out.description = description;
   if (out.openGraph && typeof out.openGraph === "object") {
     out.openGraph = {
