@@ -28,6 +28,7 @@ type Props = {
   images?: string[];
   title?: string;
   postSlug?: string;
+  firstParagraphOverride?: string;
 };
 
 export default function BlogContentRenderer({
@@ -35,6 +36,7 @@ export default function BlogContentRenderer({
   images = [],
   title = "Article image",
   postSlug = "",
+  firstParagraphOverride = "",
 }: Props) {
   // Inline formatter: [text](url) → link, **text** → bold
   function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
@@ -100,6 +102,17 @@ export default function BlogContentRenderer({
     } else {
       blocks.push({ type: "line", data: l });
     }
+  }
+
+  if (firstParagraphOverride.trim()) {
+    const idx = blocks.findIndex(
+      (b) =>
+        b.type === "line" &&
+        typeof b.data === "string" &&
+        b.data.trim() !== "" &&
+        !/^(#|##|###|\* |\*\*|\{\{image)/.test(b.data.trim()),
+    );
+    if (idx >= 0) blocks[idx] = { type: "line", data: firstParagraphOverride.trim() };
   }
 
   return (

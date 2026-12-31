@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1 } from "@/lib/page-seo-overrides";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { getSettings } from "@/lib/data-store";
@@ -9,15 +10,18 @@ import { SITE_URL } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/privacy", {
   // Thin boilerplate page (103-185 words) — linked from the footer on every
   // page, but not worth an index slot. `follow` keeps the links on it alive.
   robots: { index: false, follow: true },
   title: "Privacy Policy",
   description: "How we collect, use and protect your personal information when you request a quote or contact our team. Read our full privacy policy.",
-};
+});
+}
 
 export default async function PrivacyPage() {
+  const seo = await getPageSeoOverride("/en/privacy");
   const s = await getSettings();
   const title = s.privacyTitle || "Privacy Policy";
   const content = s.privacyContent || "";
@@ -31,7 +35,8 @@ export default async function PrivacyPage() {
       />
       <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: title }]} />
       <div className="mt-6 max-w-3xl">
-        <h1 className="text-4xl font-bold text-[#0F2744]">{title}</h1>
+        <h1 className="text-4xl font-bold text-[#0F2744]">{pickSeoH1("/en/privacy", title, seo)}</h1>
+        {seo.firstParagraph?.trim() && <p className="mt-4 text-gray-500">{seo.firstParagraph.trim()}</p>}
         {content ? <div className="mt-6 prose max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(content) }} /> : (
           <div className="mt-6 text-gray-500 space-y-4">
             <p>This Privacy Policy describes how we collect, use, and protect your personal information when you use our website or services.</p>

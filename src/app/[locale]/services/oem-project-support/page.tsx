@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import CapabilityPage, {
   type CapabilityPageConfig,
@@ -99,10 +100,12 @@ const CONFIG: CapabilityPageConfig = {
   },
 };
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/services/oem-project-support", {
   title: CONFIG.title,
   description: CONFIG.description,
-};
+});
+}
 
 export default function QualityControlPage() {
   return <CapabilityPage config={CONFIG} />;

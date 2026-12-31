@@ -3,10 +3,14 @@
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { useSettings } from "@/components/providers/SettingsProvider";
+import { usePageSeoOverride } from "@/lib/page-seo-client";
 import { ArrowRight, Upload, Cog, PackageCheck, Globe, ShieldCheck, Clock } from "lucide-react";
 
 export default function Hero() {
   const s = useSettings();
+  const seo = usePageSeoOverride();
+  const heroH1 = seo.h1?.trim() || s.heroHeadline;
+  const heroIntro = seo.firstParagraph?.trim() || s.heroSubheadline;
 
   return (
     <section className="relative bg-white overflow-hidden" aria-labelledby="hero-heading">
@@ -22,12 +26,12 @@ export default function Hero() {
 
             {/* H1 — single instance */}
             <h1 id="hero-heading" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-6xl leading-tight">
-              {s.heroHeadline}
+              {heroH1}
             </h1>
 
             {/* Supporting copy */}
             <p className="mt-5 text-lg text-gray-500 leading-relaxed max-w-xl">
-              {s.heroSubheadline}
+              {heroIntro}
             </p>
 
             {/* CTA Buttons — 3 */}

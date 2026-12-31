@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -13,12 +14,15 @@ import {
 } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/services", {
   title: "Custom Acrylic Services",
   description: "Complete custom acrylic fabrication services — laser cutting, CNC machining, diamond polishing, UV printing, bonding & assembly, and OEM project support.",
-};
+});
+}
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const seo = await getPageSeoOverride("/en/services");
   return (
     <Container className="py-12">
       <SchemaOrg
@@ -45,8 +49,8 @@ export default function ServicesPage() {
       />
       <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Services" }]} />
       <div className="mt-6">
-        <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Custom Acrylic Services</h1>
-        <p className="mt-4 max-w-2xl text-gray-500">Engineering-driven custom acrylic fabrication — from single prototypes to full production runs. Every service backed by professional project management and quality inspection.</p>
+        <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">{pickSeoH1("/en/services", "Custom Acrylic Services", seo)}</h1>
+        <p className="mt-4 max-w-2xl text-gray-500">{pickSeoIntro("/en/services", "Engineering-driven custom acrylic fabrication — from single prototypes to full production runs. Every service backed by professional project management and quality inspection.", seo)}</p>
       </div>
 
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

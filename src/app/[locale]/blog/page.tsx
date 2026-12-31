@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
@@ -18,13 +19,14 @@ import { BLOG_CATEGORIES, blogCategoryPath } from "@/lib/blog-categories";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
+  return withPageSeo("/en/blog", {
     title: "Knowledge Center",
     description: "Explore practical guides, design ideas, material knowledge and manufacturing insights for custom acrylic projects.",
-  };
+  });
 }
 
 export default async function BlogPage() {
+  const seo = await getPageSeoOverride("/en/blog");
   const t = await getTranslations("blog");
   const allPosts = await getBlogPosts();
 
@@ -85,8 +87,8 @@ export default async function BlogPage() {
         <Container className="py-12 lg:py-16">
           <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Knowledge Center" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="knowledge-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Knowledge Center</h1>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Explore practical guides, design ideas, material knowledge and manufacturing insights for custom acrylic projects.</p>
+            <h1 id="knowledge-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{pickSeoH1("/en/blog", "Knowledge Center", seo)}</h1>
+            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{pickSeoIntro("/en/blog", "Explore practical guides, design ideas, material knowledge and manufacturing insights for custom acrylic projects.", seo)}</p>
           </div>
         </Container>
       </section>

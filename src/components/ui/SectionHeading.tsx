@@ -1,4 +1,7 @@
+"use client";
+
 import { cn } from "@/lib/utils";
+import { usePageSeoOverride } from "@/lib/page-seo-client";
 
 type SectionHeadingProps = {
   title: string;
@@ -19,6 +22,10 @@ export default function SectionHeading({
   center = true,
   as: Tag = "h2",
 }: SectionHeadingProps) {
+  const seo = usePageSeoOverride();
+  const resolvedTitle = Tag === "h1" ? seo.h1?.trim() || title : title;
+  const resolvedSubtitle = Tag === "h1" ? seo.firstParagraph?.trim() || subtitle : subtitle;
+
   return (
     <div className={cn("max-w-2xl", center && "mx-auto text-center", className)}>
       <Tag
@@ -27,10 +34,10 @@ export default function SectionHeading({
           Tag === "h1" && "scroll-mt-24"
         )}
       >
-        {title}
+        {resolvedTitle}
       </Tag>
-      {subtitle && (
-        <p className="mt-4 text-lg text-muted">{subtitle}</p>
+      {resolvedSubtitle && (
+        <p className="mt-4 text-lg text-muted">{resolvedSubtitle}</p>
       )}
     </div>
   );

@@ -5,6 +5,7 @@ import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { getSettings } from "@/lib/data-store";
+import { withPageSeo } from "@/lib/page-seo-overrides";
 import { SITE_URL } from "@/lib/utils";
 import { SettingsProvider } from "@/components/providers/SettingsProvider";
 import Header from "@/components/layout/Header";
@@ -41,7 +42,7 @@ export async function generateMetadata({
     pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   const canonical = `${SITE_URL}${clean}`;
 
-  return {
+  return withPageSeo(clean, {
     metadataBase: new URL(SITE_URL),
     title: {
       default: "Max Custom Acrylics — Custom Acrylic Solutions",
@@ -78,7 +79,7 @@ export async function generateMetadata({
         "p:domain_verify": "ab34c024df07f3b88a6b02fe4554c772",
       },
     },
-  };
+  });
 }
 
 type Props = {

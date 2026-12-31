@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Container from "@/components/ui/Container";
@@ -28,16 +29,17 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const cat = categoryBySlug(slug);
   if (!cat) return { title: "Category not found" };
   const url = `${SITE_URL}${blogCategoryPath(cat.slug)}`;
-  return {
+  return withPageSeo(blogCategoryPath(cat.slug), {
     title: cat.title,
     description: cat.description,
     alternates: { canonical: url },
     openGraph: { title: cat.title, description: cat.description, url, type: "website" },
-  };
+  });
 }
 
 export default async function BlogCategoryPage({ params }: Params) {
   const { slug } = await params;
+  const seo = await getPageSeoOverride(blogCategoryPath(slug));
   const cat = categoryBySlug(slug);
   if (!cat) notFound();
 
@@ -86,10 +88,10 @@ export default async function BlogCategoryPage({ params }: Params) {
               id="category-hero"
               className="mt-2 text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl"
             >
-              {cat.title}
+              {pickSeoH1(blogCategoryPath(slug), cat.title, seo)}
             </h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">
-              {cat.description}
+              {pickSeoIntro(blogCategoryPath(slug), cat.description, seo)}
             </p>
           </div>
         </Container>

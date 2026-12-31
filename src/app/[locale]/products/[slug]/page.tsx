@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
@@ -446,7 +447,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const c = catMap[slug];
     // The layout template already appends the brand, so don't repeat it here.
     const metaTitle = c.seoTitle || c.title;
-    return {
+    return withPageSeo(`/en/products/${slug}`, {
       title: metaTitle,
       description: c.desc,
       openGraph: buildOpenGraph({
@@ -454,7 +455,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         description: c.desc,
         path: `/en/products/${slug}`,
       }),
-    };
+    });
   }
   const p = await getProductBySlug(slug);
   if (!p) return {};
@@ -464,7 +465,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const metaDesc =
     PRODUCT_META_OVERRIDES[p.slug] || p.metaDescription || p.description;
   const image = p.images.length > 0 ? getImgUrl(p.images[0]) : undefined;
-  return {
+  return withPageSeo(`/en/products/${slug}`, {
     title: metaTitle,
     description: metaDesc,
     openGraph: buildOpenGraph({
@@ -479,11 +480,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: metaDesc,
       ...(image ? { images: [image] } : {}),
     },
-  };
+  });
 }
 
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
+  const seo = await getPageSeoOverride(`/en/products/${slug}`);
 
   // ── CATEGORY VIEW ──
   if (catMap[slug]) {
@@ -531,8 +533,8 @@ export default async function ProductPage({ params }: Props) {
           <Container className="py-12 lg:py-16">
             <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Products", href: "/en/products" }, { label: cat.title }]} />
             <div className="mt-6 max-w-3xl">
-              <h1 id="cat-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{cat.title}</h1>
-              <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{cat.desc}</p>
+              <h1 id="cat-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{pickSeoH1(`/en/products/${slug}`, cat.title, seo)}</h1>
+              <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{pickSeoIntro(`/en/products/${slug}`, cat.desc, seo)}</p>
               {cat.heroPoints && (
                 <dl className="mt-8 grid grid-cols-1 border-t border-gray-200 sm:grid-cols-3">
                   {cat.heroPoints.map((item) => (
@@ -682,8 +684,8 @@ export default async function ProductPage({ params }: Props) {
             Back to Custom Acrylic Parts
           </Link>
         )}
-        <h1 className="mt-4 text-3xl font-bold text-[#0F2744] sm:text-4xl">{product.h1 || product.name}</h1>
-        <p className="mt-2 text-sm text-gray-500 max-w-2xl">{product.description}</p>
+        <h1 className="mt-4 text-3xl font-bold text-[#0F2744] sm:text-4xl">{pickSeoH1(`/en/products/${slug}`, product.h1 || product.name, seo)}</h1>
+        <p className="mt-2 text-sm text-gray-500 max-w-2xl">{pickSeoIntro(`/en/products/${slug}`, product.description, seo)}</p>
 
         {/* ═══════ EXISTING GALLERY + SPECS — UNCHANGED ═══════ */}
         <div className="mt-8 grid gap-8 lg:grid-cols-2">

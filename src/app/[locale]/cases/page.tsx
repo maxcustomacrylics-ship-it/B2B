@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { withPageSeo } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
@@ -13,7 +14,7 @@ import { SITE_URL } from "@/lib/utils";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("cases");
 
-  return {
+  return withPageSeo("/en/cases", {
     title: t("title"),
     description: t("subtitle"),
     openGraph: buildOpenGraph({
@@ -21,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: t("subtitle"),
       path: "/en/cases",
     }),
-  };
+  });
 }
 
 export default async function CasesPage() {

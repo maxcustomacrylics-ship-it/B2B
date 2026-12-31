@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { withPageSeo, getPageSeoOverride, pickSeoH1 } from "@/lib/page-seo-overrides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -66,14 +67,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getCaseBySlug(slug);
   if (!p) return {};
-  return {
+  return withPageSeo(`/en/projects/${slug}`, {
     title: p.title,
     description: CASE_META_OVERRIDES[slug] ?? buildDescription(p),
-  };
+  });
 }
 
 export default async function ProjectDetail({ params }: Props) {
   const { slug } = await params;
+  const seo = await getPageSeoOverride(`/en/projects/${slug}`);
   const p = await getCaseBySlug(slug);
   if (!p) notFound();
 
@@ -138,7 +140,7 @@ export default async function ProjectDetail({ params }: Props) {
             <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{p.industry}</span>
             <span className="text-gray-400">{p.client_type || p.client}</span>
           </div>
-          <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">{p.title}</h1>
+          <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">{pickSeoH1(`/en/projects/${slug}`, p.title, seo)}</h1>
         </div>
 
         {/* Image */}
@@ -182,7 +184,11 @@ export default async function ProjectDetail({ params }: Props) {
               <div>
                 <h2 className="text-2xl font-bold text-[#0F2744]">Project Overview</h2>
                 <div className="mt-4 space-y-4 text-gray-500 leading-relaxed">
-                  <p><strong className="text-gray-700">Client type:</strong> {p.client_type || p.client}</p>
+                  {seo.firstParagraph?.trim() ? (
+                    <p className="text-gray-500 leading-relaxed">{seo.firstParagraph.trim()}</p>
+                  ) : (
+                    <p><strong className="text-gray-700">Client type:</strong> {p.client_type || p.client}</p>
+                  )}
                   <p><strong className="text-gray-700">Industry:</strong> {p.industry}</p>
                   <p><strong className="text-gray-700">Challenge:</strong> {p.challenge}</p>
                 </div>

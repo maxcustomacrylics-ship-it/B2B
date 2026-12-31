@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -9,10 +10,12 @@ import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/custom-solutions/fabrication", {
   title: "Custom Acrylic Fabrication Services",
   description: "Custom acrylic fabrication services — cut to size, laser cutting, CNC machining, hot bending, solvent bonding, diamond edge polishing, assembly and packaging.",
-};
+});
+}
 
 export default function FabricationPage() {
   return (

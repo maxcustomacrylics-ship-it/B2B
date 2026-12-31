@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -11,10 +12,12 @@ import { SITE_URL } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/products", {
   title: "Custom Acrylic Products",
   description: "Browse our range of custom acrylic products — displays, boxes, signs, trays, shelves and protective products. Fully customizable to your specifications.",
-};
+});
+}
 
 const categories = [
   { title: "Custom Acrylic Displays", slug: "acrylic-displays-2", desc: "Custom acrylic displays for retail, exhibitions and merchandising — counters, risers, showcases and branded fixtures in any size, with short lead time.", color: "from-sky-100 to-sky-200/60", imgKey: "catImg2" },
@@ -29,6 +32,7 @@ const categories = [
 ];
 
 export default async function ProductsPage() {
+  const seo = await getPageSeoOverride("/en/products");
   const s = await getSettings();
   const all = await getProducts();
   const allSorted = [...all];
@@ -48,8 +52,8 @@ export default async function ProductsPage() {
         <Container className="py-12 lg:py-16">
           <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Products" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="products-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Custom Acrylic Products</h1>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Explore our range of custom acrylic products. Every product can be customized to your specifications, dimensions and branding requirements.</p>
+            <h1 id="products-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{pickSeoH1("/en/products", "Custom Acrylic Products", seo)}</h1>
+            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{pickSeoIntro("/en/products", "Explore our range of custom acrylic products. Every product can be customized to your specifications, dimensions and branding requirements.", seo)}</p>
           </div>
         </Container>
       </section>

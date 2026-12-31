@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/page-seo-overrides";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -8,10 +9,12 @@ import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/custom-solutions/oem-odm", {
   title: "OEM & ODM Acrylic Manufacturing",
   description: "Private label acrylic manufacturing — custom design, prototyping, low MOQ, mass production, quality control, and global shipping.",
-};
+});
+}
 
 const steps = [
   { title: "Private Label", desc: "Manufacture acrylic products under your brand. We handle production while you focus on sales and marketing." },

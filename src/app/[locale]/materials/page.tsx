@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -11,11 +12,13 @@ import { Star, ExternalLink } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/materials", {
   title: "Material Compatibility",
   description:
     "Cast acrylic, extruded acrylic, PETG, polycarbonate, PVC foam board and ABS compared by density, transmission, UV, heat, chemical and food-contact limits.",
-};
+});
+}
 
 const MATERIAL_REFERENCE = [
   {
@@ -123,6 +126,7 @@ const STANDARDS = [
 ];
 
 export default async function MaterialsPage() {
+  const seo = await getPageSeoOverride("/en/materials");
   const s = await getSettings();
   const products = await getProducts();
 
@@ -160,8 +164,8 @@ export default async function MaterialsPage() {
       <SchemaOrg data={[generateServiceSchema({ name: "Acrylic Material Compatibility", description: "Material selection for custom acrylic fabrication — density, light transmission, impact strength, UV stability, heat limits, chemical resistance and food-contact suitability across PMMA, PETG, polycarbonate, PVC foam board and ABS, matched to laser cutting, CNC machining, polishing and bonding processes.", path: "/en/materials" }), generateBreadcrumbSchema([{ name: "Home", url: SITE_URL }, { name: "Material Compatibility", url: `${SITE_URL}/en/materials` }])]} />
           <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Material Compatibility" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="materials-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Material Compatibility</h1>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Choosing the appropriate material is essential for achieving the desired appearance, durability and manufacturing performance. Our engineering team can recommend suitable materials based on your application.</p>
+            <h1 id="materials-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{pickSeoH1("/en/materials", "Material Compatibility", seo)}</h1>
+            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{pickSeoIntro("/en/materials", "Choosing the appropriate material is essential for achieving the desired appearance, durability and manufacturing performance. Our engineering team can recommend suitable materials based on your application.", seo)}</p>
           </div>
         </Container>
       </section>

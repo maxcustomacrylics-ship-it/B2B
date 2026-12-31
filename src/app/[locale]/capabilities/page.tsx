@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -11,10 +12,12 @@ import {
 } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/capabilities", {
   title: "Acrylic Processing Capabilities",
   description: "Acrylic processing capabilities we coordinate — laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly, with QC at every stage.",
-};
+});
+}
 
 // One list, used for the visible links and for the ItemList schema, so the
 // structured data can never point at a process the page does not mention.
@@ -27,7 +30,8 @@ const capabilityPages = [
   { href: "/en/services/oem-project-support", anchor: "quality control for acrylic parts", note: "Four inspection gates from sheet to carton" },
 ];
 
-export default function CapabilitiesPage() {
+export default async function CapabilitiesPage() {
+  const seo = await getPageSeoOverride("/en/capabilities");
   return (
     <Container className="py-12">
       <SchemaOrg
@@ -52,9 +56,9 @@ export default function CapabilitiesPage() {
       />
       <Breadcrumb items={[{ label: "Home", href: "/en" },{ label: "Capabilities" }]} />
       <div className="mt-6">
-        <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Acrylic Processing Capabilities</h1>
+        <h1 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">{pickSeoH1("/en/capabilities", "Acrylic Processing Capabilities", seo)}</h1>
         <p className="mt-4 max-w-2xl text-gray-500 leading-relaxed">
-          From engineering support to quality-controlled production — the acrylic processing capabilities we coordinate for you, with laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly covered in one place.
+          {pickSeoIntro("/en/capabilities", "From engineering support to quality-controlled production — the acrylic processing capabilities we coordinate for you, with laser cutting, CNC machining, diamond polishing, UV printing, bonding and assembly covered in one place.", seo)}
         </p>
       </div>
       <div className="mt-10 flex flex-wrap items-center gap-2 text-sm text-gray-500">

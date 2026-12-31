@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import type { Metadata } from "next";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import { generateBreadcrumbSchema, generateGuideSchema } from "@/lib/schema";
@@ -16,11 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const guide = await getGuideBySlug(slug);
   if (!guide) return {};
-  return { title: guide.title, description: guide.desc };
+  return withPageSeo(`/en/blog/guides/${slug}`, { title: guide.title, description: guide.desc });
 }
 
 export default async function GuidePage({ params }: Props) {
   const { slug } = await params;
+  const seo = await getPageSeoOverride(`/en/blog/guides/${slug}`);
   const guide = await getGuideBySlug(slug);
   if (!guide) notFound();
 
@@ -40,8 +42,8 @@ export default async function GuidePage({ params }: Props) {
         <Container className="py-12 lg:py-20">
           <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Knowledge Center", href: "/en/blog" }, { label: guide.title }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="guide-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{guide.title}</h1>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{guide.desc}</p>
+            <h1 id="guide-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{pickSeoH1(`/en/blog/guides/${slug}`, guide.title, seo)}</h1>
+            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{pickSeoIntro(`/en/blog/guides/${slug}`, guide.desc, seo)}</p>
           </div>
           {guide.image && (
             <div className="mt-8 max-w-3xl">

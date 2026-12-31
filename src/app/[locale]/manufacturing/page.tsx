@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -12,7 +13,8 @@ import { SERVICE_PAGE_ROUTES } from "@/data/service-pages";
 import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/manufacturing", {
   title: "Custom Acrylic Production & Quality Control",
   description:
     "Custom acrylic production and quality control — managed production with specialist partners, drawing tolerances, incoming checks and final QC reports.",
@@ -22,7 +24,8 @@ export const metadata: Metadata = {
       "Custom acrylic production and quality control — managed production with specialist partners, drawing tolerances, incoming checks and final QC reports.",
     url: `${SITE_URL}/en/manufacturing`,
   },
-};
+});
+}
 
 /**
  * Only six of the slugs in `src/data/services.ts` have a routable page.

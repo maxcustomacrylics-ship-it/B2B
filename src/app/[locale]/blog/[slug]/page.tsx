@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getBlogBySlug(slug);
   if (!post) return {};
 
-  return {
+  return withPageSeo(`/en/blog/${slug}`, {
     title: post.title,
     description: post.excerpt,
     openGraph: buildOpenGraph({
@@ -43,11 +44,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: post.images?.[0] ? [post.images[0]] : undefined,
       type: "article",
     }),
-  };
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
+  const seo = await getPageSeoOverride(`/en/blog/${slug}`);
   const post = await getBlogBySlug(slug);
   if (!post) notFound();
 
@@ -123,7 +125,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           <h1 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">
-            {post.title}
+            {pickSeoH1(`/en/blog/${slug}`, post.title, seo)}
           </h1>
 
           <div className="mt-6 flex items-center gap-3 border-b border-border pb-6">
@@ -144,6 +146,7 @@ export default async function BlogPostPage({ params }: Props) {
               images={post.images}
               title={post.title}
               postSlug={postSlug}
+              firstParagraphOverride={pickSeoIntro(`/en/blog/${slug}`, "", seo)}
             />
           </div>
 

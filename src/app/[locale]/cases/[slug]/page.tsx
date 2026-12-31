@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getCaseBySlug(slug);
   if (!c) return {};
 
-  return {
+  return withPageSeo(`/en/cases/${slug}`, {
     title: c.title,
     description: c.challenge,
     openGraph: buildOpenGraph({
@@ -37,11 +38,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: c.image ? [c.image] : undefined,
       type: "article",
     }),
-  };
+  });
 }
 
 export default async function CaseDetailPage({ params }: Props) {
   const { slug } = await params;
+  const seo = await getPageSeoOverride(`/en/cases/${slug}`);
   const c = await getCaseBySlug(slug);
   if (!c) notFound();
 
@@ -82,8 +84,11 @@ export default async function CaseDetailPage({ params }: Props) {
           </div>
 
           <h1 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">
-            {c.title}
+            {pickSeoH1(`/en/cases/${slug}`, c.title, seo)}
           </h1>
+          {seo.firstParagraph?.trim() && (
+            <p className="mt-4 text-muted leading-relaxed">{seo.firstParagraph.trim()}</p>
+          )}
 
           <div className="mt-10 space-y-8">
             <section>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -10,14 +11,17 @@ import { ArrowRight, Cog, Package, ShieldCheck, MessageCircle } from "lucide-rea
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/about", {
   // The locale layout appends " | Max Custom Acrylics", so the page must not
   // carry the brand itself — otherwise the title shows it twice.
   title: "About Us",
   description: "We help businesses develop custom acrylic products through engineering support, coordinated manufacturing and quality-focused project management.",
-};
+});
+}
 
 export default async function AboutPage() {
+  const seo = await getPageSeoOverride("/en/about");
   const s = await getSettings();
   const orgSchema = generateOrganizationSchema(s);
   const bcSchema = generateBreadcrumbSchema([{ name: "Home", url: SITE_URL },{ name: "About Us", url: `${SITE_URL}/about` }]);
@@ -27,8 +31,8 @@ export default async function AboutPage() {
   // …) belong to other pages — the homepage's "Why Choose Us" cards use
   // `why1Title`, the general settings editor owns it — and sharing them
   // meant an About-page save silently rewrote the homepage.
-  const heroH1 = s.aboutHeroH1 || "About Max Custom Acrylics";
-  const heroSub = s.aboutHeroSub || "We help businesses develop custom acrylic products through engineering support, coordinated manufacturing and quality-focused project management.";
+  const heroH1 = pickSeoH1("/en/about", s.aboutHeroH1 || "About Max Custom Acrylics", seo);
+  const heroSub = pickSeoIntro("/en/about", s.aboutHeroSub || "We help businesses develop custom acrylic products through engineering support, coordinated manufacturing and quality-focused project management.", seo);
   const whoH2 = s.aboutWhoH2 || "Who We Are";
   const whoP1 = s.aboutWhoP1 || "We help international businesses develop custom acrylic products by combining engineering expertise with coordinated production management. As your engineering and project partner, we handle design review, supplier coordination, quality inspection, and global delivery — so you receive finished products that meet your specifications without the complexity of managing overseas production yourself.";
   const whoP2 = s.aboutWhoP2 || "Rather than operating a single facility, we work with specialized production partners — each selected for their expertise in specific acrylic fabrication processes. This approach gives you access to the right capability for every project, with consistent quality control and professional project management throughout.";

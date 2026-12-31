@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -12,7 +13,7 @@ import { SITE_URL } from "@/lib/utils";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("quote");
 
-  return {
+  return withPageSeo("/en/quote", {
     title: t("title"),
     description: t("subtitle"),
     openGraph: buildOpenGraph({
@@ -20,10 +21,11 @@ export async function generateMetadata(): Promise<Metadata> {
       description: t("subtitle"),
       path: "/en/quote",
     }),
-  };
+  });
 }
 
 export default async function QuotePage() {
+  const seo = await getPageSeoOverride("/en/quote");
   const t = await getTranslations("quote");
   const settings = await getSettings();
   const orgSchema = generateOrganizationSchema(settings);
@@ -42,9 +44,9 @@ export default async function QuotePage() {
 
         <div className="mt-8">
           <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
-            {t("title")}
+            {pickSeoH1("/en/quote", t("title"), seo)}
           </h1>
-          <p className="mt-4 max-w-3xl text-muted">{t("subtitle")}</p>
+          <p className="mt-4 max-w-3xl text-muted">{pickSeoIntro("/en/quote", t("subtitle"), seo)}</p>
         </div>
 
         <div className="mt-10">

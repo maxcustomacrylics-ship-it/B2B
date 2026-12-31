@@ -4,6 +4,7 @@ import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import { getProducts } from "@/lib/data-store";
 import { getServicePage } from "@/data/service-pages";
+import { getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import { productPath } from "@/lib/urls";
 import SchemaOrg from "@/components/shared/SchemaOrg";
 import {
@@ -103,6 +104,7 @@ export default async function CapabilityPage({
 }) {
   const products = await getProducts();
   const service = getServicePage(config.slug);
+  const seo = await getPageSeoOverride(`/en/services/${config.slug}`);
   const specs = service?.specs ?? [];
   const bySlug = new Map(products.map((p) => [p.slug, p]));
   const sampleParts = config.sampleSlugs
@@ -144,10 +146,10 @@ export default async function CapabilityPage({
               id="capability-hero-heading"
               className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight"
             >
-              {config.title}
+              {pickSeoH1(`/en/services/${config.slug}`, config.title, seo)}
             </h1>
             <p className="mt-5 text-base text-gray-500 leading-relaxed sm:text-lg">
-              {config.hero}
+              {pickSeoIntro(`/en/services/${config.slug}`, config.hero, seo)}
             </p>
           </div>
 

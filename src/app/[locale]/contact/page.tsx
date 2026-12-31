@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -12,7 +13,8 @@ import SocialIcon from "@/components/shared/SocialIcon";
 import { getSettings } from "@/lib/data-store";
 import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/contact", {
   title: "Contact Us — Custom Acrylic Solutions",
   description: "Get in touch for custom acrylic products. Request a quote, upload drawings, or contact our engineering team for project support.",
   openGraph: buildOpenGraph({
@@ -21,9 +23,11 @@ export const metadata: Metadata = {
       "Get in touch for custom acrylic products. Request a quote, upload drawings, or contact our engineering team.",
     path: "/en/contact",
   }),
-};
+});
+}
 
 export default async function ContactPage() {
+  const seo = await getPageSeoOverride("/en/contact");
   const settings = await getSettings();
   const orgSchema = generateOrganizationSchema(settings);
   const breadcrumbSchema = generateBreadcrumbSchema([
@@ -45,8 +49,8 @@ export default async function ContactPage() {
       <Container className="py-12">
         <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Contact Us" }]} />
         <div className="mt-6 max-w-3xl">
-          <h1 className="text-4xl font-bold text-[#0F2744] sm:text-5xl">Contact Us</h1>
-          <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Get in touch for custom acrylic products. Request a quote, upload drawings, or contact our engineering team.</p>
+          <h1 className="text-4xl font-bold text-[#0F2744] sm:text-5xl">{pickSeoH1("/en/contact", "Contact Us", seo)}</h1>
+          <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{pickSeoIntro("/en/contact", "Get in touch for custom acrylic products. Request a quote, upload drawings, or contact our engineering team.", seo)}</p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2">

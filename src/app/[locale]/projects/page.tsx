@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Image from "next/image";
 import Container from "@/components/ui/Container";
@@ -12,12 +13,15 @@ import {
 import { SITE_URL } from "@/lib/utils";
 import { getCaseStudies } from "@/lib/data-store";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/projects", {
   title: "Custom Acrylic Project Case Studies",
   description: "Custom acrylic project case studies across retail, hospitality, commercial and industrial sites — vitrines, partitions, feature walls and display systems.",
-};
+});
+}
 
 export default async function ProjectsPage() {
+  const seo = await getPageSeoOverride("/en/projects");
   const projects = await getCaseStudies();
 
   return (
@@ -47,8 +51,8 @@ export default async function ProjectsPage() {
       />
           <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Projects" }]} />
           <div className="mt-6 max-w-3xl">
-            <h1 id="projects-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">Custom Acrylic Project Case Studies</h1>
-            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">Explore custom acrylic project case studies from retail, hospitality, commercial and industrial applications — museum vitrines, office partitions, feature walls and retail display systems.</p>
+            <h1 id="projects-hero" className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight">{pickSeoH1("/en/projects", "Custom Acrylic Project Case Studies", seo)}</h1>
+            <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{pickSeoIntro("/en/projects", "Explore custom acrylic project case studies from retail, hospitality, commercial and industrial applications — museum vitrines, office partitions, feature walls and retail display systems.", seo)}</p>
           </div>
         </Container>
       </section>

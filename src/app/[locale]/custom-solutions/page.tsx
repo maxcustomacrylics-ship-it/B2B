@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -9,10 +10,12 @@ import { generateBreadcrumbSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/utils";
 import { Cog, Wrench, ArrowRight } from "lucide-react";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/custom-solutions", {
   title: "Custom Acrylic Solutions for B2B Projects",
   description: "Custom acrylic solutions provider for B2B projects — OEM and ODM support, private label, prototype to production, design review and low MOQ.",
-};
+});
+}
 
 const solutions = [
   { title: "OEM & ODM", href: "/en/custom-solutions/oem-odm", desc: "Private label manufacturing, custom design, prototyping, and mass production for brands worldwide.", icon: Cog },

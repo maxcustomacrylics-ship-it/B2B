@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import SchemaOrg from "@/components/shared/SchemaOrg";
@@ -11,7 +12,8 @@ import { buildHomeFaqs } from "@/data/home-faq";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en", {
   // `absolute` bypasses every template in the stack. The homepage is the one
   // route whose metadata stack is too short for the locale layout template to
   // be stashed, so it needs to own its title outright.
@@ -20,13 +22,15 @@ export const metadata: Metadata = {
   },
   description:
     "Custom acrylic products made to your drawings — laser cutting, CNC machining, UV printing, bonding and polishing. Managed from review to delivery.",
-};
+});
+}
 
 export default async function HomePage() {
   const posts = await getBlogPosts();
   const projects = await getCaseStudies();
   const products = await getProducts();
   const s = await getSettings();
+  const seo = await getPageSeoOverride("/en");
 
   const orgSchema = generateOrganizationSchema(s);
   const webSiteSchema = generateWebSiteSchema();
@@ -53,10 +57,10 @@ export default async function HomePage() {
         <Container className="relative py-20 lg:py-28 text-center">
           <span className="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-blue-300 tracking-wide mb-4">{s.heroBadge || "Engineering & Project Partner"}</span>
           <h1 id="hero-heading" className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[56px] lg:leading-tight">
-            {s.heroHeadline || "Custom Acrylic Products Designed Around Your Business"}
+            {pickSeoH1("/en", s.heroHeadline || "Custom Acrylic Products Designed Around Your Business", seo)}
           </h1>
           <p className="mt-5 text-base text-blue-200 leading-relaxed sm:text-lg max-w-[560px] mx-auto">
-            {s.heroSubheadline || "From concept to delivery, we coordinate custom acrylic production for retail, commercial and industrial buyers."}
+            {pickSeoIntro("/en", s.heroSubheadline || "From concept to delivery, we coordinate custom acrylic production for retail, commercial and industrial buyers.", seo)}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/en/contact" className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors shadow-sm">Request a Quote<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></Link>

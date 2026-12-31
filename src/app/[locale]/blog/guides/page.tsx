@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Breadcrumb from "@/components/ui/Breadcrumb";
@@ -13,13 +14,16 @@ import { SITE_URL } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  return withPageSeo("/en/blog/guides", {
   title: "Acrylic Sourcing & Fabrication Handbook",
   description:
     "In-depth handbooks on specifying acrylic, comparing material grades, preparing production files and evaluating supplier quotes.",
-};
+});
+}
 
 export default async function GuidesIndexPage() {
+  const seo = await getPageSeoOverride("/en/blog/guides");
   const guides = await getGuides();
 
   return (
@@ -61,12 +65,10 @@ export default async function GuidesIndexPage() {
               id="guides-hero"
               className="text-4xl font-bold tracking-tight text-[#0F2744] sm:text-5xl lg:text-[56px] lg:leading-tight"
             >
-              Acrylic Sourcing &amp; Fabrication Handbook
+              {pickSeoH1("/en/blog/guides", "Acrylic Sourcing & Fabrication Handbook", seo)}
             </h1>
             <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">
-              Acrylic sourcing and fabrication guides on the questions that decide whether a
-              quote is comparable: what material to specify, what to ask a supplier, and how
-              to design a part so it survives production.
+              {pickSeoIntro("/en/blog/guides", "Acrylic sourcing and fabrication guides on the questions that decide whether a quote is comparable: what material to specify, what to ask a supplier, and how to design a part so it survives production.", seo)}
             </p>
           </div>
         </Container>
