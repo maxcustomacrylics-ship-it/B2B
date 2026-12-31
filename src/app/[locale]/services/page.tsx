@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -53,6 +54,7 @@ export default async function ServicesPage() {
         <p className="mt-4 max-w-2xl text-gray-500">{pickSeoIntro("/en/services", "Engineering-driven custom acrylic fabrication — from single prototypes to full production runs. Every service backed by professional project management and quality inspection.", seo)}</p>
       </div>
 
+      <EditableBody path={`/en/services`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {liveServicePages.map((s) => (
           <Link key={s.slug} href={`/en/services/${s.slug}`} className="group rounded-xl border border-gray-200 bg-white p-6 hover:shadow-md hover:border-blue-200 transition-all">
@@ -63,6 +65,7 @@ export default async function ServicesPage() {
         ))}
       </div>
 
+      </EditableBody>
       <div className="mt-16 rounded-xl bg-[#0F2744] p-8 text-center text-white">
         <h2 className="text-2xl font-bold">Not Sure Which Service You Need?</h2>
         <p className="mt-2 text-blue-200">Tell us about your project and our engineers will recommend the best approach.</p>

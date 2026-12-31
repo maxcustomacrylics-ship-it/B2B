@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -38,6 +39,7 @@ export default function FabricationPage() {
       <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Solutions", href: "/en/custom-solutions" }, { label: "Fabrication" }]} />
       <SectionHeading as="h1" title="Custom Acrylic Fabrication Services" subtitle="Custom acrylic fabrication from drawing to finished part — cut to size, machined, polished, bonded and packed to your specification." />
 
+      <EditableBody path={`/en/custom-solutions/fabrication`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {liveServicePages.map((s) => (
           <Link key={s.slug} href={`/en/services/${s.slug}`} className="group rounded-xl border border-border bg-white p-6 hover:shadow-md hover:border-primary-200 transition-all">
@@ -52,6 +54,7 @@ export default function FabricationPage() {
         ))}
       </div>
 
+      </EditableBody>
       <div className="mt-12 rounded-xl bg-primary-600 p-8 text-center text-white">
         <h2 className="text-2xl font-bold">Discuss Your Fabrication Needs</h2>
         <p className="mt-2 text-primary-100">Share your project details and we will recommend the optimal manufacturing process.</p>

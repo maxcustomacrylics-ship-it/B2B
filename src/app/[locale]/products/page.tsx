@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -58,6 +59,7 @@ export default async function ProductsPage() {
         </Container>
       </section>
 
+      <EditableBody path={`/en/products`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       {/* ========== PRODUCT CATEGORIES ========== */}
       <section className="bg-gray-50" aria-labelledby="categories-heading">
         <Container className="py-16 lg:py-20">
@@ -85,6 +87,7 @@ export default async function ProductsPage() {
       {/* ========== FULL CUSTOMISABLE INDEX ========== */}
       <AllCustomizableProducts products={allSorted} groups={[...CATEGORY_GROUPS]} />
 
+      </EditableBody>
       {/* ========== CTA ========== */}
       <section className="bg-white" aria-labelledby="cta-heading">
         <Container className="py-20 lg:py-28">

@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import { notFound } from "next/navigation";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import { getTranslations } from "next-intl/server";
@@ -90,6 +91,7 @@ export default async function CaseDetailPage({ params }: Props) {
             <p className="mt-4 text-muted leading-relaxed">{seo.firstParagraph.trim()}</p>
           )}
 
+          <EditableBody path={`/en/cases/${slug}`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="mt-10 space-y-8">
             <section>
               <h2 className="text-xl font-semibold text-foreground">Challenge</h2>
@@ -106,6 +108,7 @@ export default async function CaseDetailPage({ params }: Props) {
               <p className="mt-2 text-muted leading-relaxed">{c.results}</p>
             </section>
           </div>
+          </EditableBody>
         </article>
 
         <div className="mt-16 text-center">

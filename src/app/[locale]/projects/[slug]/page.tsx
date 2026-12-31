@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import { notFound } from "next/navigation";
 import { withPageSeo, getPageSeoOverride, pickSeoH1 } from "@/lib/page-seo-overrides";
 import type { Metadata } from "next";
@@ -176,6 +177,7 @@ export default async function ProjectDetail({ params }: Props) {
           </div>
         )}
 
+        <EditableBody path={`/en/projects/${slug}`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         {/* Overview + Solution */}
         <div className="mt-12 grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-10">
@@ -321,6 +323,7 @@ export default async function ProjectDetail({ params }: Props) {
           <p className="mt-2 text-blue-200">Tell us about your requirements and receive a detailed proposal within 24 hours.</p>
           <div className="mt-6"><Link href="/en/contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50 transition-colors">Request a Quote <ArrowRight className="h-4 w-4" /></Link></div>
         </div>
+        </EditableBody>
       </Container>
     </>
   );

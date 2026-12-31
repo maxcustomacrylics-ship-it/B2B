@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -79,6 +80,7 @@ export default async function AboutPage() {
         </Container>
       </section>
 
+      <EditableBody path={`/en/about`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <Container className="pb-16 lg:pb-24">
         {/* Who We Are */}
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
@@ -152,6 +154,7 @@ export default async function AboutPage() {
           <div className="mt-6"><Link href="/en/contact" className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F2744] hover:bg-blue-50">Request a Quote <ArrowRight className="h-4 w-4" /></Link></div>
         </div>
       </Container>
+      </EditableBody>
     </>
   );
 }

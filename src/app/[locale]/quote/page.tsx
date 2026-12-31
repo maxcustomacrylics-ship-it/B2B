@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import { getTranslations } from "next-intl/server";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import type { Metadata } from "next";
@@ -49,9 +50,11 @@ export default async function QuotePage() {
           <p className="mt-4 max-w-3xl text-muted">{pickSeoIntro("/en/quote", t("subtitle"), seo)}</p>
         </div>
 
+        <EditableBody path={`/en/quote`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mt-10">
           <QuoteCalculator />
         </div>
+        </EditableBody>
       </Container>
     </>
   );

@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import { getTranslations } from "next-intl/server";
 import { withPageSeo } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -47,6 +48,7 @@ export default async function CasesPage() {
         <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: t("title") }]} />
         <SectionHeading as="h1" title={t("title")} subtitle={t("subtitle")} />
 
+        <EditableBody path={`/en/cases`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {allCases.map((c) => (
             <Link
@@ -76,6 +78,7 @@ export default async function CasesPage() {
             </Link>
           ))}
         </div>
+        </EditableBody>
       </Container>
     </>
   );

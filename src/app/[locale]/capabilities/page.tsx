@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -70,6 +71,7 @@ export default async function CapabilitiesPage() {
         ))}
       </div>
 
+      <EditableBody path={`/en/capabilities`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <section aria-labelledby="capability-processes" className="mt-12">
         <h2 id="capability-processes" className="text-2xl font-bold tracking-tight text-[#0F2744] sm:text-3xl">
           What each process covers
@@ -102,6 +104,7 @@ export default async function CapabilitiesPage() {
           reference.
         </p>
       </section>
+      </EditableBody>
       <div className="mt-16 rounded-2xl bg-[#0F2744] p-8 text-center text-white">
         <h2 className="text-2xl font-bold">Need a Custom Solution?</h2>
         <p className="mt-2 text-blue-200 max-w-xl mx-auto">

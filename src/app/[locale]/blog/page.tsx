@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import { getTranslations } from "next-intl/server";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import type { Metadata } from "next";
@@ -94,6 +95,7 @@ export default async function BlogPage() {
       </section>
 
       {/* ========== FEATURED GUIDES ========== */}
+      <EditableBody path={`/en/blog`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <section className="bg-gray-50" aria-labelledby="guides-heading">
         <Container className="py-16 lg:py-20">
           <div className="mb-12">
@@ -168,6 +170,7 @@ export default async function BlogPage() {
       </Container>
 
       {/* ========== FINAL CTA ========== */}
+      </EditableBody>
       <section className="bg-white" aria-labelledby="blog-cta">
         <Container className="py-20 lg:py-28">
           <div className="max-w-[640px] mx-auto text-center">

@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import { notFound } from "next/navigation";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import type { Metadata } from "next";
@@ -53,6 +54,7 @@ export default async function GuidePage({ params }: Props) {
         </Container>
       </section>
 
+      <EditableBody path={`/en/blog/guides/${slug}`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <section className="bg-gray-50" aria-labelledby="guide-content">
         <Container className="py-16 lg:py-20">
           <div className="max-w-3xl space-y-12">
@@ -66,6 +68,7 @@ export default async function GuidePage({ params }: Props) {
         </Container>
       </section>
 
+      </EditableBody>
       <section className="bg-white" aria-labelledby="guide-cta">
         <Container className="py-20 lg:py-28 text-center">
           <h2 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Need Help With Your Project?</h2>

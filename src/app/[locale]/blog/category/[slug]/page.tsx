@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -97,6 +98,7 @@ export default async function BlogCategoryPage({ params }: Params) {
         </Container>
       </section>
 
+      <EditableBody path={`/en/blog/category/${slug}`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <section className="bg-gray-50" aria-labelledby="category-list-heading">
         <Container className="py-16 lg:py-20">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
@@ -144,6 +146,7 @@ export default async function BlogCategoryPage({ params }: Params) {
           </div>
         </Container>
       </section>
+      </EditableBody>
     </>
   );
 }

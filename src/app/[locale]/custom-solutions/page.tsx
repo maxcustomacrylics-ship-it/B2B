@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -32,6 +33,7 @@ export default function CustomSolutionsPage() {
         <Breadcrumb items={[{ label: "Home", href: "/en" }, { label: "Custom Acrylic Solutions" }]} />
         <SectionHeading as="h1" title="Custom Acrylic Solutions for B2B Projects" subtitle="A custom acrylic solutions provider for B2B projects — from design review and prototyping to coordinated production and delivery, built to your exact specification." />
 
+        <EditableBody path={`/en/custom-solutions`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
           {solutions.map((s) => (
             <Link key={s.href} href={s.href} className="group rounded-xl border border-border bg-white p-8 hover:shadow-lg hover:border-primary-200 transition-all">
@@ -43,6 +45,7 @@ export default function CustomSolutionsPage() {
           ))}
         </div>
 
+        </EditableBody>
         <div className="mt-16 rounded-xl bg-primary-600 p-8 text-center text-white">
           <h2 className="text-2xl font-bold">Need a Custom Solution?</h2>
           <p className="mt-2 text-primary-100 max-w-xl mx-auto">Tell us your requirements and our team will provide a tailored manufacturing solution.</p>

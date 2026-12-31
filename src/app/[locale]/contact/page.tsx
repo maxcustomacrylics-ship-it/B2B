@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -53,6 +54,7 @@ export default async function ContactPage() {
           <p className="mt-4 text-base text-gray-500 leading-relaxed sm:text-lg">{pickSeoIntro("/en/contact", "Get in touch for custom acrylic products. Request a quote, upload drawings, or contact our engineering team.", seo)}</p>
         </div>
 
+        <EditableBody path={`/en/contact`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-2">
           {/* Form */}
           <div>
@@ -150,6 +152,7 @@ export default async function ContactPage() {
             </nav>
           </div>
         </div>
+        </EditableBody>
       </Container>
     </>
   );

@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -171,6 +172,7 @@ export default async function MaterialsPage() {
       </section>
 
       {/* Material Cards */}
+      <EditableBody path={`/en/materials`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <section className="bg-gray-50" aria-labelledby="materials-grid">
         <Container className="py-16 lg:py-20">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -358,6 +360,7 @@ export default async function MaterialsPage() {
       />
 
       {/* CTA */}
+      </EditableBody>
       <section className="bg-white" aria-labelledby="materials-cta">
         <Container className="py-20 lg:py-28 text-center">
           <h2 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Need Help Choosing Materials?</h2>

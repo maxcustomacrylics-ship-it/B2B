@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -177,6 +178,7 @@ export default function ManufacturingPage() {
         </div>
 
         {/* ── Core processes ── */}
+        <EditableBody path={`/en/manufacturing`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <section aria-labelledby="processes-heading" className="mt-14">
           <h2 id="processes-heading" className="text-2xl font-bold tracking-tight text-[#0F2744] sm:text-3xl">
             Core processes we coordinate
@@ -442,6 +444,7 @@ export default function ManufacturingPage() {
             <InquiryForm />
           </div>
         </div>
+        </EditableBody>
       </Container>
     </>
   );

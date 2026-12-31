@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import { notFound } from "next/navigation";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import { getTranslations } from "next-intl/server";
@@ -141,6 +142,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           <div className="mt-8 prose prose-gray max-w-none">
+            <EditableBody path={`/en/blog/${slug}`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
             <BlogContentRenderer
               content={post.content}
               images={post.images}
@@ -148,6 +150,7 @@ export default async function BlogPostPage({ params }: Props) {
               postSlug={postSlug}
               firstParagraphOverride={pickSeoIntro(`/en/blog/${slug}`, "", seo)}
             />
+            </EditableBody>
           </div>
 
         </article>

@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -78,6 +79,7 @@ export default async function HomePage() {
       </section>
 
       {/* ========== 2. SMALL BATCH CUSTOM ========== */}
+      <EditableBody path={`/en`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <section className="bg-white" aria-labelledby="smallbatch-heading">
         <Container className="py-[120px]">
           <div className="text-center max-w-[560px] mx-auto mb-12">
@@ -311,6 +313,7 @@ export default async function HomePage() {
       </section>
 
       {/* ========== 11. FINAL CTA ========== */}
+      </EditableBody>
       <section className="bg-[#0F2744]" aria-labelledby="cta-heading">
         <Container className="py-[120px] text-center">
           <h2 id="cta-heading" className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">{s.ctaTitle || "Let's Build Your Next Acrylic Project"}</h2>

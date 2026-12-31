@@ -16,6 +16,7 @@ import { SUPPLY_POLICY } from "@/lib/supply-policy";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductSEOIntro from "@/components/products/ProductSEOIntro";
 import { PART_PRODUCT_SLUGS } from "@/lib/category-groups";
+import EditableBody from "@/components/shared/EditableBody";
 
 import ProductFeatures from "@/components/products/ProductFeatures";
 import ProductSpecsTable from "@/components/products/ProductSpecsTable";
@@ -87,12 +88,13 @@ function renderCategoryText(text: string): React.ReactNode {
 }
 
 /** Long-form category introduction: body, spec sections, FAQ and process links. */
-function renderCategoryIntro(cat: CategoryCopy) {
+function renderCategoryIntro(cat: CategoryCopy, slug: string) {
   return (
     <section className="bg-gray-50" aria-labelledby="cat-body">
       <Container className="py-14 lg:py-16">
         <div className="max-w-3xl">
           <h2 id="cat-body" className="sr-only">About {cat.title}</h2>
+          <EditableBody path={`/en/products/${slug}`}>
           {cat.body.map((paragraph) => (
             <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-relaxed text-gray-600 first:mt-0">
               {renderCategoryText(paragraph)}
@@ -121,6 +123,7 @@ function renderCategoryIntro(cat: CategoryCopy) {
               </dl>
             </div>
           )}
+          </EditableBody>
           <ul className="mt-6 flex flex-wrap gap-2">
             {cat.services.map((s) => (
               <li key={s.href}>
@@ -548,7 +551,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </Container>
         </section>
-        {!cat.introAfterGrid && renderCategoryIntro(cat)}
+        {!cat.introAfterGrid && renderCategoryIntro(cat, slug)}
         <section className="bg-white" aria-labelledby="products-heading">
           <Container className="py-16 lg:py-20">
             <div className="mb-12"><h2 id="products-heading" className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Product Collection</h2><p className="mt-3 text-gray-500 max-w-2xl leading-relaxed">Browse our {cat.title.toLowerCase()} range. Click any product to view details.</p></div>
@@ -564,7 +567,7 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </Container>
         </section>
-        {cat.introAfterGrid && renderCategoryIntro(cat)}
+        {cat.introAfterGrid && renderCategoryIntro(cat, slug)}
         <section className="bg-white" aria-labelledby="cta-heading">
           <Container className="py-20 lg:py-28">
             <div className="max-w-[640px] mx-auto text-center">
@@ -752,6 +755,7 @@ export default async function ProductPage({ params }: Props) {
         />
 
         {/* ═══════ CONTENT SECTIONS ═══════ */}
+        <EditableBody path={`/en/products/${product.slug}`}>
         <ProductSEOIntro product={product} />
         <ProductSpecsTable
           specs={product.specs}
@@ -785,6 +789,7 @@ export default async function ProductPage({ params }: Props) {
           heading={`How We Manage Production of ${label}`}
         />
         <ProductFAQ product={product} />
+        </EditableBody>
         <ProductRelated current={product} allProducts={allProducts} />
         {/* ═══════ END CONTENT SECTIONS ═══════ */}
 

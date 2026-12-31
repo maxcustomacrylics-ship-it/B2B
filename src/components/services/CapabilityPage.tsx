@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
@@ -171,6 +172,7 @@ export default async function CapabilityPage({
         </Container>
       </section>
 
+      <EditableBody path={`/en/services/${config.slug}`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       {/* ========== 2. PROCESS + PRODUCTION ENVELOPE ========== */}
       <section className="bg-gray-50" aria-labelledby="process-heading">
         <Container className="py-14 lg:py-20">
@@ -211,6 +213,7 @@ export default async function CapabilityPage({
         </Container>
       </section>
 
+      </EditableBody>
       {/* ========== 4. APPLICATION PROOF + QUOTE ========== */}
       <section className="bg-gray-50" aria-labelledby="capability-cta-heading">
         <Container className="py-14 lg:py-20">

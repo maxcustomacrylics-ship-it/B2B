@@ -1,3 +1,4 @@
+import EditableBody from "@/components/shared/EditableBody";
 import type { Metadata } from "next";
 import { withPageSeo, getPageSeoOverride, pickSeoH1, pickSeoIntro } from "@/lib/page-seo-overrides";
 import Link from "next/link";
@@ -58,6 +59,7 @@ export default async function ProjectsPage() {
       </section>
 
       {/* ========== FEATURED PROJECTS ========== */}
+      <EditableBody path={`/en/projects`} className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <Container className="py-16 lg:py-20">
         <div className="mb-12">
           <h2 className="text-3xl font-bold text-[#0F2744] sm:text-4xl">Featured Projects</h2>
@@ -125,6 +127,7 @@ export default async function ProjectsPage() {
       </section>
 
       {/* ========== FINAL CTA ========== */}
+      </EditableBody>
       <section className="bg-white" aria-labelledby="projects-cta">
         <Container className="py-20 lg:py-28">
           <div className="max-w-[640px] mx-auto text-center">
