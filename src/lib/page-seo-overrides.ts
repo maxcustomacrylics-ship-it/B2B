@@ -64,7 +64,10 @@ export function applySeoOverride(
   override: PageSeoOverride | undefined,
 ): Metadata {
   if (!override) return meta;
-  const title = override.seoTitle?.trim() || undefined;
+  // The layout template appends the brand suffix automatically. Strip it if
+  // the operator pasted a full <title> from the Excel audit, so it never
+  // appears twice.
+  const title = override.seoTitle?.trim().replace(/\s*\|\s*Max Custom Acrylics\s*$/i, "") || undefined;
   const description = override.metaDescription?.trim() || undefined;
   if (!title && !description) return meta;
 

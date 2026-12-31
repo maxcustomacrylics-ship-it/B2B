@@ -22,7 +22,10 @@ type CatalogRow = {
   firstParagraph: string;
 };
 
-const PAGES = catalog as CatalogRow[];
+const PAGES: CatalogRow[] = (catalog as CatalogRow[]).map((p) => ({
+  ...p,
+  seoTitle: p.seoTitle.replace(/\s*\|\s*Max Custom Acrylics\s*$/i, ""),
+}));
 const EMPTY: PageSeoFields = { seoTitle: "", metaDescription: "", h1: "", firstParagraph: "" };
 
 const FIELD_META: {
@@ -44,15 +47,30 @@ export default function AdminPageSeo() {
   const [typeFilter, setTypeFilter] = useState("All");
   const [query, setQuery] = useState("");
   const [onlyOverridden, setOnlyOverridden] = useState(false);
+  const [extraPaths, setExtraPaths] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  const types = useMemo(() => ["All", ...Array.from(new Set(PAGES.map((p) => p.type)))], []);
+  const allPages = useMemo<CatalogRow[]>(
+    () => [
+      ...PAGES,
+      ...extraPaths.map((path) => ({
+        type: "Custom", path, seoTitle: "", metaDescription: "", h1: "", firstParagraph: "",
+      })),
+    ],
+    [extraPaths],
+  );
+  const types = useMemo(() => ["All", ...Array.from(new Set(allPages.map((p) => p.type)))], [allPages]);
 
   useEffect(() => {
     fetch("/api/admin/page-seo")
       .then((r) => r.json())
-      .then((d) => setOverrides(d.overrides || {}))
+      .then((d) => {
+        const ov = d.overrides || {};
+        setOverrides(ov);
+        const known = new Set(PAGES.map((p) => p.path));
+        setExtraPaths(Object.keys(ov).filter((p) => !known.has(p)));
+      })
       .catch(() => showToast("Failed to load overrides", "error"))
       .finally(() => setLoading(false));
   }, []);
@@ -67,10 +85,10 @@ export default function AdminPageSeo() {
     });
   }, [selected, overrides]);
 
-  const page = PAGES.find((p) => p.path === selected) || PAGES[0];
+  const page = allPages.find((p) => p.path === selected) || allPages[0];
   const filtered = useMemo(
     () =>
-      PAGES.filter((p) => {
+      allPages.filter((p) => {
         if (typeFilter !== "All" && p.type !== typeFilter) return false;
         if (onlyOverridden && !overrides[p.path]) return false;
         if (query && !`${p.path} ${p.seoTitle} ${p.h1}`.toLowerCase().includes(query.toLowerCase())) return false;
@@ -127,7 +145,7 @@ export default function AdminPageSeo() {
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Page SEO Editor</h1>
           <p className="mt-1 text-sm text-gray-500">
-            Override SEO Title, Meta Description, H1 and first paragraph for any of the {PAGES.length} pages.
+            Override SEO Title, Meta Description, H1 and first paragraph for any of the {allPages.length} pages.
             Leave a field blank to use the current template default.
           </p>
         </div>
