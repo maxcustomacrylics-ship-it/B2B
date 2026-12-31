@@ -202,9 +202,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const productRows = products
     .map((p) => ({ ...p, slug: canonicalSlug(p.slug, PRODUCT_SLUG_RENAMES) }))
     .filter((p) => isUsableSlug(p.slug));
+  // BLOG_SLUG_RENAMES maps the DB row "acrylic-sustainability-recycling" to
+  // "uv-resistant-acrylic-board-buying-guide", which now 301s to
+  // "uv-resistant-vs-standard-acrylic-difference". Never hand Google a URL
+  // that redirects — list only the canonical destination.
+  const RETIRED_BLOG_SLUGS = new Set(["uv-resistant-acrylic-board-buying-guide"]);
   const blogRows = blogs
     .map((b) => ({ ...b, slug: canonicalSlug(b.slug, BLOG_SLUG_RENAMES) }))
-    .filter((b) => isUsableSlug(b.slug));
+    .filter((b) => isUsableSlug(b.slug) && !RETIRED_BLOG_SLUGS.has(b.slug));
 
   const sourceLastMod: Record<RecordSource, Date | undefined> = {
     products: latest(...productRows.map((p) => p.updatedAt ?? p.createdAt)),

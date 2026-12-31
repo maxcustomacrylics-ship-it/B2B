@@ -129,8 +129,63 @@ export const BLOG_CONTENT_REPLACEMENTS: Record<
   ],
 };
 
+/**
+ * Heading text repairs for legacy articles whose markdown had two headings
+ * concatenated on one line (no separator between them), or where the same
+ * heading was reused twice on one page. Applied to the heading text only, so
+ * the surrounding `##` / `* ` prefix and all body paragraphs stay untouched.
+ * `occurrence` (1-based) disambiguates repeated headings.
+ */
+type HeadingFix = { from: string; to: string; occurrence?: number };
+
+export const BLOG_HEADING_REPLACEMENTS: Record<string, HeadingFix[]> = {
+  "acrylic-vs-glass-for-custom-displays": [
+    { from: "What Is Acrylic?&Key Characteristics of Acrylic", to: "What Is Acrylic? & Key Characteristics of Acrylic" },
+    { from: "What Is Glass?&Key Characteristics of Glass", to: "What Is Glass? & Key Characteristics of Glass" },
+  ],
+  "acrylic-vs-pvc-sheet-differences": [
+    { from: "What Is Acrylic?&Key Characteristics of Acrylic", to: "What Is Acrylic? & Key Characteristics of Acrylic" },
+    { from: "What Is PVC?&Key Characteristics of PVC", to: "What Is PVC? & Key Characteristics of PVC" },
+  ],
+  "acrylic-vs-petg-differences": [
+    { from: "What Is Acrylic?&Key Characteristics of Acrylic", to: "What Is Acrylic? & Key Characteristics of Acrylic" },
+    { from: "What Is PETG?&Key Characteristics of PETG", to: "What Is PETG? & Key Characteristics of PETG" },
+  ],
+  "acrylic-vs-polycarbonate-for-custom-displays": [
+    { from: "What Is Acrylic?&Key Characteristics of Acrylic", to: "What Is Acrylic? & Key Characteristics of Acrylic" },
+    { from: "What Is Polycarbonate?&Key Characteristics", to: "What Is Polycarbonate? & Key Characteristics" },
+  ],
+  "uv-resistant-vs-standard-acrylic-difference": [
+    { from: "Characteristics of Standard Acrylic&Limitations of Standard Acrylic", to: "Characteristics & Limitations of Standard Acrylic" },
+    { from: "How UV-Resistant Acrylic Works&Key Benefits of UV-Resistant Acrylic", to: "How UV-Resistant Acrylic Works & Key Benefits" },
+  ],
+  "uv-printing-vs-laser-engraving-on-acrylic-which-is-the-better-choice-for-your-project": [
+    { from: "Key Advantages&Typical Applications", to: "Key Advantages & Typical Applications of UV Printing", occurrence: 1 },
+    { from: "Key Advantages&Typical Applications", to: "Key Advantages & Typical Applications of Laser Engraving", occurrence: 2 },
+  ],
+  "acrylic-signs-types-benefits-applications-and-customization-guide": [
+    // First occurrence introduces indoor vs outdoor; the second introduces the comparison table.
+    { from: "Acrylic Signs for Indoor vs Outdoor Use", to: "Indoor vs Outdoor Acrylic Signs: Comparison", occurrence: 2 },
+  ],
+};
+
 function applyContentOverrides(post: BlogPost): BlogPost {
   let content = post.content || "";
+  const headingFixes = BLOG_HEADING_REPLACEMENTS[post.slug];
+  if (headingFixes?.length) {
+    for (const { from, to, occurrence } of headingFixes) {
+      if (occurrence) {
+        let seen = 0;
+        content = content.split(from).map((part, i, parts) => {
+          if (i === parts.length - 1) return part;
+          seen += 1;
+          return seen === occurrence ? to : from;
+        }).join("");
+      } else if (content.includes(from)) {
+        content = content.split(from).join(to);
+      }
+    }
+  }
   const replacements = BLOG_CONTENT_REPLACEMENTS[post.slug];
   if (replacements?.length) {
     for (const { from, to } of replacements) {

@@ -40,7 +40,7 @@ export default function ProductCustomization({ product }: { product: Product }) 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {options.map((opt) => (
           <div key={opt.title} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-            <h4 className="text-sm font-semibold text-[#0F2744]">{opt.title}</h4>
+            <h3 className="text-sm font-semibold text-[#0F2744]">{opt.title}</h3>
             <p className="mt-1 text-xs text-gray-500 leading-relaxed">{opt.desc}</p>
           </div>
         ))}
